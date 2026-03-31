@@ -1,9 +1,68 @@
 use crc32fast::Hasher;
 
-use super::types::{
-    BodyCandidateScore, LawProgramArtifact, ProgramBridgeSegment, ReplayEvalRow,
-    ReplayFileSummary, SurfaceScoreboard,
+use super::plan::{
+    analyze_override_frontier, choose_best_override_path_plan, compute_bridge_closure_penalty_exact,
 };
+use super::types::{
+    BodyCandidateRole, BodyCandidateScore, BodySelectObjective, LawProgramArtifact,
+    OverrideCandidateRef, OverrideFrontierCandidate, OverrideFrontierDiagnostics,
+    ProgramBridgeSegment, ReplayEvalRow, ReplayFileSummary, SurfaceScoreboard,
+};
+
+fn override_path_mode_from_str(raw: &str) -> super::types::OverridePathMode {
+    let trimmed = raw.trim();
+    let inner = trimmed
+        .strip_prefix("mixed(")
+        .map(|v| v.trim_end_matches(')'))
+        .unwrap_or(trimmed);
+
+    let mut has_none = false;
+    let mut has_bridge = false;
+    let mut has_delta = false;
+    let mut has_runs = false;
+    let mut has_ordinals = false;
+
+    for token in inner.split(',').map(|v| v.trim()).filter(|v| !v.is_empty()) {
+        match token {
+            "none" => has_none = true,
+            "bridge" => has_bridge = true,
+            "delta" => has_delta = true,
+            "runs" => has_runs = true,
+            "ordinals" => has_ordinals = true,
+            _ => has_ordinals = true,
+        }
+    }
+
+    if has_ordinals {
+        super::types::OverridePathMode::Ordinals
+    } else if has_bridge {
+        super::types::OverridePathMode::Bridge
+    } else if has_runs {
+        super::types::OverridePathMode::Runs
+    } else if has_delta {
+        super::types::OverridePathMode::Delta
+    } else if has_none {
+        super::types::OverridePathMode::None
+    } else {
+        super::types::OverridePathMode::Ordinals
+    }
+}
+
+fn bridge_closure_penalty_exact_for_mode(
+    override_path_mode: &str,
+    selected_override_window_count: usize,
+    bridge_segment_count: usize,
+    override_path_bytes_exact: usize,
+    target_window_count: usize,
+) -> usize {
+    compute_bridge_closure_penalty_exact(
+        override_path_mode_from_str(override_path_mode),
+        selected_override_window_count,
+        bridge_segment_count,
+        override_path_bytes_exact,
+        target_window_count,
+    )
+}
 
 pub(crate) fn render_artifact_report(
     artifact: &LawProgramArtifact,
@@ -24,6 +83,18 @@ pub(crate) fn render_artifact_report(
         &artifact.bridge_segments
     };
     let bridge_window_count = bridge_segments.iter().map(|row| row.window_count).sum::<usize>();
+
+    let effective_surface = surface_scoreboard
+        .map(|row| row.best_surface.as_str())
+        .unwrap_or("artifact");
+    let effective_total_piecewise_payload_exact = surface_scoreboard
+        .map(|row| row.effective_total_piecewise_payload_exact())
+        .unwrap_or(summary.selected_total_piecewise_payload_exact);
+    let effective_delta_vs_piecewise_exact =
+        effective_total_piecewise_payload_exact - summary.selected_total_piecewise_payload_exact;
+    let effective_surface_beats_piecewise = surface_scoreboard
+        .map(|row| row.effective_surface_beats_artifact())
+        .unwrap_or(false);
 
     let mut out = String::new();
     out.push_str(&format!("artifact_path={}\n", path));
@@ -59,6 +130,47 @@ pub(crate) fn render_artifact_report(
         summary.selected_total_piecewise_payload_exact
     ));
     out.push_str("selected_total_semantics=canonical-fixed-replay\n");
+    out.push_str(&format!(
+        "artifact_selection_kind={}\n",
+        summary.artifact_selection_kind
+    ));
+    out.push_str(&format!(
+        "artifact_selection_reason={}\n",
+        summary.artifact_selection_reason
+    ));
+    out.push_str(&format!(
+        "artifact_selection_used_bridge_comparator={}\n",
+        summary.artifact_selection_used_bridge_comparator
+    ));
+    out.push_str(&format!(
+        "artifact_selection_bridge_tie_codec_improved={}\n",
+        summary.artifact_selection_bridge_tie_codec_improved
+    ));
+    out.push_str(&format!(
+        "artifact_selection_baseline_chunk_bytes={}\n",
+        summary.artifact_selection_baseline_chunk_bytes
+    ));
+    out.push_str(&format!(
+        "artifact_selection_overlay_chunk_bytes={}\n",
+        opt_usize(summary.artifact_selection_overlay_chunk_bytes)
+    ));
+    out.push_str(&format!(
+        "effective_selected_surface={}\n",
+        effective_surface
+    ));
+    out.push_str(&format!(
+        "effective_selected_total_piecewise_payload_exact={}\n",
+        effective_total_piecewise_payload_exact
+    ));
+    out.push_str(&format!(
+        "effective_delta_vs_piecewise_exact={}\n",
+        effective_delta_vs_piecewise_exact
+    ));
+    out.push_str(&format!(
+        "effective_surface_beats_piecewise={}\n",
+        effective_surface_beats_piecewise
+    ));
+
     if let Some(scoreboard) = surface_scoreboard {
         out.push_str(&format!(
             "build_frontier_best_surface={}\n",
@@ -114,18 +226,29 @@ pub(crate) fn render_artifact_report(
             ));
         }
     }
+
+    let bridge_closure_penalty_exact = bridge_closure_penalty_exact_for_mode(
+        &summary.override_path_mode,
+        summary.selected_override_window_count,
+        bridge_segments.len(),
+        summary.override_path_bytes_exact,
+        summary.target_window_count,
+    );
+    let bridge_closure_total_exact = summary
+        .selected_total_piecewise_payload_exact
+        .saturating_add(bridge_closure_penalty_exact as i64);
+
+    out.push_str(&format!("closure_penalty_exact={}\n", summary.closure_penalty_exact));
+    out.push_str(&format!("closure_total_exact={}\n", summary.closure_total_exact));
     out.push_str(&format!(
-        "closure_penalty_exact={}\n",
-        summary.closure_penalty_exact
+        "bridge_closure_penalty_exact={}\n",
+        bridge_closure_penalty_exact
     ));
     out.push_str(&format!(
-        "closure_total_exact={}\n",
-        summary.closure_total_exact
+        "bridge_closure_total_exact={}\n",
+        bridge_closure_total_exact
     ));
-    out.push_str(&format!(
-        "override_path_mode={}\n",
-        summary.override_path_mode
-    ));
+    out.push_str(&format!("override_path_mode={}\n", summary.override_path_mode));
     out.push_str(&format!(
         "override_path_bytes_exact={}\n",
         summary.override_path_bytes_exact
@@ -172,10 +295,7 @@ pub(crate) fn render_artifact_report(
         summary.closure_mode_penalty_exact
     ));
 
-    out.push_str(&format!(
-        "override_run_count={}\n",
-        summary.closure_override_run_count
-    ));
+    out.push_str(&format!("override_run_count={}\n", summary.closure_override_run_count));
     out.push_str(&format!(
         "max_override_run_length={}\n",
         summary.closure_max_override_run_length
@@ -184,10 +304,7 @@ pub(crate) fn render_artifact_report(
         "untouched_window_count={}\n",
         summary.closure_untouched_window_count
     ));
-    out.push_str(&format!(
-        "override_density_ppm={}\n",
-        summary.closure_override_density_ppm
-    ));
+    out.push_str(&format!("override_density_ppm={}\n", summary.closure_override_density_ppm));
     out.push_str(&format!(
         "untouched_window_pct_ppm={}\n",
         summary.closure_untouched_window_pct_ppm
@@ -201,13 +318,288 @@ pub(crate) fn render_artifact_report(
         ppm_to_pct(summary.closure_untouched_window_pct_ppm)
     ));
 
+    if let Some(rows) = body_scores {
+        if let Some((baseline_row, overlay_row)) = find_anchored_overlay_rows(rows) {
+            let accepted = overlay_row
+                .overlay_decision_status
+                .as_deref()
+                .unwrap_or("rejected")
+                == "accepted";
+
+            out.push_str("anchored_overlay_attempted=true\n");
+            out.push_str(&format!("anchored_overlay_accepted={}\n", accepted));
+            out.push_str(&format!(
+                "anchored_overlay_comparator={}\n",
+                opt_string_ref(overlay_row.overlay_comparator.as_ref())
+            ));
+            out.push_str(&format!(
+                "anchored_overlay_rejection_reason={}\n",
+                opt_string_ref(overlay_row.overlay_decision_reason.as_ref())
+            ));
+
+            out.push_str(&format!(
+                "anchored_overlay_baseline_chunk_bytes={}\n",
+                baseline_row.chunk_bytes
+            ));
+            out.push_str(&format!(
+                "anchored_overlay_baseline_selected_total_piecewise_payload_exact={}\n",
+                baseline_row.selected_total_piecewise_payload_exact
+            ));
+            out.push_str(&format!(
+                "anchored_overlay_baseline_closure_total_exact={}\n",
+                baseline_row.closure_total_exact
+            ));
+            out.push_str(&format!(
+                "anchored_overlay_baseline_selected_override_window_count={}\n",
+                baseline_row.selected_override_window_count
+            ));
+            out.push_str(&format!(
+                "anchored_overlay_baseline_bridge_segment_count={}\n",
+                baseline_row.bridge_segment_count
+            ));
+            out.push_str(&format!(
+                "anchored_overlay_baseline_bridge_window_count={}\n",
+                baseline_row.bridge_window_count
+            ));
+            out.push_str(&format!(
+                "anchored_overlay_baseline_override_run_count={}\n",
+                baseline_row.override_run_count
+            ));
+            out.push_str(&format!(
+                "anchored_overlay_baseline_max_override_run_length={}\n",
+                baseline_row.max_override_run_length
+            ));
+            out.push_str(&format!(
+                "anchored_overlay_baseline_override_path_bytes_exact={}\n",
+                baseline_row.override_path_bytes_exact
+            ));
+            out.push_str(&format!(
+                "anchored_overlay_baseline_best_surface={}\n",
+                baseline_row.best_surface
+            ));
+            out.push_str(&format!(
+                "anchored_overlay_baseline_best_total_piecewise_payload_exact={}\n",
+                baseline_row.best_total_piecewise_payload_exact
+            ));
+            out.push_str(&format!(
+                "anchored_overlay_baseline_best_delta_vs_piecewise_exact={}\n",
+                baseline_row.best_delta_vs_piecewise_exact
+            ));
+            out.push_str(&format!(
+                "anchored_overlay_baseline_surface_beats_piecewise={}\n",
+                baseline_row.surface_beats_piecewise
+            ));
+            out.push_str(&format!(
+                "anchored_overlay_baseline_closure_penalty_exact={}\n",
+                baseline_row.closure_penalty_exact
+            ));
+            out.push_str(&format!(
+                "anchored_overlay_baseline_bridge_closure_penalty_exact={}\n",
+                baseline_row.bridge_closure_penalty_exact
+            ));
+            out.push_str(&format!(
+                "anchored_overlay_baseline_bridge_closure_total_exact={}\n",
+                baseline_row.bridge_closure_total_exact
+            ));
+            out.push_str(&format!(
+                "anchored_overlay_baseline_mode_penalty_exact={}\n",
+                baseline_row.mode_penalty_exact
+            ));
+            out.push_str(&format!(
+                "anchored_overlay_baseline_untouched_window_count={}\n",
+                baseline_row.untouched_window_count
+            ));
+            out.push_str(&format!(
+                "anchored_overlay_baseline_override_density_ppm={}\n",
+                baseline_row.override_density_ppm
+            ));
+            out.push_str(&format!(
+                "anchored_overlay_baseline_untouched_window_pct_ppm={}\n",
+                baseline_row.untouched_window_pct_ppm
+            ));
+
+            out.push_str(&format!(
+                "anchored_overlay_overlay_chunk_bytes={}\n",
+                overlay_row.chunk_bytes
+            ));
+            out.push_str(&format!(
+                "anchored_overlay_overlay_selected_total_piecewise_payload_exact={}\n",
+                overlay_row.selected_total_piecewise_payload_exact
+            ));
+            out.push_str(&format!(
+                "anchored_overlay_overlay_closure_total_exact={}\n",
+                overlay_row.closure_total_exact
+            ));
+            out.push_str(&format!(
+                "anchored_overlay_overlay_selected_override_window_count={}\n",
+                overlay_row.selected_override_window_count
+            ));
+            out.push_str(&format!(
+                "anchored_overlay_overlay_bridge_segment_count={}\n",
+                overlay_row.bridge_segment_count
+            ));
+            out.push_str(&format!(
+                "anchored_overlay_overlay_bridge_window_count={}\n",
+                overlay_row.bridge_window_count
+            ));
+            out.push_str(&format!(
+                "anchored_overlay_overlay_override_run_count={}\n",
+                overlay_row.override_run_count
+            ));
+            out.push_str(&format!(
+                "anchored_overlay_overlay_max_override_run_length={}\n",
+                overlay_row.max_override_run_length
+            ));
+            out.push_str(&format!(
+                "anchored_overlay_overlay_override_path_bytes_exact={}\n",
+                overlay_row.override_path_bytes_exact
+            ));
+            out.push_str(&format!(
+                "anchored_overlay_overlay_best_surface={}\n",
+                overlay_row.best_surface
+            ));
+            out.push_str(&format!(
+                "anchored_overlay_overlay_best_total_piecewise_payload_exact={}\n",
+                overlay_row.best_total_piecewise_payload_exact
+            ));
+            out.push_str(&format!(
+                "anchored_overlay_overlay_best_delta_vs_piecewise_exact={}\n",
+                overlay_row.best_delta_vs_piecewise_exact
+            ));
+            out.push_str(&format!(
+                "anchored_overlay_overlay_surface_beats_piecewise={}\n",
+                overlay_row.surface_beats_piecewise
+            ));
+            out.push_str(&format!(
+                "anchored_overlay_overlay_closure_penalty_exact={}\n",
+                overlay_row.closure_penalty_exact
+            ));
+            out.push_str(&format!(
+                "anchored_overlay_overlay_bridge_closure_penalty_exact={}\n",
+                overlay_row.bridge_closure_penalty_exact
+            ));
+            out.push_str(&format!(
+                "anchored_overlay_overlay_bridge_closure_total_exact={}\n",
+                overlay_row.bridge_closure_total_exact
+            ));
+            out.push_str(&format!(
+                "anchored_overlay_overlay_mode_penalty_exact={}\n",
+                overlay_row.mode_penalty_exact
+            ));
+            out.push_str(&format!(
+                "anchored_overlay_overlay_untouched_window_count={}\n",
+                overlay_row.untouched_window_count
+            ));
+            out.push_str(&format!(
+                "anchored_overlay_overlay_override_density_ppm={}\n",
+                overlay_row.override_density_ppm
+            ));
+            out.push_str(&format!(
+                "anchored_overlay_overlay_untouched_window_pct_ppm={}\n",
+                overlay_row.untouched_window_pct_ppm
+            ));
+
+            out.push_str(&format!(
+                "anchored_overlay_selected_total_delta_exact={}\n",
+                overlay_row.selected_total_piecewise_payload_exact
+                    - baseline_row.selected_total_piecewise_payload_exact
+            ));
+            out.push_str(&format!(
+                "anchored_overlay_closure_total_delta_exact={}\n",
+                overlay_row.closure_total_exact - baseline_row.closure_total_exact
+            ));
+            out.push_str(&format!(
+                "anchored_overlay_bridge_closure_total_delta_exact={}\n",
+                overlay_row.bridge_closure_total_exact - baseline_row.bridge_closure_total_exact
+            ));
+        }
+    }
+
+    if artifact.files.len() == 1 {
+        if let Some(diag) = derive_frontier_diagnostics_for_input(artifact, &artifact.files[0].input)
+        {
+            let file = &artifact.files[0];
+            let current_ordinals = selected_ordinals_for_input(artifact, &file.input);
+            let raw_current_kind = classify_current_candidate(&current_ordinals, &diag);
+            let raw_current_reason = explain_current_candidate(
+                artifact,
+                &current_ordinals,
+                &diag,
+                file.closure_total_exact,
+                file.selected_total_piecewise_payload_exact,
+            );
+            let reported_current_kind =
+                effective_frontier_current_winner_kind(artifact, raw_current_kind);
+            let reported_current_reason = effective_frontier_current_winner_reason(
+                artifact,
+                raw_current_kind,
+                &raw_current_reason,
+            );
+
+            out.push_str(&format!("frontier_search_mode={}\n", diag.search_mode));
+            out.push_str(&format!("frontier_candidate_count={}\n", diag.candidate_count));
+            out.push_str(&format!(
+                "frontier_raw_current_winner_kind={}\n",
+                raw_current_kind
+            ));
+            out.push_str(&format!(
+                "frontier_raw_current_winner_reason={}\n",
+                raw_current_reason
+            ));
+            out.push_str(&format!(
+                "frontier_current_winner_kind={}\n",
+                reported_current_kind
+            ));
+            out.push_str(&format!(
+                "frontier_current_winner_reason={}\n",
+                reported_current_reason
+            ));
+            out.push_str(&format!(
+                "frontier_best_empty_codec_net_total_delta_exact={}\n",
+                diag.best_empty.codec_net_total_delta_exact
+            ));
+            out.push_str(&format!(
+                "frontier_best_empty_closure_net_total_delta_exact={}\n",
+                diag.best_empty.closure_net_total_delta_exact
+            ));
+            out.push_str(&format!(
+                "frontier_best_empty_bridge_net_total_delta_exact={}\n",
+                diag.best_empty.bridge_first_net_total_delta_exact
+            ));
+            out.push_str(&format!(
+                "frontier_best_empty_bridge_first_penalty_exact={}\n",
+                diag.best_empty.bridge_first_penalty_exact
+            ));
+            append_frontier_candidate_lines(
+                &mut out,
+                "frontier_best_non_empty_selected",
+                diag.best_non_empty_selected.as_ref(),
+                &diag.best_empty,
+            );
+            append_frontier_candidate_lines(
+                &mut out,
+                "frontier_best_non_empty_closure",
+                diag.best_non_empty_closure.as_ref(),
+                &diag.best_empty,
+            );
+            append_frontier_candidate_lines(
+                &mut out,
+                "frontier_best_non_empty_bridge",
+                diag.best_non_empty_bridge.as_ref(),
+                &diag.best_empty,
+            );
+        }
+    }
+
     if let Some(body_scores) = body_scores {
         out.push_str("\n--- body-scoreboard ---\n");
         for row in body_scores {
             out.push_str(&format!(
-                "chunk_bytes={} selected_total_piecewise_payload_exact={} best_surface={} best_total_piecewise_payload_exact={} best_delta_vs_piecewise_exact={} surface_beats_piecewise={} frozen_total_piecewise_payload_exact={} split_total_piecewise_payload_exact={} bridge_total_piecewise_payload_exact={} closure_total_exact={} closure_penalty_exact={} mode_penalty_exact={} selected_target_window_payload_exact={} selected_override_window_count={} bridge_segment_count={} bridge_window_count={} override_run_count={} max_override_run_length={} untouched_window_count={} override_density_ppm={} untouched_window_pct_ppm={} override_density_pct={:.6} untouched_window_pct={:.6} override_path_bytes_exact={} projected_default_total_piecewise_payload_exact={} target_window_count={}\n",
+                "role={} chunk_bytes={} selected_total_piecewise_payload_exact={} effective_total_piecewise_payload_exact={} best_surface={} best_total_piecewise_payload_exact={} best_delta_vs_piecewise_exact={} surface_beats_piecewise={} frozen_total_piecewise_payload_exact={} split_total_piecewise_payload_exact={} bridge_total_piecewise_payload_exact={} closure_total_exact={} closure_penalty_exact={} bridge_closure_total_exact={} bridge_closure_penalty_exact={} mode_penalty_exact={} selected_target_window_payload_exact={} selected_override_window_count={} bridge_segment_count={} bridge_window_count={} override_run_count={} max_override_run_length={} untouched_window_count={} override_density_ppm={} untouched_window_pct_ppm={} override_density_pct={:.6} untouched_window_pct={:.6} override_path_bytes_exact={} projected_default_total_piecewise_payload_exact={} target_window_count={} overlay_decision_status={} overlay_decision_reason={} overlay_comparator={} overlay_pair_chunk_bytes={}\n",
+                row.role.as_str(),
                 row.chunk_bytes,
                 row.selected_total_piecewise_payload_exact,
+                row.effective_total_piecewise_payload_exact(),
                 row.best_surface,
                 row.best_total_piecewise_payload_exact,
                 row.best_delta_vs_piecewise_exact,
@@ -217,6 +609,8 @@ pub(crate) fn render_artifact_report(
                 opt_i64(row.bridge_total_piecewise_payload_exact),
                 row.closure_total_exact,
                 row.closure_penalty_exact,
+                row.bridge_closure_total_exact,
+                row.bridge_closure_penalty_exact,
                 row.mode_penalty_exact,
                 row.selected_target_window_payload_exact,
                 row.selected_override_window_count,
@@ -232,33 +626,48 @@ pub(crate) fn render_artifact_report(
                 row.override_path_bytes_exact,
                 row.projected_default_total_piecewise_payload_exact,
                 row.target_window_count,
+                opt_string_ref(row.overlay_decision_status.as_ref()),
+                opt_string_ref(row.overlay_decision_reason.as_ref()),
+                opt_string_ref(row.overlay_comparator.as_ref()),
+                opt_usize(row.overlay_pair_chunk_bytes),
             ));
         }
     }
 
     out.push_str("\n--- files ---\n");
     for file in &artifact.files {
+        let file_bridge_segment_count = bridge_segments.iter().filter(|row| row.input == file.input).count();
+        let file_bridge_window_count = bridge_segments
+            .iter()
+            .filter(|row| row.input == file.input)
+            .map(|row| row.window_count)
+            .sum::<usize>();
+        let file_bridge_closure_penalty_exact = bridge_closure_penalty_exact_for_mode(
+            &file.override_path_mode,
+            file.selected_override_window_count,
+            file_bridge_segment_count,
+            file.override_path_bytes_exact,
+            file.target_window_count,
+        );
+        let file_bridge_closure_total_exact = file
+            .selected_total_piecewise_payload_exact
+            .saturating_add(file_bridge_closure_penalty_exact as i64);
+
         out.push_str(&format!(
-            "input={} searched_total_piecewise_payload_exact={} projected_default_total_piecewise_payload_exact={} projected_unpriced_best_mix_total_piecewise_payload_exact={} selected_total_piecewise_payload_exact={} closure_total_exact={} target_window_count={} override_path_mode={} override_path_bytes_exact={} selected_override_window_count={} bridge_segment_count={} bridge_window_count={} closure_override_count={} closure_override_run_count={} closure_max_override_run_length={} closure_untouched_window_count={} closure_override_density_ppm={} closure_untouched_window_pct_ppm={} closure_override_density_pct={:.6} closure_untouched_window_pct={:.6} closure_mode_penalty_exact={} closure_penalty_exact={}\n",
+            "input={} searched_total_piecewise_payload_exact={} projected_default_total_piecewise_payload_exact={} projected_unpriced_best_mix_total_piecewise_payload_exact={} selected_total_piecewise_payload_exact={} closure_total_exact={} bridge_closure_total_exact={} target_window_count={} override_path_mode={} override_path_bytes_exact={} selected_override_window_count={} bridge_segment_count={} bridge_window_count={} closure_override_count={} closure_override_run_count={} closure_max_override_run_length={} closure_untouched_window_count={} closure_override_density_ppm={} closure_untouched_window_pct_ppm={} closure_override_density_pct={:.6} closure_untouched_window_pct={:.6} closure_mode_penalty_exact={} closure_penalty_exact={} bridge_closure_penalty_exact={}\n",
             file.input,
             file.searched_total_piecewise_payload_exact,
             file.projected_default_total_piecewise_payload_exact,
             file.projected_unpriced_best_mix_total_piecewise_payload_exact,
             file.selected_total_piecewise_payload_exact,
             file.closure_total_exact,
+            file_bridge_closure_total_exact,
             file.target_window_count,
             file.override_path_mode,
             file.override_path_bytes_exact,
             file.selected_override_window_count,
-            bridge_segments
-                .iter()
-                .filter(|row| row.input == file.input)
-                .count(),
-            bridge_segments
-                .iter()
-                .filter(|row| row.input == file.input)
-                .map(|row| row.window_count)
-                .sum::<usize>(),
+            file_bridge_segment_count,
+            file_bridge_window_count,
             file.closure_override_count,
             file.closure_override_run_count,
             file.closure_max_override_run_length,
@@ -269,7 +678,55 @@ pub(crate) fn render_artifact_report(
             ppm_to_pct(file.closure_untouched_window_pct_ppm),
             file.closure_mode_penalty_exact,
             file.closure_penalty_exact,
+            file_bridge_closure_penalty_exact,
         ));
+    }
+
+    out.push_str("\n--- file-frontier ---\n");
+    for file in &artifact.files {
+        if let Some(diag) = derive_frontier_diagnostics_for_input(artifact, &file.input) {
+            let current_ordinals = selected_ordinals_for_input(artifact, &file.input);
+            let current_kind = classify_current_candidate(&current_ordinals, &diag);
+            let current_reason = explain_current_candidate(
+                artifact,
+                &current_ordinals,
+                &diag,
+                file.closure_total_exact,
+                file.selected_total_piecewise_payload_exact,
+            );
+
+            out.push_str(&format!(
+                "input={} frontier_search_mode={} frontier_candidate_count={} frontier_current_winner_kind={} frontier_current_winner_reason={} frontier_current_ordinals={} frontier_best_empty_codec_net_total_delta_exact={} frontier_best_empty_closure_net_total_delta_exact={} frontier_best_empty_bridge_net_total_delta_exact={} frontier_best_empty_bridge_first_penalty_exact={}\n",
+                file.input,
+                diag.search_mode,
+                diag.candidate_count,
+                current_kind,
+                current_reason,
+                ordinals_to_string(&current_ordinals),
+                diag.best_empty.codec_net_total_delta_exact,
+                diag.best_empty.closure_net_total_delta_exact,
+                diag.best_empty.bridge_first_net_total_delta_exact,
+                diag.best_empty.bridge_first_penalty_exact,
+            ));
+            append_frontier_candidate_lines(
+                &mut out,
+                &format!("file_frontier_selected_{}", sanitize_key(&file.input)),
+                diag.best_non_empty_selected.as_ref(),
+                &diag.best_empty,
+            );
+            append_frontier_candidate_lines(
+                &mut out,
+                &format!("file_frontier_closure_{}", sanitize_key(&file.input)),
+                diag.best_non_empty_closure.as_ref(),
+                &diag.best_empty,
+            );
+            append_frontier_candidate_lines(
+                &mut out,
+                &format!("file_frontier_bridge_{}", sanitize_key(&file.input)),
+                diag.best_non_empty_bridge.as_ref(),
+                &diag.best_empty,
+            );
+        }
     }
 
     out.push_str("\n--- bridge-segments ---\n");
@@ -317,14 +774,12 @@ pub(crate) fn render_replay_report(
     newline_extinct_failures: usize,
     scoreboard: Option<&SurfaceScoreboard>,
 ) -> String {
-    let derived_bridge_segments;
-    let bridge_segments: &[ProgramBridgeSegment] = if artifact.bridge_segments.is_empty() {
-        derived_bridge_segments = derive_bridge_segments_from_overrides(&artifact.overrides);
-        &derived_bridge_segments
-    } else {
-        &artifact.bridge_segments
-    };
-    let bridge_window_count = bridge_segments.iter().map(|row| row.window_count).sum::<usize>();
+    let effective_surface = scoreboard
+        .map(|row| row.best_surface.as_str())
+        .unwrap_or("artifact");
+    let effective_total_piecewise_payload_exact = scoreboard
+        .map(|row| row.effective_total_piecewise_payload_exact())
+        .unwrap_or(artifact.summary.selected_total_piecewise_payload_exact);
 
     let mut out = String::new();
     out.push_str(&format!("artifact_path={}\n", artifact_path));
@@ -337,6 +792,38 @@ pub(crate) fn render_replay_report(
         artifact.summary.selected_total_piecewise_payload_exact
     ));
     out.push_str("artifact_selected_total_semantics=canonical-fixed-replay\n");
+    out.push_str(&format!(
+        "artifact_selection_kind={}\n",
+        artifact.summary.artifact_selection_kind
+    ));
+    out.push_str(&format!(
+        "artifact_selection_reason={}\n",
+        artifact.summary.artifact_selection_reason
+    ));
+    out.push_str(&format!(
+        "artifact_selection_used_bridge_comparator={}\n",
+        artifact.summary.artifact_selection_used_bridge_comparator
+    ));
+    out.push_str(&format!(
+        "artifact_selection_bridge_tie_codec_improved={}\n",
+        artifact.summary.artifact_selection_bridge_tie_codec_improved
+    ));
+    out.push_str(&format!(
+        "artifact_selection_baseline_chunk_bytes={}\n",
+        artifact.summary.artifact_selection_baseline_chunk_bytes
+    ));
+    out.push_str(&format!(
+        "artifact_selection_overlay_chunk_bytes={}\n",
+        opt_usize(artifact.summary.artifact_selection_overlay_chunk_bytes)
+    ));
+    out.push_str(&format!(
+        "effective_selected_surface={}\n",
+        effective_surface
+    ));
+    out.push_str(&format!(
+        "effective_selected_total_piecewise_payload_exact={}\n",
+        effective_total_piecewise_payload_exact
+    ));
     out.push_str(&format!(
         "artifact_closure_total_exact={}\n",
         artifact.summary.closure_total_exact
@@ -378,14 +865,6 @@ pub(crate) fn render_replay_report(
         artifact.summary.override_path_bytes_exact
     ));
     out.push_str(&format!(
-        "artifact_bridge_segment_count={}\n",
-        bridge_segments.len()
-    ));
-    out.push_str(&format!(
-        "artifact_bridge_window_count={}\n",
-        bridge_window_count
-    ));
-    out.push_str(&format!(
         "replay_selected_total_piecewise_payload_exact={}\n",
         replay_selected_total_piecewise_payload_exact
     ));
@@ -412,15 +891,12 @@ pub(crate) fn render_replay_report(
         ));
         if let Some(v) = scoreboard.frozen_total_piecewise_payload_exact {
             out.push_str(&format!("frozen_total_piecewise_payload_exact={}\n", v));
-            out.push_str(&format!("surface_freeze_total_piecewise_payload_exact={}\n", v));
         }
         if let Some(v) = scoreboard.split_total_piecewise_payload_exact {
             out.push_str(&format!("split_total_piecewise_payload_exact={}\n", v));
-            out.push_str(&format!("surface_split_freeze_total_piecewise_payload_exact={}\n", v));
         }
         if let Some(v) = scoreboard.bridge_total_piecewise_payload_exact {
             out.push_str(&format!("bridge_total_piecewise_payload_exact={}\n", v));
-            out.push_str(&format!("surface_bridge_freeze_total_piecewise_payload_exact={}\n", v));
         }
         out.push_str(&format!("best_surface={}\n", scoreboard.best_surface));
         out.push_str(&format!(
@@ -430,20 +906,6 @@ pub(crate) fn render_replay_report(
         out.push_str(&format!(
             "best_delta_vs_artifact_exact={}\n",
             scoreboard.best_delta_vs_artifact_exact
-        ));
-        out.push_str(&format!("surface_best_surface={}\n", scoreboard.best_surface));
-        out.push_str(&format!(
-            "surface_best_total_piecewise_payload_exact={}\n",
-            scoreboard.best_total_piecewise_payload_exact
-        ));
-        out.push_str(&format!(
-            "surface_gap_vs_codec_exact={}\n",
-            scoreboard.best_total_piecewise_payload_exact
-                - artifact.summary.selected_total_piecewise_payload_exact
-        ));
-        out.push_str(&format!(
-            "surface_gap_vs_closure_exact={}\n",
-            scoreboard.best_total_piecewise_payload_exact - artifact.summary.closure_total_exact
         ));
     }
 
@@ -525,6 +987,303 @@ pub(crate) fn render_replay_report(
     out
 }
 
+fn derive_frontier_diagnostics_for_input(
+    artifact: &LawProgramArtifact,
+    input: &str,
+) -> Option<OverrideFrontierDiagnostics> {
+    let objective = BodySelectObjective::parse(&artifact.config.body_select_objective).ok()?;
+    if objective == BodySelectObjective::SelectedTarget {
+        return None;
+    }
+
+    let candidates = artifact
+        .windows
+        .iter()
+        .filter(|row| row.input == input)
+        .filter_map(|row| {
+            let gain_exact = row.default_payload_exact.saturating_sub(row.best_payload_exact);
+            if gain_exact >= artifact.config.min_override_gain_exact
+                || (artifact.config.closure_bridge_first
+                    && objective == BodySelectObjective::ClosureTotal
+                    && gain_exact == 0)
+            {
+                Some(OverrideCandidateRef {
+                    window_idx: row.window_idx,
+                    target_ordinal: row.target_ordinal,
+                    gain_exact,
+                })
+            } else {
+                None
+            }
+        })
+        .collect::<Vec<_>>();
+
+    let target_window_count = artifact.windows.iter().filter(|row| row.input == input).count();
+
+    Some(analyze_override_frontier(
+        &candidates,
+        artifact.config.exact_subset_limit,
+        target_window_count,
+        artifact.config.closure_bridge_first && objective == BodySelectObjective::ClosureTotal,
+    ))
+}
+
+fn selected_ordinals_for_input(artifact: &LawProgramArtifact, input: &str) -> Vec<usize> {
+    let mut ordinals = artifact
+        .overrides
+        .iter()
+        .filter(|row| row.input == input)
+        .map(|row| row.target_ordinal)
+        .collect::<Vec<_>>();
+
+    for segment in artifact.bridge_segments.iter().filter(|row| row.input == input) {
+        for ordinal in segment.start_target_ordinal..=segment.end_target_ordinal {
+            ordinals.push(ordinal);
+        }
+    }
+
+    ordinals.sort_unstable();
+    ordinals.dedup();
+    ordinals
+}
+
+fn classify_current_candidate(
+    current_ordinals: &[usize],
+    diag: &OverrideFrontierDiagnostics,
+) -> &'static str {
+    if current_ordinals.is_empty() {
+        return "none";
+    }
+
+    if diag
+        .best_non_empty_selected
+        .as_ref()
+        .map(|row| row.ordinals.as_slice() == current_ordinals)
+        .unwrap_or(false)
+    {
+        return "selected-non-empty";
+    }
+
+    if diag
+        .best_non_empty_closure
+        .as_ref()
+        .map(|row| row.ordinals.as_slice() == current_ordinals)
+        .unwrap_or(false)
+    {
+        return "closure-non-empty";
+    }
+
+    if diag
+        .best_non_empty_bridge
+        .as_ref()
+        .map(|row| row.ordinals.as_slice() == current_ordinals)
+        .unwrap_or(false)
+    {
+        return "bridge-non-empty";
+    }
+
+    "other-non-empty"
+}
+
+fn explain_current_candidate(
+    artifact: &LawProgramArtifact,
+    current_ordinals: &[usize],
+    diag: &OverrideFrontierDiagnostics,
+    current_closure_total_exact: i64,
+    current_selected_total_piecewise_payload_exact: i64,
+) -> String {
+    let objective = artifact.config.body_select_objective.as_str();
+    let current_kind = classify_current_candidate(current_ordinals, diag);
+
+    match objective {
+        "selected-total" => match current_kind {
+            "none" => format!(
+                "artifact chose none; best_selected_non_empty_codec_gap_vs_empty_exact={} ordinals={}",
+                codec_gap_vs_empty(diag.best_non_empty_selected.as_ref(), &diag.best_empty),
+                diag.best_non_empty_selected
+                    .as_ref()
+                    .map(|row| ordinals_to_string(&row.ordinals))
+                    .unwrap_or_else(|| "none".to_string()),
+            ),
+            "selected-non-empty" => {
+                "artifact matches best selected-total non-empty frontier".to_string()
+            }
+            _ => format!(
+                "artifact chose {} under selected-total objective; current_selected_total_piecewise_payload_exact={}",
+                current_kind, current_selected_total_piecewise_payload_exact
+            ),
+        },
+        "closure-total" | "default-total" => match current_kind {
+            "none" => format!(
+                "artifact chose none; best_closure_non_empty_closure_gap_vs_empty_exact={} ordinals={} best_bridge_non_empty_bridge_gap_vs_empty_exact={} ordinals={}",
+                closure_gap_vs_empty(diag.best_non_empty_closure.as_ref(), &diag.best_empty),
+                diag.best_non_empty_closure
+                    .as_ref()
+                    .map(|row| ordinals_to_string(&row.ordinals))
+                    .unwrap_or_else(|| "none".to_string()),
+                bridge_gap_vs_empty(diag.best_non_empty_bridge.as_ref(), &diag.best_empty),
+                diag.best_non_empty_bridge
+                    .as_ref()
+                    .map(|row| ordinals_to_string(&row.ordinals))
+                    .unwrap_or_else(|| "none".to_string()),
+            ),
+            "closure-non-empty" => {
+                "artifact matches best classic closure non-empty frontier".to_string()
+            }
+            "bridge-non-empty" => {
+                "artifact matches best bridge-first non-empty frontier".to_string()
+            }
+            _ => format!(
+                "artifact chose {} under closure objective; current_closure_total_exact={}",
+                current_kind, current_closure_total_exact
+            ),
+        },
+        other => format!("unsupported frontier explanation objective={}", other),
+    }
+}
+
+fn effective_frontier_current_winner_kind(
+    artifact: &LawProgramArtifact,
+    raw_current_kind: &str,
+) -> String {
+    if artifact.summary.artifact_selection_kind == "anchored-bridge-overlay" {
+        return "anchored-bridge-overlay".to_string();
+    }
+    raw_current_kind.to_string()
+}
+
+fn effective_frontier_current_winner_reason(
+    artifact: &LawProgramArtifact,
+    raw_current_kind: &str,
+    raw_current_reason: &str,
+) -> String {
+    if artifact.summary.artifact_selection_kind == "anchored-bridge-overlay" {
+        return format!(
+            "artifact selected via anchored bridge overlay: {}; raw_frontier_kind={}; raw_frontier_reason={}",
+            artifact.summary.artifact_selection_reason,
+            raw_current_kind,
+            raw_current_reason
+        );
+    }
+    raw_current_reason.to_string()
+}
+
+fn append_frontier_candidate_lines(
+    out: &mut String,
+    prefix: &str,
+    candidate: Option<&OverrideFrontierCandidate>,
+    best_empty: &OverrideFrontierDiagnosticsCandidateAlias,
+) {
+    out.push_str(&format!("{}_present={}\n", prefix, candidate.is_some()));
+    out.push_str(&format!(
+        "{}_ordinals={}\n",
+        prefix,
+        candidate
+            .map(|row| ordinals_to_string(&row.ordinals))
+            .unwrap_or_else(|| "none".to_string())
+    ));
+    out.push_str(&format!(
+        "{}_mode={}\n",
+        prefix,
+        candidate
+            .map(frontier_candidate_mode_string)
+            .unwrap_or_else(|| "none".to_string())
+    ));
+    out.push_str(&format!(
+        "{}_path_bytes_exact={}\n",
+        prefix,
+        candidate.map(|row| row.path_bytes_exact).unwrap_or(0)
+    ));
+    out.push_str(&format!(
+        "{}_selected_count={}\n",
+        prefix,
+        candidate.map(|row| row.selected_count).unwrap_or(0)
+    ));
+    out.push_str(&format!(
+        "{}_run_count={}\n",
+        prefix,
+        candidate.map(|row| row.run_count).unwrap_or(0)
+    ));
+    out.push_str(&format!(
+        "{}_bridge_segment_count={}\n",
+        prefix,
+        candidate.map(|row| row.bridge_segment_count).unwrap_or(0)
+    ));
+    out.push_str(&format!(
+        "{}_bridge_window_count={}\n",
+        prefix,
+        candidate.map(|row| row.bridge_window_count).unwrap_or(0)
+    ));
+    out.push_str(&format!(
+        "{}_max_run_length={}\n",
+        prefix,
+        candidate.map(|row| row.max_run_length).unwrap_or(0)
+    ));
+    out.push_str(&format!(
+        "{}_codec_net_total_delta_exact={}\n",
+        prefix,
+        candidate
+            .map(|row| row.codec_net_total_delta_exact)
+            .unwrap_or(best_empty.codec_net_total_delta_exact)
+    ));
+    out.push_str(&format!(
+        "{}_closure_net_total_delta_exact={}\n",
+        prefix,
+        candidate
+            .map(|row| row.closure_net_total_delta_exact)
+            .unwrap_or(best_empty.closure_net_total_delta_exact)
+    ));
+    out.push_str(&format!(
+        "{}_bridge_first_net_total_delta_exact={}\n",
+        prefix,
+        candidate
+            .map(|row| row.bridge_first_net_total_delta_exact)
+            .unwrap_or(best_empty.bridge_first_net_total_delta_exact)
+    ));
+    out.push_str(&format!(
+        "{}_bridge_first_penalty_exact={}\n",
+        prefix,
+        candidate
+            .map(|row| row.bridge_first_penalty_exact)
+            .unwrap_or(best_empty.bridge_first_penalty_exact)
+    ));
+    out.push_str(&format!(
+        "{}_codec_gap_vs_empty_exact={}\n",
+        prefix,
+        candidate
+            .map(|row| row.codec_net_total_delta_exact - best_empty.codec_net_total_delta_exact)
+            .unwrap_or(0)
+    ));
+    out.push_str(&format!(
+        "{}_closure_gap_vs_empty_exact={}\n",
+        prefix,
+        candidate
+            .map(|row| row.closure_net_total_delta_exact - best_empty.closure_net_total_delta_exact)
+            .unwrap_or(0)
+    ));
+    out.push_str(&format!(
+        "{}_bridge_gap_vs_empty_exact={}\n",
+        prefix,
+        candidate
+            .map(|row| {
+                row.bridge_first_net_total_delta_exact
+                    - best_empty.bridge_first_net_total_delta_exact
+            })
+            .unwrap_or(0)
+    ));
+}
+
+fn frontier_candidate_mode_string(candidate: &OverrideFrontierCandidate) -> String {
+    if candidate.ordinals.is_empty() {
+        "none".to_string()
+    } else {
+        choose_best_override_path_plan(&candidate.ordinals, true)
+            .mode
+            .as_str()
+            .to_string()
+    }
+}
+
 fn derive_bridge_segments_from_overrides(
     overrides: &[super::types::ProgramOverride],
 ) -> Vec<ProgramBridgeSegment> {
@@ -542,26 +1301,16 @@ fn derive_bridge_segments_from_overrides(
     let mut out = Vec::<ProgramBridgeSegment>::new();
     for ((input_index, input), mut rows) in grouped {
         rows.sort_by_key(|row| (row.target_ordinal, row.window_idx));
-        let mut segment_idx = 0usize;
+        let runs = ordinal_runs_for_rows(&rows);
         let mut cursor = 0usize;
-        while cursor < rows.len() {
-            let first = rows[cursor];
-            let mut end = cursor;
-            while end + 1 < rows.len()
-                && rows[end + 1].target_ordinal == rows[end].target_ordinal + 1
-            {
-                end += 1;
-            }
-            let chunk = &rows[cursor..=end];
-            let last = rows[end];
-            let default_payload_exact = chunk
-                .iter()
-                .map(|row| row.default_payload_exact)
-                .sum::<usize>();
-            let best_payload_exact = chunk
-                .iter()
-                .map(|row| row.best_payload_exact)
-                .sum::<usize>();
+
+        for (segment_idx, (_start, run_len)) in runs.into_iter().enumerate() {
+            let chunk = &rows[cursor..cursor + run_len];
+            let first = chunk.first().expect("bridge segment should have first row");
+            let last = chunk.last().expect("bridge segment should have last row");
+            let default_payload_exact = chunk.iter().map(|row| row.default_payload_exact).sum::<usize>();
+            let best_payload_exact = chunk.iter().map(|row| row.best_payload_exact).sum::<usize>();
+
             out.push(ProgramBridgeSegment {
                 input_index,
                 input: input.clone(),
@@ -575,8 +1324,7 @@ fn derive_bridge_segments_from_overrides(
                 best_payload_exact,
                 gain_exact: default_payload_exact.saturating_sub(best_payload_exact),
             });
-            segment_idx += 1;
-            cursor = end + 1;
+            cursor += run_len;
         }
     }
 
@@ -591,12 +1339,108 @@ fn derive_bridge_segments_from_overrides(
     out
 }
 
+fn ordinal_runs_for_rows(rows: &[&super::types::ProgramOverride]) -> Vec<(usize, usize)> {
+    let ordinals = rows.iter().map(|row| row.target_ordinal).collect::<Vec<_>>();
+    if ordinals.is_empty() {
+        return Vec::new();
+    }
+
+    let mut out = Vec::new();
+    let mut start = ordinals[0];
+    let mut len = 1usize;
+    let mut prev = ordinals[0];
+
+    for &ordinal in &ordinals[1..] {
+        if ordinal == prev + 1 {
+            len += 1;
+        } else {
+            out.push((start, len));
+            start = ordinal;
+            len = 1;
+        }
+        prev = ordinal;
+    }
+
+    out.push((start, len));
+    out
+}
+
+fn codec_gap_vs_empty(
+    candidate: Option<&OverrideFrontierCandidate>,
+    best_empty: &OverrideFrontierDiagnosticsCandidateAlias,
+) -> i64 {
+    candidate
+        .map(|row| row.codec_net_total_delta_exact - best_empty.codec_net_total_delta_exact)
+        .unwrap_or(0)
+}
+
+fn closure_gap_vs_empty(
+    candidate: Option<&OverrideFrontierCandidate>,
+    best_empty: &OverrideFrontierDiagnosticsCandidateAlias,
+) -> i64 {
+    candidate
+        .map(|row| row.closure_net_total_delta_exact - best_empty.closure_net_total_delta_exact)
+        .unwrap_or(0)
+}
+
+fn bridge_gap_vs_empty(
+    candidate: Option<&OverrideFrontierCandidate>,
+    best_empty: &OverrideFrontierDiagnosticsCandidateAlias,
+) -> i64 {
+    candidate
+        .map(|row| {
+            row.bridge_first_net_total_delta_exact - best_empty.bridge_first_net_total_delta_exact
+        })
+        .unwrap_or(0)
+}
+
+type OverrideFrontierDiagnosticsCandidateAlias = OverrideFrontierCandidate;
+
+fn find_anchored_overlay_rows(
+    rows: &[BodyCandidateScore],
+) -> Option<(&BodyCandidateScore, &BodyCandidateScore)> {
+    let baseline = rows
+        .iter()
+        .rev()
+        .find(|row| row.role == BodyCandidateRole::AnchoredOverlayBaseline)?;
+    let overlay = rows
+        .iter()
+        .rev()
+        .find(|row| row.role == BodyCandidateRole::AnchoredOverlayCandidate)?;
+    Some((baseline, overlay))
+}
+
+fn ordinals_to_string(ordinals: &[usize]) -> String {
+    if ordinals.is_empty() {
+        return "none".to_string();
+    }
+    ordinals
+        .iter()
+        .map(|v| v.to_string())
+        .collect::<Vec<_>>()
+        .join(",")
+}
+
+fn sanitize_key(raw: &str) -> String {
+    raw.chars()
+        .map(|ch| if ch.is_ascii_alphanumeric() { ch } else { '_' })
+        .collect()
+}
+
 fn ppm_to_pct(ppm: u32) -> f64 {
     ppm as f64 / 10_000.0
 }
 
 fn opt_i64(value: Option<i64>) -> String {
+    value.map(|v| v.to_string()).unwrap_or_else(|| "na".to_string())
+}
+
+fn opt_usize(value: Option<usize>) -> String {
     value
         .map(|v| v.to_string())
         .unwrap_or_else(|| "na".to_string())
+}
+
+fn opt_string_ref(value: Option<&String>) -> String {
+    value.cloned().unwrap_or_else(|| "na".to_string())
 }

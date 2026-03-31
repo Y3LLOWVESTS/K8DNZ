@@ -9,9 +9,10 @@ use std::thread;
 use tempfile::tempdir;
 
 use super::parse::parse_best_line;
+use super::plan::bridge_object_kind_from_shape;
 use super::types::{
-    FrozenEvalRow, LawProgramArtifact, ProgramBridgeSegment, ProgramOverride, ReplayEvalRow,
-    ReplayFileSummary,
+    BridgeObjectKind, FrozenEvalRow, LawProgramArtifact, ProgramBridgeSegment, ProgramOverride,
+    ReplayEvalRow, ReplayFileSummary,
 };
 
 pub(crate) fn replay_artifact(
@@ -55,7 +56,6 @@ pub(crate) fn replay_artifact(
 
     Ok((rows, file_summaries))
 }
-
 
 pub(crate) fn canonicalize_artifact_selected_payloads(
     cli_exe: &Path,
@@ -143,9 +143,209 @@ pub(crate) fn apply_replay_rows_to_artifact(
     artifact.summary.worsened_target_window_count = worsened_target_window_count;
     artifact.summary.closure_total_exact = replay_selected_total_piecewise_payload_exact
         .saturating_add(artifact.summary.closure_penalty_exact as i64);
-    artifact.bridge_segments = derive_bridge_segments_from_overrides(&artifact.overrides);
+
+    artifact.bridge_segments = if artifact.bridge_segments.is_empty() {
+        derive_bridge_segments_from_overrides(&artifact.overrides)
+    } else {
+        refresh_explicit_bridge_segments_from_windows(artifact)?
+    };
+
+    refresh_bridge_object_metadata(artifact);
 
     Ok(())
+}
+
+fn refresh_explicit_bridge_segments_from_windows(
+    artifact: &LawProgramArtifact,
+) -> Result<Vec<ProgramBridgeSegment>> {
+    let mut out = Vec::<ProgramBridgeSegment>::with_capacity(artifact.bridge_segments.len());
+
+    for segment in &artifact.bridge_segments {
+        let mut chunk = artifact
+            .windows
+            .iter()
+            .filter(|row| {
+                row.input_index == segment.input_index
+                    && row.input == segment.input
+                    && row.target_ordinal >= segment.start_target_ordinal
+                    && row.target_ordinal <= segment.end_target_ordinal
+            })
+            .collect::<Vec<_>>();
+
+        chunk.sort_by_key(|row| (row.target_ordinal, row.window_idx));
+
+        if chunk.is_empty() {
+            bail!(
+                "explicit bridge segment input={} segment_idx={} start_target_ordinal={} end_target_ordinal={} has no matching windows",
+                segment.input,
+                segment.segment_idx,
+                segment.start_target_ordinal,
+                segment.end_target_ordinal
+            );
+        }
+
+        let first = chunk.first().expect("bridge segment should have first row");
+        let last = chunk.last().expect("bridge segment should have last row");
+        let default_payload_exact = chunk
+            .iter()
+            .map(|row| row.default_payload_exact)
+            .sum::<usize>();
+        let best_payload_exact = chunk
+            .iter()
+            .map(|row| row.selected_payload_exact)
+            .sum::<usize>();
+
+        out.push(ProgramBridgeSegment {
+            input_index: segment.input_index,
+            input: segment.input.clone(),
+            segment_idx: segment.segment_idx,
+            start_window_idx: first.window_idx,
+            end_window_idx: last.window_idx,
+            start_target_ordinal: first.target_ordinal,
+            end_target_ordinal: last.target_ordinal,
+            window_count: chunk.len(),
+            default_payload_exact,
+            best_payload_exact,
+            gain_exact: default_payload_exact.saturating_sub(best_payload_exact),
+        });
+    }
+
+    out.sort_by_key(|row| {
+        (
+            row.input_index,
+            row.start_target_ordinal,
+            row.end_target_ordinal,
+            row.segment_idx,
+        )
+    });
+
+    Ok(out)
+}
+
+fn refresh_bridge_object_metadata(artifact: &mut LawProgramArtifact) {
+    let segments_by_input = bridge_segments_by_input(&artifact.bridge_segments);
+
+    for (file_idx, file) in artifact.files.iter_mut().enumerate() {
+        let bridge_segment_count = segments_by_input.get(&file_idx).map(|v| v.len()).unwrap_or(0);
+        let (
+            kind,
+            object_count,
+            object_window_count,
+            path_mode,
+            path_bytes,
+        ) = bridge_object_metadata_from_parts(
+            &file.override_path_mode,
+            file.selected_override_window_count,
+            bridge_segment_count,
+            file.override_path_bytes_exact,
+        );
+
+        file.bridge_object_kind = kind;
+        file.bridge_object_count = object_count;
+        file.bridge_object_window_count = object_window_count;
+        file.bridge_object_path_mode = path_mode;
+        file.bridge_object_path_bytes_exact = path_bytes;
+    }
+
+    let (
+        kind,
+        object_count,
+        object_window_count,
+        path_mode,
+        path_bytes,
+    ) = bridge_object_metadata_from_parts(
+        &artifact.summary.override_path_mode,
+        artifact.summary.selected_override_window_count,
+        artifact.bridge_segments.len(),
+        artifact.summary.override_path_bytes_exact,
+    );
+
+    artifact.summary.bridge_object_kind = kind;
+    artifact.summary.bridge_object_count = object_count;
+    artifact.summary.bridge_object_window_count = object_window_count;
+    artifact.summary.bridge_object_path_mode = path_mode;
+    artifact.summary.bridge_object_path_bytes_exact = path_bytes;
+}
+
+fn bridge_object_metadata_from_parts(
+    raw_mode: &str,
+    selected_override_window_count: usize,
+    bridge_segment_count: usize,
+    path_bytes_exact: usize,
+) -> (String, usize, usize, String, usize) {
+    let mode = override_path_mode_from_str(raw_mode);
+    let kind = bridge_object_kind_from_shape(
+        mode,
+        selected_override_window_count,
+        bridge_segment_count,
+    );
+
+    if kind == BridgeObjectKind::None {
+        return (
+            "none".to_string(),
+            0,
+            0,
+            "none".to_string(),
+            0,
+        );
+    }
+
+    (
+        kind.as_str().to_string(),
+        bridge_segment_count,
+        selected_override_window_count,
+        mode.as_str().to_string(),
+        path_bytes_exact,
+    )
+}
+
+fn bridge_segments_by_input(
+    bridge_segments: &[ProgramBridgeSegment],
+) -> BTreeMap<usize, Vec<&ProgramBridgeSegment>> {
+    let mut out = BTreeMap::<usize, Vec<&ProgramBridgeSegment>>::new();
+    for row in bridge_segments {
+        out.entry(row.input_index).or_default().push(row);
+    }
+    out
+}
+
+fn override_path_mode_from_str(raw: &str) -> super::types::OverridePathMode {
+    let trimmed = raw.trim();
+    let inner = trimmed
+        .strip_prefix("mixed(")
+        .map(|v| v.trim_end_matches(')'))
+        .unwrap_or(trimmed);
+
+    let mut has_none = false;
+    let mut has_bridge = false;
+    let mut has_delta = false;
+    let mut has_runs = false;
+    let mut has_ordinals = false;
+
+    for token in inner.split(',').map(|v| v.trim()).filter(|v| !v.is_empty()) {
+        match token {
+            "none" => has_none = true,
+            "bridge" => has_bridge = true,
+            "delta" => has_delta = true,
+            "runs" => has_runs = true,
+            "ordinals" => has_ordinals = true,
+            _ => has_ordinals = true,
+        }
+    }
+
+    if has_ordinals {
+        super::types::OverridePathMode::Ordinals
+    } else if has_bridge {
+        super::types::OverridePathMode::Bridge
+    } else if has_runs {
+        super::types::OverridePathMode::Runs
+    } else if has_delta {
+        super::types::OverridePathMode::Delta
+    } else if has_none {
+        super::types::OverridePathMode::None
+    } else {
+        super::types::OverridePathMode::Ordinals
+    }
 }
 
 fn derive_bridge_segments_from_overrides(
@@ -269,35 +469,33 @@ fn replay_rows_parallel(
         let next_idx = Arc::clone(&next_idx);
         let tx = tx.clone();
 
-        handles.push(thread::spawn(move || {
-            loop {
-                let idx = next_idx.fetch_add(1, Ordering::Relaxed);
-                if idx >= artifact.windows.len() {
-                    break;
-                }
+        handles.push(thread::spawn(move || loop {
+            let idx = next_idx.fetch_add(1, Ordering::Relaxed);
+            if idx >= artifact.windows.len() {
+                break;
+            }
 
-                let window = artifact.windows[idx].clone();
-                let result = replay_single_window(
-                    cli_exe.as_path(),
-                    artifact.as_ref(),
-                    temp_root.as_path(),
-                    input_data.as_ref(),
-                    &window,
-                    idx,
+            let window = artifact.windows[idx].clone();
+            let result = replay_single_window(
+                cli_exe.as_path(),
+                artifact.as_ref(),
+                temp_root.as_path(),
+                input_data.as_ref(),
+                &window,
+                idx,
+            )
+            .with_context(|| {
+                format!(
+                    "parallel replay worker={} input={} window_idx={} target_ordinal={}",
+                    worker_id,
+                    window.input,
+                    window.window_idx,
+                    window.target_ordinal
                 )
-                .with_context(|| {
-                    format!(
-                        "parallel replay worker={} input={} window_idx={} target_ordinal={}",
-                        worker_id,
-                        window.input,
-                        window.window_idx,
-                        window.target_ordinal
-                    )
-                });
+            });
 
-                if tx.send(result).is_err() {
-                    break;
-                }
+            if tx.send(result).is_err() {
+                break;
             }
         }));
     }
@@ -477,7 +675,8 @@ fn build_file_summaries(
         file_summaries.push(ReplayFileSummary {
             input: file.input.clone(),
             searched_total_piecewise_payload_exact: file.searched_total_piecewise_payload_exact,
-            artifact_selected_total_piecewise_payload_exact: file.selected_total_piecewise_payload_exact,
+            artifact_selected_total_piecewise_payload_exact: file
+                .selected_total_piecewise_payload_exact,
             replay_selected_total_piecewise_payload_exact,
             searched_target_window_payload_exact,
             artifact_selected_target_window_payload_exact,
@@ -639,6 +838,8 @@ mod tests {
                 default_body_chunk_sweep: Some("64,96".to_string()),
                 body_select_objective: "default-total".to_string(),
                 emit_body_scoreboard: false,
+                skip_compare_surfaces: false,
+                closure_bridge_first: false,
                 min_override_gain_exact: 1,
                 exact_subset_limit: 8,
                 global_law_id_arg: None,
@@ -677,9 +878,14 @@ mod tests {
                 best_mix_target_window_payload_exact: 195,
                 selected_target_window_payload_exact: 200,
                 delta_selected_target_window_payload_exact: -20,
-                override_path_mode: "delta".to_string(),
-                override_path_bytes_exact: 5,
+                override_path_mode: "bridge".to_string(),
+                override_path_bytes_exact: 1,
                 selected_override_window_count: 1,
+                bridge_object_kind: "singleton".to_string(),
+                bridge_object_count: 1,
+                bridge_object_window_count: 1,
+                bridge_object_path_mode: "bridge".to_string(),
+                bridge_object_path_bytes_exact: 1,
                 improved_target_window_count: 2,
                 equal_target_window_count: 0,
                 worsened_target_window_count: 0,
@@ -692,6 +898,13 @@ mod tests {
                 closure_mode_penalty_exact: 0,
                 closure_penalty_exact: 106,
                 closure_total_exact: 1091,
+                artifact_selection_kind: "baseline".to_string(),
+                artifact_selection_reason:
+                    "baseline finalist selected before anchored overlay".to_string(),
+                artifact_selection_used_bridge_comparator: false,
+                artifact_selection_bridge_tie_codec_improved: false,
+                artifact_selection_baseline_chunk_bytes: 96,
+                artifact_selection_overlay_chunk_bytes: None,
             },
             files: vec![super::super::types::ProgramFile {
                 input: "text/Genesis1.txt".to_string(),
@@ -700,9 +913,14 @@ mod tests {
                 projected_unpriced_best_mix_total_piecewise_payload_exact: 975,
                 selected_total_piecewise_payload_exact: 985,
                 target_window_count: 2,
-                override_path_mode: "delta".to_string(),
-                override_path_bytes_exact: 5,
+                override_path_mode: "bridge".to_string(),
+                override_path_bytes_exact: 1,
                 selected_override_window_count: 1,
+                bridge_object_kind: "singleton".to_string(),
+                bridge_object_count: 1,
+                bridge_object_window_count: 1,
+                bridge_object_path_mode: "bridge".to_string(),
+                bridge_object_path_bytes_exact: 1,
                 closure_override_count: 1,
                 closure_override_run_count: 1,
                 closure_max_override_run_length: 1,
@@ -776,6 +994,229 @@ mod tests {
     }
 
     #[test]
+    fn apply_replay_rows_keeps_explicit_bridge_segments_when_overrides_are_empty() {
+        let mut artifact = fixture_artifact();
+        artifact.overrides.clear();
+        artifact.bridge_segments = vec![super::super::types::ProgramBridgeSegment {
+            input_index: 0,
+            input: "text/Genesis1.txt".to_string(),
+            segment_idx: 0,
+            start_window_idx: 0,
+            end_window_idx: 1,
+            start_target_ordinal: 7,
+            end_target_ordinal: 8,
+            window_count: 2,
+            default_payload_exact: 370,
+            best_payload_exact: 346,
+            gain_exact: 24,
+        }];
+        artifact.summary.override_path_mode = "bridge".to_string();
+        artifact.summary.override_path_bytes_exact = 2;
+        artifact.summary.selected_override_window_count = 2;
+        artifact.summary.bridge_object_kind = "run".to_string();
+        artifact.summary.bridge_object_count = 1;
+        artifact.summary.bridge_object_window_count = 2;
+        artifact.summary.bridge_object_path_mode = "bridge".to_string();
+        artifact.summary.bridge_object_path_bytes_exact = 2;
+        artifact.summary.closure_override_count = 2;
+        artifact.summary.closure_override_run_count = 1;
+        artifact.summary.closure_max_override_run_length = 2;
+        artifact.summary.closure_untouched_window_count = 1;
+        artifact.summary.closure_override_density_ppm = 666_666;
+        artifact.summary.closure_untouched_window_pct_ppm = 333_333;
+        artifact.summary.closure_penalty_exact = 104;
+        artifact.summary.closure_total_exact = 1089;
+        artifact.files[0].override_path_mode = "bridge".to_string();
+        artifact.files[0].override_path_bytes_exact = 2;
+        artifact.files[0].selected_override_window_count = 2;
+        artifact.files[0].bridge_object_kind = "run".to_string();
+        artifact.files[0].bridge_object_count = 1;
+        artifact.files[0].bridge_object_window_count = 2;
+        artifact.files[0].bridge_object_path_mode = "bridge".to_string();
+        artifact.files[0].bridge_object_path_bytes_exact = 2;
+        artifact.files[0].closure_override_count = 2;
+        artifact.files[0].closure_override_run_count = 1;
+        artifact.files[0].closure_max_override_run_length = 2;
+        artifact.files[0].closure_untouched_window_count = 1;
+        artifact.files[0].closure_override_density_ppm = 666_666;
+        artifact.files[0].closure_untouched_window_pct_ppm = 333_333;
+        artifact.files[0].closure_penalty_exact = 104;
+        artifact.files[0].closure_total_exact = 1089;
+        artifact.windows[0].target_ordinal = 7;
+        artifact.windows[1].target_ordinal = 8;
+
+        let rows = vec![
+            ReplayEvalRow {
+                input_index: 0,
+                input: "text/Genesis1.txt".to_string(),
+                window_idx: 0,
+                target_ordinal: 7,
+                start: 0,
+                end: 256,
+                selected_chunk_bytes: 96,
+                searched_payload_exact: 100,
+                artifact_selected_payload_exact: 90,
+                replay_payload_exact: 89,
+                delta_vs_artifact_exact: -1,
+                delta_vs_searched_exact: -11,
+                field_match_pct: 90.0,
+                collapse_90_flag: false,
+                newline_extinct_flag: false,
+                newline_floor_used: 0,
+            },
+            ReplayEvalRow {
+                input_index: 0,
+                input: "text/Genesis1.txt".to_string(),
+                window_idx: 1,
+                target_ordinal: 8,
+                start: 256,
+                end: 512,
+                selected_chunk_bytes: 96,
+                searched_payload_exact: 120,
+                artifact_selected_payload_exact: 110,
+                replay_payload_exact: 115,
+                delta_vs_artifact_exact: 5,
+                delta_vs_searched_exact: -5,
+                field_match_pct: 85.0,
+                collapse_90_flag: false,
+                newline_extinct_flag: false,
+                newline_floor_used: 0,
+            },
+        ];
+        let file_summaries = vec![ReplayFileSummary {
+            input: "text/Genesis1.txt".to_string(),
+            searched_total_piecewise_payload_exact: 1000,
+            artifact_selected_total_piecewise_payload_exact: 985,
+            replay_selected_total_piecewise_payload_exact: 989,
+            searched_target_window_payload_exact: 220,
+            artifact_selected_target_window_payload_exact: 200,
+            replay_target_window_payload_exact: 204,
+            override_path_bytes_exact: 2,
+            target_window_count: 2,
+            drift_exact: 4,
+            improved_vs_searched_count: 2,
+            equal_vs_searched_count: 0,
+            worsened_vs_searched_count: 0,
+        }];
+
+        apply_replay_rows_to_artifact(&mut artifact, &rows, &file_summaries).unwrap();
+
+        assert!(artifact.overrides.is_empty());
+        assert_eq!(artifact.bridge_segments.len(), 1);
+        assert_eq!(artifact.bridge_segments[0].start_target_ordinal, 7);
+        assert_eq!(artifact.bridge_segments[0].end_target_ordinal, 8);
+        assert_eq!(artifact.bridge_segments[0].window_count, 2);
+        assert_eq!(artifact.bridge_segments[0].default_payload_exact, 200);
+        assert_eq!(artifact.bridge_segments[0].best_payload_exact, 204);
+        assert_eq!(artifact.summary.bridge_object_kind, "run");
+        assert_eq!(artifact.summary.bridge_object_count, 1);
+        assert_eq!(artifact.summary.bridge_object_window_count, 2);
+        assert_eq!(artifact.files[0].bridge_object_path_mode, "bridge");
+    }
+
+    #[test]
+    fn apply_replay_rows_keeps_explicit_bridge_segments_even_when_overrides_exist() {
+        let mut artifact = fixture_artifact();
+        artifact.windows[0].target_ordinal = 7;
+        artifact.windows[1].target_ordinal = 8;
+        artifact.summary.override_path_mode = "bridge".to_string();
+        artifact.summary.override_path_bytes_exact = 2;
+        artifact.summary.selected_override_window_count = 2;
+        artifact.summary.bridge_object_kind = "run".to_string();
+        artifact.summary.bridge_object_count = 1;
+        artifact.summary.bridge_object_window_count = 2;
+        artifact.summary.bridge_object_path_mode = "bridge".to_string();
+        artifact.summary.bridge_object_path_bytes_exact = 2;
+        artifact.files[0].override_path_mode = "bridge".to_string();
+        artifact.files[0].override_path_bytes_exact = 2;
+        artifact.files[0].selected_override_window_count = 2;
+        artifact.files[0].bridge_object_kind = "run".to_string();
+        artifact.files[0].bridge_object_count = 1;
+        artifact.files[0].bridge_object_window_count = 2;
+        artifact.files[0].bridge_object_path_mode = "bridge".to_string();
+        artifact.files[0].bridge_object_path_bytes_exact = 2;
+        artifact.bridge_segments = vec![super::super::types::ProgramBridgeSegment {
+            input_index: 0,
+            input: "text/Genesis1.txt".to_string(),
+            segment_idx: 0,
+            start_window_idx: 0,
+            end_window_idx: 1,
+            start_target_ordinal: 7,
+            end_target_ordinal: 8,
+            window_count: 2,
+            default_payload_exact: 200,
+            best_payload_exact: 195,
+            gain_exact: 5,
+        }];
+
+        let rows = vec![
+            ReplayEvalRow {
+                input_index: 0,
+                input: "text/Genesis1.txt".to_string(),
+                window_idx: 0,
+                target_ordinal: 7,
+                start: 0,
+                end: 256,
+                selected_chunk_bytes: 96,
+                searched_payload_exact: 100,
+                artifact_selected_payload_exact: 90,
+                replay_payload_exact: 90,
+                delta_vs_artifact_exact: 0,
+                delta_vs_searched_exact: -10,
+                field_match_pct: 90.0,
+                collapse_90_flag: false,
+                newline_extinct_flag: false,
+                newline_floor_used: 0,
+            },
+            ReplayEvalRow {
+                input_index: 0,
+                input: "text/Genesis1.txt".to_string(),
+                window_idx: 1,
+                target_ordinal: 8,
+                start: 256,
+                end: 512,
+                selected_chunk_bytes: 96,
+                searched_payload_exact: 120,
+                artifact_selected_payload_exact: 110,
+                replay_payload_exact: 115,
+                delta_vs_artifact_exact: 5,
+                delta_vs_searched_exact: -5,
+                field_match_pct: 85.0,
+                collapse_90_flag: false,
+                newline_extinct_flag: false,
+                newline_floor_used: 0,
+            },
+        ];
+        let file_summaries = vec![ReplayFileSummary {
+            input: "text/Genesis1.txt".to_string(),
+            searched_total_piecewise_payload_exact: 1000,
+            artifact_selected_total_piecewise_payload_exact: 985,
+            replay_selected_total_piecewise_payload_exact: 990,
+            searched_target_window_payload_exact: 220,
+            artifact_selected_target_window_payload_exact: 200,
+            replay_target_window_payload_exact: 205,
+            override_path_bytes_exact: 2,
+            target_window_count: 2,
+            drift_exact: 5,
+            improved_vs_searched_count: 2,
+            equal_vs_searched_count: 0,
+            worsened_vs_searched_count: 0,
+        }];
+
+        apply_replay_rows_to_artifact(&mut artifact, &rows, &file_summaries).unwrap();
+
+        assert_eq!(artifact.bridge_segments.len(), 1);
+        assert_eq!(artifact.bridge_segments[0].start_target_ordinal, 7);
+        assert_eq!(artifact.bridge_segments[0].end_target_ordinal, 8);
+        assert_eq!(artifact.bridge_segments[0].window_count, 2);
+        assert_eq!(artifact.bridge_segments[0].default_payload_exact, 200);
+        assert_eq!(artifact.bridge_segments[0].best_payload_exact, 205);
+        assert_eq!(artifact.summary.bridge_object_kind, "run");
+        assert_eq!(artifact.summary.bridge_object_count, 1);
+        assert_eq!(artifact.files[0].bridge_object_window_count, 2);
+    }
+
+    #[test]
     fn apply_replay_rows_to_artifact_updates_canonical_selected_totals() {
         let mut artifact = fixture_artifact();
         let rows = vec![
@@ -824,7 +1265,7 @@ mod tests {
             searched_target_window_payload_exact: 220,
             artifact_selected_target_window_payload_exact: 200,
             replay_target_window_payload_exact: 204,
-            override_path_bytes_exact: 5,
+            override_path_bytes_exact: 1,
             target_window_count: 2,
             drift_exact: 4,
             improved_vs_searched_count: 2,
@@ -844,6 +1285,8 @@ mod tests {
         assert_eq!(artifact.files[0].closure_total_exact, 1095);
         assert_eq!(artifact.bridge_segments.len(), 1);
         assert_eq!(artifact.bridge_segments[0].window_count, 1);
-        assert_eq!(artifact.bridge_segments[0].gain_exact, 5);
+        assert_eq!(artifact.bridge_segments[0].gain_exact, 0);
+        assert_eq!(artifact.summary.bridge_object_kind, "singleton");
+        assert_eq!(artifact.files[0].bridge_object_path_mode, "bridge");
     }
 }

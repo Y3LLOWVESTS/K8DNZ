@@ -1,24 +1,18 @@
 # K8DNZ / The Cadence Project (Rust)
 
->Update: Major design flaw discovered for arkc (/merkel/) - Each row in the merkel tree is being stacked together then compressed which is not the intended design - its showing much higher data output - patch in progress 
->Very CPU heavy right now will optimize when we figure it out
->Currently the 2kb ark key + recipe goal is not achieved but we are near ZSTD compression (but extremely slow)
->Will update repo with daily changes check docs/NOTES.MD for running project notes
+>Update: currently 72% of solving X
+>short term goal of 90% lossless compression
 
 
 # How to run:
 
 ```bash
-cargo build --release
+K8DNZ_BODY_VALIDATE_TOP_K=3 bash scripts/run_apex_law_program.sh truth
+```
+or quick run:
 
-INPUT_PATH="path/to/input.bin"
-OUT_ROOT="/tmp/output.arkm"
-OUT_RECON="/tmp/output.reconstructed"
-
-target/release/arkc "$INPUT_PATH" --out "$OUT_ROOT" --chunk-bytes 2048
-target/release/arku "$OUT_ROOT" "$OUT_RECON"
-
-cmp -s "$INPUT_PATH" "$OUT_RECON" && echo OK || echo MISMATCH
+```bash
+K8DNZ_BODY_VALIDATE_TOP_K=3 bash scripts/run_apex_law_program.sh quick
 ```
 
 # How to run example:

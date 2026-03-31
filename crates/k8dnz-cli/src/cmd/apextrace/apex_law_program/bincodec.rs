@@ -2,14 +2,14 @@ use anyhow::{bail, Context, Result};
 use std::collections::BTreeMap;
 use std::io::{Cursor, Read};
 
-use super::plan::compute_closure_shape_metrics;
+use super::plan::{bridge_object_kind_from_shape, compute_closure_shape_metrics};
 use super::types::{
-    LawProgramArtifact, OverridePathMode, ProgramBridgeSegment, ProgramFile, ProgramOverride,
-    ProgramSummary, ProgramWindow, ReplayConfig,
+    BridgeObjectKind, LawProgramArtifact, OverridePathMode, ProgramBridgeSegment, ProgramFile,
+    ProgramOverride, ProgramSummary, ProgramWindow, ReplayConfig,
 };
 
 const ARTIFACT_MAGIC: &[u8; 4] = b"AKLP";
-const ARTIFACT_VERSION: u8 = 3;
+const ARTIFACT_VERSION: u8 = 7;
 
 impl LawProgramArtifact {
     pub(crate) fn encode(&self) -> Result<Vec<u8>> {
@@ -27,25 +27,27 @@ impl LawProgramArtifact {
 
         w.uvar(self.windows.len() as u64);
         for row in &self.windows {
-            row.encode(&mut w);
+            row.encode(&mut w, ARTIFACT_VERSION);
         }
 
         w.uvar(self.overrides.len() as u64);
         for row in &self.overrides {
-            row.encode(&mut w);
+            row.encode(&mut w, ARTIFACT_VERSION);
         }
 
         let derived_bridge_segments;
-        let bridge_segments: &[ProgramBridgeSegment] = if self.bridge_segments.is_empty() {
+        let bridge_segments_to_write: &[ProgramBridgeSegment] = if !self.bridge_segments.is_empty() {
+            &self.bridge_segments
+        } else if !self.overrides.is_empty() {
             derived_bridge_segments = derive_bridge_segments_from_overrides(&self.overrides);
             &derived_bridge_segments
         } else {
-            &self.bridge_segments
+            &[]
         };
 
-        w.uvar(bridge_segments.len() as u64);
-        for row in bridge_segments {
-            row.encode(&mut w);
+        w.uvar(bridge_segments_to_write.len() as u64);
+        for row in bridge_segments_to_write {
+            row.encode(&mut w, ARTIFACT_VERSION);
         }
 
         Ok(w.finish())
@@ -60,11 +62,12 @@ impl LawProgramArtifact {
         }
 
         let version = r.u8()?;
-        if version != 1 && version != 2 && version != ARTIFACT_VERSION {
+        if version < 1 || version > ARTIFACT_VERSION {
             bail!("unsupported artifact version {}", version);
         }
 
-        let config = ReplayConfig::decode(&mut r)?;
+        let config = ReplayConfig::decode(&mut r, version)?;
+        let inputs_by_index: Vec<String> = config.inputs.clone();
         let summary = ProgramSummary::decode(&mut r, version)?;
 
         let file_len = r.uvar()? as usize;
@@ -76,28 +79,32 @@ impl LawProgramArtifact {
         let window_len = r.uvar()? as usize;
         let mut windows = Vec::with_capacity(window_len);
         for _ in 0..window_len {
-            windows.push(ProgramWindow::decode(&mut r)?);
+            windows.push(ProgramWindow::decode(&mut r, version, &inputs_by_index)?);
         }
 
         let override_len = r.uvar()? as usize;
         let mut overrides = Vec::with_capacity(override_len);
         for _ in 0..override_len {
-            overrides.push(ProgramOverride::decode(&mut r)?);
+            overrides.push(ProgramOverride::decode(&mut r, version, &inputs_by_index)?);
         }
 
-        let bridge_segments = if version >= 3 {
+        let mut bridge_segments = if version >= 3 {
             let bridge_len = r.uvar()? as usize;
             let mut rows = Vec::with_capacity(bridge_len);
             for _ in 0..bridge_len {
-                rows.push(ProgramBridgeSegment::decode(&mut r)?);
+                rows.push(ProgramBridgeSegment::decode(&mut r, version, &inputs_by_index)?);
             }
             rows
         } else {
-            derive_bridge_segments_from_overrides(&overrides)
+            Vec::new()
         };
 
         if !r.is_eof() {
             bail!("trailing bytes after artifact decode");
+        }
+
+        if bridge_segments.is_empty() && !overrides.is_empty() {
+            bridge_segments = derive_bridge_segments_from_overrides(&overrides);
         }
 
         let mut artifact = Self {
@@ -111,8 +118,14 @@ impl LawProgramArtifact {
 
         if version < 2 {
             hydrate_closure_metrics(&mut artifact);
-        } else if artifact.bridge_segments.is_empty() {
+        } else if artifact.bridge_segments.is_empty() && !artifact.overrides.is_empty() {
             artifact.bridge_segments = derive_bridge_segments_from_overrides(&artifact.overrides);
+        }
+
+        if version < 7 {
+            hydrate_bridge_object_metadata(&mut artifact);
+        } else {
+            backfill_bridge_object_metadata_if_missing(&mut artifact);
         }
 
         Ok(artifact)
@@ -306,12 +319,14 @@ impl ReplayConfig {
         w.opt_string(&self.default_body_chunk_sweep);
         w.string(&self.body_select_objective);
         w.bool(self.emit_body_scoreboard);
+        w.bool(self.skip_compare_surfaces);
+        w.bool(self.closure_bridge_first);
         w.uvar(self.min_override_gain_exact as u64);
         w.uvar(self.exact_subset_limit as u64);
         w.opt_string(&self.global_law_id_arg);
     }
 
-    fn decode(r: &mut BinReader<'_>) -> Result<Self> {
+    fn decode(r: &mut BinReader<'_>, version: u8) -> Result<Self> {
         let recipe = r.string()?;
         let inputs_len = r.uvar()? as usize;
         let mut inputs = Vec::with_capacity(inputs_len);
@@ -359,6 +374,8 @@ impl ReplayConfig {
             default_body_chunk_sweep: r.opt_string()?,
             body_select_objective: r.string()?,
             emit_body_scoreboard: r.bool()?,
+            skip_compare_surfaces: if version >= 4 { r.bool()? } else { false },
+            closure_bridge_first: if version >= 4 { r.bool()? } else { false },
             min_override_gain_exact: r.uvar()? as usize,
             exact_subset_limit: r.uvar()? as usize,
             global_law_id_arg: r.opt_string()?,
@@ -404,6 +421,11 @@ impl ProgramSummary {
         w.string(&self.override_path_mode);
         w.uvar(self.override_path_bytes_exact as u64);
         w.uvar(self.selected_override_window_count as u64);
+        w.string(&self.bridge_object_kind);
+        w.uvar(self.bridge_object_count as u64);
+        w.uvar(self.bridge_object_window_count as u64);
+        w.string(&self.bridge_object_path_mode);
+        w.uvar(self.bridge_object_path_bytes_exact as u64);
         w.uvar(self.improved_target_window_count as u64);
         w.uvar(self.equal_target_window_count as u64);
         w.uvar(self.worsened_target_window_count as u64);
@@ -416,6 +438,12 @@ impl ProgramSummary {
         w.uvar(self.closure_mode_penalty_exact as u64);
         w.uvar(self.closure_penalty_exact as u64);
         w.ivar(self.closure_total_exact);
+        w.string(&self.artifact_selection_kind);
+        w.string(&self.artifact_selection_reason);
+        w.bool(self.artifact_selection_used_bridge_comparator);
+        w.bool(self.artifact_selection_bridge_tie_codec_improved);
+        w.uvar(self.artifact_selection_baseline_chunk_bytes as u64);
+        w.opt_u64(self.artifact_selection_overlay_chunk_bytes.map(|v| v as u64));
     }
 
     fn decode(r: &mut BinReader<'_>, version: u8) -> Result<Self> {
@@ -456,9 +484,14 @@ impl ProgramSummary {
             override_path_mode: r.string()?,
             override_path_bytes_exact: r.uvar()? as usize,
             selected_override_window_count: r.uvar()? as usize,
-            improved_target_window_count: r.uvar()? as usize,
-            equal_target_window_count: r.uvar()? as usize,
-            worsened_target_window_count: r.uvar()? as usize,
+            bridge_object_kind: "none".to_string(),
+            bridge_object_count: 0,
+            bridge_object_window_count: 0,
+            bridge_object_path_mode: "none".to_string(),
+            bridge_object_path_bytes_exact: 0,
+            improved_target_window_count: 0,
+            equal_target_window_count: 0,
+            worsened_target_window_count: 0,
             closure_override_count: 0,
             closure_override_run_count: 0,
             closure_max_override_run_length: 0,
@@ -468,7 +501,26 @@ impl ProgramSummary {
             closure_mode_penalty_exact: 0,
             closure_penalty_exact: 0,
             closure_total_exact: 0,
+            artifact_selection_kind: "baseline".to_string(),
+            artifact_selection_reason:
+                "baseline finalist selected before anchored overlay".to_string(),
+            artifact_selection_used_bridge_comparator: false,
+            artifact_selection_bridge_tie_codec_improved: false,
+            artifact_selection_baseline_chunk_bytes: 0,
+            artifact_selection_overlay_chunk_bytes: None,
         };
+
+        if version >= 7 {
+            out.bridge_object_kind = r.string()?;
+            out.bridge_object_count = r.uvar()? as usize;
+            out.bridge_object_window_count = r.uvar()? as usize;
+            out.bridge_object_path_mode = r.string()?;
+            out.bridge_object_path_bytes_exact = r.uvar()? as usize;
+        }
+
+        out.improved_target_window_count = r.uvar()? as usize;
+        out.equal_target_window_count = r.uvar()? as usize;
+        out.worsened_target_window_count = r.uvar()? as usize;
 
         if version >= 2 {
             out.closure_override_count = r.uvar()? as usize;
@@ -480,6 +532,23 @@ impl ProgramSummary {
             out.closure_mode_penalty_exact = r.uvar()? as usize;
             out.closure_penalty_exact = r.uvar()? as usize;
             out.closure_total_exact = r.ivar()?;
+        }
+
+        if version >= 5 {
+            out.artifact_selection_kind = r.string()?;
+            out.artifact_selection_reason = r.string()?;
+            out.artifact_selection_used_bridge_comparator = r.bool()?;
+            out.artifact_selection_bridge_tie_codec_improved = r.bool()?;
+            out.artifact_selection_baseline_chunk_bytes = r.uvar()? as usize;
+            out.artifact_selection_overlay_chunk_bytes = r.opt_u64()?.map(|v| v as usize);
+        } else {
+            out.artifact_selection_kind = "baseline".to_string();
+            out.artifact_selection_reason =
+                "baseline finalist selected before anchored overlay".to_string();
+            out.artifact_selection_used_bridge_comparator = false;
+            out.artifact_selection_bridge_tie_codec_improved = false;
+            out.artifact_selection_baseline_chunk_bytes = out.default_local_chunk_bytes;
+            out.artifact_selection_overlay_chunk_bytes = None;
         }
 
         Ok(out)
@@ -497,6 +566,11 @@ impl ProgramFile {
         w.string(&self.override_path_mode);
         w.uvar(self.override_path_bytes_exact as u64);
         w.uvar(self.selected_override_window_count as u64);
+        w.string(&self.bridge_object_kind);
+        w.uvar(self.bridge_object_count as u64);
+        w.uvar(self.bridge_object_window_count as u64);
+        w.string(&self.bridge_object_path_mode);
+        w.uvar(self.bridge_object_path_bytes_exact as u64);
         w.uvar(self.closure_override_count as u64);
         w.uvar(self.closure_override_run_count as u64);
         w.uvar(self.closure_max_override_run_length as u64);
@@ -519,6 +593,11 @@ impl ProgramFile {
             override_path_mode: r.string()?,
             override_path_bytes_exact: r.uvar()? as usize,
             selected_override_window_count: r.uvar()? as usize,
+            bridge_object_kind: "none".to_string(),
+            bridge_object_count: 0,
+            bridge_object_window_count: 0,
+            bridge_object_path_mode: "none".to_string(),
+            bridge_object_path_bytes_exact: 0,
             closure_override_count: 0,
             closure_override_run_count: 0,
             closure_max_override_run_length: 0,
@@ -529,6 +608,14 @@ impl ProgramFile {
             closure_penalty_exact: 0,
             closure_total_exact: 0,
         };
+
+        if version >= 7 {
+            out.bridge_object_kind = r.string()?;
+            out.bridge_object_count = r.uvar()? as usize;
+            out.bridge_object_window_count = r.uvar()? as usize;
+            out.bridge_object_path_mode = r.string()?;
+            out.bridge_object_path_bytes_exact = r.uvar()? as usize;
+        }
 
         if version >= 2 {
             out.closure_override_count = r.uvar()? as usize;
@@ -547,9 +634,11 @@ impl ProgramFile {
 }
 
 impl ProgramWindow {
-    fn encode(&self, w: &mut BinWriter) {
+    fn encode(&self, w: &mut BinWriter, version: u8) {
         w.uvar(self.input_index as u64);
-        w.string(&self.input);
+        if version < 6 {
+            w.string(&self.input);
+        }
         w.uvar(self.window_idx as u64);
         w.uvar(self.target_ordinal as u64);
         w.uvar(self.start as u64);
@@ -565,10 +654,24 @@ impl ProgramWindow {
         w.ivar(self.selected_gain_exact);
     }
 
-    fn decode(r: &mut BinReader<'_>) -> Result<Self> {
+    fn decode(r: &mut BinReader<'_>, version: u8, inputs_by_index: &[String]) -> Result<Self> {
+        let input_index = r.uvar()? as usize;
+        let input = if version < 6 {
+            r.string()?
+        } else {
+            if input_index >= inputs_by_index.len() {
+                bail!(
+                    "artifact: window input_index {} out of range {}",
+                    input_index,
+                    inputs_by_index.len()
+                );
+            }
+            inputs_by_index[input_index].clone()
+        };
+
         Ok(Self {
-            input_index: r.uvar()? as usize,
-            input: r.string()?,
+            input_index,
+            input,
             window_idx: r.uvar()? as usize,
             target_ordinal: r.uvar()? as usize,
             start: r.uvar()? as usize,
@@ -587,9 +690,11 @@ impl ProgramWindow {
 }
 
 impl ProgramOverride {
-    fn encode(&self, w: &mut BinWriter) {
+    fn encode(&self, w: &mut BinWriter, version: u8) {
         w.uvar(self.input_index as u64);
-        w.string(&self.input);
+        if version < 6 {
+            w.string(&self.input);
+        }
         w.uvar(self.window_idx as u64);
         w.uvar(self.target_ordinal as u64);
         w.uvar(self.best_chunk_bytes as u64);
@@ -598,10 +703,24 @@ impl ProgramOverride {
         w.uvar(self.gain_exact as u64);
     }
 
-    fn decode(r: &mut BinReader<'_>) -> Result<Self> {
+    fn decode(r: &mut BinReader<'_>, version: u8, inputs_by_index: &[String]) -> Result<Self> {
+        let input_index = r.uvar()? as usize;
+        let input = if version < 6 {
+            r.string()?
+        } else {
+            if input_index >= inputs_by_index.len() {
+                bail!(
+                    "artifact: override input_index {} out of range {}",
+                    input_index,
+                    inputs_by_index.len()
+                );
+            }
+            inputs_by_index[input_index].clone()
+        };
+
         Ok(Self {
-            input_index: r.uvar()? as usize,
-            input: r.string()?,
+            input_index,
+            input,
             window_idx: r.uvar()? as usize,
             target_ordinal: r.uvar()? as usize,
             best_chunk_bytes: r.uvar()? as usize,
@@ -613,9 +732,11 @@ impl ProgramOverride {
 }
 
 impl ProgramBridgeSegment {
-    fn encode(&self, w: &mut BinWriter) {
+    fn encode(&self, w: &mut BinWriter, version: u8) {
         w.uvar(self.input_index as u64);
-        w.string(&self.input);
+        if version < 6 {
+            w.string(&self.input);
+        }
         w.uvar(self.segment_idx as u64);
         w.uvar(self.start_window_idx as u64);
         w.uvar(self.end_window_idx as u64);
@@ -627,10 +748,24 @@ impl ProgramBridgeSegment {
         w.uvar(self.gain_exact as u64);
     }
 
-    fn decode(r: &mut BinReader<'_>) -> Result<Self> {
+    fn decode(r: &mut BinReader<'_>, version: u8, inputs_by_index: &[String]) -> Result<Self> {
+        let input_index = r.uvar()? as usize;
+        let input = if version < 6 {
+            r.string()?
+        } else {
+            if input_index >= inputs_by_index.len() {
+                bail!(
+                    "artifact: bridge segment input_index {} out of range {}",
+                    input_index,
+                    inputs_by_index.len()
+                );
+            }
+            inputs_by_index[input_index].clone()
+        };
+
         Ok(Self {
-            input_index: r.uvar()? as usize,
-            input: r.string()?,
+            input_index,
+            input,
             segment_idx: r.uvar()? as usize,
             start_window_idx: r.uvar()? as usize,
             end_window_idx: r.uvar()? as usize,
@@ -710,7 +845,161 @@ fn hydrate_closure_metrics(artifact: &mut LawProgramArtifact) {
         .summary
         .selected_total_piecewise_payload_exact
         .saturating_add(closure_penalty_exact as i64);
-    artifact.bridge_segments = derive_bridge_segments_from_overrides(&artifact.overrides);
+
+    if artifact.bridge_segments.is_empty() {
+        artifact.bridge_segments = derive_bridge_segments_from_overrides(&artifact.overrides);
+    }
+}
+
+fn hydrate_bridge_object_metadata(artifact: &mut LawProgramArtifact) {
+    let segments_by_input = bridge_segments_by_input(&artifact.bridge_segments);
+
+    for (file_idx, file) in artifact.files.iter_mut().enumerate() {
+        let bridge_segment_count = segments_by_input.get(&file_idx).map(|v| v.len()).unwrap_or(0);
+        let (
+            kind,
+            object_count,
+            object_window_count,
+            path_mode,
+            path_bytes,
+        ) = bridge_object_metadata_from_parts(
+            override_path_mode_from_str(&file.override_path_mode),
+            file.selected_override_window_count,
+            bridge_segment_count,
+            file.override_path_bytes_exact,
+        );
+
+        file.bridge_object_kind = kind;
+        file.bridge_object_count = object_count;
+        file.bridge_object_window_count = object_window_count;
+        file.bridge_object_path_mode = path_mode;
+        file.bridge_object_path_bytes_exact = path_bytes;
+    }
+
+    let (
+        kind,
+        object_count,
+        object_window_count,
+        path_mode,
+        path_bytes,
+    ) = bridge_object_metadata_from_parts(
+        override_path_mode_from_str(&artifact.summary.override_path_mode),
+        artifact.summary.selected_override_window_count,
+        artifact.bridge_segments.len(),
+        artifact.summary.override_path_bytes_exact,
+    );
+
+    artifact.summary.bridge_object_kind = kind;
+    artifact.summary.bridge_object_count = object_count;
+    artifact.summary.bridge_object_window_count = object_window_count;
+    artifact.summary.bridge_object_path_mode = path_mode;
+    artifact.summary.bridge_object_path_bytes_exact = path_bytes;
+}
+
+fn backfill_bridge_object_metadata_if_missing(artifact: &mut LawProgramArtifact) {
+    let segments_by_input = bridge_segments_by_input(&artifact.bridge_segments);
+
+    for (file_idx, file) in artifact.files.iter_mut().enumerate() {
+        let bridge_segment_count = segments_by_input.get(&file_idx).map(|v| v.len()).unwrap_or(0);
+        let (
+            kind,
+            object_count,
+            object_window_count,
+            path_mode,
+            path_bytes,
+        ) = bridge_object_metadata_from_parts(
+            override_path_mode_from_str(&file.override_path_mode),
+            file.selected_override_window_count,
+            bridge_segment_count,
+            file.override_path_bytes_exact,
+        );
+
+        if file.bridge_object_kind == "none" && object_count > 0 {
+            file.bridge_object_kind = kind;
+        }
+        if file.bridge_object_count == 0 && object_count > 0 {
+            file.bridge_object_count = object_count;
+        }
+        if file.bridge_object_window_count == 0 && object_window_count > 0 {
+            file.bridge_object_window_count = object_window_count;
+        }
+        if file.bridge_object_path_mode == "none" && path_mode != "none" {
+            file.bridge_object_path_mode = path_mode;
+        }
+        if file.bridge_object_path_bytes_exact == 0 && path_bytes > 0 {
+            file.bridge_object_path_bytes_exact = path_bytes;
+        }
+    }
+
+    let (
+        kind,
+        object_count,
+        object_window_count,
+        path_mode,
+        path_bytes,
+    ) = bridge_object_metadata_from_parts(
+        override_path_mode_from_str(&artifact.summary.override_path_mode),
+        artifact.summary.selected_override_window_count,
+        artifact.bridge_segments.len(),
+        artifact.summary.override_path_bytes_exact,
+    );
+
+    if artifact.summary.bridge_object_kind == "none" && object_count > 0 {
+        artifact.summary.bridge_object_kind = kind;
+    }
+    if artifact.summary.bridge_object_count == 0 && object_count > 0 {
+        artifact.summary.bridge_object_count = object_count;
+    }
+    if artifact.summary.bridge_object_window_count == 0 && object_window_count > 0 {
+        artifact.summary.bridge_object_window_count = object_window_count;
+    }
+    if artifact.summary.bridge_object_path_mode == "none" && path_mode != "none" {
+        artifact.summary.bridge_object_path_mode = path_mode;
+    }
+    if artifact.summary.bridge_object_path_bytes_exact == 0 && path_bytes > 0 {
+        artifact.summary.bridge_object_path_bytes_exact = path_bytes;
+    }
+}
+
+fn bridge_object_metadata_from_parts(
+    mode: OverridePathMode,
+    selected_override_window_count: usize,
+    bridge_segment_count: usize,
+    path_bytes_exact: usize,
+) -> (String, usize, usize, String, usize) {
+    let kind = bridge_object_kind_from_shape(
+        mode,
+        selected_override_window_count,
+        bridge_segment_count,
+    );
+
+    if kind == BridgeObjectKind::None {
+        return (
+            "none".to_string(),
+            0,
+            0,
+            "none".to_string(),
+            0,
+        );
+    }
+
+    (
+        kind.as_str().to_string(),
+        bridge_segment_count,
+        selected_override_window_count,
+        mode.as_str().to_string(),
+        path_bytes_exact,
+    )
+}
+
+fn bridge_segments_by_input(
+    bridge_segments: &[ProgramBridgeSegment],
+) -> BTreeMap<usize, Vec<&ProgramBridgeSegment>> {
+    let mut out = BTreeMap::<usize, Vec<&ProgramBridgeSegment>>::new();
+    for row in bridge_segments {
+        out.entry(row.input_index).or_default().push(row);
+    }
+    out
 }
 
 fn derive_bridge_segments_from_overrides(
@@ -798,13 +1087,41 @@ fn ordinal_runs(ordinals: &[usize]) -> Vec<(usize, usize)> {
 }
 
 fn override_path_mode_from_str(raw: &str) -> OverridePathMode {
-    match raw {
-        "none" => OverridePathMode::None,
-        "delta" => OverridePathMode::Delta,
-        "runs" => OverridePathMode::Runs,
-        "bridge" => OverridePathMode::Runs,
-        "ordinals" => OverridePathMode::Ordinals,
-        _ => OverridePathMode::Ordinals,
+    let trimmed = raw.trim();
+    let inner = trimmed
+        .strip_prefix("mixed(")
+        .map(|v| v.trim_end_matches(')'))
+        .unwrap_or(trimmed);
+
+    let mut has_none = false;
+    let mut has_bridge = false;
+    let mut has_delta = false;
+    let mut has_runs = false;
+    let mut has_ordinals = false;
+
+    for token in inner.split(',').map(|v| v.trim()).filter(|v| !v.is_empty()) {
+        match token {
+            "none" => has_none = true,
+            "bridge" => has_bridge = true,
+            "delta" => has_delta = true,
+            "runs" => has_runs = true,
+            "ordinals" => has_ordinals = true,
+            _ => has_ordinals = true,
+        }
+    }
+
+    if has_ordinals {
+        OverridePathMode::Ordinals
+    } else if has_bridge {
+        OverridePathMode::Bridge
+    } else if has_runs {
+        OverridePathMode::Runs
+    } else if has_delta {
+        OverridePathMode::Delta
+    } else if has_none {
+        OverridePathMode::None
+    } else {
+        OverridePathMode::Ordinals
     }
 }
 
@@ -813,4 +1130,249 @@ fn scaled_ppm(num: usize, den: usize) -> u32 {
         return 0;
     }
     (((num as u128) * 1_000_000u128) / den as u128) as u32
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn override_path_mode_from_str_accepts_bridge_and_mixed_modes() {
+        assert_eq!(override_path_mode_from_str("bridge"), OverridePathMode::Bridge);
+        assert_eq!(override_path_mode_from_str("mixed(bridge,delta)"), OverridePathMode::Bridge);
+        assert_eq!(override_path_mode_from_str("mixed(delta,runs)"), OverridePathMode::Runs);
+        assert_eq!(override_path_mode_from_str("mixed(delta)"), OverridePathMode::Delta);
+        assert_eq!(override_path_mode_from_str("mixed(none,runs)"), OverridePathMode::Runs);
+        assert_eq!(override_path_mode_from_str("mixed(ordinals,runs)"), OverridePathMode::Ordinals);
+    }
+
+    fn fixture_artifact() -> LawProgramArtifact {
+        LawProgramArtifact {
+            config: ReplayConfig {
+                recipe: "configs/tuned_validated.k8r".to_string(),
+                inputs: vec!["text/Genesis1.txt".to_string()],
+                max_ticks: 20,
+                window_bytes: 256,
+                step_bytes: 256,
+                max_windows: 2,
+                seed_from: 0,
+                seed_count: 64,
+                seed_step: 1,
+                recipe_seed: 1,
+                chunk_sweep: "32,64".to_string(),
+                chunk_search_objective: "raw".to_string(),
+                chunk_raw_slack: 1,
+                map_max_depth: 0,
+                map_depth_shift: 1,
+                boundary_band_sweep: "8,12".to_string(),
+                boundary_delta: 1,
+                field_margin_sweep: "4,8".to_string(),
+                newline_margin_add: 0,
+                space_to_newline_margin_add: 0,
+                newline_share_ppm_min: 0,
+                newline_override_budget: 0,
+                newline_demote_margin_sweep: "0,4".to_string(),
+                newline_demote_keep_ppm_min: 0,
+                newline_demote_keep_min: 0,
+                newline_only_from_spacelike: true,
+                merge_gap_bytes: 0,
+                allow_overlap_scout: false,
+                freeze_boundary_band: Some(12),
+                freeze_field_margin: Some(4),
+                freeze_newline_demote_margin: Some(0),
+                local_chunk_sweep: "32,64,96".to_string(),
+                local_chunk_search_objective: None,
+                local_chunk_raw_slack: None,
+                default_local_chunk_bytes_arg: Some(96),
+                tune_default_body: true,
+                default_body_chunk_sweep: Some("64,96".to_string()),
+                body_select_objective: "closure-total".to_string(),
+                emit_body_scoreboard: false,
+                skip_compare_surfaces: false,
+                closure_bridge_first: true,
+                min_override_gain_exact: 1,
+                exact_subset_limit: 8,
+                global_law_id_arg: None,
+            },
+            summary: ProgramSummary {
+                recipe: "configs/tuned_validated.k8r".to_string(),
+                file_count: 1,
+                honest_file_count: 1,
+                union_law_count: 1,
+                target_global_law_id: "G1".to_string(),
+                target_global_law_path_hits: 1,
+                target_global_law_file_count: 1,
+                target_global_law_total_window_count: 2,
+                target_global_law_total_segment_count: 0,
+                target_global_law_total_covered_bytes: 512,
+                target_global_law_dominant_knob_signature: "sig".to_string(),
+                eval_boundary_band: 12,
+                eval_field_margin: 4,
+                eval_newline_demote_margin: 0,
+                eval_chunk_search_objective: "raw".to_string(),
+                eval_chunk_raw_slack: 1,
+                eval_chunk_candidates: "32,64".to_string(),
+                eval_chunk_candidate_count: 2,
+                default_local_chunk_bytes: 96,
+                default_local_chunk_window_wins: 2,
+                searched_total_piecewise_payload_exact: 1000,
+                projected_default_total_piecewise_payload_exact: 980,
+                delta_default_total_piecewise_payload_exact: -20,
+                projected_unpriced_best_mix_total_piecewise_payload_exact: 975,
+                delta_unpriced_best_mix_total_piecewise_payload_exact: -25,
+                selected_total_piecewise_payload_exact: 985,
+                delta_selected_total_piecewise_payload_exact: -15,
+                target_window_count: 2,
+                searched_target_window_payload_exact: 220,
+                default_target_window_payload_exact: 200,
+                best_mix_target_window_payload_exact: 195,
+                selected_target_window_payload_exact: 200,
+                delta_selected_target_window_payload_exact: -20,
+                override_path_mode: "bridge".to_string(),
+                override_path_bytes_exact: 1,
+                selected_override_window_count: 1,
+                bridge_object_kind: "singleton".to_string(),
+                bridge_object_count: 1,
+                bridge_object_window_count: 1,
+                bridge_object_path_mode: "bridge".to_string(),
+                bridge_object_path_bytes_exact: 1,
+                improved_target_window_count: 2,
+                equal_target_window_count: 0,
+                worsened_target_window_count: 0,
+                closure_override_count: 1,
+                closure_override_run_count: 1,
+                closure_max_override_run_length: 1,
+                closure_untouched_window_count: 1,
+                closure_override_density_ppm: 500_000,
+                closure_untouched_window_pct_ppm: 500_000,
+                closure_mode_penalty_exact: 0,
+                closure_penalty_exact: 106,
+                closure_total_exact: 1091,
+                artifact_selection_kind: "anchored-bridge-overlay".to_string(),
+                artifact_selection_reason:
+                    "bridge comparator accepted overlay: bridge closure improved".to_string(),
+                artifact_selection_used_bridge_comparator: true,
+                artifact_selection_bridge_tie_codec_improved: false,
+                artifact_selection_baseline_chunk_bytes: 96,
+                artifact_selection_overlay_chunk_bytes: Some(96),
+            },
+            files: vec![ProgramFile {
+                input: "text/Genesis1.txt".to_string(),
+                searched_total_piecewise_payload_exact: 1000,
+                projected_default_total_piecewise_payload_exact: 980,
+                projected_unpriced_best_mix_total_piecewise_payload_exact: 975,
+                selected_total_piecewise_payload_exact: 985,
+                target_window_count: 2,
+                override_path_mode: "bridge".to_string(),
+                override_path_bytes_exact: 1,
+                selected_override_window_count: 1,
+                bridge_object_kind: "singleton".to_string(),
+                bridge_object_count: 1,
+                bridge_object_window_count: 1,
+                bridge_object_path_mode: "bridge".to_string(),
+                bridge_object_path_bytes_exact: 1,
+                closure_override_count: 1,
+                closure_override_run_count: 1,
+                closure_max_override_run_length: 1,
+                closure_untouched_window_count: 1,
+                closure_override_density_ppm: 500_000,
+                closure_untouched_window_pct_ppm: 500_000,
+                closure_mode_penalty_exact: 0,
+                closure_penalty_exact: 106,
+                closure_total_exact: 1091,
+            }],
+            windows: vec![
+                ProgramWindow {
+                    input_index: 0,
+                    input: "text/Genesis1.txt".to_string(),
+                    window_idx: 0,
+                    target_ordinal: 7,
+                    start: 0,
+                    end: 256,
+                    span_bytes: 256,
+                    searched_payload_exact: 100,
+                    default_payload_exact: 90,
+                    best_payload_exact: 90,
+                    selected_payload_exact: 90,
+                    searched_chunk_bytes: 64,
+                    best_chunk_bytes: 96,
+                    selected_chunk_bytes: 96,
+                    selected_gain_exact: 0,
+                },
+                ProgramWindow {
+                    input_index: 0,
+                    input: "text/Genesis1.txt".to_string(),
+                    window_idx: 1,
+                    target_ordinal: 8,
+                    start: 256,
+                    end: 512,
+                    span_bytes: 256,
+                    searched_payload_exact: 120,
+                    default_payload_exact: 110,
+                    best_payload_exact: 105,
+                    selected_payload_exact: 105,
+                    searched_chunk_bytes: 64,
+                    best_chunk_bytes: 96,
+                    selected_chunk_bytes: 96,
+                    selected_gain_exact: 5,
+                },
+            ],
+            overrides: vec![ProgramOverride {
+                input_index: 0,
+                input: "text/Genesis1.txt".to_string(),
+                window_idx: 1,
+                target_ordinal: 8,
+                best_chunk_bytes: 96,
+                default_payload_exact: 110,
+                best_payload_exact: 105,
+                gain_exact: 5,
+            }],
+            bridge_segments: vec![ProgramBridgeSegment {
+                input_index: 0,
+                input: "text/Genesis1.txt".to_string(),
+                segment_idx: 0,
+                start_window_idx: 0,
+                end_window_idx: 1,
+                start_target_ordinal: 7,
+                end_target_ordinal: 8,
+                window_count: 2,
+                default_payload_exact: 200,
+                best_payload_exact: 195,
+                gain_exact: 5,
+            }],
+        }
+    }
+
+    #[test]
+    fn encode_decode_preserves_explicit_bridge_segments_even_with_overrides() {
+        let artifact = fixture_artifact();
+        let bytes = artifact.encode().unwrap();
+        let decoded = LawProgramArtifact::decode(&bytes).unwrap();
+
+        assert_eq!(decoded.bridge_segments.len(), 1);
+        assert_eq!(decoded.bridge_segments[0].start_target_ordinal, 7);
+        assert_eq!(decoded.bridge_segments[0].end_target_ordinal, 8);
+        assert_eq!(decoded.bridge_segments[0].window_count, 2);
+        assert_eq!(decoded.overrides.len(), 1);
+        assert_eq!(decoded.summary.bridge_object_kind, "singleton");
+        assert_eq!(decoded.files[0].bridge_object_path_mode, "bridge");
+    }
+
+    #[test]
+    fn decode_old_summary_backfills_bridge_object_metadata() {
+        let mut artifact = fixture_artifact();
+        artifact.summary.bridge_object_kind = "none".to_string();
+        artifact.summary.bridge_object_count = 0;
+        artifact.summary.bridge_object_window_count = 0;
+        artifact.summary.bridge_object_path_mode = "none".to_string();
+        artifact.summary.bridge_object_path_bytes_exact = 0;
+
+        backfill_bridge_object_metadata_if_missing(&mut artifact);
+
+        assert_eq!(artifact.summary.bridge_object_kind, "singleton");
+        assert_eq!(artifact.summary.bridge_object_count, 1);
+        assert_eq!(artifact.summary.bridge_object_window_count, 1);
+        assert_eq!(artifact.summary.bridge_object_path_mode, "bridge");
+        assert_eq!(artifact.summary.bridge_object_path_bytes_exact, 1);
+    }
 }

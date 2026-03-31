@@ -95,6 +95,10 @@ pub(crate) struct BuildArgs {
     pub(crate) body_select_objective: String,
     #[arg(long, default_value_t = false)]
     pub(crate) emit_body_scoreboard: bool,
+    #[arg(long, default_value_t = false)]
+    pub(crate) skip_compare_surfaces: bool,
+    #[arg(long, default_value_t = false)]
+    pub(crate) closure_bridge_first: bool,
     #[arg(long, default_value_t = 1)]
     pub(crate) min_override_gain_exact: usize,
     #[arg(long, default_value_t = 12)]

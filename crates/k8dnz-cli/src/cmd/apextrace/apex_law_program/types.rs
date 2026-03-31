@@ -42,6 +42,8 @@ pub(crate) struct ReplayConfig {
     pub(crate) default_body_chunk_sweep: Option<String>,
     pub(crate) body_select_objective: String,
     pub(crate) emit_body_scoreboard: bool,
+    pub(crate) skip_compare_surfaces: bool,
+    pub(crate) closure_bridge_first: bool,
     pub(crate) min_override_gain_exact: usize,
     pub(crate) exact_subset_limit: usize,
     pub(crate) global_law_id_arg: Option<String>,
@@ -85,6 +87,11 @@ pub(crate) struct ProgramSummary {
     pub(crate) override_path_mode: String,
     pub(crate) override_path_bytes_exact: usize,
     pub(crate) selected_override_window_count: usize,
+    pub(crate) bridge_object_kind: String,
+    pub(crate) bridge_object_count: usize,
+    pub(crate) bridge_object_window_count: usize,
+    pub(crate) bridge_object_path_mode: String,
+    pub(crate) bridge_object_path_bytes_exact: usize,
     pub(crate) improved_target_window_count: usize,
     pub(crate) equal_target_window_count: usize,
     pub(crate) worsened_target_window_count: usize,
@@ -97,6 +104,12 @@ pub(crate) struct ProgramSummary {
     pub(crate) closure_mode_penalty_exact: usize,
     pub(crate) closure_penalty_exact: usize,
     pub(crate) closure_total_exact: i64,
+    pub(crate) artifact_selection_kind: String,
+    pub(crate) artifact_selection_reason: String,
+    pub(crate) artifact_selection_used_bridge_comparator: bool,
+    pub(crate) artifact_selection_bridge_tie_codec_improved: bool,
+    pub(crate) artifact_selection_baseline_chunk_bytes: usize,
+    pub(crate) artifact_selection_overlay_chunk_bytes: Option<usize>,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -110,6 +123,11 @@ pub(crate) struct ProgramFile {
     pub(crate) override_path_mode: String,
     pub(crate) override_path_bytes_exact: usize,
     pub(crate) selected_override_window_count: usize,
+    pub(crate) bridge_object_kind: String,
+    pub(crate) bridge_object_count: usize,
+    pub(crate) bridge_object_window_count: usize,
+    pub(crate) bridge_object_path_mode: String,
+    pub(crate) bridge_object_path_bytes_exact: usize,
     pub(crate) closure_override_count: usize,
     pub(crate) closure_override_run_count: usize,
     pub(crate) closure_max_override_run_length: usize,
@@ -227,6 +245,42 @@ pub(crate) struct SurfaceScoreboard {
     pub(crate) best_delta_vs_artifact_exact: i64,
 }
 
+impl SurfaceScoreboard {
+    pub(crate) fn effective_total_piecewise_payload_exact(&self) -> i64 {
+        self.best_total_piecewise_payload_exact
+    }
+
+    pub(crate) fn effective_surface_beats_artifact(&self) -> bool {
+        self.best_total_piecewise_payload_exact
+            < self.artifact_selected_total_piecewise_payload_exact
+    }
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(crate) enum BodyCandidateRole {
+    BodyCandidate,
+    AnchoredOverlayBaseline,
+    AnchoredOverlayCandidate,
+}
+
+impl BodyCandidateRole {
+    pub(crate) fn as_str(self) -> &'static str {
+        match self {
+            Self::BodyCandidate => "body-candidate",
+            Self::AnchoredOverlayBaseline => "anchored-overlay-baseline",
+            Self::AnchoredOverlayCandidate => "anchored-overlay-candidate",
+        }
+    }
+
+    pub(crate) fn sort_rank(self) -> u8 {
+        match self {
+            Self::BodyCandidate => 0,
+            Self::AnchoredOverlayBaseline => 1,
+            Self::AnchoredOverlayCandidate => 2,
+        }
+    }
+}
+
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub(crate) struct ArtifactByteLedger {
     pub(crate) total_bytes_exact: usize,
@@ -245,7 +299,8 @@ pub(crate) struct ArtifactByteLedger {
 
 impl ArtifactByteLedger {
     pub(crate) fn core_bytes_exact(&self) -> usize {
-        self.config_bytes_exact.saturating_add(self.summary_bytes_exact)
+        self.config_bytes_exact
+            .saturating_add(self.summary_bytes_exact)
     }
 
     pub(crate) fn table_count_bytes_exact(&self) -> usize {
@@ -263,7 +318,8 @@ impl ArtifactByteLedger {
     }
 
     pub(crate) fn non_header_bytes_exact(&self) -> usize {
-        self.total_bytes_exact.saturating_sub(self.header_bytes_exact)
+        self.total_bytes_exact
+            .saturating_sub(self.header_bytes_exact)
     }
 }
 
@@ -303,17 +359,44 @@ pub(crate) struct ClosureShapeMetrics {
     pub(crate) closure_penalty_exact: usize,
 }
 
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(crate) enum BridgeObjectKind {
+    None,
+    Singleton,
+    Run,
+    SparseFamily,
+}
+
+impl BridgeObjectKind {
+    pub(crate) fn as_str(self) -> &'static str {
+        match self {
+            Self::None => "none",
+            Self::Singleton => "singleton",
+            Self::Run => "run",
+            Self::SparseFamily => "sparse-family",
+        }
+    }
+}
+
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub(crate) struct BodyCandidateScore {
+    pub(crate) role: BodyCandidateRole,
     pub(crate) chunk_bytes: usize,
     pub(crate) selected_total_piecewise_payload_exact: i64,
     pub(crate) closure_total_exact: i64,
     pub(crate) closure_penalty_exact: usize,
+    pub(crate) bridge_closure_total_exact: i64,
+    pub(crate) bridge_closure_penalty_exact: usize,
     pub(crate) mode_penalty_exact: usize,
     pub(crate) selected_target_window_payload_exact: usize,
     pub(crate) selected_override_window_count: usize,
     pub(crate) bridge_segment_count: usize,
     pub(crate) bridge_window_count: usize,
+    pub(crate) bridge_object_kind: String,
+    pub(crate) bridge_object_count: usize,
+    pub(crate) bridge_object_window_count: usize,
+    pub(crate) bridge_object_path_mode: String,
+    pub(crate) bridge_object_path_bytes_exact: usize,
     pub(crate) override_run_count: usize,
     pub(crate) max_override_run_length: usize,
     pub(crate) override_path_bytes_exact: usize,
@@ -329,6 +412,24 @@ pub(crate) struct BodyCandidateScore {
     pub(crate) split_total_piecewise_payload_exact: Option<i64>,
     pub(crate) bridge_total_piecewise_payload_exact: Option<i64>,
     pub(crate) surface_beats_piecewise: bool,
+    pub(crate) overlay_decision_status: Option<String>,
+    pub(crate) overlay_decision_reason: Option<String>,
+    pub(crate) overlay_comparator: Option<String>,
+    pub(crate) overlay_pair_chunk_bytes: Option<usize>,
+}
+
+impl BodyCandidateScore {
+    pub(crate) fn effective_total_piecewise_payload_exact(&self) -> i64 {
+        self.best_total_piecewise_payload_exact
+    }
+
+    pub(crate) fn effective_closure_total_exact(&self, use_bridge_closure: bool) -> i64 {
+        if use_bridge_closure {
+            self.bridge_closure_total_exact
+        } else {
+            self.closure_total_exact
+        }
+    }
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -362,6 +463,7 @@ impl BodySelectObjective {
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
 pub(crate) enum OverridePathMode {
     None,
+    Bridge,
     Delta,
     Runs,
     Ordinals,
@@ -371,6 +473,7 @@ impl OverridePathMode {
     pub(crate) fn as_str(self) -> &'static str {
         match self {
             Self::None => "none",
+            Self::Bridge => "bridge",
             Self::Delta => "delta",
             Self::Runs => "runs",
             Self::Ordinals => "ordinals",
@@ -380,9 +483,10 @@ impl OverridePathMode {
     pub(crate) fn tie_rank(self) -> u8 {
         match self {
             Self::None => 0,
-            Self::Delta => 1,
-            Self::Runs => 2,
-            Self::Ordinals => 3,
+            Self::Bridge => 1,
+            Self::Delta => 2,
+            Self::Runs => 3,
+            Self::Ordinals => 4,
         }
     }
 }
@@ -390,6 +494,7 @@ impl OverridePathMode {
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub(crate) struct OverridePathPlan {
     pub(crate) mode: OverridePathMode,
+    pub(crate) mode_rank: u8,
     pub(crate) bytes: usize,
     pub(crate) ordinals: Vec<usize>,
 }
@@ -406,19 +511,64 @@ pub(crate) struct SelectedFilePlan {
     pub(crate) mode: OverridePathMode,
     pub(crate) path_bytes_exact: usize,
     pub(crate) selected_window_ordinals: Vec<usize>,
+    pub(crate) bridge_segment_count: usize,
+    pub(crate) bridge_window_count: usize,
+    pub(crate) bridge_first_penalty_exact: usize,
+    pub(crate) bridge_object_kind: BridgeObjectKind,
+    pub(crate) bridge_object_count: usize,
+    pub(crate) bridge_object_window_count: usize,
+    pub(crate) bridge_object_path_mode: OverridePathMode,
+    pub(crate) bridge_object_path_bytes_exact: usize,
     pub(crate) closure_shape: ClosureShapeMetrics,
+}
+
+impl SelectedFilePlan {
+    pub(crate) fn uses_bridge_object_semantics(&self) -> bool {
+        self.bridge_object_kind != BridgeObjectKind::None
+    }
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub(crate) struct OverrideSubsetScore {
-    pub(crate) codec_net_total_delta_exact: i64,
-    pub(crate) closure_net_total_delta_exact: i64,
+    pub(crate) mode: OverridePathMode,
+    pub(crate) mode_rank: u8,
+    pub(crate) ordinals: Vec<usize>,
+    pub(crate) total_gain_exact: i64,
     pub(crate) path_bytes_exact: usize,
     pub(crate) selected_count: usize,
     pub(crate) run_count: usize,
     pub(crate) max_run_length: usize,
-    pub(crate) mode_rank: u8,
-    pub(crate) ordinals: Vec<usize>,
-    pub(crate) plan: OverridePathPlan,
     pub(crate) closure_shape: ClosureShapeMetrics,
+    pub(crate) codec_net_total_delta_exact: i64,
+    pub(crate) closure_net_total_delta_exact: i64,
+    pub(crate) bridge_segment_count: usize,
+    pub(crate) bridge_window_count: usize,
+    pub(crate) bridge_first_penalty_exact: usize,
+    pub(crate) bridge_first_net_total_delta_exact: i64,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub(crate) struct OverrideFrontierCandidate {
+    pub(crate) ordinals: Vec<usize>,
+    pub(crate) total_gain_exact: i64,
+    pub(crate) selected_count: usize,
+    pub(crate) run_count: usize,
+    pub(crate) max_run_length: usize,
+    pub(crate) path_bytes_exact: usize,
+    pub(crate) codec_net_total_delta_exact: i64,
+    pub(crate) closure_net_total_delta_exact: i64,
+    pub(crate) bridge_segment_count: usize,
+    pub(crate) bridge_window_count: usize,
+    pub(crate) bridge_first_penalty_exact: usize,
+    pub(crate) bridge_first_net_total_delta_exact: i64,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub(crate) struct OverrideFrontierDiagnostics {
+    pub(crate) search_mode: String,
+    pub(crate) candidate_count: usize,
+    pub(crate) best_empty: OverrideFrontierCandidate,
+    pub(crate) best_non_empty_selected: Option<OverrideFrontierCandidate>,
+    pub(crate) best_non_empty_closure: Option<OverrideFrontierCandidate>,
+    pub(crate) best_non_empty_bridge: Option<OverrideFrontierCandidate>,
 }

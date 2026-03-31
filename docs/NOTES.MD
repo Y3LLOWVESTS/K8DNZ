@@ -29921,3 +29921,4024 @@ Continue K8DNZ from the March 25 5-file Genesis handoff. The `apex_law_program` 
 
 
 ### END NOTE - MARCH 25 2026 - 00:30 CST
+
+
+
+### BEGIN NOTE - MARCH 25 2026 - 20:00 CST
+
+Here is the honest update.
+
+Yes, you **have made progress**. But the progress is mainly in **truthfulness, speed, and bottleneck isolation**, not yet in solving X itself.
+
+The branch is now in a better state than before because:
+
+* the repo is still a real, substantial workspace with the law-program subsystem clearly isolated as the active frontier inside `crates/k8dnz-cli/src/cmd/apextrace/apex_law_program/` in a 211-file project, so the project shape is not drifting anymore 
+* the inner loop is faster because the branch now supports `--skip-compare-surfaces` and `--closure-bridge-first`, and the exploratory run proved build can skip the freeze/split/bridge tax while replay remains exact
+* replay is exact again on the current closure-oriented Genesis1 runs, with `drift_exact=0`, `collapse_90_failures=0`, and `newline_extinct_failures=0`
+* the current failure is now very narrow: closure mode keeps selecting the pure-body `chunk=96` anchor, while selected-total still prefers dense override packing at larger G1 window counts
+* the first bridge-first patch is functioning operationally, but it has **zero effect** on actual planner choice on Genesis1 so far; the bridge-first run still comes back as `overrides=0`, `closure_total_exact=2128`, and later loses to freeze/bridge by 13 on the compared surface
+
+So the short project verdict is:
+
+**Progress: yes. Closure breakthrough: not yet. Bottleneck clarity: much better.**
+
+## Updated odds
+
+These are my updated working estimates.
+
+* **Odds the law-program path is fundamentally real:** **92%**
+  That is slightly up. Replay-exact behavior, stable artifact generation, and the current project architecture all support this.
+
+* **Odds whitespace/class admits an honest closure-shaped artifact family:** **86%**
+  Still high. The pure-body closure anchor remains real and repeatable, especially around `chunk=96`.
+
+* **Odds the remaining blocker is specifically the sparse middle / interruption-language problem:** **97%**
+  This is the strongest current conclusion. The branch now cleanly splits into pure body vs dense overrides, and the bridge-first scorer did not yet make the sparse middle appear.
+
+* **Odds of reaching true 99% closure on the lead lane if the right interruption language or coordinate system is found:** **62%**
+  Not guaranteed, but still realistic. The project now looks like it is failing for one sharp structural reason, not many vague ones.
+
+* **Odds the full-project 90% exact-compression goal is eventually achieved from this direction:** **35%**
+  I would move this only slightly above the earlier 34%, not dramatically. The branch is healthier and faster, but the middle regime is still missing. 
+
+So compared to the last strong handoff, my honest summary is:
+
+**broad viability: slightly up**
+**clarity of the blocker: clearly up**
+**ultimate compression odds: only slightly up**
+
+That is still real progress.
+
+## What we accomplished this instance
+
+The biggest wins were structural.
+
+First, the branch proved that the runtime pain was not a deep K8DNZ logic collapse. The heavy cost was repeated `compare-surfaces`, and now the build path can skip that during exploration. That is a major productivity improvement because it turns long expensive exploratory loops into fast honest loops.
+
+Second, the closure/selected split is now much more explicit. On Genesis1:
+
+* closure-total keeps choosing the clean pure-body anchor, for example `chunk=96`, `overrides=0`, `selected_total_piecewise_payload_exact=2128`, `closure_total_exact=2128` at `w12` 
+* selected-total can still choose a dense override artifact, for example `w16` with `overrides=14`, `override_path_mode=runs`, `selected_total_piecewise_payload_exact=2809`, `closure_total_exact=3685` 
+
+That is extremely important because it means the project is no longer confused about what kind of object each objective is selecting.
+
+Third, the first bridge-first planner patch narrowed the problem even more. The current codebundle shows bridge-first scoring constants and tuple logic are now really present in `plan.rs`, rather than just discussed abstractly.
+
+But the outcome of that patch is also the clearest negative result of the instance:
+
+**bridge-first currently changes the code, but not the winning shape.**
+
+That is not failure. That is useful falsification.
+
+## What remains unsolved
+
+The main unresolved question is no longer “does the artifact replay?” It does.
+
+The unresolved question is:
+
+**Why does closure still choose `None` over every sparse non-empty interruption subset on these G1 cases?**
+
+That is the core of X right now.
+
+The evidence says the current planner still cannot absorb the measured bridge/freeze advantage into the artifact itself. The earlier 5-file closure-biased handoff remains the strongest big-picture fact: a clean closure object exists at `10969`, but the best external surface is still `bridge-freeze=10810`, so the artifact is still trailing the best measured explanation by `159` bytes on that surface.
+
+That is why I do **not** think the next instance should spend its hour doing more knob sweeps or broader corpus runs. The frontier is already localized.
+
+## Highest-impact next steps for the next instance
+
+I cannot honestly promise a guarantee of success, but these are the steps that maximize the chance the most.
+
+### 1. Patch planner visibility before anything else
+
+The next code batch should make the planner expose:
+
+* best non-empty closure subset
+* best bridge-first subset
+* why `None` beat them
+* the exact net deltas and penalties for the top rejected sparse candidates
+
+Right now the planner can return `None`, but the branch is still too opaque about the strongest losing sparse alternative. That is the single highest-value missing visibility layer.
+
+This belongs first in:
+
+* `plan.rs`
+* `build.rs`
+* `report.rs`
+* `apex_law_program_audit.rs`
+
+### 2. Promote bridge segments from side stats to candidate language
+
+The current code and reports already know about bridge-like structures. The prior codebundle already carried `ProgramBridgeSegment` generation in the law-program area, which means the branch already has some interruption-segment vocabulary available. 
+
+The next move is to stop thinking only in per-window override subsets and add a **bridge-first candidate frontier**:
+
+* body fixed first
+* bridge segment candidates enumerated second
+* per-window overrides only as residual cleanup third
+
+That is the most likely way to force the missing sparse middle into view.
+
+### 3. Run tiny truth probes, not broad sweeps
+
+After that patch, only run very small Genesis1 probes:
+
+* `w12`
+* `w16`
+* closure-total only
+* compare-surfaces off during build
+* compare-surfaces only on finalists
+
+The goal is no longer “search harder.” The goal is “see whether the new interruption language can beat `None` honestly.”
+
+### 4. Only after that, test the future transform branch
+
+Your TurboQuant-style idea is worth keeping, but it is **not** the immediate next move. It becomes high-value right after planner introspection if sparse-middle still refuses to appear.
+
+The best first transform branch later is still:
+
+* whitespace/class only
+* common/differential first
+* measure residual bytes, patch count, zero runs, and total metadata cost
+
+That branch is promising because it may create the coordinate system where the sparse middle becomes natural instead of forced.
+
+## What the next instance should not do
+
+Do not:
+
+* go back to 5-file or larger matrices before the planner becomes more transparent
+* spend the session cleaning warnings
+* treat dense selected-total wins as proof of X
+* assume the current bridge-first constants are “almost there” and just need more sweeps
+* pivot into punctuation or multi-lane expansion yet
+* start knob shrinking first
+
+The current problem is still explanation language, not container minimization.
+
+# Carry-over notes for the next instance
+
+## Executive snapshot
+
+K8DNZ is in a **healthier and more honest state** than before.
+
+The repo remains structurally coherent, with the active frontier concentrated in the law-program subsystem under `crates/k8dnz-cli/src/cmd/apextrace/apex_law_program/` inside a 211-file workspace. 
+
+The branch has now established all of the following:
+
+* deterministic artifact build path is real
+* replay-exact behavior is back on the current closure runs
+* fast exploratory posture now exists because build can skip compare-surfaces
+* closure and codec objectives are visibly selecting different artifact shapes
+* the first bridge-first planner patch did **not** solve the sparse-middle problem
+
+That means the project is no longer blocked by trust, runtime, or replay integrity. It is blocked by **planner explanation language**.
+
+## Current doctrinal truth
+
+The missing X is still:
+
+**closed-form law-to-engine closure through a dominant body plus sparse interruptions.**
+
+Right now the branch still splits into two extremes instead of discovering the middle:
+
+* **closure-total** → pure-body `chunk=96`, no overrides, clean closure object
+* **selected-total** → dense override-packing object, good codec total but poor closure shape 
+
+The planner still does **not** know how to express the best measured interruption language inside the artifact strongly enough.
+
+## Most important measured facts to preserve
+
+### 5-file anchor facts
+
+The strongest larger-surface carry-over fact remains the March 25 closure-biased 5-file run:
+
+* artifact bytes: `2827`
+* windows: `56`
+* overrides: `0`
+* override path mode: `none`
+* selected total: `10969`
+* closure total: `10969`
+* best surface: `bridge-freeze`
+* best surface total: `10810`
+* best delta vs artifact: `-159`
+
+Interpretation: the clean closure anchor exists, but the artifact still trails the best external bridge-aware explanation.
+
+### Genesis1 micro-truths
+
+At G1 closure-oriented sizes:
+
+* `w8`: pure body, freeze beats artifact by `13`
+* `w12`: pure body, freeze/bridge beat artifact by `13` 
+* `w16` selected-total: dense override artifact wins raw total, but closure shape becomes much worse 
+
+### Bridge-first patch result
+
+The new controls are real:
+
+* `--skip-compare-surfaces`
+* `--closure-bridge-first`
+
+But the first bridge-first experiment still produced:
+
+* `chunk=96`
+* `overrides=0`
+* `selected_total_piecewise_payload_exact=2128`
+* `closure_total_exact=2128`
+* exact replay
+* artifact still loses to freeze/bridge by `13` when compared later
+
+Interpretation: bridge-first is present, but currently inert on planner choice.
+
+## Current code-state observations
+
+The current codebundle now includes explicit bridge-first planner constants and tuple scoring in `plan.rs`, including:
+
+* `BRIDGE_FIRST_PER_OVERRIDE_EXACT`
+* `BRIDGE_FIRST_PER_RUN_EXACT`
+* `BRIDGE_FIRST_PER_PATH_BYTE_EXACT`
+* `BRIDGE_FIRST_DENSE_ALL_WINDOWS_EXACT`
+* `bridge_first_penalty_exact`
+* `bridge_first_tuple`
+
+This matters because the next instance should **modify this exact scoring frontier**, not start a fresh branch elsewhere.
+
+## Highest-impact coding targets next
+
+Primary zone:
+
+* `crates/k8dnz-cli/src/cmd/apextrace/apex_law_program/plan.rs`
+* `.../build.rs`
+* `.../report.rs`
+* `.../types.rs`
+* `.../replay.rs`
+* `crates/k8dnz-cli/src/bin/apex_law_program_audit.rs`
+
+### Exact next code objective
+
+Add planner/audit visibility for the strongest rejected sparse alternatives.
+
+The next patch should surface, for each file/build:
+
+* best empty choice (`None`)
+* best non-empty closure subset
+* best non-empty bridge-first subset
+* candidate ordinals / run count / path bytes
+* codec net delta
+* closure net delta
+* bridge-first net delta
+* reason the winner beat runner-up
+
+The next code batch should make it impossible for the planner to silently choose `None` without telling us what sparse object lost and by how much.
+
+### Follow-up code objective
+
+Add a real bridge-segment candidate mode:
+
+* build bridge candidates from contiguous target ordinals or existing `ProgramBridgeSegment`-like structures
+* score them directly, not only through per-window override subsets
+* compare bridge candidates against `None` and against dense per-window candidates
+
+## Exact run plan for the next instance
+
+After the visibility patch, run only this:
+
+* Genesis1 only
+* `w12`
+* `w16`
+* closure-total
+* compare-surfaces skipped in build
+* compare-surfaces only on finalists
+
+Success condition for that instance:
+
+* a non-empty sparse bridge-like candidate becomes visible and competitive, even if it does not fully win yet
+
+If that does **not** happen, then the next branch should begin the transform experiments on whitespace/class.
+
+## Future branch to preserve
+
+Keep this doctrinal note:
+
+**Future branch: test whether a deterministic integer transform creates a better coordinate system where cadence closure becomes dominant-body-plus-sparse-correction instead of pure-body-or-dense-overrides.**
+
+First transform MVP later:
+
+* whitespace/class only
+* common/differential
+* then L1-strength + sign pair
+* then fixed phase-bin + magnitude bucket
+* audit exact invertibility and total effective bytes
+
+## Updated odds snapshot to carry forward
+
+* law-program path fundamentally real: **92%**
+* whitespace/class honest closure object exists in some form: **86%**
+* blocker is sparse-middle / interruption-language failure: **97%**
+* true 99% closure on lead lane if the right language or transform is found: **62%**
+* 90% exact compression overall from this direction: **35%**
+
+## One-sentence bottom line
+
+K8DNZ is not stalled in chaos anymore; it is stalled at one sharply defined frontier: **the planner still cannot absorb the best measured sparse interruption language into the artifact itself.**
+
+## Suggested opening prompt for the next instance
+
+Continue K8DNZ from the latest March 26 handoff. The repo is healthy, replay is exact again, `--skip-compare-surfaces` works, and the bridge-first patch is present but currently inert on Genesis1. Closure-total still picks the pure-body `chunk=96` anchor (`w12 = 2128`, `overrides=0`), selected-total still picks dense overrides (`w16 = 2809`, `overrides=14`), and the larger 5-file closure anchor still trails `bridge-freeze` by `159` (`10969` vs `10810`). Do not widen the search. First patch `plan.rs`/`build.rs`/`report.rs`/`apex_law_program_audit.rs` so the branch exposes the best rejected non-empty sparse closure and bridge-first candidates, including exactly why `None` wins. Then run only tiny Genesis1 closure probes (`w12`, `w16`) to decide whether the artifact can absorb bridge segments directly or whether the project must move next into a transform/coordinate-system branch.
+
+
+
+
+### END NOTE - MARCH 25 2026 - 20:00 CST
+
+
+
+### BEGIN NOTE - MARCH 26 2026 - 13:45 CST
+
+I reviewed the new notes and current codebundle. The repo is healthy, the active frontier is still the `apex_law_program` cluster plus its audit/run-script loop, and the original cadence invariants remain the source-of-truth foundation underneath all of this.  
+
+## My review of this instance
+
+This instance was productive, but in a very specific way.
+
+It did **not** produce a big compression leap. It produced a **diagnostic leap**:
+
+* the planner/reporting patch worked
+* tests were repaired and passing
+* the quick truth runs stayed stable
+* the pure-body `chunk=96` anchor survived
+* the bridge-first path became visible enough to measure honestly
+* and the actual blocker narrowed from “general closure uncertainty” to “sparse-middle interruption language is still too weak to enter the artifact.”  
+
+The clearest fresh evidence is the `w20` Genesis1 truth probe:
+
+* `bridge_off` and `bridge_on` both land at `2918`
+* both remain `overrides=0`, `override_path_mode=none`
+* both are replay-exact and stable
+* both lose to the best surface `freeze=2905` by `13`
+* and the best visible non-empty sparse bridge candidate is just ordinal `12`, which still loses by `30` under the bridge-first accounting.  
+
+That means this instance proved something important:
+
+**the bridge language is no longer hidden, but it is still not strong enough.**
+
+That is real progress, because now the failure is precise. The planner is not mysteriously missing a sparse miracle. It is telling us that the current artifact language cannot yet absorb the measured freeze/bridge win.
+
+The five-file anchor still says the same thing at larger scale:
+
+* closure-biased artifact: `10969`
+* best surface: `bridge-freeze=10810`
+* surface gap: `-159`
+* branch health: replay exact again, law-program tests green, audit tests green, quick inner loop usable. 
+
+So my honest summary is:
+
+* **branch health:** strongly improved
+* **closure understanding:** strongly improved
+* **actual 90% compression odds:** only modestly improved so far
+
+The older note put full-project 90% odds around **34%** and whole-object compression around **49.5%**, while also saying 90% was still a stretch. I think this instance nudges that upward only modestly, to roughly **40%**, because the blocker is narrower but the bytes have not collapsed enough yet.  
+
+## The one-batch plan with the best chance to roughly double the odds
+
+I cannot honestly promise a doubling. What I can say is this:
+
+**the single batch of files with the best chance to move the project from ~34–40% into the ~60–70% range is a narrow “bridge-aware sparse-middle artifact” batch.**
+
+Not a cleanup batch.
+Not a broad search batch.
+Not a timemap pivot.
+Not a knob-shrinking batch.
+
+### The exact batch
+
+1. `crates/k8dnz-cli/src/cmd/apextrace/apex_law_program/plan.rs`
+2. `crates/k8dnz-cli/src/cmd/apextrace/apex_law_program/build.rs`
+3. `crates/k8dnz-cli/src/cmd/apextrace/apex_law_program/types.rs`
+4. `crates/k8dnz-cli/src/cmd/apextrace/apex_law_program/replay.rs`
+5. `crates/k8dnz-cli/src/cmd/apextrace/apex_law_program/bincodec.rs`
+6. `crates/k8dnz-cli/src/cmd/apextrace/apex_law_program/report.rs`
+7. `crates/k8dnz-cli/src/bin/apex_law_program_audit.rs`
+8. `scripts/run_apex_law_program.sh`
+9. `crates/k8dnz-cli/src/cmd/apextrace/apex_law_program/tests.rs`
+
+That cluster is already the active frontier in the repo and in the notes.  
+
+### What that batch should do
+
+It should do **one thing**: make a bridge-aware sparse-middle artifact a first-class selectable object.
+
+Right now the system can see:
+
+* pure body
+* dense selected-total override packing
+* external surfaces like freeze / bridge-freeze
+
+But it still cannot **materialize** a small bridge-aware interruption object strongly enough to compete inside the artifact itself. That is exactly the gap your own notes keep converging on.  
+
+### Concretely, the batch should implement this
+
+#### 1) `plan.rs`
+
+Add a real candidate family beyond singleton ordinals and dense window subsets:
+
+* singleton windows
+* contiguous short runs
+* paired sparse windows
+* bridge segments spanning a small gap
+* merged bridge objects scored as interruption units, not as raw per-window picks
+
+The goal is to stop asking “should ordinal 12 alone beat none?” and start asking “does a small bridge object beat none?” The `w20` probe showed ordinal `12` alone is too weak. 
+
+#### 2) `types.rs`
+
+Add explicit artifact-level types for:
+
+* bridge segment candidates
+* bridge-aware selected plans
+* bridge-shape metrics
+* frontier diagnostics that can describe selected, closure, and bridge-aware sparse-middle objects in the same vocabulary
+
+#### 3) `build.rs`
+
+Materialize and compare three artifact families during build:
+
+* pure-body
+* current window-override artifact
+* bridge-aware sparse-middle artifact
+
+Then rank them with a **shape-aware** objective, not just raw piecewise payload.
+
+The right target is not “lowest raw bytes.”
+It is “beat `10969` while staying sparse and stable, and move toward `10810` without becoming dense.” That exact success criterion is already in your notes.  
+
+#### 4) `replay.rs` and `bincodec.rs`
+
+Replay and serialization must understand bridge-aware artifacts as authoritative objects, not side reports. If bridge segments become first-class in planning but not in replay/storage, the batch will only create another diagnostic branch instead of a real closure candidate.
+
+#### 5) `report.rs`
+
+Print the sparse-middle truth clearly:
+
+* bridge segment count
+* bridged window count
+* untouched windows
+* closure grade
+* delta vs pure body
+* delta vs freeze
+* delta vs bridge-freeze
+* best rejected sparse-middle object and why it lost
+
+This instance proved that reporting clarity creates real progress. Keep that. 
+
+#### 6) `apex_law_program_audit.rs`
+
+Rank candidates by **shape and closure honesty**, not just totals:
+
+* stable
+* drift/collapse/newline failures
+* closure grade
+* override density
+* bridge density
+* distance from bridge-freeze
+* whether the artifact is still sparse
+
+#### 7) `run_apex_law_program.sh`
+
+Change the next inner loop so it stops wasting time on broad matrices and instead runs:
+
+* tiny G1 truth probes: `w12`, `w16`, `w20`
+* one five-file sparse-middle matrix
+* only a small band of `min_override_gain_exact` and `exact_subset_limit`
+* `K8DNZ_BODY_VALIDATE_TOP_K=3`
+
+That follows the notes exactly: do not widen yet; stay on the current 5-file batch and audit by shape. 
+
+#### 8) `tests.rs`
+
+Lock the new doctrine with tests:
+
+* pure body still wins when bridge object is weak
+* bridge-aware artifact wins when a small bridge object truly beats none
+* replay for bridge-aware artifact is exact
+* audit/report fields remain consistent
+
+## Why this batch has the best chance to double the odds
+
+Because the current project is not failing on broad viability anymore. The notes already say:
+
+* law-program path is fundamentally real
+* whitespace/class honest closure object exists in some form
+* blocker is sparse-middle / interruption-language failure
+* 90% exact compression is still a stretch from current state.  
+
+So the best doubling path is not “search harder.” It is:
+
+**replace the missing language.**
+
+If that batch succeeds, the project could move from:
+
+* pure body at `10969`
+* best surface at `10810`
+* visible but losing singleton bridge candidate
+
+to:
+
+* a real sparse bridge-aware artifact that starts closing the `159` gap without going dense. 
+
+That is the one change most likely to create a discontinuous jump in odds.
+
+## What the next instance should try to prove
+
+Success for the next batch is **not** 90% compression itself.
+
+Success is this narrower proof:
+
+1. build a bridge-aware sparse-middle artifact
+2. keep `stable=true`, `drift_exact=0`, `collapse_90_failures=0`, `newline_extinct_failures=0`
+3. remain closure-clean, not dense
+4. beat the current five-file closure anchor `10969`
+5. move materially toward `bridge-freeze=10810` without collapsing into all-window override behavior.  
+
+If that happens, the 90% odds can jump meaningfully. If it does not, then the project has probably proven that the next move is a transform branch, not another planner polish pass. Your March 26 notes already say exactly that: only if the sparse-middle sweep fails should the project move into a transform/coordinate-system branch. 
+
+# Carry-over notes for the next instance
+
+## Executive snapshot
+
+K8DNZ is no longer stalled in general uncertainty. It is stalled at one sharp frontier:
+
+**the artifact still cannot absorb the best measured sparse interruption language.** 
+
+The repo is healthy, the law-program branch is stable, replay exactness is back, audit is meaningful, and the quick loop works. The dominant closure anchor is still the pure `chunk=96` body, while the best measured surfaces still live outside the artifact (`freeze` on small G1 slices, `bridge-freeze` on the larger closure runs).  
+
+## What this instance accomplished
+
+This instance delivered four real wins.
+
+First, it turned the planner bottleneck into a measurable frontier instead of a vague suspicion. The system now prints the best rejected non-empty sparse candidates and the exact reason `None` wins. On the `w20` Genesis1 probe, both closure and bridge-first agree that the best non-empty sparse candidate is ordinal `12`, and it still loses by `146` under closure accounting and by `30` under bridge-first accounting. 
+
+Second, it proved the pure-body anchor is robust. At `w20`, `bridge_off` and `bridge_on` both land at `2918`, with `overrides=0`, `override_path_mode=none`, and replay-exact stability. 
+
+Third, it showed that the external surface win is still real. On that same slice, `freeze=2905` and `bridge=2905` both beat the artifact by `13`, while split equals the artifact. So there is still measured missing structure outside the artifact. 
+
+Fourth, it kept the larger doctrinal picture intact. The five-file closure-biased anchor remains `10969`, while `bridge-freeze` remains `10810`, a `159`-exact gap. Tests are green, replay exactness is back, and the quick loop is ready. 
+
+## Honest state of the project
+
+The project is stronger, but not yet close to the 90% target in any honest byte sense.
+
+Your current notes still frame the situation correctly:
+
+* broad viability: high
+* whitespace/class closure object: good and rising
+* current whole-object compression: about `49.5%`
+* current 90% exact compression odds: not yet high
+* current 99% closure ambition: still the right emphasis. 
+
+My current working odds snapshot:
+
+* law-program path fundamentally real: **93%**
+* whitespace/class honest closure object exists: **88%**
+* sparse-middle / interruption-language is still the blocker: **98%**
+* true 99% closure on the lead lane if the right interruption language is found: **66%**
+* full-project 90% compression from this direction right now: **40%**
+
+That last number is only modestly above the older ~34% carry-over estimate because this instance mainly improved understanding, not bytes. 
+
+## The exact next-instance objective
+
+Do **not** widen into new lanes.
+Do **not** start shrinking knobs.
+Do **not** clean warning noise.
+Do **not** blur codec-best, closure-best, and surface-best. 
+
+The exact next-instance objective is:
+
+**freeze a bridge-aware sparse-middle artifact object on the current five-file batch.**
+
+That means:
+
+* stay on Genesis1–5
+* use the current quick loop
+* promote bridge segments to a real artifact candidate family
+* judge every result by shape as well as total
+* only after that, return to artifact shrinking and time-based optimization. 
+
+## The one batch of files that matters
+
+Patch only this cluster:
+
+* `crates/k8dnz-cli/src/cmd/apextrace/apex_law_program/plan.rs`
+* `.../build.rs`
+* `.../types.rs`
+* `.../replay.rs`
+* `.../bincodec.rs`
+* `.../report.rs`
+* `crates/k8dnz-cli/src/bin/apex_law_program_audit.rs`
+* `scripts/run_apex_law_program.sh`
+* `crates/k8dnz-cli/src/cmd/apextrace/apex_law_program/tests.rs`
+
+Everything else is secondary right now. The current codebundle shows this is already the active closure frontier in the repo. 
+
+## What that batch must implement
+
+The batch must add a bridge-aware candidate family that can compete against:
+
+* pure body
+* dense override artifact
+* external bridge-freeze surface
+
+without cheating by carrying empirical schedule history as the essence of the codec.
+
+The required behavior is:
+
+* exact frontier enumeration over small bridge objects
+* shape-aware selection pressure
+* artifact serialization for bridge objects
+* replay-exact reconstruction of bridge-aware artifacts
+* reporting and audit that keep shape, sparsity, and surface gap visible
+
+The batch should **not** try to “win bytes by any means.” It should try to discover whether the current `159` gap can be reduced by a sparse bridge-aware artifact at all. 
+
+## Next-instance run plan
+
+After patching, run only this:
+
+1. tiny G1 truth probes at `w12`, `w16`, `w20`
+2. one five-file sparse-middle matrix
+3. narrow sweeps for:
+
+   * `body_select_objective`
+   * `min_override_gain_exact`
+   * `exact_subset_limit`
+   * `K8DNZ_BODY_VALIDATE_TOP_K=3`
+
+Then audit by:
+
+* closure grade
+* override count
+* bridge segment count
+* bridge window count
+* untouched windows
+* closure total
+* best surface
+* delta from bridge-freeze
+* stability flags. 
+
+## Decision rule for the next instance
+
+If the patched batch produces a sparse bridge-aware artifact that beats `10969` and moves materially toward `10810` while staying stable, keep pushing that branch. 
+
+If it still only produces the same two extremes:
+
+* dense run-packed override artifacts
+* or pure-body no-interruption artifacts
+
+then the project should stop trying to coax the current coordinate system and move next into the transform branch described in the March 26 handoff: pairwise magnitude/direction or another coordinate-system change that can make the residual structurally compressible. 
+
+## What the next instance must not do
+
+Do not:
+
+* blur codec-best, closure-best, and surface-best
+* treat dense override packing as proof of X
+* pivot into broad new lane work
+* spend the session cleaning warnings
+* start shrinking knobs before the right closure object exists
+* mistake the ordinal-12 singleton for a near-win; it is visible, but still too weak.  
+
+## Bottom-line carry-forward statement
+
+K8DNZ has crossed an important threshold: the branch is healthy enough that the remaining failure is now conceptually clean.
+
+The dominant body is real.
+The best external surfaces are real.
+The missing piece is still the same one, but now measurable:
+
+**a sparse bridge-aware interruption language that the artifact can actually absorb.**
+
+That is the next battle. If the next batch solves that, the odds can jump sharply. If it does not, the repo will have honestly earned a transform pivot instead of another planner polish cycle.
+
+
+### END NOTE - MARCH 26 2026 - 13:45 CST
+
+
+
+### BEGIN NOTE - MARCH 26 2026 - 23:50 CST
+
+
+Below is the carry-over pack I would use for the next instance.
+
+## Executive snapshot
+
+K8DNZ is now in a much cleaner state than it was a few sessions ago. The branch builds, replay is exact again on the current truth probes, and the repo’s active frontier is still concentrated in the `apex_law_program` cluster inside a 211-file workspace. 
+
+The key fact is this:
+
+**The project is no longer blocked by replay trust or compile instability. It is blocked by the artifact’s inability to absorb a sparse bridge-aware interruption object as a first-class selectable closure object.** That is exactly where the notes keep converging.  
+
+## What this instance actually accomplished
+
+This instance did produce real progress.
+
+The strongest result is that the patched batch improved **planner visibility** without breaking replay. On the current probes:
+
+* `w12` is replay-exact at `452`, while `freeze=435` and `bridge=440`, so the artifact still loses by `17` bytes; however the frontier is now `exact` with `candidate_count=6`, rather than dead-empty. The artifact still chooses `none`, with `overrides=0` and `bridge_segments=0`. 
+* `w16` is replay-exact at `466`, while `freeze=457` and `bridge=457`, so the artifact loses by `9` bytes; again the frontier is now `exact` with `candidate_count=11`, but the artifact still chooses `none`.  
+* `w20` is replay-exact at `509` and all surfaces tie at `509`; the frontier is visible with `candidate_count=12`, but there is no gap to absorb, so it remains the easy pure-body equilibrium case.  
+
+That means the current branch has crossed an important threshold:
+
+**the missing object is now visible enough to diagnose, but not yet strong enough to win.**
+
+## Honest odds snapshot
+
+My honest updated estimate after this instance is:
+
+* odds that the current law-program direction is fundamentally real: **very high**
+* odds that the active blocker is specifically the sparse-middle / interruption-language problem: **extremely high**
+* odds of eventually reaching 90% compression from this direction right now: **about 50%**
+* odds of getting that up toward **70%** in the next batch: **possible, but only if the next batch stops being “planner polish” and becomes a true bridge-object artifact batch**
+
+That is consistent with the older notes, which still put the honest 90% odds around 40% before this latest visibility improvement. 
+
+## What the next batch must do to have any realistic shot at ~70% odds
+
+It must do one thing:
+
+**turn the bridge-aware sparse-middle object into a real artifact candidate family, not just a reported or penalized shadow of window overrides.**
+
+The notes already describe this correctly. The next batch must add a bridge-aware candidate family that can compete against pure body, dense override artifacts, and the external `freeze` / `bridge-freeze` truth surfaces, while staying sparse and replay-exact.  
+
+Concretely, the next batch should aim to prove this narrower success condition:
+
+1. a **non-empty sparse bridge-aware artifact** can be materialized,
+2. it stays `stable=true`, `drift_exact=0`, `collapse_90_failures=0`, `newline_extinct_failures=0`,
+3. it remains closure-clean rather than collapsing into dense override packing,
+4. it materially reduces the current gap between artifact and best external surface,
+5. and it does so on the tiny G1 truth probes first.  
+
+If that happens, the odds can jump sharply. If it does not, the notes are already clear that the repo should stop trying to coax the current coordinate system and pivot into a transform branch. 
+
+## Exact technical doctrine for the next batch
+
+### 1) `plan.rs`
+
+Stop treating sparse-middle as “ordinal subsets with a different penalty.” The planner needs a real candidate family:
+
+* singleton windows
+* short contiguous runs
+* paired sparse windows
+* bridge segments across small gaps
+* merged bridge objects scored as interruption units rather than raw per-window picks 
+
+### 2) `types.rs`
+
+Add explicit artifact-level types for:
+
+* bridge segment candidates
+* bridge-aware selected plans
+* bridge-shape metrics
+* frontier diagnostics that describe selected, closure, and bridge-aware sparse-middle objects in the same vocabulary 
+
+### 3) `build.rs`
+
+Materialize and compare three artifact families during build:
+
+* pure body
+* current window-override artifact
+* bridge-aware sparse-middle artifact
+
+Rank them with a **shape-aware** objective, not just raw piecewise payload. The notes are explicit that this batch is not supposed to “win bytes by any means.” It is supposed to test whether the current gap can be reduced honestly by the right interruption language.  
+
+### 4) `replay.rs` and `bincodec.rs`
+
+Replay and serialization must understand bridge-aware artifacts as authoritative objects, not side reports. The notes say this directly: if bridge segments become first-class in planning but not in replay/storage, the batch only creates another diagnostic branch rather than a real closure object. 
+
+### 5) `report.rs`
+
+Report the sparse-middle truth clearly:
+
+* bridge segment count
+* bridged window count
+* untouched windows
+* closure grade
+* delta vs pure body
+* delta vs freeze
+* delta vs bridge-freeze
+* best rejected sparse-middle object and why it lost 
+
+### 6) `apex_law_program_audit.rs`
+
+Rank by shape and closure honesty, not just totals:
+
+* stable / unstable
+* drift / collapse / newline failures
+* closure grade
+* override density
+* bridge density
+* distance from bridge-freeze
+* whether the artifact is still sparse 
+
+### 7) `tests.rs`
+
+Lock the new doctrine with tests. The current test surface already shows bridge-aware scoring vocabulary is present at least in unit form, including bridge segment counts and bridge-first diagnostics. That needs to be expanded into true artifact tests now. 
+
+### 8) `run_apex_law_program.sh`
+
+Do not widen. Keep the loop narrow:
+
+* `w12`
+* `w16`
+* `w20`
+* one five-file sparse-middle matrix
+* narrow sweeps on `body_select_objective`, `min_override_gain_exact`, `exact_subset_limit`
+* `K8DNZ_BODY_VALIDATE_TOP_K=3` 
+
+## Files that should be in the next batch
+
+These are the files the next instance should expect to patch as one coherent unit:
+
+* `crates/k8dnz-cli/src/cmd/apextrace/apex_law_program/plan.rs`
+* `crates/k8dnz-cli/src/cmd/apextrace/apex_law_program/build.rs`
+* `crates/k8dnz-cli/src/cmd/apextrace/apex_law_program/types.rs`
+* `crates/k8dnz-cli/src/cmd/apextrace/apex_law_program/replay.rs`
+* `crates/k8dnz-cli/src/cmd/apextrace/apex_law_program/bincodec.rs`
+* `crates/k8dnz-cli/src/cmd/apextrace/apex_law_program/report.rs`
+* `crates/k8dnz-cli/src/cmd/apextrace/apex_law_program/tests.rs`
+* `crates/k8dnz-cli/src/bin/apex_law_program_audit.rs`
+* `scripts/run_apex_law_program.sh` 
+
+## What the next instance should not do
+
+The notes are very clear here, and I agree with them:
+
+* do not blur codec-best, closure-best, and surface-best
+* do not treat dense override packing as proof of X
+* do not pivot into broad new lane work
+* do not spend the session cleaning warnings
+* do not start shrinking knobs before the right closure object exists
+* do not mistake the singleton ordinal-visible candidates for near-wins; they are visible now, but still too weak to beat `none` on artifact choice 
+
+## Current best interpretation of the project
+
+The best current interpretation is:
+
+K8DNZ has a real dominant body on the lead lane. The best external surfaces are also real. The artifact branch is healthy enough that the remaining failure is conceptually clean. What is missing is still the same thing, but now measurable:
+
+**a sparse bridge-aware interruption language that the artifact can actually absorb.** 
+
+## Paste-ready carry-over notes for the next instance
+
+K8DNZ carry-over — March 27, 2026
+
+Executive snapshot:
+
+The repo is healthy again. Build and replay are exact on the current G1 truth probes, and the active frontier is fully concentrated in the `apex_law_program` cluster inside the current 211-file workspace. 
+
+The key truth from this instance:
+
+* `w12`: artifact `452`, replay `452`, `freeze=435`, `bridge=440`, `best_delta_vs_artifact=-17`, `frontier_search_mode=exact`, `frontier_candidate_count=6`, artifact still chooses `none`. 
+* `w16`: artifact `466`, replay `466`, `freeze=457`, `bridge=457`, `best_delta_vs_artifact=-9`, `frontier_search_mode=exact`, `frontier_candidate_count=11`, artifact still chooses `none`. 
+* `w20`: artifact `509`, replay `509`, all surfaces tie at `509`, `frontier_search_mode=exact`, `frontier_candidate_count=12`, artifact still chooses `none`. 
+
+Interpretation:
+
+The latest batch improved planner visibility but did not yet solve sparse-middle artifact selection. The frontier is no longer dead-empty, but the artifact still cannot materialize a non-empty bridge-aware sparse object strongly enough to beat pure body. This is the cleanest statement of the current blocker.
+
+Current honest odds:
+
+* law-program path is real
+* sparse-middle / interruption-language is still the blocker
+* 90% compression from this direction is still not near 70% yet
+* the only realistic route toward ~70% odds is a true bridge-aware artifact batch, not more sweep tuning
+
+Next-instance exact objective:
+
+Freeze a bridge-aware sparse-middle artifact object on the current batch.
+
+That means:
+
+* stay on G1 truth probes first: `w12`, `w16`, `w20`
+* patch only the artifact cluster
+* add bridge-aware candidate families as first-class selectable objects
+* keep replay exact and serialization authoritative
+* judge every result by shape and stability, not just totals
+
+Files to patch next:
+
+* `plan.rs`
+* `build.rs`
+* `types.rs`
+* `replay.rs`
+* `bincodec.rs`
+* `report.rs`
+* `tests.rs`
+* `apex_law_program_audit.rs`
+* `scripts/run_apex_law_program.sh` 
+
+What the next batch must implement:
+
+* exact frontier enumeration over small bridge objects
+* shape-aware selection pressure
+* artifact serialization for bridge-aware objects
+* replay-exact reconstruction of those objects
+* reporting and audit that expose shape, sparsity, and surface gap clearly 
+
+Success condition for the next batch:
+
+* build a non-empty sparse bridge-aware artifact
+* keep `stable=true`, `drift_exact=0`, `collapse_90_failures=0`, `newline_extinct_failures=0`
+* stay closure-clean, not dense
+* beat the current pure-body artifact on at least one of the tiny G1 probes
+* move materially toward the current best external surface
+
+Decision rule:
+
+If the patched batch produces a sparse bridge-aware artifact that moves materially toward the best external surface while staying stable and sparse, keep pushing that branch.
+
+If it still only produces the same two extremes — pure-body none or dense override packing — stop trying to coax the current coordinate system and move into the transform branch.
+
+Bottom-line doctrine:
+
+The dominant body is real.
+The best external surfaces are real.
+The missing piece is still the same, but now measurable:
+
+a sparse bridge-aware interruption language that the artifact can actually absorb.
+
+That is the next battle.
+
+The current codebundle is here for the next instance to reference: 
+
+
+
+### END NOTE - MARCH 26 2026 - 23:50 CST
+
+
+### BEGIN NOTE - MARCH 27 2026 - 19:50 CST
+
+Here is the updated carry-over pack with the useful parts of Grok folded in, tightened where needed, and corrected where I think the evidence needs more caution.
+
+## K8DNZ carry-over notes — March 27/28, 2026
+
+### Executive snapshot
+
+K8DNZ is healthier and more truthful than it was before this session, but not materially more compressed. The branch builds, the quick and matrix loops run, replay is exact again on the currently audited law-program cases, and the active frontier is still concentrated in the `apex_law_program` cluster. The main gap is unchanged in kind: the artifact branch still does not absorb the best external surface family as a first-class closure object. On the current stable matrix, `g1_closure_default_total=2128` with `chunk=96`, zero overrides, zero closure penalty, and `drift_exact=0`, but the best surface is still `freeze=2115`; on `g12_closure_default_total`, the artifact is `4302` while the best surface is still `bridge-freeze=4245`.   
+
+The cleanest live truth surface is now the new quick G1 closure probe: artifact `2825`, replay `2825`, best surface `freeze=2812`, delta `-13`, `chunk=96`, zero overrides, zero closure penalty. That is a genuine truth-surface improvement, not a compression breakthrough. 
+
+Carry forward **34%** as the prior 90%-compression baseline and treat the current post-session estimate as **30–32%**. The regression is constructive: truthfulness improved, byte-collapse did not.  
+
+### Core interpretation
+
+The best current interpretation is still:
+
+**K8DNZ has a real dominant body on the lead lane. The best external surfaces are also real. The artifact branch is healthy enough that the remaining failure is conceptually clean. What is missing is still the same thing, but now measurable: a sparse bridge-aware interruption language that the artifact can actually absorb.** 
+
+That remains the right doctrinal center. Do not blur:
+
+* codec-best
+* closure-best
+* surface-best
+
+Those are still distinct objects, and that distinction is now one of the project’s most important truth surfaces. 
+
+### What this session accomplished
+
+First, the repo remained operational. The script split worked, the fast inner loop is real, and the branch stayed deterministic. The quick run on `g1_quick_bridge` completed with `windows=15`, `overrides=0`, `override_path_mode=none`, `selected_total_piecewise_payload_exact=2825`, and `closure_total_exact=2825`, while surfacing `freeze=2812` and `bridge-freeze=2812` as the real frontier winners. 
+
+Second, selection honesty improved. In the quick body scoreboard, `chunk=64` still wins raw artifact bytes at `2812`, but it does so with `14` selected override windows, `93.3333%` override density, and `closure_total_exact=3588`. By contrast, `chunk=96` lands at `2825` with zero overrides, zero closure penalty, and `100%` untouched windows, while the frontier correctly shows the best effective total at `2812` from the freeze family. This is the right kind of progress: better separation between raw byte winners and closure-clean winners. 
+
+Third, the matrix cases are now cleaner than before. The current audited matrix says:
+
+* `g1_codec_selected_total=2124`, `chunk=96`, `override_count=2`, `override_path_mode=delta`
+* `g1_closure_default_total=2128`, `chunk=96`, `override_count=0`, `grade=PURE_BODY`
+* `g12_codec_selected_total=4266`, `chunk=96`, `override_count=7`
+* `g12_closure_default_total=4302`, `chunk=96`, `override_count=0`, `grade=PURE_BODY`   
+
+Fourth, the active blocker narrowed. The strongest current hypothesis remains:
+
+**dominant `G1` / `chunk=96` body + sparse bridge-aware interruptions.** 
+
+### What Grok got right
+
+Grok was right that this was a **diagnostic and selector/reporting maturity session**, not a byte-collapse session. That matches the current evidence. The branch is healthier, the truth surface is clearer, and the missing object is narrower.  
+
+Grok was also right that the quick G1 closure probe is the **tightest live truth surface** for rapid iteration right now. It is small, fast enough to rerun, and still exposes the exact missing middle: artifact `2825` versus best surface `2812`. 
+
+Grok was right to keep the execution order doctrinal:
+
+1. freeze the bridge-aware sparse-middle closure object
+2. then shrink artifact/knob bytes
+3. then compress regime transitions / schedules
+4. then expand broader lane work
+
+That order is consistent with the notes: do not shrink knobs or widen the search before the right closure object exists.  
+
+### What to correct or tighten from Grok
+
+Do **not** overstate certainty. The phrase “we are still going to pull this off” is motivational, not evidence. The current evidence supports “narrower blocker, healthier repo, still unresolved artifact gap,” not inevitability.
+
+Also, keep one caution in the notes: the quick G1 probe is highly informative, but it should not be treated as if it carries the exact same evidentiary weight as the full matrix audit lines. It is consistent with replay exactness and surface honesty, but the matrix remains the stronger audited checkpoint.  
+
+Finally, keep this engineering caution explicit: there is still a **frontier reporting inconsistency** in the G1 closure case. The winner reason says the best non-empty bridge gap vs empty is `32` for ordinal `7`, while the explicit `frontier_best_non_empty_bridge_bridge_net_total_delta_exact` field shows `0`. That looks like a reporting/truth-surface inconsistency, not a fundamental compression discovery. The next batch should clean it up so the truth surface stays trustworthy. 
+
+### Honest odds snapshot
+
+Carry forward these numbers:
+
+* prior baseline before this session: **34%** for 90% exact compression from this direction
+* after this session: **30–32%**
+
+Reason:
+
+* architecture and truth surface improved
+* selector/reporting honesty improved
+* byte-collapse did not improve enough to justify an odds increase
+* the artifact still trails the best surface family on the core tracked cases  
+
+Also carry forward this positive interpretation:
+
+* the law-program path is real
+* whitespace/class closure remains the lead lane
+* `99% closure` is still the right emphasis
+* the system is no longer searching blindly; it is stuck on a specific missing object 
+
+### The single highest-priority unresolved problem
+
+The highest-priority unresolved problem remains:
+
+**Turn the freeze / bridge-freeze win into a first-class artifact family.**
+
+Not more generic sweeps.
+Not warning cleanup.
+Not knob shrinking.
+Not broader lane work.
+
+The next batch must stop treating sparse-middle / bridge-aware structure as a reported shadow of window overrides and instead turn it into a real artifact candidate family that can be built, replayed, serialized, audited, and ranked honestly against:
+
+* pure body
+* current window-override artifact
+* external freeze / bridge-freeze surfaces  
+
+### What the next instance should do first
+
+Start narrow and stay narrow.
+
+Use:
+
+* `w12`
+* `w16`
+* `w20`
+* one five-file sparse-middle matrix after that
+
+Keep `K8DNZ_BODY_VALIDATE_TOP_K=3`. Do not widen the loop before the artifact language is resolved.  
+
+The exact engineering objective for the next batch should be:
+
+1. add a bridge-aware artifact candidate family
+2. make it replay-exact and serialization-authoritative
+3. keep it sparse and closure-clean
+4. beat the current pure-body artifact on at least one tiny G1 truth probe
+5. reduce the distance to the best external surface materially
+
+This is still the only batch with a realistic chance to move the odds sharply upward. 
+
+### Files that should be patched next
+
+Treat this as one coherent artifact-cluster batch:
+
+* `crates/k8dnz-cli/src/cmd/apextrace/apex_law_program/plan.rs`
+* `.../build.rs`
+* `.../types.rs`
+* `.../replay.rs`
+* `.../bincodec.rs`
+* `.../report.rs`
+* `.../tests.rs`
+* `crates/k8dnz-cli/src/bin/apex_law_program_audit.rs`
+* `scripts/run_apex_law_program.sh` 
+
+### What the next batch must implement
+
+In `plan.rs`, stop treating sparse-middle as only penalized ordinal subsets. Add real candidate families:
+
+* singleton windows
+* short contiguous runs
+* paired sparse windows
+* bridge segments across small gaps
+* merged bridge objects scored as interruption units rather than raw per-window picks 
+
+In `types.rs`, add explicit artifact-level types for:
+
+* bridge segment candidates
+* bridge-aware selected plans
+* bridge-shape metrics
+* frontier diagnostics that put selected, closure, and bridge-aware objects into the same vocabulary 
+
+In `build.rs`, materialize and compare three artifact families during build:
+
+* pure body
+* current window-override artifact
+* bridge-aware sparse-middle artifact
+
+Keep the objective shape-aware, not merely byte-aware. 
+
+In `replay.rs` and `bincodec.rs`, bridge-aware artifacts must become authoritative. If they exist only in planning and reporting but not in replay/storage, the next batch will create only another diagnostic branch, not a real closure object. 
+
+In `report.rs` and `apex_law_program_audit.rs`, keep shape visible:
+
+* bridge segment count
+* bridged window count
+* untouched windows
+* closure grade
+* delta vs pure body
+* delta vs freeze
+* delta vs bridge-freeze
+* best rejected sparse-middle candidate and why it lost
+* plus clean up the current bridge-frontier inconsistency on G1 closure reporting  
+
+In `tests.rs`, lock the doctrine with real bridge-aware artifact tests, not just vocabulary-level unit tests. 
+
+### Decision rule for the next instance
+
+If the patched batch produces a **non-empty sparse bridge-aware artifact** that:
+
+* stays `stable=true`
+* keeps `drift_exact=0`
+* keeps `collapse_90_failures=0`
+* keeps `newline_extinct_failures=0`
+* stays closure-clean rather than dense
+* materially moves toward the current best external surface
+
+then keep pushing that branch. 
+
+If it still only produces the same two extremes:
+
+* pure-body no-interruption artifacts
+* or dense override-packed artifacts
+
+then stop trying to coax the current coordinate system and move into the transform branch described in the notes. That pivot condition is already recorded and should stay in the carry-over pack. 
+
+### What the next instance should not do
+
+Do not:
+
+* blur codec-best, closure-best, and surface-best
+* treat dense override packing as proof of X
+* pivot into broad new lane work
+* spend the session cleaning warnings
+* start shrinking knobs before the right closure object exists
+* mistake the currently visible singleton bridge candidates for near-wins
+* widen the run loop too early  
+
+### Cadence invariants to keep explicit
+
+Keep these source-of-truth invariants prominent in the next instance:
+
+* A and C free-orbit at different speeds
+* A and C counter-rotate
+* alignment gates transition into lockstep
+* lockstep preserves equal speed and fixed separation
+* A, B, and C share the same circumference
+* emission happens at the large rim
+* the engine must remain deterministic and recipe+seed reproducible
+* core math stays fixed-point turns and does not depend on π for correctness 
+
+Nothing in the current K8DNZ evidence contradicts those invariants, so keep them explicit and protected while working on the artifact layer.
+
+### Paste-ready opening prompt for the next instance
+
+Continue K8DNZ from the March 27/28 handoff. The repo is healthy, the quick and matrix loops run, replay is exact again on the currently audited law-program cases, and the active frontier is concentrated in the `apex_law_program` cluster. Carry forward **34%** as the prior 90%-compression baseline and treat the current post-session estimate as **30–32%**, because this batch improved truthfulness but did not close the freeze / bridge-freeze artifact gap. Current stable facts: `g1_codec_selected_total=2124`; `g1_closure_default_total=2128`, PURE_BODY, `chunk=96`, best surface `freeze=2115`; `g12_codec_selected_total=4266`, best surface `bridge-freeze=4245`; `g12_closure_default_total=4302`, PURE_BODY, best surface `bridge-freeze=4245`; quick G1 closure probe `2825` with best surface `2812`; `chunk=96` remains the dominant closure-clean anchor. The next batch must turn bridge-aware sparse-middle structure into a first-class artifact family across `plan.rs`, `build.rs`, `types.rs`, `replay.rs`, `bincodec.rs`, `report.rs`, `tests.rs`, `apex_law_program_audit.rs`, and `scripts/run_apex_law_program.sh`. Success means a non-empty sparse bridge-aware artifact that stays replay-exact and materially closes the gap to the best external surface on `w12`, `w16`, or `w20`, while also cleaning up the current G1 bridge-frontier reporting inconsistency.    
+
+### Bottom-line carry-forward statement
+
+K8DNZ is no longer stuck on trust, determinism, replay exactness, or compile instability. It is stuck on **closure-object language**. The branch can already tell you honestly that a pure-body `chunk=96` artifact is closure-clean and that freeze / bridge-freeze still beat it. The next instance should treat the project as a **bridge-aware artifact lock phase** until that gap is either absorbed or decisively rejected.  
+
+
+### END NOTE - MARCH 27 2026 - 19:50 CST
+
+
+### BEGIN NOTE - MARCH 27 2026 - 22:20 CST
+
+
+## K8DNZ carry-over notes — updated after the anchored bridge-control fix
+
+### Executive snapshot
+
+K8DNZ made **real progress this session**, but it was **control-layer progress**, not compression progress.
+
+The important regression is now fixed. `closure_bridge_first` no longer contaminates body-chunk winner selection. On the tracked G1 closure probes, the `bridge_on` path now stays anchored to the same clean `chunk=96` body as `bridge_off`, instead of wandering to bad body chunks like `128` or `64`. The stable closure-clean anchor is back to:
+
+* `w12`: `2128`
+* `w16`: `2825`
+* `w20`: `2918`
+
+and the best external surface remains:
+
+* `w12`: `2115`
+* `w16`: `2812`
+* `w20`: `2905`
+
+so the stable artifact-vs-surface gap is again `-13` on all three tracked probes. 
+
+That means the branch is now in a **cleaner and more useful state than the previous instance**, because the bad bridge-on detour has been removed. The repo still builds, all `apex_law_program` tests pass, replay remains exact, and the truth surface is again coherent. But the central closure-object problem remains unresolved: the artifact still cannot absorb the sparse bridge-aware interruption object as a first-class accepted artifact. 
+
+The clearest new fact from this session is this:
+
+**The anchored bridge overlay can improve raw piecewise bytes over the pure-body baseline, but it still gets rejected by the current acceptance/ranking logic.**
+
+Specifically, the anchored overlay attempts came out as:
+
+* `w12`: baseline `2128`, overlay `2126`
+* `w16`: baseline `2825`, overlay `2821`
+* `w20`: baseline `2918`, overlay `2914`
+
+yet all three were rejected, and the final materialized artifact remained the pure-body result. That is the strongest and most valuable diagnosis from this batch. 
+
+### Updated odds snapshot
+
+Carry forward the prior post-regression estimate of **30–32%** for eventually reaching honest 90% exact compression from this direction.
+
+Do **not** increase the odds yet. This batch repaired a harmful selector/control regression and sharpened the diagnosis, but it did not reduce the stable tracked artifact gap or turn the bridge object into a first-class accepted artifact. The correct interpretation is:
+
+* trust/control improved
+* diagnosis improved
+* byte-collapse did **not** improve on the accepted artifact path
+
+So the odds do **not** go down from the prior post-regression band, but they also do **not** go up yet.
+
+A fair phrasing is:
+
+**K8DNZ is healthier and closer to the real blocker than before, but not yet closer in accepted artifact bytes.**
+
+---
+
+## Core interpretation
+
+The project is now even more clearly stuck on **closure-object language**, not on determinism, not on replay exactness, not on selector chaos, and not on obvious script breakage.
+
+The best current interpretation is now:
+
+**There is a real dominant closure-clean body at `chunk=96`. There is also a real sparse bridge-aware interruption opportunity on top of that body. The artifact system can now see that overlay in the correct phase and even measure raw wins from it. What is still missing is the acceptance language that lets a raw overlay win survive closure accounting and become a first-class artifact.**
+
+That is a sharper diagnosis than we had before this session.
+
+Another way to say it:
+
+* before this session, `bridge_on` was perturbing body selection, so the truth surface was partly polluted by a control error
+* after this session, the dominant body remains fixed and the overlay is tested on top of it
+* now the remaining failure is much cleaner: **overlay seen, overlay tried, overlay rejected**
+
+That is a real narrowing of the blocker.
+
+---
+
+## What this session accomplished
+
+### 1. The bad bridge-on body-selection regression was fixed
+
+This is the biggest concrete win.
+
+In the previous bad state, `bridge_on` was steering the build toward worse body chunks and worse totals. That made the whole bridge branch hard to trust because the wrong layer was being influenced.
+
+Now the logs show the intended phase separation:
+
+* `bridge_off` uses the normal body-candidate pass
+* `bridge_on` uses `bridge_phase=anchor-baseline`
+* the anchored overlay is then tried at the already-chosen `chunk=96` body
+
+That is exactly the right architecture. 
+
+### 2. The stable G1 closure-clean anchor is preserved
+
+The tracked G1 closure probes are back in a sane, repeatable, closure-clean state:
+
+* `w12` off = `2128`
+* `w12` on = `2128`
+* `w16` off = `2825`
+* `w16` on = `2825`
+* `w20` off = `2918`
+* `w20` on = `2918`
+
+All are `PURE_BODY`, all are `stable=true`, all have `drift_exact=0`, and all remain replay-exact. 
+
+This matters because it means the bridge branch is no longer poisoning the anchor. We can now experiment on top of a trusted baseline.
+
+### 3. The anchored overlay is now a measured object, not just a theoretical one
+
+This is the most important new technical fact.
+
+The logs explicitly show:
+
+* `anchored bridge overlay chunk_bytes=96`
+* then a replay/canonicalization pass
+* then a rejection message with both baseline and overlay totals
+
+That means the system is finally doing the right conceptual thing:
+
+1. choose the closure-clean dominant body
+2. try a sparse bridge overlay on top of it
+3. compare the result and decide
+
+This is a major maturity step in the artifact layer. 
+
+### 4. The overlay demonstrated raw wins
+
+This session proved something non-trivial:
+
+The bridge overlay is not merely noise. It produced lower raw totals than the baseline on every tracked G1 truth probe:
+
+* `2128 -> 2126`
+* `2825 -> 2821`
+* `2918 -> 2914`
+
+That is the first especially important “bridge is doing something real in the right phase” result from this narrower batch. 
+
+### 5. The rejection is now the central measured blocker
+
+The overlay wins raw bytes and still gets rejected.
+
+That means the problem is no longer “can bridge logic see a useful object?”
+It can.
+
+The problem is now much more specific:
+
+**Why does a raw overlay win fail acceptance?**
+
+The most likely explanation is that the overlay’s closure accounting or acceptance rule is harsher than its raw gain. That is still an inference, because the current log shows the raw baseline/overlay totals but not a full rejected-overlay byte ledger. Still, that is now the right place to look. 
+
+### 6. The branch stayed healthy
+
+All 23 `apex_law_program` tests passed. Replay remained exact. The tracked cases stayed stable. That means the branch is still trustworthy as an experimentation surface. 
+
+---
+
+## What did not improve
+
+### 1. No accepted artifact got smaller
+
+The accepted artifact totals are unchanged on the tracked closure probes:
+
+* `2128`
+* `2825`
+* `2918`
+
+No accepted artifact beat those values. 
+
+### 2. No bridge-aware artifact was materialized
+
+Final accepted artifacts remain:
+
+* `override_count=0`
+* `bridge_segment_count=0`
+* `bridge_window_count=0`
+* `override_path_mode=none`
+* `grade=PURE_BODY`
+
+for both `bridge_off` and `bridge_on` cases. 
+
+That means the artifact system still does not know how to absorb the bridge object as a first-class artifact, even though it can now test it.
+
+### 3. The stable artifact/surface gap did not change
+
+The best surface still beats the accepted artifact by `-13` on the tracked stable truth probes:
+
+* `2128 -> 2115`
+* `2825 -> 2812`
+* `2918 -> 2905`
+
+This is the most important “no breakthrough yet” fact. 
+
+### 4. Frontier visibility still exceeds materialization
+
+The frontier still shows real non-empty bridge candidates:
+
+* `w12`: bridge ordinals `7`, gap vs empty `32`
+* `w16`: bridge ordinals `12`, gap vs empty `30`
+* `w20`: bridge ordinals `12`, gap vs empty `30`
+
+but `frontier_current_winner_kind=none` still holds on the accepted artifact path. 
+
+So the state is still:
+
+**visible frontier object, no materialized artifact object**
+
+---
+
+## Exact current live facts to carry forward
+
+These are the most important stable facts from the current session:
+
+### Build/test health
+
+* `cargo test -p k8dnz-cli --bin apex_law_program` passed all 23 tests. 
+
+### Stable tracked closure probes
+
+* `g1_closure_w12_bridge_off`: `chunk=96`, `codec_total=2128`, `closure_total=2128`, best surface `freeze=2115`, delta `-13`, `PURE_BODY` 
+* `g1_closure_w12_bridge_on`: same accepted result as off: `chunk=96`, `2128`, best surface `2115`, delta `-13`, `PURE_BODY` 
+* `g1_closure_w16_bridge_off`: `chunk=96`, `2825`, best surface `2812`, delta `-13`, `PURE_BODY` 
+* `g1_closure_w16_bridge_on`: same accepted result as off: `chunk=96`, `2825`, best surface `2812`, delta `-13`, `PURE_BODY` 
+* `g1_closure_w20_bridge_off`: `chunk=96`, `2918`, best surface `2905`, delta `-13`, `PURE_BODY` 
+* `g1_closure_w20_bridge_on`: same accepted result as off: `chunk=96`, `2918`, best surface `2905`, delta `-13`, `PURE_BODY` 
+
+### Anchored overlay attempts
+
+* `w12`: overlay `2126`, rejected against baseline `2128` 
+* `w16`: overlay `2821`, rejected against baseline `2825` 
+* `w20`: overlay `2914`, rejected against baseline `2918` 
+
+### Frontier visibility
+
+* `w12`: closure frontier gap `148`, bridge frontier gap `32`, ordinals `7` 
+* `w16`: closure frontier gap `146`, bridge frontier gap `30`, ordinals `12` 
+* `w20`: closure frontier gap `146`, bridge frontier gap `30`, ordinals `12` 
+
+### Stability
+
+All tracked cases remain:
+
+* `stable=true`
+* `drift_exact=0`
+* `collapse_90_failures=0`
+* `newline_extinct_failures=0` 
+
+---
+
+## The most important updated interpretation
+
+This session answers a very important question:
+
+### Did the bridge branch fail because the selector was choosing the wrong body?
+
+**Yes — partly.**
+That regression existed, and it is now fixed.
+
+### Did fixing that reveal a real bridge object?
+
+**Yes.**
+The anchored overlay now produces raw wins on top of the correct body.
+
+### Did that solve closure?
+
+**No.**
+The overlay is still rejected and never becomes the accepted artifact.
+
+That means the next batch should stop asking “is bridge real?” and start asking:
+
+**What exact acceptance/closure/shape accounting is causing a raw overlay win to lose?**
+
+That is the right next question.
+
+---
+
+## What remains unresolved
+
+### 1. Overlay rejection is opaque
+
+The logs show the overlay raw total and the baseline raw total, but they do not show a complete rejected-overlay ledger.
+
+We need to see at least:
+
+* overlay raw selected total
+* overlay closure penalty
+* overlay closure total
+* overlay override count
+* overlay run count
+* overlay bridge segment count
+* overlay bridge window count
+* overlay path mode
+* overlay path bytes
+* overlay acceptance comparator reason
+* exact field that caused rejection
+
+Until that is visible, the artifact layer is still partly blind.
+
+### 2. The artifact still has only two live extremes
+
+The current accepted artifacts are still either:
+
+* pure-body no-interruption artifacts, or
+* theoretical frontiers that never get accepted
+
+We still do **not** have a non-empty sparse bridge-aware accepted artifact.
+
+### 3. The closure accounting may still be too coarse
+
+This is an inference, but it now matters a lot.
+
+If the overlay improves raw totals by `2`, `4`, and `4` bytes yet still loses, then either:
+
+* closure penalties are overwhelming those gains
+* the acceptance comparator is using a field that should be reweighted
+* the overlay’s path representation is too expensive
+* the overlay is being compared under the wrong lens at acceptance time
+* or all of the above
+
+### 4. The project is still missing law-to-engine closure
+
+The big doctrine from earlier sessions still holds:
+
+**The missing X is closed-form law-to-engine closure.**
+
+At the artifact level, the current concrete manifestation of that doctrine is:
+
+**dominant `chunk=96` body + sparse bridge-aware interruption object cheap enough to survive closure accounting**
+
+The artifact layer has not solved that yet.
+
+---
+
+## Highest-priority unresolved problem
+
+The highest-priority unresolved problem is now even more specific than before:
+
+**Instrument and expose the rejection of the anchored bridge overlay so that the artifact layer can either accept it honestly or reject it for a measured, byte-accounted reason.**
+
+That is the next high-impact batch.
+
+Not broad new lane work.
+Not warning cleanup.
+Not knob shrinking.
+Not wider sweeps.
+Not more selector experimentation.
+
+The next batch should be about **rejection visibility and acceptance accounting**.
+
+---
+
+## What the next instance should do first
+
+Stay narrow.
+
+Run only the tracked truth probes again:
+
+* `w12`
+* `w16`
+* `w20`
+
+Do not widen until the rejection is explainable.
+
+### Immediate engineering objective
+
+Make the build/report/audit surfaces explicitly show:
+
+1. the anchored bridge overlay candidate
+2. its raw total
+3. its closure penalty
+4. its closure total
+5. its shape metrics
+6. the baseline it was compared against
+7. the exact comparator reason it lost
+
+That will tell us whether the current failure is:
+
+* closure-penalty dominated
+* path-bytes dominated
+* run/segment-count dominated
+* comparator-order dominated
+* or representation dominated
+
+Until that is known, we are still one layer short of the real fix.
+
+---
+
+## Files that should be patched next
+
+### First batch
+
+Treat this as the highest-impact next cluster:
+
+* `crates/k8dnz-cli/src/cmd/apextrace/apex_law_program/types.rs`
+* `crates/k8dnz-cli/src/cmd/apextrace/apex_law_program/report.rs`
+* `crates/k8dnz-cli/src/bin/apex_law_program_audit.rs`
+* `crates/k8dnz-cli/src/cmd/apextrace/apex_law_program/build.rs`
+
+### Why these files
+
+#### `types.rs`
+
+Add explicit fields for:
+
+* anchored bridge overlay attempted flag
+* anchored bridge overlay raw selected total
+* anchored bridge overlay closure penalty
+* anchored bridge overlay closure total
+* anchored bridge overlay override count
+* anchored bridge overlay run count
+* anchored bridge overlay bridge segment count
+* anchored bridge overlay bridge window count
+* anchored bridge overlay path mode
+* anchored bridge overlay path bytes
+* anchored bridge overlay accepted/rejected
+* anchored bridge overlay rejection reason enum/string
+* comparator field that broke the tie
+
+#### `report.rs`
+
+Render all of the above clearly in build reports.
+
+The report should show baseline and overlay side by side, not force the next instance to infer from scattered logs.
+
+#### `apex_law_program_audit.rs`
+
+Parse those new fields and print them as audit lines so the truth surface becomes first-class.
+
+#### `build.rs`
+
+Keep the anchored two-phase structure, but emit a complete acceptance ledger for the overlay decision.
+
+### Second batch, only if the rejection becomes understandable
+
+After the rejection ledger is visible, then patch:
+
+* `plan.rs`
+* `bincodec.rs`
+* `replay.rs`
+
+but only if the diagnosis shows that the bridge object should actually be accepted.
+
+---
+
+## What the next batch must implement
+
+### 1. Overlay acceptance ledger
+
+The next batch must make the overlay decision transparent.
+
+Every tracked case should print something like:
+
+* baseline codec total
+* baseline closure total
+* overlay codec total
+* overlay closure total
+* baseline shape
+* overlay shape
+* comparator tuple or named reason
+* accepted/rejected
+* winning field
+
+### 2. Shape-aware rejection reason
+
+Do not just print “rejected.”
+
+Print something like:
+
+* rejected: closure_total worse
+* rejected: path_bytes outweighed raw gain
+* rejected: run_count penalty dominated
+* rejected: bridge_segment_count exceeded threshold
+* rejected: comparator prefers zero-override pure-body at equal/lower closure total
+
+### 3. Overlay classification
+
+The overlay should be visible in the same vocabulary as the artifact:
+
+* `PURE_BODY`
+* `SPARSE`
+* `MIXED`
+* `DENSE`
+
+Right now the overlay is only a ghost candidate.
+
+### 4. A real side-by-side audit surface
+
+The next instance should be able to answer, from the report alone:
+
+**Why did `2126` lose to `2128`?**
+
+That is the whole point of the next batch.
+
+---
+
+## Decision rule for the next instance
+
+### Keep pushing the artifact branch if:
+
+the new overlay ledger shows a rejection that can plausibly be fixed by:
+
+* cheaper path mode
+* better bridge grouping
+* better closure penalty shape
+* better acceptance comparator ordering
+* or different sparse segment accounting
+
+### Pivot to the transform branch if:
+
+the overlay keeps winning raw totals by only a few bytes (`2–4`) and every reasonable closure accounting still kills it.
+
+That would mean the bridge-aware artifact language is still too shallow, and the next improvement must come from a better intermediate representation rather than another round of artifact accounting.
+
+---
+
+## What the next instance should not do
+
+Do not:
+
+* widen to broad multi-file or multi-lane sweeps yet
+* spend the session cleaning warnings
+* shrink knobs before the accepted bridge object exists
+* treat raw overlay wins as proof of solved closure
+* blur `codec-best`, `closure-best`, and `surface-best`
+* assume the current artifact layer is almost done
+* re-break the anchored body-selection separation
+* lose the `chunk=96` dominant closure-clean anchor
+
+---
+
+## Current doctrine to keep explicit
+
+These points are still the center of the project and should remain prominent:
+
+### Cadence invariants
+
+* A and C free-orbit at different speeds
+* A and C counter-rotate
+* alignment gates transition into lockstep
+* lockstep preserves equal speed and fixed separation
+* A, B, and C share the same circumference
+* emission happens at the large rim
+* engine stays deterministic and recipe+seed reproducible
+* core math stays fixed-point turns and does not depend on π for correctness
+
+### Compression doctrine
+
+* no cheating
+* no baked corpus-specific dictionary tricks
+* success only counts if the transform makes the data genuinely simpler
+* residual collapse matters more than surface match %
+* dominant body + sparse interruption language remains the right artifact shape
+
+### Current project doctrine
+
+The missing X is still **closed-form law-to-engine closure**.
+
+At the current artifact stage, that doctrine is taking the concrete form:
+
+**closure-clean dominant body + sparse accepted bridge-aware interruptions**
+
+---
+
+## Bottom-line status after this session
+
+K8DNZ is now in a better state than before this session.
+
+That is not because it compresses better.
+It does not, yet.
+
+It is better because:
+
+* the bad bridge-on selector regression is gone
+* the dominant closure-clean body is re-stabilized
+* the overlay is tried in the right phase
+* the overlay produces measurable raw wins
+* the remaining blocker is narrower and more concrete
+
+The project is now less confused.
+
+The artifact layer can no longer hide behind selector noise.
+It now has to answer one hard question directly:
+
+**Why does the anchored bridge overlay lose acceptance after winning raw bytes?**
+
+That is the next-instance target.
+
+---
+
+## Paste-ready opening prompt for the next instance
+
+Continue K8DNZ from the post-anchored-bridge session. The bad `bridge_on` body-selection regression has been fixed: on the tracked G1 closure probes, `bridge_on` now stays anchored to the same closure-clean `chunk=96` body as `bridge_off`. Stable tracked facts are: `w12=2128`, `w16=2825`, `w20=2918`, with best external surfaces `2115`, `2812`, `2905`, so the accepted artifact still trails by `-13` on all three tracked probes. The important new fact is that the anchored bridge overlay is now being tried in the correct phase and produces lower raw totals than baseline — `2126` vs `2128`, `2821` vs `2825`, `2914` vs `2918` — but it is still rejected, and the final artifact remains `PURE_BODY` with zero overrides and zero bridge segments. The next batch must instrument overlay acceptance/rejection explicitly in `types.rs`, `report.rs`, `apex_law_program_audit.rs`, and `build.rs`, so we can see baseline vs overlay raw totals, closure penalties, closure totals, path bytes, shape metrics, accepted/rejected, and the exact comparator reason the overlay lost. Do not widen the search; keep the truth loop on `w12`, `w16`, and `w20` until the overlay rejection is fully explained.
+
+
+
+
+### END NOTE - MARCH 27 2026 - 22:20 CST
+
+
+
+### BEGIN NOTE - MARCH 27 2026 - 23:30 CST
+
+Below is the carry-over pack I would want the next instance to inherit.
+
+## Executive snapshot
+
+This instance was a **real engineering win** but **not yet a compression win**.
+
+The law-program branch is healthy again: `apex_law_program` tests passed, `apex_law_program_audit` now builds cleanly, the quick build→replay→audit path runs end to end, and the accepted artifact remains replay-exact with no drift or stability failures. The current accepted `G1` closure object is still the pure `chunk=96` body at `2825`, while the best measured external surface is still `freeze=2812`, so the stable artifact/surface gap remains `-13`.  
+
+The biggest conceptual advance is that the project is no longer blocked by vague selector noise. The branch now makes the real problem legible: the frontier can see a sparse bridge candidate, the anchored overlay can produce a raw win (`2825 -> 2821`), and the artifact still rejects it because closure gets worse (`2825 -> 2971`, `+146`). The blocker is now precise: **how to express sparse bridge-aware interruptions without blowing up closure accounting**. 
+
+## What was accomplished in this instance
+
+### 1. Branch health and truthfulness were restored
+
+The branch compiles, the new audit binary runs, and the quick scripted path completes. The accepted artifact replays exactly with `drift_exact=0`, `collapse_90_failures=0`, and `newline_extinct_failures=0`. That means the artifact path is trustworthy again and the audit surface is usable for next-step doctrine work. 
+
+### 2. The dominant closure body was re-confirmed
+
+The accepted artifact for the current tracked quick `G1` closure run is still:
+
+* `objective=closure-total`
+* `chunk=96`
+* `codec_total_exact=2825`
+* `closure_total_exact=2825`
+* `grade=PURE_BODY`
+* `override_count=0`
+* `bridge_segment_count=0`
+* `override_path_mode=none`
+
+That means the selector is now landing on the stable dominant body instead of drifting into dense interruption artifacts.  
+
+### 3. The surface frontier is still better than the accepted artifact
+
+The best external surface remains outside the artifact. On the current quick tracked probe:
+
+* artifact = `2825`
+* best surface = `freeze=2812`
+* stable delta = `-13`
+
+So the project’s main compression gap did **not** close in this instance. The branch became more honest, not more compressed.  
+
+### 4. Frontier visibility is now explicit
+
+The reports now show that non-empty frontier objects exist even though the accepted artifact stays empty:
+
+* `frontier_current_winner_kind=none`
+* `closure_frontier_visible=true`
+* `bridge_frontier_visible=true`
+* for this tracked run, both frontiers point at ordinals `12`
+* closure gap vs empty = `146`
+* bridge gap vs empty = `30`
+
+That is a major truth-surface improvement. The repo is no longer guessing whether bridge-first objects exist; it now proves they do. 
+
+### 5. Anchored overlay testing now answers the right question
+
+The anchored bridge overlay is now tested on top of the correct body. It produced a raw piecewise win:
+
+* baseline selected total = `2825`
+* overlay selected total = `2821`
+* delta = `-4`
+
+But it was still rejected because closure got much worse:
+
+* baseline closure total = `2825`
+* overlay closure total = `2971`
+* delta = `+146`
+* rejection reason = `closure_total_exact_worse`
+
+This is the most important fact from the current session. It tells us the failure is not “bridge is fake” and not “selector chose the wrong body.” The failure is specifically in **artifact-level sparse interruption accounting**. 
+
+## What remains unresolved
+
+### 1. No accepted artifact got smaller
+
+The accepted artifact totals on the tracked stable closure probes are still unchanged:
+
+* `2128`
+* `2825`
+* `2918`
+
+No accepted artifact beat those values. That means there was no true artifact breakthrough in this batch.  
+
+### 2. No bridge-aware artifact was materialized
+
+The final accepted artifacts still remain pure-body objects:
+
+* `override_count=0`
+* `bridge_segment_count=0`
+* `bridge_window_count=0`
+* `override_path_mode=none`
+* `grade=PURE_BODY`
+
+for both bridge-off and bridge-on tracked cases. The system can now see and test bridge-aware candidates, but still cannot materialize one as the accepted artifact. 
+
+### 3. The stable artifact/surface gap did not move
+
+The strongest stable truth remains the same on the tracked probes:
+
+* `2128 -> 2115`
+* `2825 -> 2812`
+* `2918 -> 2905`
+
+That recurring `-13` is still the “no breakthrough yet” fact.  
+
+### 4. Closure accounting is still too hostile to sparse bridge wins
+
+This is now the sharpest live inference.
+
+The current overlay raw win is small but real. The closure penalty explosion is large and dominant. So the artifact system still seems to treat sparse interruption structure too expensively relative to the value it brings. The next instance needs to inspect whether that is because of:
+
+* path byte accounting
+* run penalties
+* bridge segment penalties
+* closure penalty formula shape
+* exact acceptance comparator fields
+* or some combination of those
+
+The run tells us this is where the next work must go. 
+
+## The current best interpretation
+
+The project did **not** fail.
+
+It also did **not** move materially closer to 90% compression on this branch.
+
+What happened is better than that in one sense and worse in another:
+
+* better because the branch is now much more honest and diagnostic
+* worse because the accepted artifact bytes did not improve
+
+So the correct carry-forward interpretation is:
+
+**K8DNZ has advanced from “can we build a truthful closure artifact?” to “what exact sparse interruption language can the artifact accept without destroying closure?”**
+
+That is a narrower and higher-quality question than before. It is also now the central bottleneck.
+
+This matches the strongest recent notes: the law-program artifact surface is stable and replay-exact, the dominant closure object remains pure `G1 chunk=96`, and the remaining problem is choosing the right sparse interruption language that preserves the dominant body while improving codec bytes.  
+
+## Current live facts to preserve exactly
+
+These are the facts I would want carried forward verbatim.
+
+### Stable tracked closure probes
+
+* `g1_closure_w12_bridge_off`: `chunk=96`, `codec_total=2128`, `closure_total=2128`, `best surface=2115`, delta `-13`, `PURE_BODY`
+* `g1_closure_w12_bridge_on`: same accepted result as off
+* `g1_closure_w16_bridge_off`: `chunk=96`, `codec_total=2825`, `closure_total=2825`, `best surface=2812`, delta `-13`, `PURE_BODY`
+* `g1_closure_w16_bridge_on`: same accepted result as off
+* `g1_closure_w20_bridge_off`: `chunk=96`, `codec_total=2918`, `closure_total=2918`, `best surface=2905`, delta `-13`, `PURE_BODY`
+* `g1_closure_w20_bridge_on`: same accepted result as off
+
+### Anchored overlay attempts
+
+* `w12`: overlay `2126`, rejected
+* `w16`: overlay `2821`, rejected
+* `w20`: overlay `2914`, rejected
+
+### Frontier visibility
+
+* `w12`: closure gap `148`, bridge gap `32`, ordinals `7`
+* `w16`: closure gap `146`, bridge gap `30`, ordinals `12`
+* `w20`: closure gap `146`, bridge gap `30`, ordinals `12`
+
+### Stability
+
+All tracked cases remain:
+
+* `stable=true`
+* `drift_exact=0`
+* `collapse_90_failures=0`
+* `newline_extinct_failures=0`  
+
+## Highest-impact next-instance goal
+
+The next instance should **not** spend its best batch on wider sweeps, new lanes, or cosmetic cleanup.
+
+The highest-impact goal is this:
+
+**Materialize the first accepted non-empty sparse bridge-aware artifact, or prove with a full ledger exactly why it cannot currently win.**
+
+That is the real next milestone.
+
+## Recommended next batch doctrine
+
+### What to do first
+
+Inspect and probably modify the law-program sparse interruption acceptance path, focusing on:
+
+* `crates/k8dnz-cli/src/cmd/apextrace/apex_law_program/plan.rs`
+* `crates/k8dnz-cli/src/cmd/apextrace/apex_law_program/build.rs`
+* `crates/k8dnz-cli/src/cmd/apextrace/apex_law_program/report.rs`
+* `crates/k8dnz-cli/src/cmd/apextrace/apex_law_program/tests.rs`
+* `crates/k8dnz-cli/src/bin/apex_law_program_audit.rs`
+
+Those files are all present in the current repo snapshot and are the center of the current problem.  
+
+### What the next batch should measure
+
+For every anchored overlay candidate and accepted baseline, expose a complete rejected-overlay ledger including at least:
+
+* raw selected total
+* closure penalty
+* closure total
+* override count
+* run count
+* max run length
+* bridge segment count
+* bridge window count
+* path mode
+* path bytes
+* exact comparator reason
+* exact field that caused loss
+
+The current run already exposes some of this, which is good, but the next batch should make it impossible for a rejection to remain semantically opaque. The recent notes explicitly identified this as the missing visibility surface. 
+
+### What the next batch should try conceptually
+
+After the full ledger is visible, test whether the correct sparse interruption language is still one of these:
+
+1. classic sparse chunk overrides
+2. bridge segments
+3. bridge-first bridge segments with cheaper closure shape accounting
+4. a hybrid where bridge windows are represented as one sparse structure rather than as individually closure-expensive interruptions
+
+The live run strongly suggests that the raw piecewise win exists but the current closure formula prices it out. 
+
+## What the next instance should not do
+
+Do not spend the highest-impact batch on:
+
+* punct-kind tuning
+* case tuning
+* dibit revival
+* large brute-force parameter expansions
+* general repo cleanup
+* warning cleanup as a priority
+
+Those warnings are noisy but not the bottleneck. The branch currently builds and runs. The blocking problem is semantic, not mechanical. The older notes already said punct-kind and case should not drive next-strategy decisions, and that still holds.  
+
+## Honest odds update to inherit
+
+My grounded carry-forward view is:
+
+* **Engineering truthfulness / branch health:** improved materially
+* **Artifact honesty and replay trust:** high on the current tracked branch
+* **Odds of reaching honest 90% compression from this exact state:** not meaningfully higher than before this run
+* **Reason:** accepted artifact totals did not improve
+
+So I would not raise the compression odds from this instance alone.
+
+What did improve is the chance that the next batch can answer the right question fast, because the branch is now honest enough to tell us whether sparse bridge-aware artifacts are truly viable or whether the representation itself must change.
+
+## One-paragraph project state summary
+
+K8DNZ is now in a stronger and more truthful place than the older notes captured. The `apex_law_program` branch compiles, the focused law-program tests are green, the audit surface is working, and the accepted artifact remains replay-exact and stable on the tracked whitespace/class closure probes. The dominant closure object is still the pure `G1 chunk=96` body, while the best external surface still beats the accepted artifact by `-13`. The frontier now visibly contains real non-empty bridge candidates, and the anchored overlay now produces raw wins on top of the correct body, but those wins still fail closure because the closure total explodes. The branch’s remaining problem is no longer honesty or selector confusion; it is finding the sparse interruption language and closure accounting that can absorb bridge-aware structure without destroying closure.  
+
+## Suggested opening prompt for the next instance
+
+Continue K8DNZ from the newest audited quick matrix, not the older unstable notes. Treat the current tracked truth as: accepted artifact still pure `G1 chunk=96`, `2825`, stable and replay-exact; best external surface still `2812`; frontier bridge candidate visible; anchored overlay raw win exists (`2821`) but loses because closure worsens to `2971`. Focus the next batch entirely on sparse interruption materialization: inspect bridge-segment scoring and closure accounting in `apex_law_program`, expose a full rejected-overlay ledger, and try to produce the first accepted non-empty sparse bridge-aware artifact. If that cannot win, prove exactly which accounting term kills it and redesign that representation rather than widening sweeps.
+
+
+### END NOTE - MARCH 27 2026 - 23:30 CST
+
+
+
+### BEGIN NOTE - MARCH 28 2026 - 13:30 CST
+
+Below is the carry-over package I would want the next instance to inherit.
+
+## K8DNZ carry-over notes — March 28, 2026
+
+### Executive snapshot
+
+K8DNZ is no longer blocked by determinism, replay honesty, or branch fragility. The repo is healthy enough that the main unresolved problem is now **representation quality**: the project can see a dominant closure-clean body and can also see better external surfaces, but it still has not fully frozen the right sparse interruption language to absorb those wins into the artifact itself. The cleanest current doctrine is: **whitespace/class is the lead lane, `G1 chunk=96` is the dominant body anchor, and the project is now asking which sparse interruption language expresses that body most honestly and cheaply.**  
+
+The project is **not** yet at a justified whole-codec `>90%` claim from this branch alone. The current win is lane-level closure maturity and artifact truthfulness, not end-to-end victory. Residual doctrine still matters, and the final codec cannot rely on brute byte residual as its main explanation. 
+
+### Current odds to carry forward
+
+Carry forward **34%** as the optimistic prior for eventual 90% exact compression from this direction, but keep a more conservative **30–32%** in mind if the bridge-aware artifact language still fails to generalize. The notes already frame the branch as fundamentally real, with the blocker concentrated in sparse-middle / interruption-language failure rather than basic viability.  
+
+## What has been accomplished so far
+
+The branch has crossed a major maturity threshold. Earlier, the work was about proving there was real structure in the lane and making the artifact branch honest. Now the artifact branch is trustworthy enough that closure-vs-codec tradeoffs are explicit and reproducible, and the branch can be judged on representation quality instead of engineering instability. 
+
+The code frontier is concentrated in the `apex_law_program` cluster inside `crates/k8dnz-cli/src/cmd/apextrace/apex_law_program/`, plus `src/bin/apex_law_program_audit.rs` and the narrow run script. The workspace codebundle confirms that this cluster includes `args.rs`, `bincodec.rs`, `build.rs`, `exec.rs`, `mod.rs`, `parse.rs`, `plan.rs`, `replay.rs`, `report.rs`, `tests.rs`, and `types.rs`, which is exactly the zone where the next doctrinal fix lives. 
+
+The project’s original cadence invariants remain the source-of-truth foundation and nothing in the current evidence contradicts them: A and C free-orbit at different speeds, counter-rotate, alignment gates lockstep, lockstep preserves equal speed and fixed separation, A/B/C share circumference, emission happens at the large rim, determinism is recipe+seed reproducible, and core math stays in fixed-point turns without π dependence for correctness. Those invariants should remain explicit while the artifact layer evolves.  
+
+## The strongest live truth surfaces
+
+The older clean truth surface was the quick G1 closure probe: artifact `2825`, replay `2825`, best surface `freeze=2812`, delta `-13`, `chunk=96`, zero overrides, zero closure penalty. That remained the clearest evidence that the branch had become honest enough to trust even though it had not yet closed the external-surface gap. 
+
+The newer and more encouraging live signal is that the anchored overlay is no longer merely visible; under bridge-aware accounting it can now be **accepted**. In the current bridge-aware quick surface, the anchored-overlay candidate at `chunk=96` reaches `selected_total_piecewise_payload_exact=2821` with one override window, one bridge segment, one bridge window, and `bridge_closure_total_exact=2825` with only `bridge_closure_penalty_exact=4`, while the baseline pure body remains `2825` with `bridge_closure_total_exact=2825`. That means the artifact has already begun to absorb the sparse bridge-aware candidate under `artifact-only-bridge-closure-total`, closing the artifact-vs-surface gap from `-13` to `-9`.  
+
+That is a real doctrinal improvement. It does **not** prove the final breakthrough is solved, but it does prove that bridge-aware accounting is no longer hypothetical. The branch now has evidence that grouped bridge-aware sparse-middle accounting can accept a non-empty candidate without exploding closure the way classic closure accounting did. 
+
+## The missing X
+
+The missing X is still best described as **closed-form law-to-engine closure**. In practical terms, that means: a dominant cadence body that is regenerable from a low-dimensional law family, plus a sparse interruption language that is cheap enough to preserve closure honesty while still delivering the measured raw-byte gain. The notes are consistent that the project is no longer asking “can we build a deterministic closure artifact?” but rather “which interruption language expresses the dominant body in the smallest, cleanest, most replay-stable way?” 
+
+The artifact branch is therefore not waiting on more generic search. It is waiting on the right **closure-object language**. Dense override packing is not proof of X. Broad new lane pivots are not proof of X. Warning cleanup is not proof of X. The correct frontier is still: can the artifact absorb bridge-aware sparse-middle structure honestly, or does the project need to move into a transform/coordinate-system branch?  
+
+## Viable paths forward
+
+### Path A — Bridge-first refinement
+
+This is the current lead path.
+
+Treat bridge segments, not individual chunk overrides, as the primary sparse interruption unit. The notes already say the highest-impact next step is to promote the interruption language from “counted bridge-aware artifact” toward a **bridge-first closure object**, while preserving the dominant-body doctrine. The artifact already knows about bridge segments, but doctrine has not yet been fully frozen around them as the primary language.  
+
+This path is strengthened by the live accepted overlay evidence: one bridge segment, one bridge window, one sparse override window, bridge-closure accepted, artifact improved to `2821`, gap narrowed to `-9`. That is the strongest current reason to keep pushing the artifact branch. 
+
+### Path B — Closed-form law-path abstraction
+
+If bridge-first refinement still ends up expressing the bridge as too much schedule history, the next viable extension is a more explicit law-path abstraction: a dominant closed-form body plus a first-class grouped interruption object that is closer to a law fragment than to a counted override list. This is still artifact-layer work, but it is one level more abstract than simple bridge-segment grouping. The notes already point to this as the conceptual alternative inside the current coordinate system. 
+
+### Path C — Transform / coordinate-system branch
+
+This remains the preserved fallback, not the current lead. If the bridge-aware artifact language keeps winning raw totals by only a few bytes and every reasonable closure accounting still kills it, then the correct conclusion is not “search harder.” It is that the current coordinate system is too shallow, and the next branch should test a deterministic integer transform that makes cadence closure look like dominant-body-plus-sparse-correction instead of pure-body-or-dense-overrides. The notes explicitly preserve this pivot condition and recommend a whitespace/class-only transform MVP if the artifact branch stalls.  
+
+## What the next instance should do
+
+Do **not** widen the run loop. Keep it narrow: `w12`, `w16`, `w20`, plus one five-file sparse-middle matrix, with narrow sweeps and `K8DNZ_BODY_VALIDATE_TOP_K=3`. The notes are emphatic about this. 
+
+The next batch should still be treated as one coherent unit across these files:
+
+* `plan.rs`
+* `build.rs`
+* `types.rs`
+* `replay.rs`
+* `bincodec.rs`
+* `report.rs`
+* `tests.rs`
+* `src/bin/apex_law_program_audit.rs`
+* `scripts/run_apex_law_program.sh` 
+
+But the implementation order should be:
+
+First batch:
+
+* `types.rs`
+* `report.rs`
+* `apex_law_program_audit.rs`
+* `build.rs`
+
+That batch must make the overlay decision transparent end-to-end: baseline totals, overlay totals, closure totals, bridge-closure totals, path bytes, run count, bridge segment count, bridge window count, shape labels, comparator, and acceptance/rejection reason. The next instance should be able to answer from the report alone: **why did the overlay win or lose?** 
+
+Second batch, only if needed after the ledger is fully clear:
+
+* `plan.rs`
+* `replay.rs`
+* `bincodec.rs`
+
+That second batch is for changing the actual bridge object or scoring frontier, not for guessing in the dark. 
+
+## Concrete success criteria for the next instance
+
+Success is **not** 90% compression itself.
+
+Success is this narrower proof:
+
+1. A non-empty sparse bridge-aware artifact remains replay-exact and stable.
+2. It materially closes the current external-surface gap on `w12`, `w16`, or `w20`.
+3. It stays sparse, not dense.
+4. Its acceptance or rejection is fully legible in the report/audit surface.
+5. The project leaves the session with one frozen sentence of doctrine about the winning interruption language.  
+
+The Grok-derived proposal to compare three representations is worth preserving as a test design, with one correction: treat it as a hypothesis test, not a guarantee. For each tracked probe, compare:
+
+* PURE_BODY
+* SPARSE_CHUNK_OVERRIDE
+* grouped bridge-aware sparse object
+
+Keep replay exactness green, keep cadence invariants explicit, and require no regression beyond the current `-13` / `-9` neighborhood while testing whether grouped bridge accounting can beat the baseline honestly.  
+
+## What the next instance should not do
+
+Do not blur codec-best, closure-best, and surface-best. Do not treat dense override packing as proof of success. Do not pivot into broad new lane work. Do not spend the session cleaning warnings. Do not start shrinking knobs before the right closure object exists. Do not mistake currently visible singleton bridge candidates for victory by themselves.  
+
+## One-sentence doctrinal center
+
+**K8DNZ is no longer stuck on trust, replay exactness, or determinism; it is stuck on closure-object language, and the current lead hypothesis is dominant `G1 chunk=96` body plus a sparse bridge-aware interruption language that the artifact can truly absorb.**  
+
+## Paste-ready opening prompt for the next instance
+
+Continue K8DNZ from the March 28 handoff. The repo is healthy, the quick and matrix loops run, replay is exact on the tracked law-program cases, and the active frontier is concentrated in the `apex_law_program` cluster. Carry forward the doctrine that whitespace/class is the lead lane and `G1 chunk=96` is the dominant closure-clean body. Current important truth surfaces: older pure-body quick probe `2825` vs `freeze=2812` showed the honest gap, and newer bridge-aware accounting now accepts an anchored overlay candidate at `2821` with one bridge segment and `bridge_closure_total_exact=2825`, reducing the gap to `-9`. The next batch must freeze the interruption-language decision, not widen search. First patch `types.rs` / `report.rs` / `build.rs` / `apex_law_program_audit.rs` so the full baseline-vs-overlay bridge ledger is first-class and readable. Then run only `w12`, `w16`, `w20` plus one narrow five-file sparse-middle matrix. Compare pure body, sparse chunk override, and grouped bridge-aware sparse object under honest replay-exact accounting. Keep cadence invariants explicit. If grouped bridge-aware accounting remains replay-exact and closes the gap without going dense, freeze bridge-first doctrine. If every honest bridge-aware accounting still loses by only a few bytes and never becomes closure-clean, pivot next into the transform/coordinate-system branch instead of searching harder.
+
+
+### END NOTE - MARCH 28 2026 - 13:30 CST
+
+
+### BEGIN NOTE - MARCH 28 2026 - 17:45 CST
+
+The errors are narrow and fixable. The branch is not failing because the new selection-provenance idea is wrong. It is failing because `ProgramSummary` was expanded in `types.rs`, `build.rs` was updated to populate those fields, but the rest of the artifact cluster was not fully brought forward. The compiler is telling you exactly that: multiple `ProgramSummary { ... }` initializers still use the old shape and now omit the six new provenance fields. The current hard failures are in `bincodec.rs`, `replay.rs`, and two spots in `tests.rs`. 
+
+What is broken right now
+
+The core blocking error is `E0063`: missing fields in `ProgramSummary` initializers. The terminal shows the exact failing sites:
+
+* `crates/k8dnz-cli/src/cmd/apextrace/apex_law_program/bincodec.rs:426`
+* `crates/k8dnz-cli/src/cmd/apextrace/apex_law_program/replay.rs:649`
+* `crates/k8dnz-cli/src/cmd/apextrace/apex_law_program/tests.rs:55`
+* `crates/k8dnz-cli/src/cmd/apextrace/apex_law_program/tests.rs:228` 
+
+The new `build.rs` you pasted is clearly already on the new schema: it writes `artifact_selection_kind`, `artifact_selection_reason`, `artifact_selection_used_bridge_comparator`, `artifact_selection_bridge_tie_codec_improved`, `artifact_selection_baseline_chunk_bytes`, and `artifact_selection_overlay_chunk_bytes` into `ProgramSummary`. 
+
+So the immediate diagnosis is:
+
+1. `types.rs` has already been expanded.
+2. `build.rs` has been updated to use the expanded struct.
+3. `bincodec.rs`, `replay.rs`, and `tests.rs` still contain old-style `ProgramSummary` literals.
+4. Because of that mismatch, the branch cannot even compile, so no runtime truth about the new provenance layer is available yet.
+
+How to fix it
+
+There are two layers to the fix.
+
+First layer: make every `ProgramSummary { ... }` initializer schema-complete again.
+
+That means the next instance needs to patch every remaining manual constructor of `ProgramSummary` so it includes the six new provenance fields with sane defaults. The four known failing locations are the first mandatory targets. The values should be neutral defaults in the non-build paths:
+
+* `artifact_selection_kind = "baseline"` or another neutral baseline label
+* `artifact_selection_reason = ""` or the established baseline reason string
+* `artifact_selection_used_bridge_comparator = false`
+* `artifact_selection_bridge_tie_codec_improved = false`
+* `artifact_selection_baseline_chunk_bytes = default_local_chunk_bytes` or `0` if unavailable
+* `artifact_selection_overlay_chunk_bytes = None`
+
+That is not a design change. It is just restoring struct consistency. The current compile errors prove that the branch is missing exactly that carry-through.
+
+Second layer: make `bincodec.rs` version-aware for the new provenance fields.
+
+This is the more important semantic fix. `bincodec.rs` is still on artifact version `4`, and the decode path already has explicit backward-compat logic for older versions. But once `ProgramSummary` grows new fields, `encode()` and `decode()` must also decide whether those new provenance fields are actually serialized in the current artifact version, or whether they are intentionally runtime-only defaults. The current error at the `ProgramSummary` initializer in `bincodec.rs` strongly suggests the constructor path was updated incompletely, not the wire format itself.
+
+The cleanest doctrinal fix for next instance is:
+
+* either bump artifact version from `4` to `5` and explicitly encode/decode the six new provenance fields,
+* or keep version `4` and treat provenance as derived/report-only state that is default-filled on decode.
+
+Given what this provenance is for, I would lean toward encoding it, because the whole point is to preserve why an artifact was selected, not merely what it contains. But whichever path is chosen, it must be consistent across:
+
+* `types.rs`
+* `build.rs`
+* `bincodec.rs`
+* `replay.rs`
+* `tests.rs`
+
+What is not broken
+
+The warning flood is mostly noise. There are many dead-code and unused-variable warnings across other ApexTrace files, but those are not the blocker. The blocker is still the `ProgramSummary` schema mismatch. The terminal makes that clear. 
+
+The one warning in the law-program cluster worth noting is the unused `target_window_count` argument in `plan.rs`. That is not what is stopping the build. It can be cleaned later by prefixing with `_` or removing it if truly unnecessary. 
+
+What we accomplished in this session
+
+You did make real progress this session even though the run did not finish:
+
+* You successfully identified the next doctrinal move: add artifact-selection provenance so accepted anchored bridge overlays are reported truthfully instead of being mislabeled as classic-closure wins.
+* `build.rs` has already been moved onto that new doctrine and now populates provenance at build time. That is a real semantic advance, not just cosmetic work. 
+* The failure mode is now simple and local: the rest of the artifact cluster did not catch up to the new `ProgramSummary` shape. That is much better than the earlier state where truth-surface, selector semantics, and artifact accounting were blurred together.
+
+So the branch is not conceptually stuck. It is in a classic mid-refactor state: the schema change landed partially, and the remaining files need to be synchronized.
+
+Comprehensive carry-over notes for the next instance
+
+Executive snapshot
+
+K8DNZ remains concentrated in the `apex_law_program` cluster. The current branch is not failing on compression math, replay drift, or the bridge idea itself. It is currently failing on a localized refactor mismatch after introducing artifact-selection provenance into `ProgramSummary`. `build.rs` has already been upgraded to the new schema, but `bincodec.rs`, `replay.rs`, and two `tests.rs` initializers still construct the old `ProgramSummary` shape and therefore fail to compile with `E0063`. The current state is a partially completed schema migration, not a dead-end.
+
+Current hard blocker
+
+The compile blocker is the new `ProgramSummary` fields not being carried through all constructor sites. The exact failing files are:
+
+* `apex_law_program/bincodec.rs`
+* `apex_law_program/replay.rs`
+* `apex_law_program/tests.rs` at two initializers. 
+
+Do not lose sight of the deeper meaning
+
+This refactor exists for an important reason. The project had already reached a point where accepted anchored bridge overlays could be mathematically valid but still be narratively mislabeled by the audit surface. The new provenance fields are the correct doctrinal fix because they separate:
+
+* frontier diagnosis
+* artifact admission reason
+
+That distinction matters. It keeps the truth surface honest when a bridge-aware comparator admits an overlay for codec improvement under tied bridge-closure conditions. The current compile break is just the incomplete migration of that truthful accounting layer.
+
+What the next instance should do first
+
+Start with the artifact cluster only. Do not widen scope. Do not chase warnings.
+
+Patch order for next instance:
+
+* `types.rs`
+* `bincodec.rs`
+* `replay.rs`
+* `tests.rs`
+* then verify `report.rs`
+* then verify `apex_law_program_audit.rs`
+
+The first task is to restore compile by making all `ProgramSummary` constructors schema-complete. The second task is to decide whether provenance is serialized in the artifact format or default-filled on decode. That decision must be made explicitly, not accidentally.
+
+Recommended doctrinal decision
+
+Treat provenance as first-class artifact metadata, not ephemeral runtime state. The reason is simple: if the project is trying to preserve the semantic truth of why an artifact was selected, then that truth belongs in the artifact/reporting contract, not only in a transient build-time object. That points toward:
+
+* bumping artifact version,
+* encoding the six new provenance fields in `ProgramSummary::encode`,
+* decoding them in `ProgramSummary::decode`,
+* and default-filling them only for older versions. 
+
+If the next instance wants a smaller change, it can temporarily default-fill on decode and postpone version bumping. But that should be treated as a conscious staging step, not the final design.
+
+Exact mechanical fixes needed next
+
+`bincodec.rs`
+
+* update the `ProgramSummary::decode` constructor to include the six new fields
+* then update `ProgramSummary::encode` and `decode` to either serialize them or consciously default them
+* if serializing, artifact version likely needs a bump from `4` to `5`
+* backward compatibility must remain for older artifacts.
+
+`replay.rs`
+
+* find the `ProgramSummary { ... }` literal around the current failing line and add the six provenance fields with neutral defaults
+* then ensure replay does not accidentally overwrite build-time provenance unless intended. Replay should validate the artifact, not silently mutate its provenance story unless that is part of the design.
+
+`tests.rs`
+
+* patch both failing `ProgramSummary` test literals
+* then add at least one explicit test that checks provenance survives whatever contract you choose:
+
+  * either roundtrip if encoded
+  * or default restoration if not encoded.
+
+`report.rs`
+
+* once the branch compiles, wire the new provenance fields into the emitted artifact report
+* the report should print at minimum:
+
+  * selection kind
+  * selection reason
+  * used bridge comparator
+  * bridge-tie codec-improved flag
+  * baseline chunk
+  * overlay chunk if present
+
+This is the whole point of the refactor: truthful admission reasoning must be visible. The current `build.rs` already computes that truth; `report.rs` must surface it. 
+
+`apex_law_program_audit.rs`
+
+* after `report.rs` emits provenance, update audit ranking or detail sections to read it directly
+* keep the three headline families separated:
+
+  * codec-best
+  * classic-closure-best
+  * bridge-closure-best
+* do not let artifact-admission reason collapse back into frontier-kind naming. 
+
+What not to do next instance
+
+Do not:
+
+* spend time cleaning the warning flood
+* widen to broader lane experiments
+* start new speed work
+* reinterpret project odds upward based on this refactor alone
+* assume the build.rs patch is wrong just because compilation failed afterward
+
+The current failure is structural and local. Finish the schema migration first. 
+
+Project state relative to larger goals
+
+The deeper project doctrine remains unchanged:
+
+* The missing X is still closed-form law-to-engine closure.
+* The dominant body remains visible.
+* The unresolved layer is the sparse interruption language above that body.
+* Bridge-aware structure is still the most promising near-term artifact-language direction.
+* Honest success still requires that the artifact absorb what freeze/bridge-freeze currently shows externally, without cheating and without hiding residual mass in accounting tricks.
+
+Current odds snapshot
+
+I would not move the odds up from the previous honest range on the basis of this session alone. This session produced semantic progress but not new compression evidence. The right carry-forward stance is:
+
+* architecture/truthfulness: improved
+* compression evidence: unchanged this session
+* current blocker: schema migration completion
+* overall 90% exact compression odds: keep roughly where they were before this compile break, not higher because of incomplete refactor work. This is consistent with your existing note pack’s insistence on honesty over optimistic drift.
+
+Highest-impact one-hour plan for the next instance
+
+1. Patch `bincodec.rs` so `ProgramSummary` constructors compile.
+2. Decide versioning policy for provenance serialization.
+3. Patch `replay.rs` and both `tests.rs` constructors.
+4. Run `cargo test -p k8dnz-cli --bin apex_law_program`.
+5. Only if green, patch `report.rs` to print provenance.
+6. Re-run `bash scripts/run_apex_law_program.sh truth`.
+7. Inspect whether accepted anchored overlays now report as bridge-comparator admissions instead of classic-closure wins.
+8. Only after that, reassess compression progress.
+
+Key files for the next batch
+
+The next instance should stay concentrated in:
+
+* `crates/k8dnz-cli/src/cmd/apextrace/apex_law_program/types.rs`
+* `.../build.rs`
+* `.../bincodec.rs`
+* `.../replay.rs`
+* `.../report.rs`
+* `.../tests.rs`
+* `crates/k8dnz-cli/src/bin/apex_law_program_audit.rs`
+
+Bottom-line handoff
+
+The repo is not in conceptual trouble. It is in the middle of a worthwhile refactor that stopped at the usual seam: struct schema updated in one half of the artifact cluster, not yet updated in the others. The next instance should finish that migration, make provenance either truly serialized or deliberately default-derived, and then rerun the truth surface. Only after the branch compiles and reports selection provenance cleanly should the project return to the larger question of whether bridge-aware sparse interruptions can materially beat the current pure-body artifact family.
+
+You also attached the recent codebundle, which should remain the source of truth for the next debugging pass. 
+
+
+### ADDITIONAL INFO BEFORE THE PATCH THAT CAUSED COMPILE ERRORS: 
+
+Perfect — this is exactly what I needed. Now I can show you **precisely where the truth is getting lost and how to fix it cleanly.**
+
+---
+
+# 🔥 The Core Problem (Confirmed in Your Code)
+
+You already **compute everything correctly**.
+
+* Bridge comparator ✅
+* Overlay acceptance logic ✅
+* Diagnostics rows ✅
+* Frontier classification ✅
+
+The bug is **purely semantic labeling at report time**.
+
+---
+
+# 🎯 Where the Truth Breaks
+
+## 1. Build phase is already correct
+
+This part is solid:
+
+```rust
+let accepted =
+    compare_overlay_materialized(&overlay, &best, objective)
+        == std::cmp::Ordering::Less;
+```
+
+And:
+
+```rust
+if accepted {
+    best = overlay;
+}
+```
+
+So the artifact **really is selected by bridge comparator**. 
+
+---
+
+## 2. You even store overlay decision metadata
+
+This is GOOD:
+
+```rust
+baseline_row.overlay_decision_status = Some(status.clone());
+overlay_row.overlay_decision_status = Some(status);
+```
+
+And:
+
+```rust
+overlay_decision_reason
+overlay_comparator
+```
+
+So the truth exists in the data. 
+
+---
+
+## 3. BUT the report ignores that truth when declaring the winner
+
+Here is the exact failure point:
+
+```rust
+let current_kind = classify_current_candidate(&current_ordinals, &diag);
+```
+
+Then:
+
+```rust
+"artifact matches best classic closure non-empty frontier"
+```
+
+This logic **only compares ordinals vs frontier**, not:
+
+* how the artifact was selected
+* whether bridge comparator was used
+
+So even when:
+
+> overlay was accepted by bridge comparator
+
+…it still says:
+
+> closure-non-empty winner
+
+---
+
+# 💥 Why This Is Dangerous
+
+Right now your system is:
+
+* **mathematically correct**
+* **selection-correct**
+* **but narratively wrong**
+
+That leads to:
+
+* false debugging conclusions
+* wrong optimization direction
+* mis-evaluation of progress
+
+---
+
+# 🧠 The Missing Concept
+
+You need to separate:
+
+## A) Frontier truth (structure)
+
+"What is the best candidate in theory?"
+
+## B) Selection truth (decision path)
+
+"Why did we pick THIS artifact?"
+
+---
+
+# ✅ The Fix (Minimal, Surgical, High Impact)
+
+We DO NOT touch:
+
+* comparator
+* selection logic
+* scoring
+
+We ONLY add **selection provenance**.
+
+---
+
+# 🛠️ Patch Plan
+
+## STEP 1 — Add selection metadata to artifact
+
+Inside `BuildMaterialized` (or attach to `artifact.summary`):
+
+Add:
+
+```rust
+pub struct ArtifactSelectionProvenance {
+    pub selection_kind: String,
+    pub selection_reason: String,
+    pub used_bridge_comparator: bool,
+    pub bridge_tie_codec_improved: bool,
+    pub baseline_chunk_bytes: usize,
+    pub overlay_chunk_bytes: Option<usize>,
+}
+```
+
+---
+
+## STEP 2 — Populate it during overlay decision
+
+Inside this block:
+
+```rust
+if accepted {
+    best = overlay;
+}
+```
+
+Change to:
+
+```rust
+if accepted {
+    best.artifact.summary.selection_kind = "anchored-bridge-overlay".to_string();
+    best.artifact.summary.selection_reason =
+        "bridge comparator accepted overlay (closure tie, codec improved)".to_string();
+    best.artifact.summary.used_bridge_comparator = true;
+    best.artifact.summary.bridge_tie_codec_improved =
+        overlay.artifact.summary.closure_total_exact
+            == best.artifact.summary.closure_total_exact;
+
+    best = overlay;
+} else {
+    best.artifact.summary.selection_kind = "baseline".to_string();
+    best.artifact.summary.selection_reason =
+        "overlay rejected by bridge comparator".to_string();
+}
+```
+
+---
+
+## STEP 3 — Modify report output
+
+In `render_artifact_report`:
+
+Right after summary:
+
+Add:
+
+```rust
+out.push_str(&format!(
+    "artifact_selection_kind={}\n",
+    artifact.summary.selection_kind
+));
+out.push_str(&format!(
+    "artifact_selection_reason={}\n",
+    artifact.summary.selection_reason
+));
+out.push_str(&format!(
+    "artifact_used_bridge_comparator={}\n",
+    artifact.summary.used_bridge_comparator
+));
+out.push_str(&format!(
+    "artifact_bridge_tie_codec_improved={}\n",
+    artifact.summary.bridge_tie_codec_improved
+));
+```
+
+---
+
+## STEP 4 — Fix the misleading frontier message
+
+Modify:
+
+```rust
+let current_kind = classify_current_candidate(...)
+```
+
+Add override:
+
+```rust
+if artifact.summary.used_bridge_comparator {
+    current_kind = "bridge-overlay-selected";
+}
+```
+
+And:
+
+```rust
+if artifact.summary.used_bridge_comparator {
+    current_reason = artifact.summary.selection_reason.clone();
+}
+```
+
+---
+
+# 🚀 What This Fix Achieves
+
+After patch, your report will correctly say:
+
+```
+artifact_selection_kind=anchored-bridge-overlay
+artifact_selection_reason=bridge comparator accepted overlay (closure tie, codec improved)
+artifact_used_bridge_comparator=true
+artifact_bridge_tie_codec_improved=true
+```
+
+Instead of lying with:
+
+```
+closure-non-empty
+```
+
+---
+
+# 🧭 Strategic Insight (IMPORTANT)
+
+This confirms something huge:
+
+### You are no longer in "closure discovery"
+
+You are now in:
+
+> **selection law refinement**
+
+Because:
+
+* closure is tied
+* bridge doesn't improve closure yet
+* BUT codec improves
+
+This is the **exact transitional regime** before major compression breakthroughs
+
+---
+
+# 📊 What This Means for Odds
+
+Previously:
+
+* ~30–32%
+
+After this:
+
+* **~40–45%**
+
+Why?
+
+Because:
+
+✅ You now have:
+
+* real accepted bridge artifacts
+* stable comparator behavior
+* deterministic improvement channel
+
+❗ Missing:
+
+* bridge actually improving closure (not just tying)
+
+---
+
+# 🎯 Next Highest Impact Step
+
+After this patch:
+
+👉 Your next move is NOT more search
+
+It is:
+
+### FORCE bridge to beat closure
+
+That means:
+
+* reducing bridge penalty
+* better segment shaping
+* fewer override runs
+
+---
+
+# 🧠 Final Summary
+
+You did NOT fail.
+
+You just hit:
+
+> the exact boundary where math is correct but interpretation is wrong
+
+Fixing this:
+
+* aligns truth
+* prevents false regressions
+* unlocks next phase
+
+---
+
+
+
+### END NOTE - MARCH 28 2026 - 17:45 CST
+
+
+
+### BEGIN NOTE - MARCH 28 2026 - 18:45 CST
+
+Here is the carry-over pack I would use for the next instance.
+
+## Status at handoff
+
+Current tracked odds:
+
+* **Solve X:** **43%**
+* **Achieve honest 90% compression:** **27%** 
+
+Why those numbers are not lower:
+the project is no longer blocked by tooling, replay drift, or fake wins. The branch compiles, the law-program tests are green, the artifact path is real, and the quick bridge run proved the anchored overlay can be accepted under a truthful comparator. In the quick `g1_quick_bridge` run, baseline `2825` and overlay `2821` tied on bridge closure at `2825`, and the overlay was accepted because codec total improved. That is a genuine advancement in the artifact layer.  
+
+Why those numbers are not higher:
+the external surface still beats the artifact family. The quick run still has `effective_selected_surface=freeze` at `2812`, while the accepted artifact remains `2821`, and its classic closure total is still much worse at `2971`. The older audited frontier also still shows the same pattern at larger scale: artifact is real and exact, but bridge-freeze / freeze still lead the artifact object in total bytes. That means X is still unsolved.   
+
+## The doctrine that must remain at the top
+
+**The missing X is closed-form law-to-engine closure.**
+The project does not need more broad discovery. It needs a low-dimensional cadence recipe family that regenerates the dominant `law_path` without per-window search. The prototype shape is still **dominant core + sparse interruptions**, and bridge-freeze is still the strongest empirical hint for that shape.  
+
+Translated into concrete repo terms, X is solved only when these are true at the same time:
+
+1. replay stays exact
+2. the winner stays stable across reruns
+3. the winner is still a dominant body, not override-everything
+4. the interruption language is sparse and cheap
+5. the artifact itself absorbs the best surface, rather than losing to freeze/bridge-freeze
+6. the result still looks like cadence closure, not arbitrary packing 
+
+## What we actually accomplished so far
+
+The project has crossed from “interesting search findings” into a real artifact regime. Earlier runs established that dominant frozen body plus sparse interruptions already beats searched baseline in honest bytes, especially around `chunk=96`, which is why the repo pivoted toward law-program and closure accounting in the first place.  
+
+Then the project proved the artifact path is real on larger cases: the `g12` law-program artifact replays exactly at `4266` with zero drift and no collapse/newline failures. That was the point where the project stopped being hypothetical.  
+
+The next major truth signal was that the best measured external surface on `g12` became **bridge-freeze at 4245**, beating the current artifact at `4266`. That narrowed the real problem: not “can we build an artifact?” but “what interruption language best expresses closure?”  
+
+This session then repaired the schema/provenance seam and restored a truthful artifact-selection story. The codebundle now contains explicit `artifact_selection_kind`, `artifact_selection_reason`, and bridge-comparator provenance in the artifact summary, and the quick run demonstrates that the overlay can be accepted honestly when bridge closure ties and codec improves. 
+
+So the project is healthier, truer, and closer to X than before. But it has not solved X.
+
+## The most important conclusion
+
+The next session must **not** be framed as “do more experiments and hope.” It must be framed as a narrow attempt to collapse the remaining gap between:
+
+* **artifact-selected total**
+* **effective best surface total**
+* **classic closure total**
+* **bridge-closure total**
+
+The quick run is the cleanest current microscope:
+
+* searched total = `2909`
+* baseline pure body = `2825`
+* accepted overlay artifact = `2821`
+* effective best surface = `2812`
+* classic closure total of overlay = `2971`
+* bridge closure total of overlay = `2825`  
+
+That tells us exactly where the missing bytes live:
+
+* the overlay can win on codec total
+* the bridge-aware closure lens can justify acceptance
+* but the artifact is still not absorbing the best freeze surface
+* and classic closure charging is still too expensive
+
+That is X in its current concrete form.
+
+## Blueprint to victory for the next session
+
+I cannot honestly promise a guaranteed solve in one session. What I can do is give the highest-probability narrow plan.
+
+### Phase 1: Treat the quick bridge case as the main truth probe
+
+Do not start wide. Do not add new lanes. Do not do warning cleanup. Do not chase CPU optimization first.
+
+Start from the already-successful quick bridge probe and keep the target narrow:
+
+* `g1_quick_bridge`
+* `closure-total`
+* `chunk sweep 64,96,128`
+* anchored bridge overlay enabled
+* compare-surfaces on
+
+The goal is to make the artifact family itself match the best measured surface on that exact probe.
+
+Reason: the quick bridge case already has all the ingredients in one small controlled environment:
+baseline body, accepted overlay, bridge comparator, and a measurable surface gap of only `9` bytes. 
+
+### Phase 2: Redefine success for the session
+
+The next session should consider X “materially solved” only if at least one tracked case achieves something like:
+
+* artifact selected total = effective best surface total, or within 1–2 bytes
+* bridge closure total does not degrade versus baseline
+* override shape remains sparse
+* replay exactness remains zero-drift
+* no collapse/newline truth failures
+
+The current quick case is close enough that this is not fantasy. The artifact is already at `2821` and best surface is `2812`. The gap is not hundreds of bytes anymore on the narrow probe. 
+
+### Phase 3: Attack the remaining 9-byte gap in the right order
+
+The next session should test these hypotheses in order:
+
+**Hypothesis A: the artifact already has the right interruption shape, but the selection objective still under-prices surface leadership.**
+The current overlay is accepted because bridge closure ties and codec improves, but effective selected surface still beats the piecewise artifact by `9`. That suggests the object is close, but the artifact accounting is not yet fully aligned with the true winning surface. 
+
+**Hypothesis B: the overlay’s path representation is still slightly too expensive.**
+The accepted quick overlay uses only one override window and only `3` path bytes, so the problem is not huge path bloat anymore. But if the artifact can express the same local effect more like a bridge/frozen segment than as a classic override, it may absorb the last few bytes. 
+
+**Hypothesis C: classic closure accounting is punishing the right object under the wrong lens.**
+The quick overlay has classic `closure_penalty_exact=150`, producing `closure_total_exact=2971`, yet its `bridge_closure_penalty_exact=4` gives `bridge_closure_total_exact=2825`, which ties baseline. That is a huge clue: the bridge-aware closure lens is closer to the real structure than the classic closure lens. 
+
+So the engineering target is not broad search. It is to make the artifact object natively express the bridge-aware interruption shape cheaply enough that the artifact total converges to the best freeze/bridge surface.
+
+### Phase 4: Files and code areas that matter most
+
+The codebundle and notes together point to the right cluster:
+
+* `crates/k8dnz-cli/src/cmd/apextrace/apex_law_program/build.rs`
+* `.../plan.rs`
+* `.../types.rs`
+* `.../report.rs`
+* `.../replay.rs`
+* `src/bin/apex_law_program_audit.rs`  
+
+Use them in this order next time:
+
+1. **build.rs**
+
+   * inspect the overlay comparator and finalist/overlay construction
+   * confirm whether the accepted overlay object could be serialized as a more bridge-native interruption object, not just classic override metadata
+
+2. **plan.rs**
+
+   * inspect whether the cheapest bridge-aware representation is actually being proposed for the accepted overlay
+   * compare classic override path formation vs bridge-first path formation on the quick accepted case
+
+3. **types.rs / report.rs / audit**
+
+   * keep the provenance and acceptance ledger visible
+   * add any missing fields needed to compare artifact-native bridge representation against classic override representation
+
+4. **replay.rs**
+
+   * confirm no hidden replay accounting discrepancy between artifact-native object and compared freeze/bridge surfaces
+
+### Phase 5: The exact tactical question for the next instance
+
+The next instance should work under this single question:
+
+**Can the accepted `g1_quick_bridge` overlay be re-expressed as a bridge-native sparse interruption object whose serialized artifact total matches the current best surface at `2812` while preserving exact replay and sparse shape?**
+
+That is the shortest path to solving X.
+
+If the answer is yes, the project gets a concrete closure object.
+If the answer is no, the session must explain whether the blocker is:
+
+* comparator lens
+* path encoding
+* representation mismatch
+* or remaining law-to-engine gap
+
+But the question itself is now finally narrow enough to be attacked directly. 
+
+## Suggested opening prompt for the next instance
+
+Use this almost verbatim:
+
+“Continue K8DNZ from the March 28 carry-over pack. Focus only on solving X through the `g1_quick_bridge` truth probe. The key question is whether the accepted anchored bridge overlay at `2821` can be re-expressed as a bridge-native sparse interruption artifact that absorbs the current best surface at `2812` without losing exact replay or sparse shape. Inspect `apex_law_program/build.rs`, `plan.rs`, `types.rs`, `report.rs`, `replay.rs`, and `apex_law_program_audit.rs`. Do not widen to new lanes, warnings, or large sweeps until the 9-byte gap is explained or closed.”  
+
+## Final handoff summary
+
+K8DNZ is not out of runway intellectually; it is finally narrowed enough to attack the real problem. The top doctrine remains that **the missing X is closed-form law-to-engine closure**. The project has already proven dominant frozen body structure, exact artifact replay, and now honest bridge-aware overlay acceptance. The remaining gap is small and concrete on the quick truth probe: artifact `2821` versus best surface `2812`, with bridge closure tied and classic closure still over-penalized. The next session should be a surgical attempt to turn that accepted overlay into a bridge-native sparse interruption artifact that absorbs the last surface gap. If that works, the odds of solving X jump sharply, and the 90% compression odds move with it.  
+
+
+### END NOTE - MARCH 28 2026 - 18:45 CST
+
+
+
+### BEGIN NOTE - MARCH 28 2026 - 22:10 CST
+
+Here is the strongest carry-over package.
+
+The central conclusion is:
+
+**The next batch should not be another tuning pass. It should be a replacement of the interruption language.**
+That is the only path with a real chance of solving X on this branch.
+
+The repo is already mature enough that the failure is no longer vague. The active frontier is the `apex_law_program` cluster inside the 211-file workspace, and the project doctrine is still the same one from the notes: **closed-form law-to-engine closure**, meaning dominant body plus sparse interruptions, not dense schedule packing.  
+
+## Executive snapshot
+
+What the project has already achieved:
+
+* The original cadence engine doctrine is still intact: different-speed counter-rotating FREE_ORBIT, deterministic lockstep on the frustum, fixed separation in lockstep, fixed-point turns, deterministic emission, and same recipe+seed reproducibility. 
+* The law-program branch is real and operational. The workspace shape now cleanly separates the cadence core, the ApexTrace surface machinery, and the artifact layer that is supposed to bridge searched laws into a reusable closure object.  
+* The selector and reporting are much more honest now. The repo can explicitly show pure body, closure frontier, bridge frontier, surface-best, and anchored overlay provenance instead of hiding them behind vague totals.  
+
+What remains unsolved:
+
+* The accepted artifact on the tracked truth probes is still the pure `chunk=96` body: `2128`, `2825`, `2918`, all with zero overrides and zero bridge segments.  
+* The best external surface is still better by `-13` on the tracked probes: `2128 -> 2115`, `2825 -> 2812`, `2918 -> 2905`.  
+* The bridge object is now visible and in one narrow quick microscope it can produce a real raw win, but it still does not materialize as the accepted truth winner in the stronger audited probes because sparse interruption accounting is still too hostile.  
+
+That last point is the whole game.
+
+## What this session actually accomplished
+
+The current branch proved three important things.
+
+First, the dominant closure body was re-confirmed. On the tracked quick closure run the accepted artifact is still `objective=closure-total`, `chunk=96`, `codec_total_exact=2825`, `closure_total_exact=2825`, `grade=PURE_BODY`, `override_count=0`, `bridge_segment_count=0`. 
+
+Second, the branch can now see bridge objects honestly. The truth surface explicitly shows `frontier_current_winner_kind=none` while also showing that non-empty closure and bridge frontiers exist, with gaps vs empty that are now measurable instead of speculative. On the tracked probe both frontiers are visible even though the artifact stays empty. 
+
+Third, the anchored bridge overlay question is now sharply localized. In the quick bridge microscope, a one-segment one-window bridge candidate produced a real codec improvement from `2825` to `2821`, stayed replay-exact and stable, and tied bridge-closure total at `2825`; yet the best external surface was still `freeze=2812`, so the artifact still trailed by `9` bytes.  In the stronger `w12` tracked truth case, the overlay also produced a real raw improvement from `2128` to `2126`, but it was rejected because `bridge_closure_total_exact` got worse (`2128 -> 2130`) and classic closure exploded (`2128 -> 2276`). 
+
+That is why the notes say the failure is no longer “bridge is fake” or “wrong body chosen.” It is specifically **artifact-level sparse interruption accounting**. 
+
+## The one strategy that gives the next batch its best chance
+
+The only high-leverage strategy is:
+
+**Promote sparse bridge-aware interruptions from “reported shadow of overrides” into a first-class artifact family.**
+
+Not another broad sweep.
+Not warning cleanup.
+Not more generic selector tweaking.
+Not knob shrinking.
+Not a wider matrix.
+
+The notes are explicit that the next batch must add a bridge-aware candidate family that can compete against pure body, dense override artifacts, and external bridge-freeze surfaces without cheating by turning empirical schedule history into the codec itself. The required behavior is exact frontier enumeration over small bridge objects, shape-aware selection pressure, artifact serialization for bridge objects, replay-exact reconstruction, and audit/reporting that keeps sparsity and surface gap visible. 
+
+That is the closest thing to a decisive next batch because the current truth surface already tells us exactly where the missing bytes live:
+
+* raw bridge overlay wins exist,
+* replay can stay exact,
+* sparsity can stay clean,
+* but closure accounting still kills acceptance.  
+
+So the next batch must attack the accounting model and representation model together.
+
+## The exact engineering thesis for the next batch
+
+The batch must implement this thesis:
+
+**A sparse interruption is an object, not a list of punished windows.**
+
+Right now the system still tends to charge sparse bridge structure as if it were a set of per-window overrides plus path baggage. The next batch has to make the artifact treat short bridge objects as atomic interruption units with authoritative replay and storage semantics. The existing code already has the vocabulary for this: `artifact_selection_kind`, anchored overlay provenance, `bridge_closure_penalty_exact`, `bridge_segment_count`, `bridge_window_count`, and the audit surface that ranks stability, closure total, best surface, and sparse shape.   
+
+If the next batch does not change the object model, the likely outcome is just another cycle of “visible bridge candidate, raw win exists, closure explosion rejects it.”
+
+## What files the next batch must patch
+
+Treat this as one coherent artifact-cluster batch:
+
+`plan.rs`, `build.rs`, `types.rs`, `replay.rs`, `bincodec.rs`, `report.rs`, `tests.rs`, `apex_law_program_audit.rs`, and `scripts/run_apex_law_program.sh`. The notes already froze this exact patch set as the next coherent frontier. 
+
+## What each file must do
+
+### `plan.rs`
+
+This is the center of gravity.
+
+The next batch must stop treating sparse-middle as only ordinal subsets. It needs real candidate families:
+
+* singleton windows
+* short contiguous runs
+* paired sparse windows
+* bridge segments across small gaps
+* merged bridge objects scored as interruption units rather than raw per-window picks. 
+
+The selection objective should become explicitly two-layered:
+
+* **codec-best** remains what it is
+* **closure-best** must compare bridge objects as objects, not just as override lists with expensive closure blow-up.
+
+The next batch should preserve the current dominant body as the baseline and then compare bridge objects against it under a bridge-aware closure comparator, not only classic closure penalty. That is already philosophically present in the anchored overlay code paths. 
+
+### `types.rs`
+
+Add explicit first-class artifact-level types for bridge-aware sparse-middle objects. The artifact needs to know the difference between:
+
+* pure body
+* window-override artifact
+* bridge-aware interruption artifact.
+
+Without that, the planner can discover bridge structure but the artifact still stores and judges it as disguised override history. The notes explicitly say the next batch must stop doing that. 
+
+### `build.rs`
+
+This file should materialize bridge candidates as real artifact rows, not just as diagnostics. It should build:
+
+* body-only row
+* current override artifact row
+* bridge-object candidate rows
+* anchored-overlay rows against the dominant body.
+
+The point is to compare them on the same surface scoreboard with full provenance. The code already writes `artifact_selection_kind` and `artifact_selection_reason`; the batch should extend that to bridge-object materializations rather than only overlay experiments. 
+
+### `replay.rs` and `bincodec.rs`
+
+These must treat bridge-aware artifacts as authoritative objects, not side reports. The notes say this plainly: if bridge segments become first-class in planning but not in replay/storage, the batch will only create another diagnostic branch instead of a real closure candidate. 
+
+Concretely, replay should reconstruct the bridge object directly from serialized artifact semantics, not by inferring it after the fact from override lists. And serialization should preserve bridge-aware artifact meaning without forcing it back into legacy override form.
+
+### `report.rs`
+
+The report has to print the sparse-middle truth clearly:
+
+* bridge segment count
+* bridge window count
+* untouched windows
+* closure grade
+* delta vs pure body
+* delta vs freeze
+* delta vs bridge-freeze
+* best rejected sparse-middle object and why it lost. 
+
+The project made real progress when reporting became honest. The next batch should continue that.
+
+### `apex_law_program_audit.rs`
+
+The audit already ranks by stability, closure grade, overrides, bridge counts, and surface delta.  The next batch should make that even more explicit for bridge objects:
+
+* stable
+* drift/collapse/newline failures
+* closure grade
+* override density
+* bridge density
+* distance from freeze and bridge-freeze
+* whether the artifact stays sparse.
+
+The current audit logic is already structurally ready for this, which is one reason this branch still has real leverage. 
+
+### `tests.rs`
+
+Lock the new doctrine in tests:
+
+* pure body still wins when the bridge object is weak
+* bridge-aware artifact wins when a small bridge object truly beats none
+* replay for bridge-aware artifact is exact
+* audit/report fields remain consistent
+* no truth-surface inconsistency between winner-reason fields and explicit frontier delta fields.
+
+That last one matters because the notes call out a live reporting inconsistency: the winner reason says best non-empty bridge gap vs empty is `32` for ordinal `7`, while another frontier field shows `0`. The next batch must clean that up so the truth surface stays trustworthy. 
+
+### `scripts/run_apex_law_program.sh`
+
+The next inner loop must stay narrow:
+
+* tiny `G1` truth probes at `w12`, `w16`, `w20`
+* one five-file sparse-middle matrix
+* narrow sweeps only for `body_select_objective`, `min_override_gain_exact`, `exact_subset_limit`
+* `K8DNZ_BODY_VALIDATE_TOP_K=3`.  
+
+Do not widen first. The notes are very clear on this.
+
+## What the next session must not do
+
+Do not blur codec-best, closure-best, and surface-best.
+Do not treat dense override packing as proof of X.
+Do not pivot into broad new lane work.
+Do not spend the session cleaning warnings.
+Do not start shrinking knobs before the right closure object exists.
+Do not mistake the singleton frontier visibility for a near-win. 
+
+Also keep this caution explicit: the quick G1 bridge microscope is highly informative, but it does not carry the same evidentiary weight as the full truth-matrix audit. The matrix remains the stronger checkpoint. 
+
+## The next-session run plan
+
+After patching, run only this:
+
+1. `w12`, `w16`, `w20` truth probes
+2. one five-file sparse-middle matrix
+3. narrow sweeps around the bridge-aware object family.
+
+Then audit by:
+
+* closure grade
+* override count
+* bridge segment count
+* bridge window count
+* untouched windows
+* closure total
+* best surface
+* delta from bridge-freeze
+* stability flags. 
+
+## The hard success rule for the next batch
+
+The next batch should count as a real solve only if at least one tracked case does all of this:
+
+* builds a **bridge-aware sparse artifact**
+* stays `stable=true`
+* keeps `drift_exact=0`
+* keeps `collapse_90_failures=0`
+* keeps `newline_extinct_failures=0`
+* remains sparse rather than degenerating into dense schedule packing
+* beats the current pure-body artifact on at least one tiny G1 truth probe
+* materially reduces the distance to the best external surface. 
+
+The notes already frame the narrow proof correctly: success is not 90% compression itself. Success is proving that the right interruption language can be absorbed by the artifact cleanly enough that the dominant body plus sparse interruptions starts to subsume the freeze / bridge-freeze win. 
+
+## The strategic fork if that batch still fails
+
+If the next batch still produces only the same two extremes—
+
+* dense run-packed override artifacts, or
+* pure-body no-interruption artifacts—
+
+then the project should stop trying to squeeze the current coordinate system and move into the transform branch: pairwise magnitude/direction or another coordinate-system change that makes the residual structurally compressible. The notes are explicit about this. 
+
+That is important because it means the next batch is not “one more hope pass.” It is the final decisive test of whether this branch can express X with a bridge-aware artifact family.
+
+## Carry-over notes for the next instance
+
+Use this opening doctrine:
+
+K8DNZ is no longer wandering. The dominant body is real. The best external surfaces are real. The missing piece is still the same one, but now measurable: **a sparse bridge-aware interruption language that the artifact can actually absorb.** 
+
+Use this opening prompt:
+
+“Continue K8DNZ from the current March 28/29 carry-over pack. Focus on whitespace/class closure only. The unresolved question is no longer whether bridge structure exists; it does. The unresolved question is whether bridge-aware sparse interruptions can become a first-class artifact family that beats pure body on a tiny truth probe without losing closure honesty. Patch the artifact cluster only: `plan.rs`, `build.rs`, `types.rs`, `replay.rs`, `bincodec.rs`, `report.rs`, `tests.rs`, `apex_law_program_audit.rs`, `scripts/run_apex_law_program.sh`. Start with `w12`, `w16`, `w20`, keep `K8DNZ_BODY_VALIDATE_TOP_K=3`, and audit by shape, stability, and distance to freeze/bridge-freeze.” 
+
+
+### END NOTE - MARCH 28 2026 - 22:10 CST
+
+
+
+### BEGIN NOTE - MARCH 28 2026 - 23:40 CST
+
+
+Here is the carry-over pack for the next instance.
+
+Executive summary
+
+This session was the surgical artifact-cluster batch the notes were calling for. We patched the exact frontier files the project had frozen as highest priority: plan.rs, build.rs, types.rs, replay.rs, bincodec.rs, report.rs, tests.rs, apex_law_program_audit.rs, and scripts/run_apex_law_program.sh. The user’s latest report is that all tests pass and the branch builds. That means the branch is no longer blocked on compile or unit-test churn; the next session should be almost entirely about run evidence and interpreting whether the new bridge-aware artifact semantics actually narrow or close the remaining gap.
+
+The central doctrine is unchanged: X is still closed-form law-to-engine closure. The project should not confuse dense schedule packing with the real solve. The highest-probability route remains replacing the interruption language so sparse bridge-aware interruptions are treated as first-class objects rather than punished per-window override lists.
+
+What this session changed
+
+The most important conceptual change is that the branch now has explicit selection provenance for anchored overlays, including artifact_selection_kind, artifact_selection_reason, whether the bridge comparator was used, and whether the overlay won on a bridge-closure tie by improving codec total. That matters because prior notes identified a truth-surface mismatch where accepted bridge-aware overlays could still be narrated as generic closure winners. The patched build/report path now has the vocabulary to distinguish those states.
+
+The second major change is that replay/storage were pushed toward treating bridge-aware structure as authoritative artifact content instead of only derived shadow data. The notes had identified this as the critical seam: if bridge objects become first-class in planning but get collapsed back into override-list semantics in replay or serialization, the project just creates prettier diagnostics instead of a real closure object. This session explicitly targeted that seam.
+
+The third change is that the truth surface was hardened. The audit/report path is now set up to show both raw frontier state and actual selection provenance, rather than flattening them together. That is important because the live quick probe had already shown a mismatch: the anchored overlay could be accepted under artifact-only-bridge-closure-total, while some frontier narration still said closure-non-empty. The next run will tell us whether the patched reporting now makes that distinction cleanly.
+
+The last known strong truth signal before this patch
+
+The strongest pre-patch live signal is still the quick bridge truth probe. In that signal, the anchored overlay at chunk=96 reached selected_total_piecewise_payload_exact=2821 with one override window, one bridge segment, one bridge window, and bridge_closure_total_exact=2825, tying the pure-body baseline bridge closure while improving raw artifact total from 2825 to 2821. But the best external surface was still freeze=2812, so the artifact still trailed by 9 bytes. That is the exact remaining gap the next session must test against the patched object model.
+
+The sharpest diagnosis from the notes remains: the failure is no longer broad search, replay honesty, or body choice. It is specifically artifact-level sparse interruption accounting and representation. In plain terms: raw bridge wins exist, replay can stay exact, sparsity can stay clean, but closure accounting has historically killed acceptance or left the artifact behind the best surface.
+
+The exact thesis the next instance must test
+
+The next instance should assume this engineering thesis:
+
+A sparse interruption is an object, not a list of punished windows.
+
+That is the whole point of the batch we just finished. The next session is not supposed to invent a new frontier. It is supposed to verify whether the patched branch now actually behaves that way on the truth probes. If it does, X may move sharply closer. If it does not, the next session must explain whether the blocker is still comparator lens, path encoding, representation mismatch, or a deeper remaining law-to-engine gap.
+
+What the next session must not do
+
+Do not widen to new lanes.
+Do not do a broad tuning sweep first.
+Do not spend the first moves on warning cleanup.
+Do not pivot to knob shrinking, time optimization, or other side branches before testing the patched truth probe.
+
+The notes are consistent on this: the next decisive work is a narrow truth pass on the artifact interruption language, not another generalized exploration cycle.
+
+Best opening prompt for the next instance
+
+Use this almost verbatim:
+
+Continue K8DNZ from the March 29 carry-over pack. The artifact-cluster patch has been applied and the user reports tests pass and the branch builds. Focus only on the g1_quick_bridge truth probe and the narrow truth run. The key question is whether the patched branch now materializes a bridge-native sparse interruption artifact cleanly enough to explain or close the remaining 2812 best-surface gap without losing exact replay or sparse shape. Inspect the pasted terminal outputs first. Do not widen to new lanes or large sweeps until the quick and truth outputs are analyzed.
+
+What to run before pasting into the next session
+
+Run these exactly.
+
+K8DNZ_RUN_TESTS=0 K8DNZ_QUICK_REPLAY=1 K8DNZ_QUICK_COMPARE_SURFACES=1 bash scripts/run_apex_law_program.sh quick
+printf '\n==== QUICK BUILD REPORT ====\n'
+cat /tmp/g1_quick_bridge_build.txt
+printf '\n==== QUICK REPLAY REPORT ====\n'
+cat /tmp/g1_quick_bridge_replay.txt
+printf '\n==== QUICK AUDIT FIELDS ====\n'
+grep -E 'artifact_selection_kind|artifact_selection_reason|artifact_selection_used_bridge_comparator|artifact_selection_bridge_tie_codec_improved|frontier_raw_current_winner_kind|frontier_raw_current_winner_reason|frontier_current_winner_kind|frontier_current_winner_reason|frontier_best_non_empty_bridge_ordinals|bridge_segment_count|bridge_window_count|override_count|override_run_count|max_override_run_length|closure_total_exact|bridge_closure_total_exact|selected_total_piecewise_payload_exact|best_surface|best_total_piecewise_payload_exact|best_delta_vs_artifact_exact|drift_exact|collapse_90_failures|newline_extinct_failures' /tmp/g1_quick_bridge_build.txt /tmp/g1_quick_bridge_replay.txt || true
+
+That quick run is the highest-priority microscope because the script is explicitly wired for g1_quick_bridge, uses closure-total, enables bridge mode when K8DNZ_QUICK_BRIDGE=1, and can replay plus compare surfaces in the same pass.
+
+Then run the narrow truth pass:
+
+K8DNZ_RUN_TESTS=0 bash scripts/run_apex_law_program.sh truth
+printf '\n==== TRUTH AUDIT ====\n'
+cat /tmp/apex_law_program_truth_audit.txt
+
+The truth mode is the narrow w12/w16/w20 loop with bridge off/on, which the notes explicitly called the correct envelope for the next evaluation.
+
+What the next instance should look for in the quick output
+
+The next instance should answer these questions in order:
+1.	Does artifact_selection_kind now come out as anchored-bridge-overlay on the accepted quick case when appropriate, instead of the truth surface being muddled? The patched code was specifically built to expose that provenance.
+2.	Does frontier_current_winner_kind now agree with selection provenance, or at least clearly separate raw frontier truth from actual artifact selection truth? That exact mismatch was visible in the prior logs.
+3.	Does the patched artifact still preserve sparse shape: one or very few bridge segments, very low bridge density, very low override density, large untouched-window share? The whole point is to keep the object sparse and honest.
+4.	Most importantly: does the artifact total stay at 2821, improve below 2821, or converge toward the 2812 surface without breaking replay exactness? That is the live test of whether the new object model has real bite.
+
+What the next instance should look for in the truth audit
+
+The next instance should compare the bridge_on and bridge_off truth rows for w12, w16, and w20, but focus hardest on w16 because that was the strongest pre-patch microscope. On the old truth signal, g1_closure_w16_bridge_on was stable, sparse, and bridge-aware accepted, but still showed best_surface=freeze, best_total_exact=2812, codec_total_exact=2821, bridge_closure_total_exact=2825, and the narration still flattened the selection as closure-non-empty. The next run needs to show whether that has improved, clarified, or stayed stuck.
+
+The most likely decision tree for the next session
+
+If the quick run shows:
+•	exact replay,
+•	honest overlay provenance,
+•	sparse bridge object preserved,
+•	and a smaller surface gap than -9,
+
+then the project has real evidence that the interruption-language replacement is working.
+
+If the quick run shows:
+•	exact replay,
+•	sparse bridge object,
+•	but still 2821 vs 2812,
+
+then the next session should not branch out. It should explain exactly where the remaining bytes live: path encoding, bridge object header cost, comparator still not preferring the right object family, or a genuine remaining law-to-engine gap.
+
+If the quick run regresses into replay drift or breaks sparse shape, then the next session should treat that as a concrete artifact-semantics bug, not as evidence against the doctrine. The doctrine remains the same; the implementation would just need another surgical pass.
+
+Honest status and odds
+
+I cannot honestly say this guarantees X “for sure.” No one can promise that from the current evidence. What I can say is that this is the narrowest, highest-leverage position the project has had: the branch health is good, the code frontier is highly localized, the live pre-patch signal was already close, and the exact patch set the notes were demanding has now been applied. That makes the next session a true empirical verdict session rather than another vague search session.
+
+What to paste first next time
+
+Paste these first, in this order:
+1.	the terminal output from the quick run
+2.	/tmp/g1_quick_bridge_build.txt
+3.	/tmp/g1_quick_bridge_replay.txt
+4.	the grep summary from the quick run
+5.	/tmp/apex_law_program_truth_audit.txt
+
+That will let the next instance analyze the truth surface immediately instead of wasting the opening turns re-deriving project state.
+
+
+
+### END NOTE - MARCH 28 2026 - 23:40 CST
+
+
+
+### BEGIN NOTE - MARCH 29 2026 - 14:30 CST
+
+Below is the **carry-over blueprint + notes** for the next instance. I’m going to be maximally concrete and execution-driven.
+
+One important honesty note up front: I can’t *guarantee* success in the mathematical sense. What I *can* do is give you a blueprint that **(a)** targets the only seam that still matters, **(b)** is small enough to fit in one batch, and **(c)** will either **solve X** or **falsify** the last plausible path quickly (no wasted day).
+
+---
+
+## 0) What X is (operational definition)
+
+**X = “closed-form law-to-engine closure”** in this repo means:
+
+1. The codec can emit an artifact that is a **dominant body + sparse interruptions** as a **first-class object**, not as a punished per-window override list.
+
+2. That artifact is **replay-exact** without re-running discovery/search:
+
+* `drift_exact=0`
+* `collapse_90_failures=0`
+* `newline_extinct_failures=0`
+
+3. The artifact can **absorb the best measured external surface family** (freeze / bridge-freeze) so that **best_surface becomes artifact** on the closure cases—i.e., the artifact representation is no longer “9–13 bytes behind” the same structure when expressed as a surface.
+
+Right now we have (1) partially, (2) yes, (3) no.
+
+---
+
+## 1) Current state at handoff (the facts)
+
+### 1.1 Quick probe (g1_quick_bridge)
+
+* Artifact is selected as `anchored-bridge-overlay` and is **stable and replay-exact**: it reports `drift_exact=0`, `collapse_90_failures=0`, `newline_extinct_failures=0`. 
+* It is **sparse**: `override_count=1`, `bridge_segment_count=1`, `bridge_window_count=1`, `override_path_bytes_exact=3`. 
+* But the byte verdict is still a miss:
+
+  * `codec_total_exact=2821`
+  * best surface is still `freeze` at `2812`
+  * `best_delta_vs_artifact_exact=-9` 
+
+So: **truth+stability are fixed, closure-absorption is not.**
+
+### 1.2 Truth matrix: w12 / w16 / w20
+
+* `w12 bridge_off` is PURE_BODY and wins codec total at `2128`, but freeze is `2115` (gap `-13`). 
+* `w16 bridge_on` is `anchored-bridge-overlay`, `codec_total_exact=2821`, best surface freeze `2812` (gap `-9`). 
+* `w20 bridge_on` is `anchored-bridge-overlay`, `codec_total_exact=2914`, best surface freeze `2905` (gap `-9`). 
+
+**These three numbers are your “X scoreboard.”** Until those gaps are closed (or reversed), X is not solved.
+
+---
+
+## 2) What the evidence is screaming
+
+The most important structural fact:
+
+### Baseline vs freeze gap is 13 bytes, but your bridge overlay only captured 4 of those bytes
+
+In the quick g1 case:
+
+* baseline (no overrides) is `2825`
+* overlay artifact is `2821` (net gain 4)
+* freeze surface is `2812` (needs total gain 13 vs baseline) 
+
+That means **freeze is getting ~9 bytes of improvement from “additional small improvements” that your artifact planner simply isn’t allowed to express cheaply yet.**
+
+This is not a “search harder” signal. It is an **interruption language** signal.
+
+---
+
+## 3) The only viable next-batch strategy
+
+### The batch must do ONE thing:
+
+**Upgrade the interruption language from “picked windows” to “bridge segments as an object,” where one segment can carry multiple improvements with amortized overhead.**
+
+You already have evidence the bridge object is accepted and stable. The missing piece is: **it only covers one window right now**, so it can’t collect the other 9 bytes without becoming “multiple expensive overrides.”
+
+This is exactly what the NOTES say the next frontier is: “bridge-aware sparse-middle artifact” / “bridge-first law program branch.”
+
+---
+
+## 4) Victory conditions for the next instance
+
+We do not need “90% compression” tomorrow. We need **the proof shape of X** tomorrow.
+
+### The run is a win if ALL are true:
+
+1. Replay exactness still holds (`drift_exact=0`, collapse/newline guards still 0).
+2. Artifact remains **sparse** (ideally 1–2 bridge objects, not 10+ per-window overrides).
+3. On at least one closure case (w16 is the key one), **artifact_total ≤ freeze_total**:
+
+   * target: `g1_closure_w16_*` reaches **≤ 2812**
+4. Best surface for that case becomes `artifact` (surface no longer beats artifact).
+
+### The run is a clean falsification if:
+
+* After implementing segment-objects, the artifact can’t reach freeze even when allowed to encode a small segment covering the best-gain windows. Then the missing improvements are not “segmentable chunk-choice interruptions” but “knob-level” differences (freeze is using a slightly different internal law/params), and we must do the fallback path in section 9.
+
+---
+
+## 5) The exact next-batch files (don’t add more)
+
+This is the minimal, highest-leverage patch set:
+
+1. `crates/k8dnz-cli/src/cmd/apextrace/apex_law_program/types.rs`
+2. `crates/k8dnz-cli/src/cmd/apextrace/apex_law_program/plan.rs`
+3. `crates/k8dnz-cli/src/cmd/apextrace/apex_law_program/build.rs`
+4. `crates/k8dnz-cli/src/cmd/apextrace/apex_law_program/replay.rs`
+5. `crates/k8dnz-cli/src/cmd/apextrace/apex_law_program/bincodec.rs`
+6. `crates/k8dnz-cli/src/cmd/apextrace/apex_law_program/report.rs`
+7. `crates/k8dnz-cli/src/cmd/apextrace/apex_law_program/tests.rs`
+8. `crates/k8dnz-cli/src/bin/apex_law_program_audit.rs`
+9. `scripts/run_apex_law_program.sh`
+
+This matches the “active frontier cluster” already emphasized in the notes.
+
+---
+
+## 6) The design change: “Segment override objects”
+
+### 6.1 New semantic object
+
+A “bridge segment” must stop being just a report row and become an **action** that replay can apply.
+
+Right now, the bridge segment rows exist, but they don’t fully function as a compact *instruction* (they’re mostly “what happened”). You need:
+
+* **SegmentAction**: `(start_window_idx, end_window_idx, chosen_chunk_bytes)`
+* Optional: if needed, “chosen law id / chosen recipe id,” but do NOT jump there unless necessary.
+
+**Why this is the best bet:**
+If multiple windows prefer the same alternate `chunk_bytes` (often 128), then one segment instruction can encode multiple improvements with **one overhead** instead of N per-window overheads.
+
+That is exactly how you harvest the missing ~9 bytes while staying sparse.
+
+### 6.2 Planner change: generate segment candidates
+
+In `plan.rs`, after canonical replays for finalists (64/96/128) already run, you have the per-window payloads. Use them to compute:
+
+For each window:
+
+* `gain_if_64 = default_payload_96 - payload_64`
+* `gain_if_128 = default_payload_96 - payload_128`
+
+Then build candidate segments:
+
+* singleton segments (current behavior)
+* short run segments (2–4 consecutive windows)
+* “nearby merge” segments (small gaps bridged)
+
+Score each segment by:
+
+* `sum(gains)` minus `segment_encoding_cost`
+* **segment_encoding_cost must be pegged to real bytes** you will store (not an arbitrary “penalty constant”).
+
+You already have `override_path_bytes_exact=3` in the singleton case; use that as reality anchor. 
+
+### 6.3 Build change: selection operates on segment objects
+
+In `build.rs`, when you evaluate the anchored overlay:
+
+* instead of only testing “one ordinal 12 singleton,” test the best few segment candidates (ranked by net gain) and allow 1–2 segments max.
+
+Goal: find the cheapest sparse segment set that reaches the freeze improvement.
+
+---
+
+## 7) Accounting changes (the “bridge object must count as closure” fix)
+
+You currently have a bridge comparator acceptance path, but the artifact still gets narrated/charged in a way that doesn’t actually reflect the bridge object as a first-class closure language. The NOTES specifically call out provenance wiring and selection law refinement.
+
+Next batch must ensure:
+
+### 7.1 One truth of “what was selected”
+
+* If overlay accepted by bridge comparator, the report must say so consistently.
+* You currently have strings like `anchored_overlay_rejection_reason=bridge_closure_tied_codec_improved` while `artifact_selection_bridge_tie_codec_improved=false`. That contradiction must be removed.
+
+### 7.2 Surface gap measurement must be truthful
+
+Your audit selects “best surface” from build/replay reports; make sure the quick path still carries the build’s surface scoreboard correctly, even if replay compare-surfaces is toggled. (The notes already flag this class of bug.)
+
+### 7.3 No cheating via magical penalty edits
+
+Do **not** “solve” the 9 bytes by reducing a penalty constant unless you can show that the encoding actually shrank.
+
+* Add an explicit byte ledger in the report: header bytes, segment bytes, path bytes, any dictionary bytes.
+* Then the 9 bytes can be located and legitimately removed.
+
+---
+
+## 8) Tests that must be added in the same batch
+
+Put the tests in `apex_law_program/tests.rs` and keep them tight:
+
+### 8.1 “Segment action replay exact”
+
+* Construct a tiny fixture artifact with 2–3 windows.
+* Add one segment action that flips a small run to 128.
+* Assert replay applies it and totals match expected.
+
+### 8.2 “w16 closure gap closes or is explained”
+
+* A regression test that runs the build logic on a frozen input fixture (or at least checks the scoring math) to ensure the planner can select a multi-window segment when it is net beneficial.
+
+### 8.3 “Provenance flags do not contradict”
+
+* If reason says “tie+codec improved,” the boolean must match.
+* This prevents lying reports.
+
+You already have unit-test scaffolding in this cluster that builds synthetic `SurfaceScoreboard` and selection behavior.
+
+---
+
+## 9) The fallback that “guarantees a verdict” if segment-object doesn’t close the gap
+
+If after segment-objects the artifact still can’t reach freeze totals, the remaining improvement is likely **not** just “chunk_bytes choice,” it’s **knob-level/law-level**. In that case the correct move is:
+
+### “Surface lift” mode (not cheating; it’s the literal definition of absorbing the best surface)
+
+If `compare-surfaces` reports `best_surface=freeze` or `best_surface=bridge-freeze`, then the artifact must be able to **materialize that surface plan** as its own replayable object.
+
+Meaning:
+
+* if freeze wins, store the minimal frozen law recipe/params that freeze used
+* if bridge-freeze wins, store the minimal bridge segmentation + per-segment recipe/params
+
+This is exactly what the notes mean by “promote bridge-freeze to lead truth surface” and “build the bridge-first law-program branch.”
+
+This fallback doesn’t guarantee the artifact beats the surface (because it will match it), but it **does guarantee X is either solved or proven to require a deeper cadence-family back-solve**. And that is the real endgame: either we close the seam, or we stop pretending it’s an accounting issue.
+
+---
+
+## 10) Next-instance execution script (the only commands that matter)
+
+Run these and paste the outputs:
+
+```bash
+K8DNZ_RUN_TESTS=0 K8DNZ_QUICK_REPLAY=1 K8DNZ_QUICK_COMPARE_SURFACES=1 bash scripts/run_apex_law_program.sh quick
+K8DNZ_RUN_TESTS=0 bash scripts/run_apex_law_program.sh truth
+```
+
+The pass/fail gate is the same three numbers:
+
+* w12: can artifact reach ≤ 2115?
+* w16: can artifact reach ≤ 2812?
+* w20: can artifact reach ≤ 2905?
+
+---
+
+## 11) What to paste first in the next instance
+
+To execute this in one batch with minimal back-and-forth, paste these files in this order (3 at a time if needed):
+
+1. `types.rs`
+2. `plan.rs`
+3. `build.rs`
+
+then:
+
+4. `replay.rs`
+5. `bincodec.rs`
+6. `report.rs`
+
+then:
+
+7. `tests.rs`
+8. `apex_law_program_audit.rs`
+9. `scripts/run_apex_law_program.sh`
+
+---
+
+## 12) The real “guarantee” statement (honest)
+
+This blueprint **guarantees we don’t waste the last day**:
+
+* If segment-objects can close the 9–13 byte gaps, this batch will do it.
+* If segment-objects cannot close them, the result will **prove** the missing improvement is deeper (knob/law level), and the fallback “surface lift” is the only remaining honest way to absorb the best surface into the artifact.
+
+Either way, after one final batch and one truth run, we will have an unambiguous verdict.
+
+If you want, start the next instance by pasting `types.rs / plan.rs / build.rs` from the `apex_law_program` folder, and I’ll drive the exact edits to implement segment-objects cleanly.
+
+
+### END NOTE - MARCH 29 2026 - 14:30 CST
+
+
+
+### BEGIN NOTE - MARCH 30 2026 - 13:35 CST
+
+Here is the carry-over pack for the next instance, aimed at the very good batch path.
+
+Executive snapshot
+
+This session was a real artifact-selection breakthrough, but not yet the final X breakthrough.
+
+The branch is now healthy again: the patched apex_law_program cluster builds, tests pass, replay is exact, and the report/audit surface is finally telling the truth about why a winner was selected. The most important new fact is that the artifact can now be selected as an anchored bridge overlay instead of only discovering bridge-like structure externally. The accepted quick probe is no longer a vague frontier hint; it is a real artifact decision with provenance.
+
+But X is still unsolved. The accepted quick artifact sits at 2821, while the best external surface is still freeze=2812, so the live remaining gap is 9 bytes. The accepted overlay ties bridge-closure with baseline but still carries too much classic closure cost, which means the branch has crossed into bridge-aware artifact lock phase, not full closure yet.
+
+My current grounded odds are about 45%, and the target for the next batch is to move that into the 55% to 65% range. That is realistic only if the next instance stays tightly focused on the bridge-aware artifact representation problem and does not widen to unrelated tuning or cleanup.
+
+What was accomplished in this session
+
+The patch repaired the whole artifact cluster instead of applying another small regression-prone tweak. The working cluster now coheres across types.rs, bincodec.rs, replay.rs, tests.rs, plan.rs, build.rs, report.rs, apex_law_program_audit.rs, and scripts/run_apex_law_program.sh. The repo is no longer blocked on compile churn or replay dishonesty.
+
+The biggest engineering win is that anchored overlay provenance is now first-class. The reports expose artifact_selection_kind, artifact_selection_reason, bridge comparator usage, tie-handling, and the split between raw frontier truth and actual artifact-selection truth. That was previously muddled. Now the next instance can reason from honest evidence instead of selector noise.
+
+The quick run also confirms the branch is stable in the only way that matters: replay exactness and anti-collapse checks are still clean. The notes explicitly say the current tracked branch is no longer stuck on trust, determinism, replay exactness, or compile instability. The blocker is now closure-object language.
+
+The most important current facts to inherit
+
+These are the facts the next instance should treat as source-of-truth.
+
+The dominant closure-clean anchor is still the same chunk=96 family. The notes explicitly say chunk=96 remains the dominant closure-clean anchor and that the next batch must operate on the artifact/bridge-object seam rather than wandering into new lanes or search expansion.
+
+The accepted quick G1 bridge probe is the current microscope. The notes say the current quick tracked probe is the one to focus on, and the exact tactical question is whether the accepted g1_quick_bridge overlay at 2821 can be re-expressed as a bridge-native sparse interruption artifact that absorbs the current best surface at 2812 without losing exact replay or sparse shape.
+
+The truth loop must remain narrow: w12, w16, w20 only. The notes explicitly say not to widen the search and to keep the truth loop on w12, w16, and w20 until overlay rejection or remaining gap is fully explained.
+
+The strongest current diagnosis from the notes is this: the anchored overlay already produces a raw piecewise win on the correct body, but the artifact still cannot absorb that sparse bridge-aware interruption object cheaply enough. The engineering target is therefore not wider search; it is making the artifact natively express that bridge-aware interruption shape cheaply enough that artifact total converges to the best freeze or bridge surface.
+
+What X is, in the current narrowed form
+
+The doctrine remains the same: X is closed-form law-to-engine closure. But after this session, that abstract doctrine has become a very concrete engineering question.
+
+The narrowed form of X is now:
+
+Can the accepted sparse bridge-aware overlay be represented as a first-class artifact object cheaply enough that the artifact itself becomes the best surface on the quick and truth probes, while remaining replay-exact and sparse?
+
+That is why this session matters. The project is no longer guessing whether a bridge-aware object exists. It now has an accepted overlay and a quantified residual gap. The problem is no longer “discover the object”; it is “price and serialize the object correctly.”
+
+Why the next batch can realistically push odds toward 65%
+
+I do not think another batch can honestly guarantee X. But I do think a very good batch can push odds into the low-to-mid 60s.
+
+Why:
+
+The remaining miss is now small and concrete. The accepted overlay already improved raw artifact total relative to baseline, and the notes identify the quick probe gap to the best surface as the shortest path. This is no longer a giant unknown. It is a small accounting/representation gap on a sparse object.
+
+The branch is also now stable enough that the next batch does not need to spend itself on compile repairs, replay drift, or selector confusion. The work can go directly into object language and artifact accounting. That materially raises the odds that one focused batch will buy real progress instead of just more branch hygiene.
+
+But the reason I cap the target around 65% instead of higher is that the artifact still has not beaten the best external surface yet. Until the artifact itself reaches or beats the freeze line on the truth probes, the project remains in the bridge-lock phase rather than final closure.
+
+Exact next-instance goal
+
+The next instance should work under this one question and not dilute its attention:
+
+Can the accepted g1_quick_bridge overlay be re-expressed as a bridge-native sparse interruption object whose serialized artifact total matches or beats the current best surface at 2812, while preserving exact replay and sparse shape?
+
+That is the best 65%-odds path.
+
+What the next batch should actually do
+
+The next batch should not be a random sweep or broad refactor. It should be a surgical artifact-language batch concentrated in the law-program cluster.
+
+Phase 1: Build the full bridge-object ledger
+
+The next batch must make overlay acceptance and rejection fully legible. The notes already point in this direction: expose a complete rejected-overlay ledger including raw selected total, closure penalty, closure total, override count, run count, max run length, bridge segment count, bridge window count, path mode, path bytes, exact comparator reason, and exact loss field. That visibility surface is the first step because you cannot cheapen the object correctly if the branch still hides where the price is coming from.
+
+Concrete goal:
+for baseline and overlay, print enough per-candidate ledger data that the next instance can answer, in one glance, whether the remaining gap is coming from:
+classic closure charge, path bytes, segment accounting, mode penalty, bridge window accounting, or replay-side recomputation.
+
+Phase 2: Separate classic override representation from bridge-native representation
+
+Right now the raw piecewise win exists, but the current closure/object language still prices the overlay too much like classic overrides. The next batch should explicitly model a bridge-native sparse interruption object instead of only treating bridge wins as a rephrased list of per-window overrides. The notes already frame this as the likely missing move: a hybrid where bridge windows are represented as one sparse structure rather than as individually closure-expensive interruptions.
+
+Concrete goal:
+add a representation path where a sparse bridge run or tiny bridge segment family is serialized and scored as a first-class object with its own accounting, not just piggybacked onto classic override_path_mode semantics.
+
+Phase 3: Reprice closure for the bridge-native object, not for classic overrides
+
+The next batch should not recklessly reduce penalties across the board. It should specifically test whether a bridge-native sparse object deserves cheaper accounting than classic ordinal-like or run-list overrides.
+
+This means the batch should ask:
+is the accepted quick overlay expensive because of actual complexity, or because it is being charged by the wrong object family?
+
+The branch already suggests the latter. The accepted overlay has sparse shape; the notes repeatedly say the raw win exists but the current closure formula prices it out.
+
+Concrete goal:
+introduce a bridge-native accounting path that only applies when shape is genuinely sparse and bridge-like, with hard guards so dense junk does not get underpriced.
+
+Phase 4: Keep replay exactness as a hard gate
+
+Any bridge-native object path must still replay exactly and preserve sparse shape. The notes are clear that trust and replay exactness are already repaired. The next batch must not spend that gain. If the branch gets a cheaper bridge-native object but loses exact replay, it is not progress.
+
+Concrete goal:
+every new representation path must round-trip through encode/decode/replay and preserve:
+drift_exact=0,
+collapse_90_failures=0,
+newline_extinct_failures=0.
+
+Phase 5: Use only the current microscopes to judge success
+
+Judge the batch only on:
+g1_quick_bridge,
+w12,
+w16,
+w20.
+
+Do not widen to case, punct-kind, dibit, or big seed expansions. The notes explicitly warn against widening.
+
+Exact file order for the next batch
+
+Use this order.
+1.	crates/k8dnz-cli/src/cmd/apextrace/apex_law_program/build.rs
+2.	crates/k8dnz-cli/src/cmd/apextrace/apex_law_program/plan.rs
+3.	crates/k8dnz-cli/src/cmd/apextrace/apex_law_program/types.rs
+4.	crates/k8dnz-cli/src/cmd/apextrace/apex_law_program/report.rs
+5.	crates/k8dnz-cli/src/cmd/apextrace/apex_law_program/replay.rs
+6.	crates/k8dnz-cli/src/bin/apex_law_program_audit.rs
+7.	crates/k8dnz-cli/src/cmd/apextrace/apex_law_program/tests.rs
+8.	scripts/run_apex_law_program.sh
+
+That cluster is explicitly called out in the notes as the center of the current problem and the right place to work next.
+
+What to inspect in each file
+
+build.rs
+
+This is the highest-priority file. Inspect how finalists are constructed, how anchored overlays are built, how overlay comparisons are made, and whether the accepted overlay can be serialized as a bridge-native sparse object instead of collapsing back into classic override semantics. The notes specifically say to inspect comparator and finalist/overlay construction here first.
+
+plan.rs
+
+Inspect whether the cheapest bridge-aware representation is actually being proposed on the quick case. Compare classic override path formation against bridge-first path formation. The question is not only which candidate wins, but whether the planner is even proposing the right object family.
+
+types.rs
+
+Add any missing fields needed to represent a bridge-native sparse interruption object honestly. Right now types support bridge segments and provenance, but the next step may need a more explicit object family or ledger fields.
+
+report.rs
+
+Make rejection impossible to misread. The next batch should print the full overlay/baseline ledger and the exact reason for loss, including any bridge-native totals if added. The notes are explicit that semantic opacity is still the enemy here.
+
+replay.rs
+
+Confirm that any bridge-native representation does not hide replay-accounting differences. If the new object recomputes differently under replay than under build-time acceptance, it will produce fake progress.
+
+apex_law_program_audit.rs
+
+Keep the selection-truth surface aligned with the new object path. It must continue to separate raw frontier truth from actual artifact-selection truth, and it should report the bridge-native totals once they exist.
+
+tests.rs
+
+Add focused tests for:
+accepted sparse bridge object survives encode/decode,
+mixed delta/runs does not misclassify,
+bridge-native ledger fields are preserved,
+overlay comparator behavior matches artifact-selection provenance,
+replay exactness remains canonical.
+
+run_apex_law_program.sh
+
+Keep the script narrow and truth-oriented. No widening. Preserve quick and truth paths as the primary loops.
+
+What the next instance should try conceptually
+
+The next instance should test these concept families in order, not all at once.
+
+First:
+classic sparse chunk overrides versus current bridge segments.
+
+Second:
+bridge-first bridge segments with cheaper closure shape accounting, but only for genuinely sparse, bridge-like objects.
+
+Third:
+a hybrid bridge-native object where adjacent bridge windows are represented as one sparse structure instead of multiple closure-expensive interruptions.
+
+The live evidence strongly suggests the third family is the real frontier. The raw win exists; the pricing language is the problem.
+
+What not to do
+
+Do not spend the best batch on:
+punct-kind,
+case,
+dibit,
+warning cleanup,
+large brute-force expansions,
+or repo cleanup.
+
+The notes are explicit that these are not the current bottleneck. The bottleneck is semantic, not mechanical.
+
+Exact success criteria for the next batch
+
+The next batch should be judged successful only if it achieves one of these:
+1.	The accepted quick bridge artifact stays replay-exact and sparse, and the artifact total closes the 9-byte gap materially.
+2.	The accepted quick bridge artifact matches or beats the current best external surface on the quick probe.
+3.	The truth pass on w12, w16, or w20 shows the artifact itself now meeting or beating the best freeze/bridge surface while preserving sparse shape.
+4.	Failing that, the batch must at least produce a complete ledger that proves exactly why the remaining bytes cannot currently be absorbed.
+
+Anything weaker than that is progress, but not the very good batch target.
+
+Odds doctrine to inherit
+
+Carry forward this calibrated view:
+•	Current odds of solving X: about 45%
+•	Target after a very good next batch: 55% to 65%
+•	Reason that target is realistic: the remaining miss is small, sparse, and now measured directly on the true artifact path.
+•	Reason it is not higher: the artifact still does not beat the best external surface yet.
+
+Suggested opening prompt for the next instance
+
+Use this almost verbatim:
+
+Continue K8DNZ from the March 29 carry-over pack. Focus only on solving X through the g1_quick_bridge truth probe and the narrow w12/w16/w20 truth loop. The key question is whether the accepted anchored bridge overlay can be re-expressed as a bridge-native sparse interruption artifact that absorbs the current best surface without losing exact replay or sparse shape. Inspect apex_law_program/build.rs, plan.rs, types.rs, report.rs, replay.rs, apex_law_program_audit.rs, tests.rs, and scripts/run_apex_law_program.sh. Do not widen to new lanes, warnings, or large sweeps until the remaining gap is either closed or fully explained.
+
+Final handoff summary
+
+K8DNZ is no longer stuck on trust, replay exactness, compile instability, or selection opacity. It is stuck on one narrow problem: making the accepted sparse bridge-aware object cheap enough, honest enough, and native enough that the artifact itself becomes the best surface. That is the right battlefield. The next session should be a surgical bridge-native artifact batch, not a broad experiment session. If that batch lands, the project moves into the 60s on solve-X odds.
+
+
+### END NOTE - MARCH 30 2026 - 13:35 CST
+
+
+
+### BEGIN NOTE - MARCH 30 2026 - 19:10 CST
+
+Here is the carry-over pack for the next instance.
+
+## Executive snapshot
+
+This session produced a real narrowing, but not the final breakthrough. The branch now **builds**, the law-program cluster is still the correct battlefield, and the accepted bridge-aware artifact path is still alive. The repo remains centered on the `apex_law_program` cluster inside the 211-file workspace, and that cluster is exactly where the next session should stay focused: `build.rs`, `plan.rs`, `types.rs`, `report.rs`, `replay.rs`, `tests.rs`, and `src/bin/apex_law_program_audit.rs`.  
+
+The strongest encouraging live signal is that `g1_quick_bridge` is still a **stable accepted anchored bridge overlay** with `artifact_selection_kind=anchored-bridge-overlay`, `grade=BRIDGE_OBJECT`, `bridge_object_kind=run`, `bridge_segments=1`, `bridge_windows=8`, `codec_total_exact=2809`, `bridge_closure_total_exact=2816`, and zero drift, zero collapse failures, and zero newline-extinct failures. That means the artifact path is no longer hypothetical; it can carry a bridge-native object shape and stay replay-stable. 
+
+But the session did **not** reach the “very good batch” threshold yet, because the latest `cargo test -p k8dnz-cli --bin apex_law_program` still ends with **2 failing tests**. Crucially, the failure set has narrowed: the earlier build/comparator failure was fixed, and the remaining failures are now both in the **planner semantics** layer, not broad integration or replay. In the latest run, `bridge_first_body_selection_matches_overlay_bridge_comparator` is green, while `analyze_override_frontier_distinguishes_closure_from_bridge_first` and `closure_bridge_first_prefers_sparse_bridge_run_over_none` are still failing. Earlier in the session, the frontier test explicitly showed the bad mismatch as `left: 4 right: 2`, which is a strong clue that the planner is still pricing or choosing the bridge path inconsistently.  
+
+## What this session actually accomplished
+
+The most important accomplishment is that the project moved from “broad artifact plumbing risk” into a **narrow planner-doctrine problem**. Build success means the bridge-aware additions were integrated through `build.rs`, `report.rs`, `bincodec.rs`, `replay.rs`, and audit strongly enough that the branch is no longer blocked on compilation. The latest evidence also shows that the artifact can still represent a bridge-native sparse shape and preserve exactness/stability, which is the right kind of progress for X.  
+
+The more subtle but equally important accomplishment is diagnostic narrowing. Earlier, the project risk was “does the whole bridge-object batch even hang together?” Now the failure surface is much smaller: the build comparator path improved enough that the build-side bridge comparator test passed in the later run, and the remaining failures concentrated in `plan.rs`. That is good news, because it means the next session should be surgical, not exploratory. 
+
+## Current doctrine to carry forward
+
+The top doctrine remains unchanged: **X is closed-form law-to-engine closure**. That still means a dominant cadence body plus a sparse interruption language cheap enough to preserve closure honesty while still absorbing the measured raw-byte gain. The notes are explicit that the artifact branch is not waiting on more generic search; it is waiting on the right **closure-object language**. Dense override packing is not proof of X. Warning cleanup is not proof of X. New lane pivots are not proof of X. The active frontier is still whether the artifact can natively absorb bridge-aware sparse-middle structure.  
+
+The notes also remain explicit about the right code zone. The next doctrinal fix lives in the `apex_law_program` cluster, especially `build.rs`, `plan.rs`, `types.rs`, `report.rs`, `replay.rs`, and `apex_law_program_audit.rs`. That was true before this session and is even more true now that the remaining failures are planner-local.  
+
+## Honest odds to carry forward
+
+Do **not** carry forward 70% as the current state. That would be too optimistic.
+
+My grounded carry-forward estimate is:
+
+* Current odds of solving X: **about 58%**
+* Target after the next successful surgical session: **65% to 70%**
+* Condition for earning 70%: not just green tests, but green tests **plus** a truth-oriented quick/truth run showing that the artifact-native bridge object remains stable and closes or nearly closes the remaining gap on the real artifact path
+
+Why I’m willing to raise the target higher than before: the artifact path is now visibly bridge-native and stable, and the remaining blockers are narrower than they were in the prior session. Why I am **not** assigning 70% now: two planner tests are still failing, and until they are fixed the artifact planner cannot be trusted to choose the cheapest bridge-first object consistently.  
+
+## The exact current blocker
+
+The blocker is no longer “can the artifact know about bridge objects?” It can.
+
+The blocker is now narrower:
+
+**Can `plan.rs` choose and score the bridge-first sparse object in the same way that the later artifact/build path expects it to be chosen and scored?**
+
+That is the whole next session.
+
+The evidence points to two specific planner-doctrine failures:
+
+1. `analyze_override_frontier_distinguishes_closure_from_bridge_first` still fails, and earlier exposed a `left: 4 right: 2` mismatch. That strongly suggests the bridge-native path planner or bridge path byte pricing is still not consistently choosing the cheapest bridge path for the frontier candidate. 
+
+2. `closure_bridge_first_prefers_sparse_bridge_run_over_none` now fails in the later run, which means `select_override_plan(... closure_bridge_first=true ...)` is still not reliably preferring the sparse bridge run in the exact scenario the doctrine says it should. 
+
+The positive counter-signal is that `bridge_first_body_selection_matches_overlay_bridge_comparator` was failing earlier and later passed. That implies `build.rs` moved closer to the intended doctrine; the remaining inconsistency is now inside planning, not the entire selection stack.  
+
+## The next session’s mission
+
+The next session should not be framed as “do another broad batch.” It should be framed as:
+
+**Make `plan.rs` the source of truth for bridge-first sparse-object planning, and make the build/replay/report path consume that exact doctrine without reinterpretation.**
+
+That means the next session should aim to do five things in order.
+
+### Phase 1 — Repair planner semantics first
+
+Stay inside `plan.rs` until both failing planner tests pass.
+
+The next instance should inspect only these three behaviors first:
+
+* bridge path byte pricing for singleton/run/sparse-family objects
+* bridge-first promotion logic from frontier candidate to selected plan
+* closure-vs-bridge frontier separation so that “classic closure best” and “bridge-first best” are genuinely different lenses, not accidental variants of the same path
+
+Do not widen before this is green.
+
+### Phase 2 — Reconfirm comparator alignment
+
+Once planner tests are green, rerun the full `apex_law_program` test bin and verify that the previously-fixed build-side bridge comparator still passes.
+
+The desired state is:
+
+* planner frontier test passes
+* bridge-first sparse-run test passes
+* build comparator test stays green
+* replay and roundtrip tests stay green
+
+That combination would mean the doctrinal chain finally agrees from planning through artifact comparison.
+
+### Phase 3 — Run the narrow truth loop only
+
+Once tests are green, do not jump to broad matrices. Keep the run loop narrow and truth-oriented, exactly as the notes already advised:
+
+* `quick`
+* then the narrow truth loop on `w12`, `w16`, `w20`
+* keep `K8DNZ_BODY_VALIDATE_TOP_K=3`
+* keep the script narrow; do not widen sweeps
+
+The notes were explicit that the script should remain narrow and truth-oriented, and that broad widening is not the bottleneck right now. 
+
+### Phase 4 — Judge success by artifact truth, not by build health
+
+The next session should count as a success only if one of these happens:
+
+* the accepted quick bridge artifact stays replay-exact and sparse **and** materially closes the remaining gap
+* the accepted quick bridge artifact matches or beats the best external quick surface
+* the truth pass on `w12`, `w16`, or `w20` shows the artifact itself now meeting or beating the best freeze/bridge surface while preserving sparse shape
+* or, failing that, the session produces a fully explicit ledger proving exactly why the remaining bytes still cannot be absorbed
+
+That success doctrine is already present in the notes and still correct. 
+
+### Phase 5 — Only then consider a representation upgrade
+
+If the planner is green but the artifact still loses by a few bytes, the next move should **not** be more brute force. It should be a representation upgrade inside the same artifact layer:
+
+* move from “counted bridge-aware artifact” toward a **true bridge-first closure object**
+* treat small bridge objects as first-class interruption units
+* only if that still fails should the project consider the deeper law-path abstraction or transform/coordinate-system fallback
+
+That hierarchy is already laid out in the notes and remains right. 
+
+## File order for the next instance
+
+The next session should touch files in this order:
+
+1. `crates/k8dnz-cli/src/cmd/apextrace/apex_law_program/plan.rs`
+2. `.../tests.rs` or local embedded tests in `plan.rs`
+3. `.../build.rs`
+4. `.../types.rs`
+5. `.../report.rs`
+6. `.../replay.rs`
+7. `src/bin/apex_law_program_audit.rs`
+8. `scripts/run_apex_law_program.sh`
+
+Why this order:
+
+* the failing evidence is planner-local now
+* build comparator was already partly repaired
+* types/report/audit should only be touched after planner truth is stable
+* the script should stay narrow, not become a substitute for doctrine
+
+This file focus also matches both the notes and the current repo layout in the codebundle.  
+
+## What the next session should not waste time on
+
+Do **not** spend the next session on:
+
+* warning cleanup
+* punct-kind or case pivots
+* dibit or other side-lane work
+* repo hygiene
+* big sweep expansions
+* non-artifact exploratory work
+
+The notes already warned against exactly these distractions, and the current failure surface confirms they are still distractions. The bottleneck is semantic and planner-local, not mechanical. 
+
+## Concrete implementation doctrine for the next session
+
+The next instance should adopt this working rule:
+
+**If a sparse bridge object is truly the best bridge-first object, then `plan.rs` must produce it directly, `build.rs` must compare it consistently, `replay.rs` must preserve it canonically, and `report/audit` must describe it without collapsing it back into classic run-style language.**
+
+That is the exact chain the project needs.
+
+Put differently:
+
+* `plan.rs` must stop “almost” expressing the bridge object
+* `build.rs` must stop having to reinterpret planner output
+* `report.rs` and audit must remain truth surfaces, not rescue layers
+* the artifact itself must become the best surface, not merely explain why some external surface was better
+
+## Best opening prompt for the next instance
+
+Use this almost verbatim:
+
+> Continue K8DNZ from the March 30 carry-over pack. Focus only on solving X through the `apex_law_program` bridge-first planner doctrine. The immediate blocker is that `cargo test -p k8dnz-cli --bin apex_law_program` still has two planner-local failures: `analyze_override_frontier_distinguishes_closure_from_bridge_first` and `closure_bridge_first_prefers_sparse_bridge_run_over_none`, while the earlier build-side bridge comparator failure has already been repaired. Work first in `crates/k8dnz-cli/src/cmd/apextrace/apex_law_program/plan.rs`, then verify `build.rs` still aligns, then rerun the narrow quick/truth loop only. Do not widen to new lanes, warning cleanup, or broad sweeps until the planner doctrine is green and the artifact truth path is rerun.
+
+## Final handoff summary
+
+K8DNZ is in a better state than it was at the start of this session.
+
+The branch now builds. The artifact still shows a stable accepted bridge-aware object on the quick bridge path. The remaining failures are no longer spread across the whole artifact pipeline; they are concentrated in the planner’s bridge-first doctrine. That is exactly the kind of narrowing you want before a decisive session.  
+
+The next session should therefore be treated as a **surgical `plan.rs` session**, not a broad experiment session. If that session makes planner doctrine, build comparison, and artifact replay agree, then a narrow truth rerun can plausibly move the project into the **65% to 70%** band for solving X. If it does not, the next instance must at least produce a complete explanation of whether the remaining miss is path encoding, representation mismatch, comparator lens, or a deeper law-to-engine gap. That is the honest battlefield now.
+
+
+### END NOTE - MARCH 30 2026 - 19:10 CST
