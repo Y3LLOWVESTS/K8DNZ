@@ -3,20 +3,23 @@
 use crate::error::{K8Error, Result};
 use crate::fixed::turn32::Turn32;
 use crate::recipe::checksum::crc32;
+use crate::recipe::format::{decode_minimal_production, encode_minimal_production};
 use crate::recipe::recipe::{Alphabet, KeystreamMix, PayloadKind, Recipe, ResetMode};
 
 const PREFIX: &str = "ARK1S:";
 
 pub fn encode_ark1s(recipe: &Recipe) -> String {
+    let compact = encode_minimal_production(recipe);
+    let body = crock32_encode(&compact);
+    format!("{PREFIX}{body}")
+}
+
+pub fn encode_ark1s_legacy(recipe: &Recipe) -> String {
     let mut b = Vec::with_capacity(160);
 
-    // string-format version (not recipe.version)
     b.push(0u8);
-
-    // recipe.version is u16
     b.extend_from_slice(&recipe.version.to_le_bytes());
 
-    // enums as explicit bytes (stable)
     b.push(match recipe.alphabet {
         Alphabet::N16 => 0,
     });
@@ -35,19 +38,16 @@ pub fn encode_ark1s(recipe: &Recipe) -> String {
 
     b.extend_from_slice(&recipe.seed.to_le_bytes());
 
-    // free orbit
     put_turn32(&mut b, recipe.free.phi_a0);
     put_turn32(&mut b, recipe.free.phi_c0);
     put_turn32(&mut b, recipe.free.v_a);
     put_turn32(&mut b, recipe.free.v_c);
     put_turn32(&mut b, recipe.free.epsilon);
 
-    // lockstep
     put_turn32(&mut b, recipe.lock.v_l);
     put_turn32(&mut b, recipe.lock.delta);
     b.extend_from_slice(&recipe.lock.t_step.to_le_bytes());
 
-    // field clamp + quant
     b.extend_from_slice(&recipe.field_clamp.min.to_le_bytes());
     b.extend_from_slice(&recipe.field_clamp.max.to_le_bytes());
 
@@ -55,7 +55,6 @@ pub fn encode_ark1s(recipe: &Recipe) -> String {
     b.extend_from_slice(&recipe.quant.max.to_le_bytes());
     b.extend_from_slice(&recipe.quant.shift.to_le_bytes());
 
-    // field waves
     let waves_len: u16 = recipe
         .field
         .waves
@@ -72,7 +71,6 @@ pub fn encode_ark1s(recipe: &Recipe) -> String {
         b.extend_from_slice(&w.amp.to_le_bytes());
     }
 
-    // crc32 over everything so far
     let c = crc32(&b);
     b.extend_from_slice(&c.to_le_bytes());
 
@@ -86,6 +84,18 @@ pub fn decode_ark1s(s: &str) -> Result<Recipe> {
         .ok_or_else(|| K8Error::Validation("ark1s: missing ARK1S: prefix".into()))?;
 
     let bytes = crock32_decode(body)?;
+    if bytes.len() >= 4 && &bytes[0..4] == b"K8P1" {
+        return decode_minimal_production(&bytes);
+    }
+
+    decode_ark1s_legacy_bytes(&bytes)
+}
+
+pub fn ark1s_char_len(recipe: &Recipe) -> usize {
+    encode_ark1s(recipe).len()
+}
+
+fn decode_ark1s_legacy_bytes(bytes: &[u8]) -> Result<Recipe> {
     if bytes.len() < 1 + 2 + 4 {
         return Err(K8Error::Validation("ark1s: too small".into()));
     }
@@ -99,56 +109,56 @@ pub fn decode_ark1s(s: &str) -> Result<Recipe> {
 
     let mut i = 0usize;
 
-    let _fmt_ver = read_u8(&bytes, &mut i)?;
-    let recipe_ver = read_u16(&bytes, &mut i)?;
+    let _fmt_ver = read_u8(bytes, &mut i)?;
+    let recipe_ver = read_u16(bytes, &mut i)?;
 
-    let alphabet = match read_u8(&bytes, &mut i)? {
+    let alphabet = match read_u8(bytes, &mut i)? {
         0 => Alphabet::N16,
         _ => return Err(K8Error::Validation("ark1s: bad alphabet".into())),
     };
-    let reset_mode = match read_u8(&bytes, &mut i)? {
+    let reset_mode = match read_u8(bytes, &mut i)? {
         0 => ResetMode::HoldAandC,
         1 => ResetMode::FromLockstep,
         _ => return Err(K8Error::Validation("ark1s: bad reset_mode".into())),
     };
-    let keystream_mix = match read_u8(&bytes, &mut i)? {
+    let keystream_mix = match read_u8(bytes, &mut i)? {
         0 => KeystreamMix::None,
         1 => KeystreamMix::SplitMix64,
         _ => return Err(K8Error::Validation("ark1s: bad keystream_mix".into())),
     };
-    let payload_kind = match read_u8(&bytes, &mut i)? {
+    let payload_kind = match read_u8(bytes, &mut i)? {
         0 => PayloadKind::CipherXor,
         1 => PayloadKind::ResidualXor,
         _ => return Err(K8Error::Validation("ark1s: bad payload_kind".into())),
     };
 
-    let seed = read_u64(&bytes, &mut i)?;
+    let seed = read_u64(bytes, &mut i)?;
 
-    let phi_a0 = read_turn32(&bytes, &mut i)?;
-    let phi_c0 = read_turn32(&bytes, &mut i)?;
-    let v_a = read_turn32(&bytes, &mut i)?;
-    let v_c = read_turn32(&bytes, &mut i)?;
-    let epsilon = read_turn32(&bytes, &mut i)?;
+    let phi_a0 = read_turn32(bytes, &mut i)?;
+    let phi_c0 = read_turn32(bytes, &mut i)?;
+    let v_a = read_turn32(bytes, &mut i)?;
+    let v_c = read_turn32(bytes, &mut i)?;
+    let epsilon = read_turn32(bytes, &mut i)?;
 
-    let v_l = read_turn32(&bytes, &mut i)?;
-    let delta = read_turn32(&bytes, &mut i)?;
-    let t_step = read_u32(&bytes, &mut i)?;
+    let v_l = read_turn32(bytes, &mut i)?;
+    let delta = read_turn32(bytes, &mut i)?;
+    let t_step = read_u32(bytes, &mut i)?;
 
-    let field_clamp_min = read_i64(&bytes, &mut i)?;
-    let field_clamp_max = read_i64(&bytes, &mut i)?;
+    let field_clamp_min = read_i64(bytes, &mut i)?;
+    let field_clamp_max = read_i64(bytes, &mut i)?;
 
-    let quant_min = read_i64(&bytes, &mut i)?;
-    let quant_max = read_i64(&bytes, &mut i)?;
-    let quant_shift = read_i64(&bytes, &mut i)?;
+    let quant_min = read_i64(bytes, &mut i)?;
+    let quant_max = read_i64(bytes, &mut i)?;
+    let quant_shift = read_i64(bytes, &mut i)?;
 
-    let waves_len = read_u16(&bytes, &mut i)? as usize;
+    let waves_len = read_u16(bytes, &mut i)? as usize;
     let mut waves = Vec::with_capacity(waves_len);
     for _ in 0..waves_len {
-        let k_phi = read_u32(&bytes, &mut i)?;
-        let k_t = read_u32(&bytes, &mut i)?;
-        let k_time = read_u32(&bytes, &mut i)?;
-        let phase = read_u32(&bytes, &mut i)?;
-        let amp = read_i32(&bytes, &mut i)?;
+        let k_phi = read_u32(bytes, &mut i)?;
+        let k_t = read_u32(bytes, &mut i)?;
+        let k_time = read_u32(bytes, &mut i)?;
+        let phase = read_u32(bytes, &mut i)?;
+        let amp = read_i32(bytes, &mut i)?;
         waves.push(crate::recipe::recipe::FieldWave {
             k_phi,
             k_t,
@@ -249,7 +259,6 @@ fn read_i64(bytes: &[u8], i: &mut usize) -> Result<i64> {
     Ok(v)
 }
 
-// --- Crockford Base32 (no padding) ---
 const CROCK: &[u8; 32] = b"0123456789ABCDEFGHJKMNPQRSTVWXYZ";
 
 fn crock32_encode(bytes: &[u8]) -> String {
@@ -326,7 +335,6 @@ fn crock_val(ch: u8) -> Option<u8> {
         b'7' => Some(7),
         b'8' => Some(8),
         b'9' => Some(9),
-
         b'A' => Some(10),
         b'B' => Some(11),
         b'C' => Some(12),
@@ -335,7 +343,6 @@ fn crock_val(ch: u8) -> Option<u8> {
         b'F' => Some(15),
         b'G' => Some(16),
         b'H' => Some(17),
-
         b'J' => Some(18),
         b'K' => Some(19),
         b'M' => Some(20),
@@ -350,7 +357,6 @@ fn crock_val(ch: u8) -> Option<u8> {
         b'X' => Some(29),
         b'Y' => Some(30),
         b'Z' => Some(31),
-
         _ => None,
     }
 }

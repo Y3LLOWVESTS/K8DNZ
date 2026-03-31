@@ -1,5 +1,8 @@
 use crc32fast::Hasher;
+use k8dnz_core::recipe::{ark_key, format as recipe_format};
+use std::fs;
 
+use super::bincodec::ArtifactByteLedger;
 use super::plan::{
     analyze_override_frontier, choose_best_override_path_plan, compute_bridge_closure_penalty_exact,
 };
@@ -63,7 +66,6 @@ fn bridge_closure_penalty_exact_for_mode(
         target_window_count,
     )
 }
-
 
 #[derive(Clone, Copy, Debug)]
 struct ParsedOverridePathMode {
@@ -143,7 +145,8 @@ fn bridge_object_fields(
     bridge_window_count: usize,
     override_path_bytes_exact: usize,
 ) -> (String, usize, usize, String, usize) {
-    let derived_kind = bridge_object_kind_from_parts(raw_mode, bridge_segment_count, bridge_window_count);
+    let derived_kind =
+        bridge_object_kind_from_parts(raw_mode, bridge_segment_count, bridge_window_count);
 
     let kind = if !explicit_kind.is_empty() && explicit_kind != "none" {
         explicit_kind.to_string()
@@ -152,13 +155,7 @@ fn bridge_object_fields(
     };
 
     if kind == "none" {
-        return (
-            "none".to_string(),
-            0,
-            0,
-            "none".to_string(),
-            0,
-        );
+        return ("none".to_string(), 0, 0, "none".to_string(), 0);
     }
 
     let object_count = if explicit_count != 0 {
@@ -198,6 +195,34 @@ fn bridge_object_fields(
     )
 }
 
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+struct RecipeMetrics {
+    standard_k8r1_bytes: usize,
+    minimal_production_bytes: usize,
+    minimal_savings_bytes: usize,
+    ark1s_chars: usize,
+}
+
+fn load_recipe_metrics(recipe_ref: &str) -> Option<RecipeMetrics> {
+    if recipe_ref.trim().is_empty() {
+        return None;
+    }
+
+    let recipe = if recipe_ref.starts_with("ARK1S:") {
+        ark_key::decode_ark1s(recipe_ref).ok()?
+    } else {
+        let bytes = fs::read(recipe_ref).ok()?;
+        recipe_format::decode(&bytes).ok()?
+    };
+
+    let breakdown = recipe_format::recipe_byte_breakdown(&recipe);
+    Some(RecipeMetrics {
+        standard_k8r1_bytes: breakdown.standard_k8r1_bytes,
+        minimal_production_bytes: breakdown.minimal_production_bytes,
+        minimal_savings_bytes: breakdown.minimal_savings_bytes,
+        ark1s_chars: ark_key::ark1s_char_len(&recipe),
+    })
+}
 
 pub(crate) fn render_artifact_report(
     artifact: &LawProgramArtifact,
@@ -209,6 +234,9 @@ pub(crate) fn render_artifact_report(
     let mut hasher = Hasher::new();
     hasher.update(bytes);
     let crc32 = hasher.finalize();
+    let ledger: ArtifactByteLedger = artifact.byte_ledger();
+    let recipe_metrics =
+        load_recipe_metrics(&artifact.config.recipe).or_else(|| load_recipe_metrics(&artifact.summary.recipe));
     let summary = &artifact.summary;
     let derived_bridge_segments;
     let bridge_segments: &[ProgramBridgeSegment] = if artifact.bridge_segments.is_empty() {
@@ -252,6 +280,52 @@ pub(crate) fn render_artifact_report(
     out.push_str(&format!("artifact_path={}\n", path));
     out.push_str(&format!("artifact_bytes={}\n", bytes.len()));
     out.push_str(&format!("artifact_crc32=0x{:08X}\n", crc32));
+    out.push_str(&format!("artifact_header_bytes={}\n", ledger.header_bytes));
+    out.push_str(&format!("artifact_config_bytes={}\n", ledger.config_bytes));
+    out.push_str(&format!("artifact_summary_bytes={}\n", ledger.summary_bytes));
+    out.push_str(&format!("artifact_files_bytes={}\n", ledger.files_bytes));
+    out.push_str(&format!("artifact_windows_bytes={}\n", ledger.windows_bytes));
+    out.push_str(&format!("artifact_overrides_bytes={}\n", ledger.overrides_bytes));
+    out.push_str(&format!(
+        "artifact_bridge_segments_bytes={}\n",
+        ledger.bridge_segments_bytes
+    ));
+    out.push_str(&format!(
+        "artifact_provenance_bytes={}\n",
+        ledger.provenance_bytes()
+    ));
+    out.push_str(&format!(
+        "artifact_closure_table_bytes={}\n",
+        ledger.closure_table_bytes()
+    ));
+    out.push_str(&format!(
+        "artifact_total_bytes_accounted={}\n",
+        ledger.total_bytes
+    ));
+    out.push_str(&format!(
+        "artifact_unaccounted_bytes={}\n",
+        bytes.len().saturating_sub(ledger.total_bytes)
+    ));
+    if let Some(metrics) = recipe_metrics {
+        out.push_str(&format!(
+            "recipe_bytes_k8r1={}\n",
+            metrics.standard_k8r1_bytes
+        ));
+        out.push_str(&format!(
+            "recipe_bytes_minimal_production={}\n",
+            metrics.minimal_production_bytes
+        ));
+        out.push_str(&format!(
+            "recipe_bytes_saved_exact={}\n",
+            metrics.minimal_savings_bytes
+        ));
+        out.push_str(&format!("recipe_ark1s_chars={}\n", metrics.ark1s_chars));
+    } else {
+        out.push_str("recipe_bytes_k8r1=na\n");
+        out.push_str("recipe_bytes_minimal_production=na\n");
+        out.push_str("recipe_bytes_saved_exact=na\n");
+        out.push_str("recipe_ark1s_chars=na\n");
+    }
     out.push_str(&format!("recipe={}\n", summary.recipe));
     out.push_str(&format!("file_count={}\n", summary.file_count));
     out.push_str(&format!("honest_file_count={}\n", summary.honest_file_count));
@@ -355,7 +429,10 @@ pub(crate) fn render_artifact_report(
                 "build_frontier_frozen_total_piecewise_payload_exact={}\n",
                 v
             ));
-            out.push_str(&format!("surface_freeze_total_piecewise_payload_exact={}\n", v));
+            out.push_str(&format!(
+                "surface_freeze_total_piecewise_payload_exact={}\n",
+                v
+            ));
         }
         if let Some(v) = scoreboard.split_total_piecewise_payload_exact {
             out.push_str(&format!(
@@ -474,7 +551,10 @@ pub(crate) fn render_artifact_report(
         summary.closure_mode_penalty_exact
     ));
 
-    out.push_str(&format!("override_run_count={}\n", summary.closure_override_run_count));
+    out.push_str(&format!(
+        "override_run_count={}\n",
+        summary.closure_override_run_count
+    ));
     out.push_str(&format!(
         "max_override_run_length={}\n",
         summary.closure_max_override_run_length
@@ -483,7 +563,10 @@ pub(crate) fn render_artifact_report(
         "untouched_window_count={}\n",
         summary.closure_untouched_window_count
     ));
-    out.push_str(&format!("override_density_ppm={}\n", summary.closure_override_density_ppm));
+    out.push_str(&format!(
+        "override_density_ppm={}\n",
+        summary.closure_override_density_ppm
+    ));
     out.push_str(&format!(
         "untouched_window_pct_ppm={}\n",
         summary.closure_untouched_window_pct_ppm
@@ -735,7 +818,8 @@ pub(crate) fn render_artifact_report(
     }
 
     if artifact.files.len() == 1 {
-        if let Some(diag) = derive_frontier_diagnostics_for_input(artifact, &artifact.files[0].input)
+        if let Some(diag) =
+            derive_frontier_diagnostics_for_input(artifact, &artifact.files[0].input)
         {
             let file = &artifact.files[0];
             let current_ordinals = selected_ordinals_for_input(artifact, &file.input);
@@ -860,7 +944,10 @@ pub(crate) fn render_artifact_report(
 
     out.push_str("\n--- files ---\n");
     for file in &artifact.files {
-        let file_bridge_segment_count = bridge_segments.iter().filter(|row| row.input == file.input).count();
+        let file_bridge_segment_count = bridge_segments
+            .iter()
+            .filter(|row| row.input == file.input)
+            .count();
         let file_bridge_window_count = bridge_segments
             .iter()
             .filter(|row| row.input == file.input)
@@ -1533,10 +1620,8 @@ fn frontier_candidate_mode_string(candidate: &OverrideFrontierCandidate) -> Stri
 fn derive_bridge_segments_from_overrides(
     overrides: &[super::types::ProgramOverride],
 ) -> Vec<ProgramBridgeSegment> {
-    let mut grouped = std::collections::BTreeMap::<
-        (usize, String),
-        Vec<&super::types::ProgramOverride>,
-    >::new();
+    let mut grouped =
+        std::collections::BTreeMap::<(usize, String), Vec<&super::types::ProgramOverride>>::new();
     for row in overrides {
         grouped
             .entry((row.input_index, row.input.clone()))
@@ -1554,7 +1639,10 @@ fn derive_bridge_segments_from_overrides(
             let chunk = &rows[cursor..cursor + run_len];
             let first = chunk.first().expect("bridge segment should have first row");
             let last = chunk.last().expect("bridge segment should have last row");
-            let default_payload_exact = chunk.iter().map(|row| row.default_payload_exact).sum::<usize>();
+            let default_payload_exact = chunk
+                .iter()
+                .map(|row| row.default_payload_exact)
+                .sum::<usize>();
             let best_payload_exact = chunk.iter().map(|row| row.best_payload_exact).sum::<usize>();
 
             out.push(ProgramBridgeSegment {

@@ -11,6 +11,34 @@ use super::types::{
 const ARTIFACT_MAGIC: &[u8; 4] = b"AKLP";
 const ARTIFACT_VERSION: u8 = 7;
 
+
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub(crate) struct ArtifactByteLedger {
+    pub(crate) header_bytes: usize,
+    pub(crate) config_bytes: usize,
+    pub(crate) summary_bytes: usize,
+    pub(crate) files_bytes: usize,
+    pub(crate) windows_bytes: usize,
+    pub(crate) overrides_bytes: usize,
+    pub(crate) bridge_segments_bytes: usize,
+    pub(crate) total_bytes: usize,
+}
+
+impl ArtifactByteLedger {
+    pub(crate) fn provenance_bytes(&self) -> usize {
+        self.header_bytes
+            .saturating_add(self.config_bytes)
+            .saturating_add(self.summary_bytes)
+            .saturating_add(self.files_bytes)
+    }
+
+    pub(crate) fn closure_table_bytes(&self) -> usize {
+        self.windows_bytes
+            .saturating_add(self.overrides_bytes)
+            .saturating_add(self.bridge_segments_bytes)
+    }
+}
+
 impl LawProgramArtifact {
     pub(crate) fn encode(&self) -> Result<Vec<u8>> {
         let mut w = BinWriter::default();
@@ -51,6 +79,73 @@ impl LawProgramArtifact {
         }
 
         Ok(w.finish())
+    }
+
+    pub(crate) fn byte_ledger(&self) -> ArtifactByteLedger {
+        let header_bytes = ARTIFACT_MAGIC.len().saturating_add(1);
+
+        let mut config_w = BinWriter::default();
+        self.config.encode(&mut config_w);
+        let config_bytes = config_w.finish().len();
+
+        let mut summary_w = BinWriter::default();
+        self.summary.encode(&mut summary_w);
+        let summary_bytes = summary_w.finish().len();
+
+        let mut files_w = BinWriter::default();
+        files_w.uvar(self.files.len() as u64);
+        for row in &self.files {
+            row.encode(&mut files_w);
+        }
+        let files_bytes = files_w.finish().len();
+
+        let mut windows_w = BinWriter::default();
+        windows_w.uvar(self.windows.len() as u64);
+        for row in &self.windows {
+            row.encode(&mut windows_w, ARTIFACT_VERSION);
+        }
+        let windows_bytes = windows_w.finish().len();
+
+        let mut overrides_w = BinWriter::default();
+        overrides_w.uvar(self.overrides.len() as u64);
+        for row in &self.overrides {
+            row.encode(&mut overrides_w, ARTIFACT_VERSION);
+        }
+        let overrides_bytes = overrides_w.finish().len();
+
+        let derived_bridge_segments;
+        let bridge_segments_to_write: &[ProgramBridgeSegment] = if !self.bridge_segments.is_empty() {
+            &self.bridge_segments
+        } else if !self.overrides.is_empty() {
+            derived_bridge_segments = derive_bridge_segments_from_overrides(&self.overrides);
+            &derived_bridge_segments
+        } else {
+            &[]
+        };
+
+        let mut bridge_w = BinWriter::default();
+        bridge_w.uvar(bridge_segments_to_write.len() as u64);
+        for row in bridge_segments_to_write {
+            row.encode(&mut bridge_w, ARTIFACT_VERSION);
+        }
+        let bridge_segments_bytes = bridge_w.finish().len();
+
+        ArtifactByteLedger {
+            header_bytes,
+            config_bytes,
+            summary_bytes,
+            files_bytes,
+            windows_bytes,
+            overrides_bytes,
+            bridge_segments_bytes,
+            total_bytes: header_bytes
+                .saturating_add(config_bytes)
+                .saturating_add(summary_bytes)
+                .saturating_add(files_bytes)
+                .saturating_add(windows_bytes)
+                .saturating_add(overrides_bytes)
+                .saturating_add(bridge_segments_bytes),
+        }
     }
 
     pub(crate) fn decode(bytes: &[u8]) -> Result<Self> {
