@@ -195,6 +195,103 @@ pub(crate) struct LawProgramArtifact {
     pub(crate) bridge_segments: Vec<ProgramBridgeSegment>,
 }
 
+
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub(crate) struct ProductionArtifactSummary {
+    pub(crate) target_global_law_id: String,
+    pub(crate) default_local_chunk_bytes: usize,
+    pub(crate) target_window_count: usize,
+    pub(crate) override_path_mode: String,
+    pub(crate) override_path_bytes_exact: usize,
+    pub(crate) selected_override_window_count: usize,
+    pub(crate) bridge_object_kind: String,
+    pub(crate) bridge_object_count: usize,
+    pub(crate) bridge_object_window_count: usize,
+    pub(crate) bridge_object_path_mode: String,
+    pub(crate) bridge_object_path_bytes_exact: usize,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub(crate) struct ProductionChunkOverride {
+    pub(crate) input_index: usize,
+    pub(crate) target_ordinal: usize,
+    pub(crate) selected_chunk_bytes: usize,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub(crate) struct ProductionBridgeSegment {
+    pub(crate) input_index: usize,
+    pub(crate) segment_idx: usize,
+    pub(crate) start_target_ordinal: usize,
+    pub(crate) end_target_ordinal: usize,
+    pub(crate) window_count: usize,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub(crate) struct ProductionReplayArtifact {
+    pub(crate) config: ReplayConfig,
+    pub(crate) summary: ProductionArtifactSummary,
+    pub(crate) chunk_overrides: Vec<ProductionChunkOverride>,
+    pub(crate) bridge_segments: Vec<ProductionBridgeSegment>,
+}
+
+impl ProductionReplayArtifact {
+    pub(crate) fn from_truth_artifact(artifact: &LawProgramArtifact) -> Self {
+        let default_local_chunk_bytes = artifact.summary.default_local_chunk_bytes;
+
+        let mut chunk_overrides = artifact
+            .windows
+            .iter()
+            .filter(|row| row.selected_chunk_bytes != default_local_chunk_bytes)
+            .map(|row| ProductionChunkOverride {
+                input_index: row.input_index,
+                target_ordinal: row.target_ordinal,
+                selected_chunk_bytes: row.selected_chunk_bytes,
+            })
+            .collect::<Vec<_>>();
+        chunk_overrides.sort_by_key(|row| (row.input_index, row.target_ordinal));
+
+        let mut bridge_segments = artifact
+            .bridge_segments
+            .iter()
+            .map(|row| ProductionBridgeSegment {
+                input_index: row.input_index,
+                segment_idx: row.segment_idx,
+                start_target_ordinal: row.start_target_ordinal,
+                end_target_ordinal: row.end_target_ordinal,
+                window_count: row.window_count,
+            })
+            .collect::<Vec<_>>();
+        bridge_segments.sort_by_key(|row| {
+            (
+                row.input_index,
+                row.start_target_ordinal,
+                row.end_target_ordinal,
+                row.segment_idx,
+            )
+        });
+
+        Self {
+            config: artifact.config.clone(),
+            summary: ProductionArtifactSummary {
+                target_global_law_id: artifact.summary.target_global_law_id.clone(),
+                default_local_chunk_bytes,
+                target_window_count: artifact.summary.target_window_count,
+                override_path_mode: artifact.summary.override_path_mode.clone(),
+                override_path_bytes_exact: artifact.summary.override_path_bytes_exact,
+                selected_override_window_count: artifact.summary.selected_override_window_count,
+                bridge_object_kind: artifact.summary.bridge_object_kind.clone(),
+                bridge_object_count: artifact.summary.bridge_object_count,
+                bridge_object_window_count: artifact.summary.bridge_object_window_count,
+                bridge_object_path_mode: artifact.summary.bridge_object_path_mode.clone(),
+                bridge_object_path_bytes_exact: artifact.summary.bridge_object_path_bytes_exact,
+            },
+            chunk_overrides,
+            bridge_segments,
+        }
+    }
+}
+
 #[derive(Clone, Debug)]
 pub(crate) struct ReplayEvalRow {
     pub(crate) input_index: usize,
@@ -435,6 +532,7 @@ impl BodyCandidateScore {
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub(crate) struct BuildMaterialized {
     pub(crate) artifact: LawProgramArtifact,
+    pub(crate) production_artifact: Option<ProductionReplayArtifact>,
     pub(crate) body_scores: Vec<BodyCandidateScore>,
     pub(crate) surface_scoreboard: Option<SurfaceScoreboard>,
 }

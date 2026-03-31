@@ -17,8 +17,8 @@ use super::replay::canonicalize_artifact_selected_payloads;
 use super::types::{
     BodyCandidateRole, BodyCandidateScore, BodySelectObjective, BridgeObjectKind,
     BuildMaterialized, LawProgramArtifact, ManifestWindowPos, OverrideCandidateRef,
-    ProgramBridgeSegment, ProgramFile, ProgramOverride, ProgramSummary, ProgramWindow,
-    ReplayConfig, SurfaceScoreboard,
+    ProductionReplayArtifact, ProgramBridgeSegment, ProgramFile, ProgramOverride,
+    ProgramSummary, ProgramWindow, ReplayConfig, SurfaceScoreboard,
 };
 
 pub(crate) fn materialize_build(cli_exe: &Path, args: &BuildArgs) -> Result<BuildMaterialized> {
@@ -63,13 +63,16 @@ pub(crate) fn materialize_build(cli_exe: &Path, args: &BuildArgs) -> Result<Buil
             &manifest_positions,
         )?;
 
+        let body_score = body_score_from_artifact(
+            &artifact,
+            None,
+            BodyCandidateRole::BodyCandidate,
+        );
+        let production_artifact = Some(ProductionReplayArtifact::from_truth_artifact(&artifact));
         materials.push(BuildMaterialized {
-            body_scores: vec![body_score_from_artifact(
-                &artifact,
-                None,
-                BodyCandidateRole::BodyCandidate,
-            )],
             artifact,
+            production_artifact,
+            body_scores: vec![body_score],
             surface_scoreboard: None,
         });
         baseline_material_indexes.push(materials.len() - 1);
@@ -310,13 +313,16 @@ fn build_bridge_overlay_candidate_for_chunk(
         )
     })?;
 
+    let body_score = body_score_from_artifact(
+        &artifact,
+        None,
+        BodyCandidateRole::AnchoredOverlayCandidate,
+    );
+    let production_artifact = Some(ProductionReplayArtifact::from_truth_artifact(&artifact));
     Ok(BuildMaterialized {
-        body_scores: vec![body_score_from_artifact(
-            &artifact,
-            None,
-            BodyCandidateRole::AnchoredOverlayCandidate,
-        )],
         artifact,
+        production_artifact,
+        body_scores: vec![body_score],
         surface_scoreboard: None,
     })
 }
@@ -2176,9 +2182,7 @@ mod tests {
             override_path,
         );
 
-        BuildMaterialized {
-            body_scores: Vec::new(),
-            artifact: LawProgramArtifact {
+        let artifact = LawProgramArtifact {
                 config: ReplayConfig {
                     recipe: String::new(),
                     inputs: vec![input.clone()],
@@ -2331,7 +2335,12 @@ mod tests {
                 windows: Vec::new(),
                 overrides,
                 bridge_segments,
-            },
+            };
+
+        BuildMaterialized {
+            artifact: artifact.clone(),
+            production_artifact: Some(ProductionReplayArtifact::from_truth_artifact(&artifact)),
+            body_scores: Vec::new(),
             surface_scoreboard: None,
         }
     }

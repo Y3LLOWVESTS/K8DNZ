@@ -4,12 +4,16 @@ use std::io::{Cursor, Read};
 
 use super::plan::{bridge_object_kind_from_shape, compute_closure_shape_metrics};
 use super::types::{
-    BridgeObjectKind, LawProgramArtifact, OverridePathMode, ProgramBridgeSegment, ProgramFile,
-    ProgramOverride, ProgramSummary, ProgramWindow, ReplayConfig,
+    BridgeObjectKind, LawProgramArtifact, OverridePathMode, ProductionArtifactSummary,
+    ProductionBridgeSegment, ProductionChunkOverride, ProductionReplayArtifact,
+    ProgramBridgeSegment, ProgramFile, ProgramOverride, ProgramSummary, ProgramWindow,
+    ReplayConfig,
 };
 
 const ARTIFACT_MAGIC: &[u8; 4] = b"AKLP";
 const ARTIFACT_VERSION: u8 = 7;
+const PRODUCTION_ARTIFACT_MAGIC: &[u8; 4] = b"AKPP";
+const PRODUCTION_ARTIFACT_VERSION: u8 = 1;
 
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
@@ -227,6 +231,132 @@ impl LawProgramArtifact {
     }
 }
 
+
+
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub(crate) struct ProductionArtifactByteLedger {
+    pub(crate) header_bytes: usize,
+    pub(crate) config_bytes: usize,
+    pub(crate) summary_bytes: usize,
+    pub(crate) chunk_override_bytes: usize,
+    pub(crate) bridge_segment_bytes: usize,
+    pub(crate) total_bytes: usize,
+}
+
+impl ProductionArtifactByteLedger {
+    pub(crate) fn control_bytes(&self) -> usize {
+        self.header_bytes
+            .saturating_add(self.config_bytes)
+            .saturating_add(self.summary_bytes)
+    }
+
+    pub(crate) fn override_bytes(&self) -> usize {
+        self.chunk_override_bytes
+            .saturating_add(self.bridge_segment_bytes)
+    }
+}
+
+impl ProductionReplayArtifact {
+    pub(crate) fn encode(&self) -> Result<Vec<u8>> {
+        let mut w = BinWriter::default();
+        w.bytes(PRODUCTION_ARTIFACT_MAGIC);
+        w.u8(PRODUCTION_ARTIFACT_VERSION);
+
+        self.config.encode(&mut w);
+        self.summary.encode(&mut w);
+
+        w.uvar(self.chunk_overrides.len() as u64);
+        for row in &self.chunk_overrides {
+            row.encode(&mut w);
+        }
+
+        w.uvar(self.bridge_segments.len() as u64);
+        for row in &self.bridge_segments {
+            row.encode(&mut w);
+        }
+
+        Ok(w.finish())
+    }
+
+    pub(crate) fn byte_ledger(&self) -> ProductionArtifactByteLedger {
+        let header_bytes = PRODUCTION_ARTIFACT_MAGIC.len().saturating_add(1);
+
+        let mut config_w = BinWriter::default();
+        self.config.encode(&mut config_w);
+        let config_bytes = config_w.finish().len();
+
+        let mut summary_w = BinWriter::default();
+        self.summary.encode(&mut summary_w);
+        let summary_bytes = summary_w.finish().len();
+
+        let mut chunk_override_w = BinWriter::default();
+        chunk_override_w.uvar(self.chunk_overrides.len() as u64);
+        for row in &self.chunk_overrides {
+            row.encode(&mut chunk_override_w);
+        }
+        let chunk_override_bytes = chunk_override_w.finish().len();
+
+        let mut bridge_segment_w = BinWriter::default();
+        bridge_segment_w.uvar(self.bridge_segments.len() as u64);
+        for row in &self.bridge_segments {
+            row.encode(&mut bridge_segment_w);
+        }
+        let bridge_segment_bytes = bridge_segment_w.finish().len();
+
+        ProductionArtifactByteLedger {
+            header_bytes,
+            config_bytes,
+            summary_bytes,
+            chunk_override_bytes,
+            bridge_segment_bytes,
+            total_bytes: header_bytes
+                .saturating_add(config_bytes)
+                .saturating_add(summary_bytes)
+                .saturating_add(chunk_override_bytes)
+                .saturating_add(bridge_segment_bytes),
+        }
+    }
+
+    pub(crate) fn decode(bytes: &[u8]) -> Result<Self> {
+        let mut r = BinReader::new(bytes);
+
+        let magic = r.fixed_bytes(4)?;
+        if magic.as_slice() != PRODUCTION_ARTIFACT_MAGIC {
+            bail!("bad production artifact magic");
+        }
+
+        let version = r.u8()?;
+        if version != PRODUCTION_ARTIFACT_VERSION {
+            bail!("unsupported production artifact version {}", version);
+        }
+
+        let config = ReplayConfig::decode(&mut r, ARTIFACT_VERSION)?;
+        let summary = ProductionArtifactSummary::decode(&mut r)?;
+
+        let chunk_override_len = r.uvar()? as usize;
+        let mut chunk_overrides = Vec::with_capacity(chunk_override_len);
+        for _ in 0..chunk_override_len {
+            chunk_overrides.push(ProductionChunkOverride::decode(&mut r)?);
+        }
+
+        let bridge_segment_len = r.uvar()? as usize;
+        let mut bridge_segments = Vec::with_capacity(bridge_segment_len);
+        for _ in 0..bridge_segment_len {
+            bridge_segments.push(ProductionBridgeSegment::decode(&mut r)?);
+        }
+
+        if !r.is_eof() {
+            bail!("trailing bytes after production artifact decode");
+        }
+
+        Ok(Self {
+            config,
+            summary,
+            chunk_overrides,
+            bridge_segments,
+        })
+    }
+}
 #[derive(Default)]
 struct BinWriter {
     buf: Vec<u8>,
@@ -647,6 +777,75 @@ impl ProgramSummary {
         }
 
         Ok(out)
+    }
+}
+
+
+impl ProductionArtifactSummary {
+    fn encode(&self, w: &mut BinWriter) {
+        w.string(&self.target_global_law_id);
+        w.uvar(self.default_local_chunk_bytes as u64);
+        w.uvar(self.target_window_count as u64);
+        w.string(&self.override_path_mode);
+        w.uvar(self.override_path_bytes_exact as u64);
+        w.uvar(self.selected_override_window_count as u64);
+        w.string(&self.bridge_object_kind);
+        w.uvar(self.bridge_object_count as u64);
+        w.uvar(self.bridge_object_window_count as u64);
+        w.string(&self.bridge_object_path_mode);
+        w.uvar(self.bridge_object_path_bytes_exact as u64);
+    }
+
+    fn decode(r: &mut BinReader<'_>) -> Result<Self> {
+        Ok(Self {
+            target_global_law_id: r.string()?,
+            default_local_chunk_bytes: r.uvar()? as usize,
+            target_window_count: r.uvar()? as usize,
+            override_path_mode: r.string()?,
+            override_path_bytes_exact: r.uvar()? as usize,
+            selected_override_window_count: r.uvar()? as usize,
+            bridge_object_kind: r.string()?,
+            bridge_object_count: r.uvar()? as usize,
+            bridge_object_window_count: r.uvar()? as usize,
+            bridge_object_path_mode: r.string()?,
+            bridge_object_path_bytes_exact: r.uvar()? as usize,
+        })
+    }
+}
+
+impl ProductionChunkOverride {
+    fn encode(&self, w: &mut BinWriter) {
+        w.uvar(self.input_index as u64);
+        w.uvar(self.target_ordinal as u64);
+        w.uvar(self.selected_chunk_bytes as u64);
+    }
+
+    fn decode(r: &mut BinReader<'_>) -> Result<Self> {
+        Ok(Self {
+            input_index: r.uvar()? as usize,
+            target_ordinal: r.uvar()? as usize,
+            selected_chunk_bytes: r.uvar()? as usize,
+        })
+    }
+}
+
+impl ProductionBridgeSegment {
+    fn encode(&self, w: &mut BinWriter) {
+        w.uvar(self.input_index as u64);
+        w.uvar(self.segment_idx as u64);
+        w.uvar(self.start_target_ordinal as u64);
+        w.uvar(self.end_target_ordinal as u64);
+        w.uvar(self.window_count as u64);
+    }
+
+    fn decode(r: &mut BinReader<'_>) -> Result<Self> {
+        Ok(Self {
+            input_index: r.uvar()? as usize,
+            segment_idx: r.uvar()? as usize,
+            start_target_ordinal: r.uvar()? as usize,
+            end_target_ordinal: r.uvar()? as usize,
+            window_count: r.uvar()? as usize,
+        })
     }
 }
 

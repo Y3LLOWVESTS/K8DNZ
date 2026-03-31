@@ -36,6 +36,11 @@ fn run_build(args: BuildArgs) -> Result<()> {
     let cli_exe = resolve_k8dnz_cli_exe()?;
     let materialized = materialize_build(&cli_exe, &args)?;
     let bytes = materialized.artifact.encode()?;
+    let production_bytes = materialized
+        .production_artifact
+        .as_ref()
+        .map(|artifact| artifact.encode())
+        .transpose()?;
 
     fs::write(&args.out, &bytes).with_context(|| format!("write artifact {}", args.out))?;
 
@@ -54,7 +59,7 @@ fn run_build(args: BuildArgs) -> Result<()> {
     if let Some(path) = args.out_report.as_deref() {
         fs::write(path, report).with_context(|| format!("write report {}", path))?;
         eprintln!(
-            "apex-law-program build: artifact={} bytes={} windows={} selected_overrides={} bridge_segments={} target={} body_select_objective={} override_path_mode={} override_path_bytes_exact={} selected_total_piecewise_payload_exact={} closure_total_exact={} closure_penalty_exact={} bridge_object_kind={} bridge_object_count={} bridge_object_window_count={} artifact_selection_kind={} best_surface={} best_total_piecewise_payload_exact={} best_delta_vs_piecewise_exact={}",
+            "apex-law-program build: artifact={} bytes={} windows={} selected_overrides={} bridge_segments={} target={} body_select_objective={} override_path_mode={} override_path_bytes_exact={} selected_total_piecewise_payload_exact={} closure_total_exact={} closure_penalty_exact={} bridge_object_kind={} bridge_object_count={} bridge_object_window_count={} artifact_selection_kind={} production_artifact_bytes={} production_bytes_saved_exact={} best_surface={} best_total_piecewise_payload_exact={} best_delta_vs_piecewise_exact={}",
             args.out,
             bytes.len(),
             materialized.artifact.windows.len(),
@@ -71,6 +76,8 @@ fn run_build(args: BuildArgs) -> Result<()> {
             materialized.artifact.summary.bridge_object_count,
             materialized.artifact.summary.bridge_object_window_count,
             materialized.artifact.summary.artifact_selection_kind,
+            production_bytes.as_ref().map(|row| row.len()).unwrap_or(0),
+            bytes.len() as i64 - production_bytes.as_ref().map(|row| row.len()).unwrap_or(0) as i64,
             materialized
                 .surface_scoreboard
                 .as_ref()

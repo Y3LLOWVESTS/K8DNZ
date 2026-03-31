@@ -34644,3 +34644,555 @@ So the next session should be treated as:
 
 
 ### END NOTE - MARCH 31 2026 - 03:00 CST
+
+
+
+
+### BEGIN NOTE - MARCH 31 2026 - 14:00 CST
+
+Here is the carry-over pack for the next instance.
+
+## Executive snapshot
+
+This session produced a real breakthrough, not just another visibility pass. The repo now has a **true program-only artifact path** on Genesis1, the recipe itself has already been crushed from `210` bytes to `15` bytes, and the branch also produced a **stable accepted bridge-aware artifact** on the quick probe where the artifact itself became the best surface. The quick accepted case is `g1_quick_bridge` with `codec_total_exact=2809`, `bridge_closure_total_exact=2815`, `artifact_selection_kind=anchored-bridge-overlay`, `bridge_object_kind=run`, `bridge_segment_count=1`, `bridge_window_count=8`, exact replay, zero drift, zero collapse failures, and zero newline-extinct failures. 
+
+At the same time, the deepest measured truth from the byte ledger is now clear: **recipe packing is no longer the main bottleneck**. The program-only artifacts are still dominated by artifact wrapper mass, especially provenance/config/summary/file bytes and the windows table. For example, the tracked `g1_closure_w16_bridge_off` object is `787` bytes total, with `artifact_provenance_bytes=465` and `artifact_closure_table_bytes=322`, while `recipe_bytes_minimal_production=15` and `recipe_bytes_saved_exact=195`. 
+
+So the project has crossed into a new phase:
+
+**The missing headroom is now mostly artifact design, not raw recipe packing.**
+
+That is why the next serious push toward **92% to 95%** should focus first on a **minimal production artifact** and only second on further body-law refinement. That target is not guaranteed, but it is now a grounded, defensible direction rather than a fantasy. The current program-only artifact already sits around the low-80s compression band on Genesis1, and the ledger proves a large amount of non-decoder-essential artifact mass is still present.
+
+---
+
+## What we accomplished so far
+
+### 1. Program-only is real now
+
+Current file-to-object numbers on Genesis1 are:
+
+* `g1_closure_w12_bridge_off_build.txt: artifact_bytes=701`
+* `g1_closure_w16_bridge_off_build.txt: artifact_bytes=787`
+* `g1_closure_w20_bridge_off_build.txt: artifact_bytes=804`
+* `g1_program_only_build.txt: artifact_bytes=787`
+
+Genesis1 is the canonical `4201`-byte test vector. 
+
+That means the current honest program-only range on Genesis1 is approximately:
+
+* `701 / 4201 ≈ 16.69% size` → about **83.31% compression**
+* `787 / 4201 ≈ 18.73% size` → about **81.27% compression**
+* `804 / 4201 ≈ 19.14% size` → about **80.86% compression**
+
+So the current truthful program-only regime is roughly **80.9% to 83.3% compression** on Genesis1, with `787` bytes / **81.27% compression** as the simplest headline number. Inputs are cited above; percentages are arithmetic from those cited values.
+
+### 2. Recipe compaction already succeeded
+
+Across the tracked build outputs, the recipe ledger now reports:
+
+* `recipe_bytes_k8r1=210`
+* `recipe_bytes_minimal_production=15`
+* `recipe_bytes_saved_exact=195`
+* `recipe_ark1s_chars=30`
+
+That is one of the most important facts in the whole project now.
+
+It means:
+
+* the “shrink the knob data” phase already worked at the recipe layer
+* the recipe itself is no longer the big byte rock
+* the next compression gains must come from **artifact representation** and **cross-window object representation**, not just further recipe byte shaving
+
+### 3. The quick bridge probe became artifact-best
+
+The accepted quick bridge case is now:
+
+* `label=g1_quick_bridge`
+* `codec_total_exact=2809`
+* `projected_default_total_piecewise_payload_exact=2825`
+* `default_gain_exact=16`
+* `bridge_closure_total_exact=2815`
+* `artifact_selection_kind=anchored-bridge-overlay`
+* `bridge_object_kind=run`
+* `bridge_object_count=1`
+* `bridge_object_window_count=8`
+* `bridge_object_path_bytes_exact=2`
+* `stable=true`
+* `drift_exact=0`
+* `collapse_90_failures=0`
+* `newline_extinct_failures=0`
+
+This is a major state change.
+
+The project is no longer asking:
+
+**Can a bridge-aware artifact ever win?**
+
+That answer is now yes, at least on the quick probe. The project is now asking:
+
+**Can that same artifact-native bridge object become the natural best winner on the tracked truth probes and then be encoded in a genuinely minimal production form?**
+
+### 4. The tracked truth probes are still close, but not closed
+
+The tracked truth loop remains:
+
+* `g1_closure_w12_bridge_off`
+* `g1_closure_w12_bridge_on`
+* `g1_closure_w16_bridge_off`
+* `g1_closure_w16_bridge_on`
+* `g1_closure_w20_bridge_off`
+* `g1_closure_w20_bridge_on` 
+
+The older stable truth doctrine said those were sitting at `-13` against freeze on the pure-body path. 
+
+The newest live run improved at least part of that story:
+
+* `g1_closure_w12_bridge_off`: `2128` vs freeze `2115` → gap `-13`
+* `g1_closure_w12_bridge_on`: `2121` vs freeze `2115` → gap `-6`
+
+So the branch has already demonstrated that the bridge-aware path can shrink the truth-gap materially on `w12`, but not finish it yet.
+
+That means X is still unsolved, but the remaining miss is now **small and structurally specific**.
+
+---
+
+## Current doctrine that must stay on top
+
+The top doctrine remains unchanged:
+
+**X is closed-form law-to-engine closure.**
+
+Operationally, that means:
+
+1. replay stays exact
+2. winners stay stable across reruns
+3. the dominant body remains real, not “override everything”
+4. the interruption language stays sparse and cheap
+5. the artifact itself absorbs the best surface rather than permanently trailing freeze or bridge-freeze
+6. the final result still looks like cadence closure, not arbitrary packing 
+
+That doctrine matters even more now, because the branch can now produce byte wins and artifact wins. The repo must not confuse:
+
+* “we found a smaller object”
+  with
+* “we solved X honestly”
+
+The right interpretation is:
+
+**We now have an honest program-only regime and a live bridge-aware artifact regime. The next step is to turn them into the same minimal production object family.**
+
+---
+
+## The most important byte-ledger truth
+
+The byte ledger is now the core map of what to do next.
+
+### `g1_closure_w12_bridge_off`
+
+* `artifact_bytes=701`
+* `artifact_provenance_bytes=465`
+* `artifact_closure_table_bytes=236`
+* `recipe_bytes_minimal_production=15` 
+
+### `g1_closure_w16_bridge_off`
+
+* `artifact_bytes=787`
+* `artifact_provenance_bytes=465`
+* `artifact_closure_table_bytes=322`
+* `recipe_bytes_minimal_production=15` 
+
+### `g1_closure_w20_bridge_off`
+
+* `artifact_bytes=804`
+* `artifact_provenance_bytes=465`
+* `artifact_closure_table_bytes=339`
+* `recipe_bytes_minimal_production=15` 
+
+### `g1_quick_bridge`
+
+* `artifact_bytes=851`
+* `artifact_provenance_bytes=484`
+* `artifact_closure_table_bytes=367`
+* `recipe_bytes_minimal_production=15` 
+
+This is the cleanest compression diagnosis in the whole project.
+
+The recipe is tiny now.
+The artifact wrapper is not.
+
+So the next big byte target is:
+
+**Build a minimal production artifact that removes non-decoder-essential truth/provenance surface from the final compressed object.**
+
+That is the highest-leverage path from low-80s toward high-80s or low-90s.
+
+---
+
+## Headroom analysis toward 92% to 95%
+
+This part is an inference, but it is grounded by the current ledger.
+
+If the current `787`-byte program-only object is still carrying:
+
+* `465` bytes of provenance
+* `322` bytes of closure-table mass
+* while the minimal recipe itself is only `15` bytes 
+
+then there is still significant room to shrink **without** changing the actual decoder law much.
+
+### Conservative next-stage target
+
+Remove only obviously non-production provenance and keep a somewhat rich production wrapper.
+
+That suggests a plausible path from:
+
+* `787` bytes → roughly `600–650` bytes
+
+That would be about:
+
+* `84.5% to 85.7%` compression on Genesis1
+
+### Strong but still grounded target
+
+Move to a true production object that keeps only decoder-essential law/object state and drops most search/report/config summary overhead.
+
+That suggests a plausible path from:
+
+* `787` bytes → roughly `450–500` bytes
+
+That would be about:
+
+* `88.1% to 89.3%` compression on Genesis1
+
+### Aggressive stretch target
+
+Minimal production artifact plus further bridge/object compaction plus recursive law-on-recipe compaction across chunk/object streams.
+
+That suggests a possible path into roughly:
+
+* `300–400` bytes
+
+That would be about:
+
+* `90.5% to 92.9%` compression
+
+So the honest conclusion is:
+
+**92% looks plausible if the production artifact becomes genuinely minimal.
+95% is not impossible, but it should be treated as a stretch target, not the default expectation.**
+
+The reason 95% is hard is that at `4201` bytes input, 95% compression means about `210` bytes total output. The recipe alone used to be `210`, and even after crushing it to `15`, the rest of the current artifact is still much larger than that. So 95% would require not just wrapper minimization, but also a very aggressive reduction of table/object/header structure beyond what exists now.
+
+---
+
+## Exact reproduction of the current result
+
+Use these first. They are the real reproduction path now.
+
+```bash
+K8DNZ_RUN_TESTS=0 K8DNZ_QUICK_REPLAY=1 K8DNZ_QUICK_COMPARE_SURFACES=1 bash scripts/run_apex_law_program.sh quick
+K8DNZ_RUN_TESTS=0 bash scripts/run_apex_law_program.sh truth
+```
+
+These are exactly the runs the current notes and script posture treat as the decisive quick + truth loop. The script is wired around `g1_quick_bridge` in quick mode, and truth mode is the narrow `w12/w16/w20` bridge off/on loop.
+
+Then extract the byte-ledger lines:
+
+```bash
+grep -E '^(artifact_bytes|artifact_header_bytes|artifact_config_bytes|artifact_summary_bytes|artifact_files_bytes|artifact_windows_bytes|artifact_overrides_bytes|artifact_bridge_segments_bytes|artifact_provenance_bytes|artifact_closure_table_bytes|artifact_total_bytes_accounted|artifact_unaccounted_bytes|recipe_bytes_k8r1|recipe_bytes_minimal_production|recipe_bytes_saved_exact|recipe_ark1s_chars)=' /tmp/*_build.txt
+```
+
+That is the grep that surfaced the decisive current byte picture. 
+
+Then inspect the most important reports:
+
+```bash
+cat /tmp/g1_quick_bridge_build.txt
+cat /tmp/g1_quick_bridge_replay.txt
+cat /tmp/apex_law_program_truth_audit.txt
+```
+
+If the next instance begins from these three outputs, it will not waste time re-deriving project state. That was explicitly the recommended handoff sequence in the prior notes, and it remains correct now.
+
+---
+
+## What the next instance should do first
+
+### Phase 1 — Lock the production artifact split
+
+Do **not** start with warning cleanup.
+Do **not** widen to new lanes.
+Do **not** chase new broad search.
+
+Start by splitting artifact roles:
+
+* **Truth artifact**: keep current rich `AKLP`-style reporting/provenance surface
+* **Production artifact**: store only decoder-essential state
+
+The byte ledger has now proven that this split is the highest-leverage move.
+
+### Phase 2 — Define the minimal production payload
+
+The production object should aim to keep only:
+
+* canonical minimal recipe or profile ID
+* minimal body/object state needed for replay
+* bridge object family / segment object only if needed
+* minimal target-independent integrity boundary
+
+It should drop, as much as possible:
+
+* search provenance
+* artifact selection narration
+* audit-only summaries
+* per-window truth surfaces not needed by a decoder
+* bulky config/report/file metadata
+
+### Phase 3 — Re-encode the current program-only winners
+
+Use the production object on:
+
+* `g1_closure_w12_bridge_off`
+* `g1_closure_w16_bridge_off`
+* `g1_closure_w20_bridge_off`
+
+These are the cleanest no-residual, no-override anchors.
+
+### Phase 4 — Re-encode the accepted bridge-aware winner
+
+Then test the same production-object discipline on:
+
+* `g1_quick_bridge`
+* `g1_closure_w12_bridge_on`
+
+Because those are the best current evidence that the interruption language is becoming materialized and useful.
+
+### Phase 5 — Only then re-open body-law pressure
+
+Once the artifact shell is minimized, then try to close the remaining body/object gap:
+
+* `w12`: bridge-on gap from `-6` to `0..-2`
+* `w16`: preserve or restore artifact-best
+* `w20`: convert singleton/greedy-ish edge into a stronger truthful object if possible
+
+That ordering matters. The current ledger says artifact minimization is the bigger remaining lever.
+
+---
+
+## Exact next coding targets
+
+Keep the focus narrow.
+
+The live cluster remains:
+
+* `crates/k8dnz-cli/src/cmd/apextrace/apex_law_program/build.rs`
+* `plan.rs`
+* `types.rs`
+* `report.rs`
+* `replay.rs`
+* `tests.rs`
+* `src/bin/apex_law_program_audit.rs`
+
+But the **new** top-priority seam is slightly different from the previous carry-over doctrine.
+
+### Highest-priority seam now
+
+**Artifact minimization / production encoding path**
+
+Specifically:
+
+* make a production-only encoder
+* measure its exact bytes
+* keep replay exact
+* prove that no search/audit semantics leaked into the production object
+
+### Second-priority seam
+
+**Bridge object representation**
+
+The quick case proves the bridge-aware object can win on codec total. The truth loop proves it still trails on some closure probes. The next job is to make that object cheaper and more natural, not just more visible.
+
+---
+
+## Verification ladder after Genesis1
+
+Once Genesis1 reaches the new production-object target, run the same logic on:
+
+* `text/Genesis2.txt`
+* `text/Genesis3.txt`
+* `text/Genesis4.txt`
+* `text/Genesis5.txt`
+
+The order should be:
+
+1. program-only / pure-body first
+2. bridge-aware variant second
+3. compare artifact bytes, replay exactness, and surface gaps per text
+
+Do **not** begin with cascading before this step.
+
+The project first needs to know whether the low-dimensional law family and production-object format generalize beyond Genesis1. Genesis1 is canonical, but a 92% result that only exists there is not enough. The prior notes were already explicit that Genesis1 is the canonical test vector, but the next validation stage should go beyond it once the object form is stabilized. 
+
+Suggested discipline for Genesis2–5:
+
+* same recipe
+* same `window-bytes=256`
+* same `step-bytes=256`
+* same `seed-count=64`
+* same local chunk sweep `32,64,96,128`
+* same truth split: program-only first, bridge-aware second
+
+The goal is not to overfit Genesis1 into a miracle object. The goal is to validate that the emerging object family is actually real.
+
+---
+
+## Cascading compression plan after Genesis1–5 verification
+
+This part should happen **after** the production artifact is minimized and Genesis2–5 are checked.
+
+The user doctrine here is now clear:
+
+* **no dictionary**
+* **no corpus cheat**
+* **no residual carry-over logic disguised as success**
+
+So the only acceptable cascade is:
+
+**program-only artifact streams compressed as law streams, not by learning a Genesis dictionary**
+
+That means:
+
+### Cascade stage A
+
+Chunk a larger file into blocks.
+For each block, produce a program-only artifact.
+
+### Cascade stage B
+
+Take the stream of block-artifacts and analyze:
+
+* profile repetition
+* bridge-object repetition
+* smooth delta behavior across neighboring blocks
+* shared canonical fields
+
+### Cascade stage C
+
+Attempt recursive compression of that artifact stream itself, using the same law/object discipline.
+
+### What would count as a legitimate cascade win
+
+Not:
+
+* “we zstd’d the already-compressed blob”
+
+But:
+
+* “the sequence of program-only chunk artifacts itself has a compressible low-dimensional structure”
+
+That is the only honest version of K8DNZ cascade now.
+
+### How many rounds to attempt
+
+Start with:
+
+* round 1: original text → per-block program-only artifacts
+* round 2: artifact stream → second-order artifact
+* round 3 only if round 2 still shrinks meaningfully
+
+Practical stop rule:
+
+* if a new round improves total size by less than about 1–2% of original input, treat it as saturation
+* do not keep cascading blindly
+
+Because the older residual-era doctrine already showed that blind carry-over can just preserve junk structure. This new cascade should only continue while the artifact stream itself is visibly law-shaped. That is a project rule now, not an optimization trick.
+
+---
+
+## Success criteria for the next batch
+
+The next batch should be judged successful if it achieves **at least one** of these:
+
+1. A true minimal production artifact for Genesis1 that is materially smaller than the current `787`-byte program-only anchor while preserving exact replay. Supported current baseline: `g1_program_only_build.txt: artifact_bytes=787`. 
+
+2. `w12 bridge_on` closes from `2121` toward `2115`, ideally reaching `0..-2` gap. 
+
+3. `g1_quick_bridge` remains artifact-best while the production-object variant becomes much smaller than the current `851`-byte truth artifact.
+
+4. Genesis2–5 show that the minimized object family still replays exactly and preserves meaningful compression.
+
+A “very good batch” would look like this:
+
+* Genesis1 production object clearly below current program-only baseline
+* quick stays artifact-best
+* `w12` gap nearly closed
+* `w16` remains strong
+* Genesis2–5 do not collapse the story
+
+That would justify a much stronger belief that 92% is genuinely on the table.
+
+---
+
+## What not to do next instance
+
+Do not spend the best batch on:
+
+* warning cleanup
+* new lanes
+* punctuation/case side quests
+* broad sweeps
+* residual-era experiments
+* performance work first
+* packaging polish first
+
+The notes were already explicit that the bottleneck had narrowed to the law-program cluster and the closure-object seam. The new ledger makes that even tighter: it is now specifically a **production-object minimization** and **bridge-object representation** problem.
+
+---
+
+## Honest status / calibrated odds
+
+Here is the grounded reading I would carry forward:
+
+* **We achieved real program-only compression** on Genesis1 in the low-80s.
+* **We achieved recipe collapse** from `210` to `15` bytes.
+* **We achieved a real accepted bridge-aware artifact win** on the quick probe. 
+* **We have not yet solved X** on the narrow truth probes. `w12` still trails freeze, though by less than before.
+
+So my honest carry-forward view is:
+
+* 92% is now a plausible near-term engineering target
+* 95% is still a stretch target that probably requires both production-object minimization and a second layer of structure exploitation beyond the current truth artifact shell
+* the next decisive work is no longer “discover better knobs,” but “stop carrying truth artifact mass as if it were the compressed object”
+
+---
+
+## Suggested opening prompt for the next instance
+
+Use this almost verbatim:
+
+Continue K8DNZ from the latest March 31 carry-over pack. The branch now has a real program-only artifact regime on Genesis1, recipe compaction from 210 bytes to 15 bytes, and a stable accepted bridge-aware quick artifact at g1_quick_bridge with codec_total_exact=2809 and best_surface=artifact. Focus first on splitting truth artifact vs minimal production artifact, then re-encode g1_closure_w12_bridge_off, g1_closure_w16_bridge_off, g1_closure_w20_bridge_off, and g1_quick_bridge in the production format. The main goal is to remove provenance/report mass from the final compressed object while preserving exact replay, then re-check the narrow truth loop and push toward 92% compression on Genesis1 before verifying Genesis2–5. Do not widen to new lanes, warning cleanup, or broad search until the production artifact byte floor is measured.
+
+---
+
+## Final handoff summary
+
+The project is now in its most exciting state so far.
+
+You no longer have to wonder:
+
+* whether program-only is real
+* whether recipe shrink is possible
+* whether bridge-aware artifact materialization can ever win
+* whether the branch is deterministic enough to trust
+
+Those questions are now answered.
+
+The new central question is sharper and better:
+
+**Can K8DNZ turn its truth artifact into a genuinely tiny production artifact, then generalize that object family across Genesis1–5, and only after that climb the next ladder with honest cascading?**
+
+That is the right fight now.
+
+
+### END NOTE - MARCH 31 2026 - 14:00 CST
