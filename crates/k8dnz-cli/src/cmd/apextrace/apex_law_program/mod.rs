@@ -54,11 +54,12 @@ fn run_build(args: BuildArgs) -> Result<()> {
     if let Some(path) = args.out_report.as_deref() {
         fs::write(path, report).with_context(|| format!("write report {}", path))?;
         eprintln!(
-            "apex-law-program build: artifact={} bytes={} windows={} overrides={} target={} body_select_objective={} override_path_mode={} override_path_bytes_exact={} selected_total_piecewise_payload_exact={} closure_total_exact={} closure_penalty_exact={} best_surface={} best_total_piecewise_payload_exact={} best_delta_vs_piecewise_exact={}",
+            "apex-law-program build: artifact={} bytes={} windows={} selected_overrides={} bridge_segments={} target={} body_select_objective={} override_path_mode={} override_path_bytes_exact={} selected_total_piecewise_payload_exact={} closure_total_exact={} closure_penalty_exact={} bridge_object_kind={} bridge_object_count={} bridge_object_window_count={} artifact_selection_kind={} best_surface={} best_total_piecewise_payload_exact={} best_delta_vs_piecewise_exact={}",
             args.out,
             bytes.len(),
             materialized.artifact.windows.len(),
-            materialized.artifact.overrides.len(),
+            materialized.artifact.summary.selected_override_window_count,
+            materialized.artifact.bridge_segments.len(),
             materialized.artifact.summary.target_global_law_id,
             materialized.artifact.config.body_select_objective,
             materialized.artifact.summary.override_path_mode,
@@ -66,6 +67,10 @@ fn run_build(args: BuildArgs) -> Result<()> {
             materialized.artifact.summary.selected_total_piecewise_payload_exact,
             materialized.artifact.summary.closure_total_exact,
             materialized.artifact.summary.closure_penalty_exact,
+            materialized.artifact.summary.bridge_object_kind,
+            materialized.artifact.summary.bridge_object_count,
+            materialized.artifact.summary.bridge_object_window_count,
+            materialized.artifact.summary.artifact_selection_kind,
             materialized
                 .surface_scoreboard
                 .as_ref()
@@ -90,8 +95,8 @@ fn run_build(args: BuildArgs) -> Result<()> {
 }
 
 fn run_inspect(args: InspectArgs) -> Result<()> {
-    let bytes =
-        fs::read(&args.artifact).with_context(|| format!("read artifact {}", args.artifact))?;
+    let bytes = fs::read(&args.artifact)
+        .with_context(|| format!("read artifact {}", args.artifact))?;
     let artifact = LawProgramArtifact::decode(&bytes)?;
     let report = render_artifact_report(&artifact, &bytes, &args.artifact, None, None);
     print!("{report}");
@@ -99,18 +104,21 @@ fn run_inspect(args: InspectArgs) -> Result<()> {
 }
 
 fn run_replay(args: ReplayArgs) -> Result<()> {
-    let bytes =
-        fs::read(&args.artifact).with_context(|| format!("read artifact {}", args.artifact))?;
+    let bytes = fs::read(&args.artifact)
+        .with_context(|| format!("read artifact {}", args.artifact))?;
     let artifact = LawProgramArtifact::decode(&bytes)?;
     let cli_exe = resolve_k8dnz_cli_exe()?;
 
     eprintln!(
-        "apex-law-program replay: artifact={} compare_surfaces={} inputs={} windows={} target={}",
+        "apex-law-program replay: artifact={} compare_surfaces={} inputs={} windows={} target={} artifact_selection_kind={} bridge_object_kind={} selected_overrides={}",
         args.artifact,
         args.compare_surfaces,
         artifact.config.inputs.len(),
         artifact.windows.len(),
         artifact.summary.target_global_law_id,
+        artifact.summary.artifact_selection_kind,
+        artifact.summary.bridge_object_kind,
+        artifact.summary.selected_override_window_count,
     );
 
     let (rows, file_summaries) = replay_artifact(&cli_exe, &artifact)?;
@@ -171,7 +179,7 @@ fn run_replay(args: ReplayArgs) -> Result<()> {
     if let Some(path) = args.out_report.as_deref() {
         fs::write(path, report).with_context(|| format!("write report {}", path))?;
         eprintln!(
-            "apex-law-program replay: artifact={} replay_selected_total_piecewise_payload_exact={} artifact_selected_total_piecewise_payload_exact={} drift_exact={} collapse_90_failures={} newline_extinct_failures={} compare_surfaces={}",
+            "apex-law-program replay: artifact={} replay_selected_total_piecewise_payload_exact={} artifact_selected_total_piecewise_payload_exact={} drift_exact={} collapse_90_failures={} newline_extinct_failures={} compare_surfaces={} artifact_selection_kind={} best_surface={}",
             args.artifact,
             replay_selected_total_piecewise_payload_exact,
             artifact.summary.selected_total_piecewise_payload_exact,
@@ -179,6 +187,11 @@ fn run_replay(args: ReplayArgs) -> Result<()> {
             collapse_90_failures,
             newline_extinct_failures,
             args.compare_surfaces,
+            artifact.summary.artifact_selection_kind,
+            scoreboard
+                .as_ref()
+                .map(|row| row.best_surface.as_str())
+                .unwrap_or("artifact"),
         );
     } else {
         print!("{report}");
@@ -186,4 +199,3 @@ fn run_replay(args: ReplayArgs) -> Result<()> {
 
     Ok(())
 }
-

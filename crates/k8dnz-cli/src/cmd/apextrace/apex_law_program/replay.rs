@@ -145,7 +145,7 @@ pub(crate) fn apply_replay_rows_to_artifact(
         .saturating_add(artifact.summary.closure_penalty_exact as i64);
 
     artifact.bridge_segments = if artifact.bridge_segments.is_empty() {
-        derive_bridge_segments_from_overrides(&artifact.overrides)
+        derive_bridge_segments_for_replay(artifact)
     } else {
         refresh_explicit_bridge_segments_from_windows(artifact)?
     };
@@ -306,6 +306,96 @@ fn bridge_segments_by_input(
     for row in bridge_segments {
         out.entry(row.input_index).or_default().push(row);
     }
+    out
+}
+
+fn derive_bridge_segments_for_replay(
+    artifact: &LawProgramArtifact,
+) -> Vec<ProgramBridgeSegment> {
+    let derived_from_windows = derive_bridge_segments_from_selected_windows(artifact);
+    if !derived_from_windows.is_empty() {
+        return derived_from_windows;
+    }
+    derive_bridge_segments_from_overrides(&artifact.overrides)
+}
+
+fn derive_bridge_segments_from_selected_windows(
+    artifact: &LawProgramArtifact,
+) -> Vec<ProgramBridgeSegment> {
+    let default_chunk_bytes = artifact.summary.default_local_chunk_bytes;
+    let override_ordinals = artifact
+        .overrides
+        .iter()
+        .map(|row| (row.input_index, row.target_ordinal))
+        .collect::<std::collections::BTreeSet<_>>();
+
+    let mut grouped = BTreeMap::<(usize, String), Vec<&super::types::ProgramWindow>>::new();
+    for row in &artifact.windows {
+        let selected_via_override = override_ordinals.contains(&(row.input_index, row.target_ordinal));
+        let selected_via_chunk = row.selected_chunk_bytes != default_chunk_bytes
+            && row.selected_payload_exact == row.best_payload_exact;
+
+        if selected_via_override || selected_via_chunk {
+            grouped
+                .entry((row.input_index, row.input.clone()))
+                .or_default()
+                .push(row);
+        }
+    }
+
+    let mut out = Vec::<ProgramBridgeSegment>::new();
+    for ((input_index, input), mut rows) in grouped {
+        rows.sort_by_key(|row| (row.target_ordinal, row.window_idx));
+
+        let mut segment_idx = 0usize;
+        let mut cursor = 0usize;
+        while cursor < rows.len() {
+            let first = rows[cursor];
+            let mut end = cursor;
+            while end + 1 < rows.len()
+                && rows[end + 1].target_ordinal == rows[end].target_ordinal + 1
+            {
+                end += 1;
+            }
+
+            let chunk = &rows[cursor..=end];
+            let last = rows[end];
+            let default_payload_exact = chunk
+                .iter()
+                .map(|row| row.default_payload_exact)
+                .sum::<usize>();
+            let best_payload_exact = chunk
+                .iter()
+                .map(|row| row.selected_payload_exact)
+                .sum::<usize>();
+
+            out.push(ProgramBridgeSegment {
+                input_index,
+                input: input.clone(),
+                segment_idx,
+                start_window_idx: first.window_idx,
+                end_window_idx: last.window_idx,
+                start_target_ordinal: first.target_ordinal,
+                end_target_ordinal: last.target_ordinal,
+                window_count: chunk.len(),
+                default_payload_exact,
+                best_payload_exact,
+                gain_exact: default_payload_exact.saturating_sub(best_payload_exact),
+            });
+
+            segment_idx += 1;
+            cursor = end + 1;
+        }
+    }
+
+    out.sort_by_key(|row| {
+        (
+            row.input_index,
+            row.start_target_ordinal,
+            row.end_target_ordinal,
+            row.segment_idx,
+        )
+    });
     out
 }
 
@@ -992,6 +1082,47 @@ mod tests {
             }],
         }
     }
+
+    #[test]
+    fn derive_bridge_segments_for_replay_prefers_selected_windows_for_zero_gain_fillers() {
+        let mut artifact = fixture_artifact();
+        artifact.overrides = vec![super::super::types::ProgramOverride {
+            input_index: 0,
+            input: "text/Genesis1.txt".to_string(),
+            window_idx: 1,
+            target_ordinal: 8,
+            best_chunk_bytes: 64,
+            default_payload_exact: 190,
+            best_payload_exact: 176,
+            gain_exact: 14,
+        }];
+        artifact.bridge_segments.clear();
+        artifact.summary.default_local_chunk_bytes = 96;
+        artifact.summary.override_path_mode = "bridge".to_string();
+        artifact.summary.override_path_bytes_exact = 2;
+        artifact.summary.selected_override_window_count = 2;
+        artifact.windows[0].target_ordinal = 7;
+        artifact.windows[1].target_ordinal = 8;
+        artifact.windows[0].selected_chunk_bytes = 64;
+        artifact.windows[0].best_chunk_bytes = 64;
+        artifact.windows[0].default_payload_exact = 180;
+        artifact.windows[0].best_payload_exact = 180;
+        artifact.windows[0].selected_payload_exact = 180;
+        artifact.windows[1].selected_chunk_bytes = 64;
+        artifact.windows[1].best_chunk_bytes = 64;
+        artifact.windows[1].default_payload_exact = 190;
+        artifact.windows[1].best_payload_exact = 176;
+        artifact.windows[1].selected_payload_exact = 176;
+
+        let bridge_segments = derive_bridge_segments_for_replay(&artifact);
+        assert_eq!(bridge_segments.len(), 1);
+        assert_eq!(bridge_segments[0].start_target_ordinal, 7);
+        assert_eq!(bridge_segments[0].end_target_ordinal, 8);
+        assert_eq!(bridge_segments[0].window_count, 2);
+        assert_eq!(bridge_segments[0].default_payload_exact, 370);
+        assert_eq!(bridge_segments[0].best_payload_exact, 356);
+    }
+
 
     #[test]
     fn apply_replay_rows_keeps_explicit_bridge_segments_when_overrides_are_empty() {

@@ -64,6 +64,141 @@ fn bridge_closure_penalty_exact_for_mode(
     )
 }
 
+
+#[derive(Clone, Copy, Debug)]
+struct ParsedOverridePathMode {
+    has_none: bool,
+    has_bridge: bool,
+    has_delta: bool,
+    has_runs: bool,
+    has_ordinals: bool,
+}
+
+fn parse_override_path_mode(raw: &str) -> ParsedOverridePathMode {
+    let trimmed = raw.trim();
+    let inner = trimmed
+        .strip_prefix("mixed(")
+        .map(|v| v.trim_end_matches(')'))
+        .unwrap_or(trimmed);
+
+    let mut has_none = false;
+    let mut has_bridge = false;
+    let mut has_delta = false;
+    let mut has_runs = false;
+    let mut has_ordinals = false;
+
+    for token in inner.split(',').map(|v| v.trim()).filter(|v| !v.is_empty()) {
+        match token {
+            "none" => has_none = true,
+            "bridge" => has_bridge = true,
+            "delta" => has_delta = true,
+            "runs" => has_runs = true,
+            "ordinals" => has_ordinals = true,
+            _ => has_ordinals = true,
+        }
+    }
+
+    ParsedOverridePathMode {
+        has_none,
+        has_bridge,
+        has_delta,
+        has_runs,
+        has_ordinals,
+    }
+}
+
+fn bridge_object_kind_from_parts(
+    raw_mode: &str,
+    bridge_segment_count: usize,
+    bridge_window_count: usize,
+) -> String {
+    let mode = parse_override_path_mode(raw_mode);
+    if !mode.has_bridge || bridge_segment_count == 0 || bridge_window_count == 0 {
+        return "none".to_string();
+    }
+
+    if bridge_segment_count == 1 && bridge_window_count == 1 {
+        return "singleton".to_string();
+    }
+
+    if bridge_segment_count == 1 && bridge_window_count <= 8 {
+        return "run".to_string();
+    }
+
+    if bridge_segment_count <= 2 && bridge_window_count <= 4 {
+        return "sparse-family".to_string();
+    }
+
+    "none".to_string()
+}
+
+fn bridge_object_fields(
+    raw_mode: &str,
+    explicit_kind: &str,
+    explicit_count: usize,
+    explicit_window_count: usize,
+    explicit_path_mode: &str,
+    explicit_path_bytes_exact: usize,
+    bridge_segment_count: usize,
+    bridge_window_count: usize,
+    override_path_bytes_exact: usize,
+) -> (String, usize, usize, String, usize) {
+    let derived_kind = bridge_object_kind_from_parts(raw_mode, bridge_segment_count, bridge_window_count);
+
+    let kind = if !explicit_kind.is_empty() && explicit_kind != "none" {
+        explicit_kind.to_string()
+    } else {
+        derived_kind.clone()
+    };
+
+    if kind == "none" {
+        return (
+            "none".to_string(),
+            0,
+            0,
+            "none".to_string(),
+            0,
+        );
+    }
+
+    let object_count = if explicit_count != 0 {
+        explicit_count
+    } else {
+        bridge_segment_count
+    };
+
+    let object_window_count = if explicit_window_count != 0 {
+        explicit_window_count
+    } else {
+        bridge_window_count
+    };
+
+    let path_mode = if !explicit_path_mode.is_empty() && explicit_path_mode != "none" {
+        explicit_path_mode.to_string()
+    } else if parse_override_path_mode(raw_mode).has_bridge {
+        "bridge".to_string()
+    } else {
+        "none".to_string()
+    };
+
+    let path_bytes_exact = if explicit_path_bytes_exact != 0 {
+        explicit_path_bytes_exact
+    } else if path_mode == "bridge" {
+        override_path_bytes_exact
+    } else {
+        0
+    };
+
+    (
+        kind,
+        object_count,
+        object_window_count,
+        path_mode,
+        path_bytes_exact,
+    )
+}
+
+
 pub(crate) fn render_artifact_report(
     artifact: &LawProgramArtifact,
     bytes: &[u8],
@@ -83,6 +218,23 @@ pub(crate) fn render_artifact_report(
         &artifact.bridge_segments
     };
     let bridge_window_count = bridge_segments.iter().map(|row| row.window_count).sum::<usize>();
+    let (
+        effective_bridge_object_kind,
+        effective_bridge_object_count,
+        effective_bridge_object_window_count,
+        effective_bridge_object_path_mode,
+        effective_bridge_object_path_bytes_exact,
+    ) = bridge_object_fields(
+        &summary.override_path_mode,
+        &summary.bridge_object_kind,
+        summary.bridge_object_count,
+        summary.bridge_object_window_count,
+        &summary.bridge_object_path_mode,
+        summary.bridge_object_path_bytes_exact,
+        bridge_segments.len(),
+        bridge_window_count,
+        summary.override_path_bytes_exact,
+    );
 
     let effective_surface = surface_scoreboard
         .map(|row| row.best_surface.as_str())
@@ -253,9 +405,36 @@ pub(crate) fn render_artifact_report(
         "override_path_bytes_exact={}\n",
         summary.override_path_bytes_exact
     ));
+    out.push_str(&format!(
+        "selected_override_window_count={}\n",
+        summary.selected_override_window_count
+    ));
+    out.push_str(&format!(
+        "bridge_object_kind={}\n",
+        effective_bridge_object_kind
+    ));
+    out.push_str(&format!(
+        "bridge_object_count={}\n",
+        effective_bridge_object_count
+    ));
+    out.push_str(&format!(
+        "bridge_object_window_count={}\n",
+        effective_bridge_object_window_count
+    ));
+    out.push_str(&format!(
+        "bridge_object_path_mode={}\n",
+        effective_bridge_object_path_mode
+    ));
+    out.push_str(&format!(
+        "bridge_object_path_bytes_exact={}\n",
+        effective_bridge_object_path_bytes_exact
+    ));
     out.push_str(&format!("target_window_count={}\n", summary.target_window_count));
     out.push_str(&format!("window_count={}\n", artifact.windows.len()));
-    out.push_str(&format!("override_count={}\n", artifact.overrides.len()));
+    out.push_str(&format!(
+        "override_count={}\n",
+        summary.selected_override_window_count
+    ));
     out.push_str(&format!("bridge_segment_count={}\n", bridge_segments.len()));
     out.push_str(&format!("bridge_window_count={}\n", bridge_window_count));
     out.push_str(&format!(
@@ -362,6 +541,26 @@ pub(crate) fn render_artifact_report(
                 baseline_row.bridge_window_count
             ));
             out.push_str(&format!(
+                "anchored_overlay_baseline_bridge_object_kind={}\n",
+                baseline_row.bridge_object_kind
+            ));
+            out.push_str(&format!(
+                "anchored_overlay_baseline_bridge_object_count={}\n",
+                baseline_row.bridge_object_count
+            ));
+            out.push_str(&format!(
+                "anchored_overlay_baseline_bridge_object_window_count={}\n",
+                baseline_row.bridge_object_window_count
+            ));
+            out.push_str(&format!(
+                "anchored_overlay_baseline_bridge_object_path_mode={}\n",
+                baseline_row.bridge_object_path_mode
+            ));
+            out.push_str(&format!(
+                "anchored_overlay_baseline_bridge_object_path_bytes_exact={}\n",
+                baseline_row.bridge_object_path_bytes_exact
+            ));
+            out.push_str(&format!(
                 "anchored_overlay_baseline_override_run_count={}\n",
                 baseline_row.override_run_count
             ));
@@ -441,6 +640,26 @@ pub(crate) fn render_artifact_report(
             out.push_str(&format!(
                 "anchored_overlay_overlay_bridge_window_count={}\n",
                 overlay_row.bridge_window_count
+            ));
+            out.push_str(&format!(
+                "anchored_overlay_overlay_bridge_object_kind={}\n",
+                overlay_row.bridge_object_kind
+            ));
+            out.push_str(&format!(
+                "anchored_overlay_overlay_bridge_object_count={}\n",
+                overlay_row.bridge_object_count
+            ));
+            out.push_str(&format!(
+                "anchored_overlay_overlay_bridge_object_window_count={}\n",
+                overlay_row.bridge_object_window_count
+            ));
+            out.push_str(&format!(
+                "anchored_overlay_overlay_bridge_object_path_mode={}\n",
+                overlay_row.bridge_object_path_mode
+            ));
+            out.push_str(&format!(
+                "anchored_overlay_overlay_bridge_object_path_bytes_exact={}\n",
+                overlay_row.bridge_object_path_bytes_exact
             ));
             out.push_str(&format!(
                 "anchored_overlay_overlay_override_run_count={}\n",
@@ -595,7 +814,7 @@ pub(crate) fn render_artifact_report(
         out.push_str("\n--- body-scoreboard ---\n");
         for row in body_scores {
             out.push_str(&format!(
-                "role={} chunk_bytes={} selected_total_piecewise_payload_exact={} effective_total_piecewise_payload_exact={} best_surface={} best_total_piecewise_payload_exact={} best_delta_vs_piecewise_exact={} surface_beats_piecewise={} frozen_total_piecewise_payload_exact={} split_total_piecewise_payload_exact={} bridge_total_piecewise_payload_exact={} closure_total_exact={} closure_penalty_exact={} bridge_closure_total_exact={} bridge_closure_penalty_exact={} mode_penalty_exact={} selected_target_window_payload_exact={} selected_override_window_count={} bridge_segment_count={} bridge_window_count={} override_run_count={} max_override_run_length={} untouched_window_count={} override_density_ppm={} untouched_window_pct_ppm={} override_density_pct={:.6} untouched_window_pct={:.6} override_path_bytes_exact={} projected_default_total_piecewise_payload_exact={} target_window_count={} overlay_decision_status={} overlay_decision_reason={} overlay_comparator={} overlay_pair_chunk_bytes={}\n",
+                "role={} chunk_bytes={} selected_total_piecewise_payload_exact={} effective_total_piecewise_payload_exact={} best_surface={} best_total_piecewise_payload_exact={} best_delta_vs_piecewise_exact={} surface_beats_piecewise={} frozen_total_piecewise_payload_exact={} split_total_piecewise_payload_exact={} bridge_total_piecewise_payload_exact={} closure_total_exact={} closure_penalty_exact={} bridge_closure_total_exact={} bridge_closure_penalty_exact={} mode_penalty_exact={} selected_target_window_payload_exact={} selected_override_window_count={} bridge_segment_count={} bridge_window_count={} bridge_object_kind={} bridge_object_count={} bridge_object_window_count={} bridge_object_path_mode={} bridge_object_path_bytes_exact={} override_run_count={} max_override_run_length={} untouched_window_count={} override_density_ppm={} untouched_window_pct_ppm={} override_density_pct={:.6} untouched_window_pct={:.6} override_path_bytes_exact={} projected_default_total_piecewise_payload_exact={} target_window_count={} overlay_decision_status={} overlay_decision_reason={} overlay_comparator={} overlay_pair_chunk_bytes={}\n",
                 row.role.as_str(),
                 row.chunk_bytes,
                 row.selected_total_piecewise_payload_exact,
@@ -616,6 +835,11 @@ pub(crate) fn render_artifact_report(
                 row.selected_override_window_count,
                 row.bridge_segment_count,
                 row.bridge_window_count,
+                row.bridge_object_kind,
+                row.bridge_object_count,
+                row.bridge_object_window_count,
+                row.bridge_object_path_mode,
+                row.bridge_object_path_bytes_exact,
                 row.override_run_count,
                 row.max_override_run_length,
                 row.untouched_window_count,
@@ -652,9 +876,26 @@ pub(crate) fn render_artifact_report(
         let file_bridge_closure_total_exact = file
             .selected_total_piecewise_payload_exact
             .saturating_add(file_bridge_closure_penalty_exact as i64);
+        let (
+            file_bridge_object_kind,
+            file_bridge_object_count,
+            file_bridge_object_window_count,
+            file_bridge_object_path_mode,
+            file_bridge_object_path_bytes_exact,
+        ) = bridge_object_fields(
+            &file.override_path_mode,
+            &file.bridge_object_kind,
+            file.bridge_object_count,
+            file.bridge_object_window_count,
+            &file.bridge_object_path_mode,
+            file.bridge_object_path_bytes_exact,
+            file_bridge_segment_count,
+            file_bridge_window_count,
+            file.override_path_bytes_exact,
+        );
 
         out.push_str(&format!(
-            "input={} searched_total_piecewise_payload_exact={} projected_default_total_piecewise_payload_exact={} projected_unpriced_best_mix_total_piecewise_payload_exact={} selected_total_piecewise_payload_exact={} closure_total_exact={} bridge_closure_total_exact={} target_window_count={} override_path_mode={} override_path_bytes_exact={} selected_override_window_count={} bridge_segment_count={} bridge_window_count={} closure_override_count={} closure_override_run_count={} closure_max_override_run_length={} closure_untouched_window_count={} closure_override_density_ppm={} closure_untouched_window_pct_ppm={} closure_override_density_pct={:.6} closure_untouched_window_pct={:.6} closure_mode_penalty_exact={} closure_penalty_exact={} bridge_closure_penalty_exact={}\n",
+            "input={} searched_total_piecewise_payload_exact={} projected_default_total_piecewise_payload_exact={} projected_unpriced_best_mix_total_piecewise_payload_exact={} selected_total_piecewise_payload_exact={} closure_total_exact={} bridge_closure_total_exact={} target_window_count={} override_path_mode={} override_path_bytes_exact={} selected_override_window_count={} bridge_segment_count={} bridge_window_count={} bridge_object_kind={} bridge_object_count={} bridge_object_window_count={} bridge_object_path_mode={} bridge_object_path_bytes_exact={} closure_override_count={} closure_override_run_count={} closure_max_override_run_length={} closure_untouched_window_count={} closure_override_density_ppm={} closure_untouched_window_pct_ppm={} closure_override_density_pct={:.6} closure_untouched_window_pct={:.6} closure_mode_penalty_exact={} closure_penalty_exact={} bridge_closure_penalty_exact={}\n",
             file.input,
             file.searched_total_piecewise_payload_exact,
             file.projected_default_total_piecewise_payload_exact,
@@ -668,6 +909,11 @@ pub(crate) fn render_artifact_report(
             file.selected_override_window_count,
             file_bridge_segment_count,
             file_bridge_window_count,
+            file_bridge_object_kind,
+            file_bridge_object_count,
+            file_bridge_object_window_count,
+            file_bridge_object_path_mode,
+            file_bridge_object_path_bytes_exact,
             file.closure_override_count,
             file.closure_override_run_count,
             file.closure_max_override_run_length,

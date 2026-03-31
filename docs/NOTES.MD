@@ -33942,3 +33942,705 @@ The next session should therefore be treated as a **surgical `plan.rs` session**
 
 
 ### END NOTE - MARCH 30 2026 - 19:10 CST
+
+
+
+
+### BEGIN NOTE - MARCH 30 2026 - 20:45 CST
+
+Here is the carry-over pack for the next instance.
+
+## Executive snapshot
+
+This session was a **real breakthrough**, not just a stabilization pass.
+
+The branch is now in a materially stronger state than the earlier overlay-only phase. The `apex_law_program` bin is fully green at **36 passed, 0 failed**, including the new planner/build tests around overlay selection and the sixteen-candidate bridge-aware search edge. The codebundle confirms the active battlefield is still the same `apex_law_program` cluster inside a **211-file** workspace, with the core files living in `crates/k8dnz-cli/src/cmd/apextrace/apex_law_program/` plus `apex_law_program_audit.rs` and the run script.  
+
+The most important new fact is that the project now has **two real artifact wins**, not just one suggestive quick probe:
+
+* `g1_quick_bridge` is replay-exact and the **artifact is the best surface** at `2809`, beating freeze/bridge-freeze at `2812`. It is a real bridge object: one segment, one run, 8 bridge windows, 2 bridge path bytes. 
+* `g1_closure_w16_bridge_on` is also replay-exact and the **artifact is the best surface** at `2809`, again beating freeze/bridge-freeze at `2812`, with the same run-shaped bridge object. 
+
+That changes the project state in a very important way:
+
+**We are no longer asking whether a bridge-aware artifact can ever win.**
+The answer is now yes.
+
+What remains is narrower and harder:
+
+* `g1_closure_w12_bridge_on` improved from baseline `2128` to artifact `2121`, but freeze still wins at `2115`, so the remaining gap is **6 bytes**. The artifact is already a run-shaped bridge object with 8 bridge windows and 2 bridge path bytes.
+* `g1_closure_w20_bridge_on` improved from baseline `2918` to artifact `2912`, but freeze still wins at `2905`, so the remaining gap is **7 bytes**. This case is still only a **singleton** bridge object, and the live truth path still reports `frontier_search_mode=greedy` with `frontier_candidate_count=16`. 
+
+So X is not fully solved. But the branch is now close enough that the next batch can plausibly push the project to about **90% solve-X odds** if it lands the right fixes.
+
+My honest carry-forward view is:
+
+* **Current odds of solving X:** about **78%**
+* **Target for the next batch:** **88% to 92%**
+* **Condition for that target:** the next batch must fix the real remaining bottlenecks, not just add more visibility or more tests.
+
+---
+
+## What we accomplished so far
+
+The repo is no longer blocked on compile churn, replay drift, or opaque selection truth. The project has already crossed three major thresholds:
+
+### 1. Artifact selection is now honest enough to reason about
+
+The audit/report surface now carries rich fields for:
+
+* bridge object kind/count/window count/path mode/path bytes
+* artifact selection kind/reason
+* bridge comparator usage
+* frontier raw current winner vs final current winner
+* anchored overlay baseline/overlay side-by-side fields
+
+The codebundle confirms those fields exist in `apex_law_program_audit.rs`, and the latest run logs show them live in the audit output. 
+
+### 2. Replay exactness and anti-collapse are still clean
+
+The latest successful cases remain:
+
+* `drift_exact=0`
+* `collapse_90_failures=0`
+* `newline_extinct_failures=0`
+
+That means the branch is no longer spending its energy on trust repairs. It is spending it on the actual closure-object problem.
+
+### 3. The dominant body anchor is still correct
+
+The clean anchor remains the `chunk=96` family. Earlier notes identified `chunk=96` as the stable closure-clean anchor, and the latest wins are still sitting on that anchor. We did not solve this by wandering to a fake body.
+
+---
+
+## What X means now, in its narrowed form
+
+The doctrine is still the same:
+
+**X = closed-form law-to-engine closure.**
+
+But the narrowed engineering form is now much more concrete:
+
+**Can the accepted sparse bridge-aware object be represented as a first-class artifact object cheaply enough that the artifact itself becomes the best surface across the narrow truth probes, while staying replay-exact and sparse?** 
+
+That is the right form now because the project has already proven:
+
+* the body exists,
+* the bridge object exists,
+* the artifact can sometimes win,
+* and the remaining misses are small.
+
+The remaining problem is no longer “discover the structure.”
+It is “make the artifact choose, serialize, and account for that structure correctly.”
+
+---
+
+## The three live blockers
+
+These are the real blockers now. The next instance should treat them as the whole problem.
+
+### 1. The sixteen-candidate edge is still broken in live truth
+
+This is the loudest clue in the whole project right now.
+
+The unit test proving sixteen-candidate exact bridge-aware search passes. But the live `w20` truth case still reports:
+
+* `frontier_search_mode=greedy`
+* `frontier_candidate_count=16`
+* `bridge_object_kind=singleton`
+
+That means there is still a **propagation gap** between the tested planner logic and the real truth-path invocation. The code says it can do exact bridge-aware search at 16, but the place that matters most is still not actually doing it.  
+
+This is probably the single highest-leverage remaining bug.
+
+### 2. Overlay bridge-object hydration is still not truthful end-to-end
+
+The accepted artifacts clearly say:
+
+* quick = `bridge_object_kind=run`
+* `w16` = `bridge_object_kind=run`
+* `w20` = `bridge_object_kind=singleton`
+
+But the anchored overlay side ledger still shows overlay bridge-object fields as `none` in places where the accepted artifact is obviously a bridge object. That means the overlay truth surface is still partly under-hydrated.
+
+This matters because until that is fixed, the branch still cannot fully answer:
+
+**Which object family actually won, and why?**
+
+### 3. Selection truth is still split across cases
+
+Right now the raw frontier and final current winner do not line up uniformly:
+
+* quick: raw frontier = `bridge-non-empty`, final = anchored overlay. 
+* `w16`: raw frontier = `bridge-non-empty`, final = anchored overlay. 
+* `w12`: raw frontier = `selected-non-empty`, final = anchored overlay. 
+* `w20`: raw frontier = `closure-non-empty`, final = anchored overlay. 
+
+That means the project is still relying on the overlay comparator as a **rescue path** rather than having the bridge object become the natural, first-class winner under one coherent doctrine.
+
+That is why I do not call X solved yet, even with quick and `w16` won.
+
+---
+
+## The best path to 90% solve-X odds
+
+I do not think the next batch can honestly guarantee X. But I do think there is a real path to about **90% odds**.
+
+That path is not broad. It is one focused semantic batch.
+
+### The next batch should aim to do four things, in this order
+
+#### A. Make the live truth path actually use exact bridge-aware search at the 16-candidate edge
+
+This is the `w20` fix.
+
+The next instance should inspect where the real build/replay truth loop still falls back to greedy despite the passing test. That likely means tracing the exact-subset-limit / bridge-aware flag / candidate-filter path through `build.rs`, `plan.rs`, and the overlay materialization path, not just the standalone planner helper. The codebundle snippet already shows baseline selection and overlay materialization are still split in `build.rs`, which is the right place to inspect. 
+
+**Why this matters:**
+If `w20` stops being greedy-singleton and becomes an exact run or small sparse-family object, the current 7-byte miss could collapse quickly.
+
+#### B. Promote the bridge object from “accepted overlay rescue” to “natural finalist winner”
+
+The next batch should make the main closure-total selection path capable of choosing the bridge-native object without needing the current split personality of raw-frontier winner vs overlay-accepted winner.
+
+This does **not** mean deleting the overlay comparator.
+It means making the bridge object visible and comparable earlier and more natively inside finalist selection.
+
+The latest tests already prove the main selection path can choose an overlay candidate from finalists in unit form. The next instance should make sure the real run path is using that doctrine end to end, not only in tests.
+
+#### C. Fix overlay bridge-object hydration so the ledger tells the truth
+
+This is no longer optional.
+
+The next batch should ensure the overlay baseline/overlay rows preserve:
+
+* bridge object kind
+* bridge object count
+* bridge object window count
+* bridge object path mode
+* bridge object path bytes
+
+for both sides, using the same derivation rules as the accepted artifact row. The current audit code already has the machinery and fields for this; the problem is truthful population, not missing schema.
+
+**Why this matters:**
+Because if `w12` and `w20` still lose after the semantic fixes, the next instance must be able to prove exactly which object family lost and by how much.
+
+#### D. Add one tiny local retune only after the semantics are fixed
+
+Only if A–C land and the gap is still small, the next instance should consider a tiny local retune around the accepted bridge windows:
+
+* same `chunk=96` body anchor
+* no broad sweeps
+* only a micro second-stage comparison for the accepted bridge region/object
+* only if it can be justified as object-local, not a new search regime
+
+This is how you try to turn:
+
+* `w12`: `-6`
+* `w20`: `-7`
+
+into:
+
+* `0`
+* `-1`
+* or `artifact best`
+
+without destabilizing the branch.
+
+---
+
+## Exact file cluster for the next batch
+
+Treat this as one coherent patch set.
+
+### Primary files
+
+* `crates/k8dnz-cli/src/cmd/apextrace/apex_law_program/plan.rs`
+* `crates/k8dnz-cli/src/cmd/apextrace/apex_law_program/build.rs`
+* `crates/k8dnz-cli/src/cmd/apextrace/apex_law_program/types.rs`
+* `crates/k8dnz-cli/src/cmd/apextrace/apex_law_program/report.rs`
+* `crates/k8dnz-cli/src/bin/apex_law_program_audit.rs`
+* `crates/k8dnz-cli/src/cmd/apextrace/apex_law_program/replay.rs`
+* `crates/k8dnz-cli/src/cmd/apextrace/apex_law_program/tests.rs`
+
+### Secondary only if field persistence must change
+
+* `crates/k8dnz-cli/src/cmd/apextrace/apex_law_program/bincodec.rs`
+
+### Script only if needed to force the exact runtime path
+
+* `scripts/run_apex_law_program.sh`
+
+The codebundle confirms all of these files exist in the active workspace and remain the correct cluster to patch. 
+
+---
+
+## What each file should do
+
+### `plan.rs`
+
+This file should become the true source of bridge-object doctrine.
+
+It should:
+
+* ensure the live sixteen-candidate edge actually runs exact bridge-aware search,
+* expose enough plan/provenance to tell whether `w20` wanted singleton, run, or sparse-family,
+* and keep the non-empty bridge choice from collapsing back to greedy closure-only behavior.
+
+### `build.rs`
+
+This is the most important file.
+
+It should:
+
+* unify baseline finalist selection and overlay materialization more honestly,
+* let the bridge-native candidate participate as a first-class finalist,
+* and ensure the runtime path really uses the same exact/bridge-aware doctrine the tests now claim.
+
+The `build.rs` snippet already shows the overlay is still built after baseline selection in at least one path. That is exactly the seam to inspect. 
+
+### `types.rs`
+
+This should become the canonical home of overlay truth.
+
+The fields are mostly there, but the overlay object hydration needs to become faithful. The next batch should make the baseline/overlay diagnostic rows capable of telling the truth about bridge object family and object path.
+
+### `report.rs`
+
+Render the side-by-side truth cleanly and consistently.
+
+A future reader should be able to answer, from one report alone:
+
+* what the raw frontier wanted,
+* what the overlay object actually was,
+* why it won or lost,
+* and whether the overlay object family was singleton, run, or sparse-family.
+
+### `apex_law_program_audit.rs`
+
+The audit already has the right direction and a rich case summary structure. The next batch should make sure it reflects truthful overlay object hydration rather than reconstructing “none” when the artifact row clearly says “run” or “singleton.”
+
+### `replay.rs`
+
+Only patch this if the accepted object metadata is being lost or mis-reported after replay. If the artifact itself is right but replay rows are mutating/flattening the object surface, this file needs to preserve canonical object truth.
+
+### `tests.rs`
+
+Lock the new doctrine with tests that match the actual remaining blockers:
+
+* sixteen-candidate truth path uses exact bridge-aware search,
+* overlay diagnostic rows preserve bridge object family/path fields,
+* runtime selection provenance matches the object that actually won,
+* replay exactness remains canonical.
+
+---
+
+## The exact success criteria for the next batch
+
+The next batch should be judged successful only if it achieves at least one of these:
+
+1. `w20 bridge_on` stops reporting `frontier_search_mode=greedy` and becomes exact/bridge-aware in the real truth path.
+
+2. `w20 bridge_on` no longer settles for a singleton and instead materializes a stronger bridge object family that materially narrows the current 7-byte miss. 
+
+3. `w12 bridge_on` narrows the `-6` gap to `0..-2`, or fully explains why the gap is real and unavoidable under the current bridge object shape.
+
+4. quick and `w16` remain artifact-best while the overlay ledger becomes fully truthful end to end.
+
+If the next batch lands A–C above and produces:
+
+* quick = artifact best,
+* `w16` = artifact best,
+* `w12` = near-closed or artifact best,
+* `w20` = exact non-greedy bridge-object truth and near-closed,
+
+then I think **90% solve-X odds** is justified.
+
+---
+
+## What not to do next instance
+
+Do not spend the best batch on:
+
+* warning cleanup,
+* punct-kind,
+* case lane,
+* dibit experiments,
+* broad sweeps,
+* repo cleanup,
+* or packaging/format polish.
+
+Earlier notes were already explicit that these are not the bottleneck, and the latest truth only reinforces that. The bottleneck is now **bridge-object semantics in the law-program artifact path**.
+
+---
+
+## The one-sentence doctrine to carry forward
+
+**The project is no longer asking “is bridge real?” — it is asking whether the bridge object can become the natural, cheap, first-class artifact winner across the narrow truth probes.**
+
+That is the whole problem now.
+
+---
+
+## Calibrated odds doctrine for the next instance
+
+Carry forward this grounded view:
+
+* Earlier notes were operating in the **45% to 65%** solve-X range because the artifact had not yet proven real wins on the live path.
+* The latest run supersedes that. The project now has real artifact wins on quick and `w16`, plus near-wins on `w12` and `w20`.
+* So the current honest state is about **78%**.
+* A strong next batch can plausibly move that to **88% to 92%**.
+* A weak next batch that only improves reporting but leaves `w20` greedy probably only moves to the low 80s.
+
+---
+
+## Suggested opening prompt for the next instance
+
+Use this almost verbatim:
+
+Continue K8DNZ from the latest March 31 carry-over pack. The repo is healthy, `apex_law_program` tests are green, quick and `w16` are real artifact wins, `w12` is still `-6`, and `w20` is still `-7` with a live `frontier_search_mode=greedy` / `frontier_candidate_count=16` singleton bridge object. Focus only on solving X through the narrow `g1_quick_bridge`, `w12`, `w16`, `w20` truth loop. Inspect `plan.rs`, `build.rs`, `types.rs`, `report.rs`, `apex_law_program_audit.rs`, `replay.rs`, and `tests.rs`. The main goals are: make the live truth path actually use exact bridge-aware search at the 16-candidate edge, promote the bridge object from anchored rescue path to natural finalist winner, and fix overlay bridge-object hydration so the ledger tells the truth end to end. Do not widen to new lanes, warnings, or broad sweeps unless the remaining gap is fully explained.
+
+---
+
+## Final handoff summary
+
+K8DNZ is past the stage where the artifact merely hints at bridge structure. The artifact now **wins for real** on quick and `w16`, stays replay-exact, and produces honest provenance. The remaining problem is no longer discovery. It is the final semantic closure gap:
+
+* `w12`: still `-6`
+* `w20`: still `-7`
+* `w20`: still greedy at 16
+* overlay object truth: still partly under-hydrated
+
+That is the right battlefield.
+The next session should be a **surgical bridge-object doctrine batch**, not a broad experiment session.
+
+If that batch lands, the project can honestly enter the **90%-odds zone for solving X**.
+
+
+### END NOTE - MARCH 30 2026 - 20:45 CST
+
+
+
+### BEGIN NOTE - MARCH 31 2026 - 03:00 CST
+
+
+Yes — this is a legitimate pivot.
+
+If your priority is now:
+
+**first prove the data can live in a program-only / knob-only form, then compress that knob data harder later,**
+
+then the current repo state supports that shift. The truth run shows exact pure-body cases with **no overrides and no bridge segments**, namely `w12 bridge_off = 2128`, `w16 bridge_off = 2825`, and `w20 bridge_off = 2918`. Those are exact and stable, but each is still about **13 bytes behind** the best freeze surface on its probe. 
+
+That means the next session can reasonably pause the bridge-object closure race and instead treat the project as entering a new phase:
+
+**Program-only exists now as a real exact mode. The next question is how much of the remaining cost is due to weak body law versus bloated knob/recipe expression, and how far knob compression can go.**
+
+# Carry-over pack for the next instance
+
+## Executive snapshot
+
+This session established something important enough to justify a strategy shift.
+
+The repo is healthy. The `apex_law_program` test bin passed, the audit bin passed, the truth script ran end-to-end, and the tracked truth probes produced both exact pure-body cases and exact bridge-object wins. Most importantly for the new direction, the **pure-body / program-only path is now real** in the tracked truth loop: the `bridge_off` cases are exact and use zero overrides and zero bridge segments. The current pure-body totals are:
+
+* `g1_closure_w12_bridge_off = 2128`
+* `g1_closure_w16_bridge_off = 2825`
+* `g1_closure_w20_bridge_off = 2918`
+
+and each is about `13` bytes behind the best freeze surface on its probe. 
+
+So the next session can be framed around a different main question:
+
+**How do we compress and refine the program-only / knob-only description itself, instead of continuing to optimize the bridge object first?**
+
+## What changed conceptually
+
+Earlier, the doctrine center of gravity was:
+
+**X = dominant body + sparse interruptions.**
+
+That is still the formal project doctrine. But the user’s updated priority is slightly different:
+
+**Program-only purity matters more than beating every bridge/freeze comparator by a few bytes right now.**
+
+Given the new truth evidence, that is a defensible pivot. The reason is that program-only is no longer hypothetical. The repo now has exact, stable pure-body artifacts on the tracked truth probes. They are not the byte winners, but they are close enough that treating them as the new top-level object of study is reasonable. 
+
+So the next instance should explicitly separate two goals:
+
+1. **Closure-best / bridge-best goal**
+   Finish the sparse interruption language and beat freeze everywhere.
+
+2. **Program-only / knob-only goal**
+   Keep the representation purely law/recipe-driven and compress the recipe/knob description harder, even if it is a little longer today.
+
+For the next session, the user wants goal 2 to become primary.
+
+## What we accomplished so far
+
+We now have three different truths, and the next instance must keep them straight.
+
+First, the repo has **exact pure-body artifacts**. On the tracked `bridge_off` truth probes there are zero overrides and zero bridge segments, which means the selected artifact is genuinely program-only in the project’s current meaning. 
+
+Second, the repo also has **exact bridge-object wins**. `w16 bridge_on` and `w20 bridge_on` both beat freeze, which proves the artifact layer can already absorb sparse bridge structure as a real object. That is a big success, but it is no longer the main focus for the next instance. 
+
+Third, the older notes on Cadence already gave the right conceptual frame for this pivot: support both **Program-only** and **Program + Residual**, and treat the compressed object as a **Cadence Recipe** or config blob rather than loose prose. The notes explicitly describe program-only as “rare but awesome when it hits,” and they list the recipe as a precise bundle of version/checksum, orbit parameters, lockstep parameters, field parameters, geometry, quantization, block structure, and seed/reset metadata. 
+
+That note is now directly relevant. The next session is no longer mainly about interruption-language surgery. It is about making the **Cadence Recipe itself smaller, tighter, more canonical, and more expressive per bit**. 
+
+## New north-star for the next instance
+
+For the next session, the working north-star should be:
+
+**Program-only law compression.**
+
+More explicitly:
+
+**Find the smallest, most canonical, most expressive knob/recipe description that still regenerates the current exact pure-body artifacts, and then try to improve the body law so the program-only totals move toward the freeze totals without introducing residual structure.**
+
+That means the next session is not mainly asking:
+
+“Can sparse bridge objects win another few bytes?”
+
+It is asking:
+
+“Can the body law itself become stronger and can the recipe that defines it become smaller?”
+
+## Current exact state of the program-only model
+
+The truth run gives the baseline:
+
+* `w12 bridge_off`: exact, stable, no overrides, no bridge segments, `2128`
+* `w16 bridge_off`: exact, stable, no overrides, no bridge segments, `2825`
+* `w20 bridge_off`: exact, stable, no overrides, no bridge segments, `2918` 
+
+These are the key live facts for the next instance.
+
+The corresponding best external surfaces are:
+
+* `w12 freeze = 2115`
+* `w16 freeze = 2812`
+* `w20 freeze = 2905` 
+
+So the pure-body gap is consistent:
+
+* about `13` bytes on each tracked truth probe. 
+
+That consistency is actually useful. It suggests the next session should not assume some giant missing mechanism. It may indicate that the dominant law is already mostly right and is just missing a small amount of expressivity or carrying a small amount of redundant recipe/header cost. This is an inference from the repeated `-13` pattern. 
+
+## The key distinction the next instance must preserve
+
+The next instance must preserve the distinction between:
+
+* **body law quality**
+* **recipe / knob encoding quality** 
+
+Those are different problems.
+
+### Body law quality
+
+This is: how good is the generated main pattern itself?
+
+A stronger body law would move:
+
+* `2128 -> 2115`
+* `2825 -> 2812`
+* `2918 -> 2905`
+
+without any bridge object. 
+
+### Recipe / knob encoding quality
+
+This is: how many bytes do we spend describing the law?
+
+The notes already say the Cadence Recipe should be treated as a byte-precise config blob with structured fields, not a loose text string. That means the next phase can try to compress the recipe shape independently of improving the law itself. 
+
+This distinction is crucial because the next session must not accidentally attribute a law weakness to a header weakness or vice versa.
+
+## What the next instance should try to do
+
+The next instance should split the work into two tracks that both stay inside the program-only worldview.
+
+### Track A — Canonical recipe minimization
+
+Make the knob/config blob smaller without changing the generated body.
+
+This means:
+
+* eliminate duplicated or derivable fields
+* canonicalize defaults so they do not need to be stored
+* delta-code or enum-pack compact parameters
+* convert text-like representations into binary-packed fields
+* collapse repeated recipe components into profile IDs when deterministic
+* make recipe IDs and law IDs act like handles rather than repeated metadata blobs where possible
+
+This track is about **recipe byte compression**, not law improvement.
+
+### Track B — Stronger pure-body law
+
+Keep the representation program-only but improve the body itself.
+
+This means:
+
+* revisit the law family that produces the pure-body `chunk=96` baseline
+* test whether a nearby low-dimensional law family can absorb the remaining `13` bytes
+* search for body-law variants that preserve zero overrides and zero bridge segments
+* prefer changes that alter only knob values or law formulas, not residual structure
+
+This track is about **better body generation**, not recipe packing.
+
+## Highest-probability levers for compressing the knob data further
+
+### 1. Canonical default stripping
+
+The notes list many recipe fields: version, alphabet, orbit parameters, lockstep parameters, field parameters, geometry, quantization rule, block structure, seed, checksum, and optional optimizer metadata. The next instance should aggressively classify these into:
+
+* required to decode
+* derivable from other fields
+* safe defaults
+* debug/optimizer metadata that should not be in minimal production recipes 
+
+Expected result:
+A meaningful shrink in the recipe blob with no change to the body.
+
+### 2. Parameter family factoring
+
+A/C “when” versus B “what” was already identified in the notes as a good design split. That means the next instance should look for whether current program-only recipes can be factored into a tiny timing/schedule family plus a tiny field/mapping family instead of storing many semi-redundant knobs independently. 
+
+Expected result:
+Fewer independent knobs and better cross-case reuse.
+
+### 3. Law profile IDs instead of full inline configs
+
+The notes already like the idea of compact handles or short descriptors. The next session should test whether the current pure-body cases are actually selecting from a small stable family of law profiles, such as the dominant `G1` / `chunk=96` body family, and whether the artifact can reference a compact profile ID plus only deltas.
+
+Expected result:
+Large reduction in repeated recipe payload across cases and eventually across files.
+
+### 4. Deterministic “recipe compiler”
+
+The notes already describe a future tuning/discovery engine. The next session should add a compiler-like stage that takes a rich internal law description and emits the **minimal canonical external recipe**. That lets research-time richness stay large while deployment-time recipe bytes become small. 
+
+Expected result:
+Cleaner separation between search convenience and final compressed artifact.
+
+### 5. Search for better pure-body law within the same low-dimensional family
+
+The current pure-body baseline is exact and close, which suggests the next session should search **nearby structured laws**, not random broad sweeps. The right search shape is:
+
+* small neighborhood around the current dominant body
+* constrained by determinism and zero residual
+* ranked by pure-body totals only
+* no bridge/residual allowed in this phase
+
+Expected result:
+Potential recovery of part of the remaining `13` bytes while staying program-only.
+
+## Possible outcomes and what they would mean
+
+### Outcome A — Recipe bytes shrink, body totals stay the same
+
+This would mean the law is already about as good as it is going to be for now, but the knob/config representation was bloated. This is still a successful phase shift because it makes the program-only claim cleaner and more practical. 
+
+### Outcome B — Pure-body totals improve by a few bytes, still no residual
+
+This is the most encouraging likely next outcome. If the pure-body law improves from being `13` bytes behind to, say, `8`, `5`, or `3` bytes behind, then the program-only path becomes much more compelling as the repo’s true north even if it is still not the absolute byte winner. This is an inference, not a measured fact. Current measured gap is about `13`. 
+
+### Outcome C — Pure-body catches freeze on one or more tracked probes
+
+This would be a major doctrinal event. It would mean the repo has found a genuinely competitive program-only explanation on the tracked truth surface. Nothing in the current logs proves this yet, but the `-13` gap is small enough to justify trying. 
+
+### Outcome D — Pure-body refuses to improve much, recipe shrinks a lot
+
+This would still be useful because it would tell us the remaining cost is in the body law, not in knob encoding. That would let the following phase focus entirely on law-family expressivity rather than artifact packing. This is an inference from the proposed split.
+
+### Outcome E — Pure-body still stalls and the bridge path remains clearly better
+
+If that happens, the next instance will have learned something precise: program-only is real and elegant, but current truth surfaces still need a sparse patch object for best measured performance. That would not invalidate the pivot; it would simply bound what current pure-body law can do.
+
+## What not to do in the next instance
+
+Do not let the next session drift back into:
+
+* warning cleanup
+* punct-kind widening
+* broad lane experiments
+* residual fitting as the main event
+* bridge-object surgery as the main event
+* large random searches without recipe/law structure
+
+The whole point of this pivot is to keep the session inside the program-only question.
+
+## Concrete next-session plan
+
+### First move
+
+Treat the current pure-body `bridge_off` artifacts as the fixed baseline truth set. The next session should not touch bridge-on logic first. It should first inspect the exact fields and emitted report values for:
+
+* `g1_closure_w12_bridge_off`
+* `g1_closure_w16_bridge_off`
+* `g1_closure_w20_bridge_off` 
+
+### Second move
+
+Map every field in the current recipe/config path into one of four buckets:
+
+* essential decoder knob
+* derivable
+* defaultable
+* debug/search metadata 
+
+### Third move
+
+Create a “minimal recipe” target format for the pure-body artifact path only.
+
+### Fourth move
+
+Run a constrained pure-body-only search around the current dominant body family. That means no overrides, no bridge segments, no residual allowance.
+
+### Fifth move
+
+Re-measure both:
+
+* pure-body scored totals
+* actual artifact blob size / recipe bytes
+
+Those two should be tracked separately.
+
+## Best files to focus on next time
+
+The exact files depend on the current repo shape, but the next session should start by locating the places where:
+
+* recipe/config structs are defined
+* recipe encoding/decoding is implemented
+* pure-body build path is produced for `apex_law_program`
+* report output exposes recipe/body details
+* tune/search code can be constrained to program-only mode
+
+Likely clusters to inspect first:
+
+* recipe/config format modules
+* `apex_law_program` build/report path for pure-body cases
+* tuning/search modules that already manipulate low-dimensional knob tuples or recipe shifts
+
+## Recommended opening prompt for the next instance
+
+Use this:
+
+```text
+Continue K8DNZ from the March 31 program-only pivot. We are intentionally pausing bridge/residual-first optimization and focusing on the exact pure-body / program-only model. The truth run already proved exact pure-body cases with zero overrides and zero bridge segments: w12=2128, w16=2825, w20=2918, each about 13 bytes behind freeze. The new goal is to compress and canonicalize the knob/recipe data and improve the pure-body law itself without introducing residual structure. Start by inspecting the recipe/config encoding path, separating essential decoder knobs from derivable/default/debug metadata, and then design a minimal canonical recipe format for the pure-body artifact path. In parallel, identify where to run a constrained pure-body-only search around the current dominant law family. Do not widen to bridge-object work, punct-kind, warnings, or broad sweeps.
+```
+
+## Final carry-forward judgment
+
+This is the right time to run this pivot.
+
+The reason is simple: the project now has a **real exact program-only mode** on the tracked truth probes, and the remaining gap is small enough that it makes sense to optimize the body law and recipe expression directly instead of continuing to treat sparse patch objects as the main story. The notes already anticipated program-only as a distinct supported mode, and the current truth run makes that mode concrete rather than hypothetical.
+
+So the next session should be treated as:
+
+**Phase change: from proving closure objects to compressing the pure program description itself.**
+ 
+
+
+### END NOTE - MARCH 31 2026 - 03:00 CST

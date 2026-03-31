@@ -174,7 +174,7 @@ impl CaseSummary {
         if !self.stable {
             return "UNSTABLE";
         }
-        if self.bridge_object_count > 0 {
+        if self.bridge_object_kind != "none" || self.bridge_object_count > 0 {
             return "BRIDGE_OBJECT";
         }
         if self.override_count == 0 {
@@ -190,7 +190,7 @@ impl CaseSummary {
     }
 
     fn selected_via_overlay(&self) -> bool {
-        self.artifact_selection_kind == "anchored-bridge-overlay"
+        self.artifact_selection_kind == "anchored-bridge-overlay" || self.anchored_overlay_accepted
     }
 }
 
@@ -326,6 +326,142 @@ fn load_case_summary(spec: &CaseInput) -> Result<CaseSummary> {
             artifact_selected_total_piecewise_payload_exact,
             replay_selected_total_piecewise_payload_exact,
         );
+
+    let artifact_selection_kind = {
+        let raw = get_string(&build, "artifact_selection_kind");
+        if !raw.is_empty() {
+            raw
+        } else if get_bool(&build, "anchored_overlay_accepted") {
+            "anchored-bridge-overlay".to_string()
+        } else {
+            "baseline".to_string()
+        }
+    };
+
+    let artifact_selection_reason = {
+        let raw = get_string(&build, "artifact_selection_reason");
+        if !raw.is_empty() {
+            raw
+        } else if artifact_selection_kind == "anchored-bridge-overlay" {
+            "anchored bridge overlay accepted".to_string()
+        } else {
+            String::new()
+        }
+    };
+
+    let artifact_selection_used_bridge_comparator = if build
+        .contains_key("artifact_selection_used_bridge_comparator")
+    {
+        get_bool(&build, "artifact_selection_used_bridge_comparator")
+    } else {
+        body_select_objective == "closure-total" && artifact_selection_kind == "anchored-bridge-overlay"
+    };
+
+    let artifact_selection_bridge_tie_codec_improved = get_bool(
+        &build,
+        "artifact_selection_bridge_tie_codec_improved",
+    );
+
+    let artifact_selection_baseline_chunk_bytes = get_usize_fallback(
+        &build,
+        &[
+            "artifact_selection_baseline_chunk_bytes",
+            "anchored_overlay_baseline_chunk_bytes",
+        ],
+    )
+    .max(default_local_chunk_bytes);
+
+    let artifact_selection_overlay_chunk_bytes = get_usize_fallback(
+        &build,
+        &[
+            "artifact_selection_overlay_chunk_bytes",
+            "anchored_overlay_overlay_chunk_bytes",
+        ],
+    );
+
+    let frontier_search_mode = {
+        let raw = get_string(&build, "frontier_search_mode");
+        if raw.is_empty() { "unknown".to_string() } else { raw }
+    };
+
+    let frontier_candidate_count = get_usize_fallback(
+        &build,
+        &["frontier_candidate_count", "frontier_candidate_total"],
+    );
+
+    let frontier_raw_current_winner_kind = get_string_fallback(
+        &build,
+        &["frontier_raw_current_winner_kind", "frontier_current_winner_kind"],
+    );
+
+    let frontier_raw_current_winner_reason = get_string_fallback(
+        &build,
+        &["frontier_raw_current_winner_reason", "frontier_current_winner_reason"],
+    );
+
+    let frontier_current_winner_kind = get_string_fallback(
+        &build,
+        &["frontier_current_winner_kind", "frontier_raw_current_winner_kind"],
+    );
+
+    let frontier_current_winner_reason = get_string_fallback(
+        &build,
+        &["frontier_current_winner_reason", "frontier_raw_current_winner_reason"],
+    );
+
+    let anchored_overlay_attempted = if build.contains_key("anchored_overlay_attempted") {
+        get_bool(&build, "anchored_overlay_attempted")
+    } else {
+        artifact_selection_overlay_chunk_bytes != 0
+            || !get_string(&build, "anchored_overlay_comparator").is_empty()
+    };
+
+    let anchored_overlay_accepted = if build.contains_key("anchored_overlay_accepted") {
+        get_bool(&build, "anchored_overlay_accepted")
+    } else {
+        artifact_selection_kind == "anchored-bridge-overlay"
+    };
+
+    let anchored_overlay_comparator = {
+        let raw = get_string(&build, "anchored_overlay_comparator");
+        if !raw.is_empty() {
+            raw
+        } else if artifact_selection_used_bridge_comparator {
+            overlay_comparator_for_objective(&body_select_objective).to_string()
+        } else {
+            String::new()
+        }
+    };
+
+    let anchored_overlay_rejection_reason = {
+        let raw = get_string(&build, "anchored_overlay_rejection_reason");
+        if !raw.is_empty() {
+            raw
+        } else if let Some(stripped) =
+            artifact_selection_reason.strip_prefix("anchored bridge overlay rejected: ")
+        {
+            stripped.to_string()
+        } else {
+            String::new()
+        }
+    };
+
+    let anchored_overlay_baseline_chunk_bytes = get_usize_fallback(
+        &build,
+        &[
+            "anchored_overlay_baseline_chunk_bytes",
+            "artifact_selection_baseline_chunk_bytes",
+        ],
+    )
+    .max(default_local_chunk_bytes);
+
+    let anchored_overlay_overlay_chunk_bytes = get_usize_fallback(
+        &build,
+        &[
+            "anchored_overlay_overlay_chunk_bytes",
+            "artifact_selection_overlay_chunk_bytes",
+        ],
+    );
 
     let stability_failures =
         usize::from(drift_exact != 0) + collapse_90_failures + newline_extinct_failures;
@@ -482,33 +618,18 @@ fn load_case_summary(spec: &CaseInput) -> Result<CaseSummary> {
         closure_total_exact,
         bridge_closure_penalty_exact,
         bridge_closure_total_exact,
-        artifact_selection_kind: get_string(&build, "artifact_selection_kind"),
-        artifact_selection_reason: get_string(&build, "artifact_selection_reason"),
-        artifact_selection_used_bridge_comparator: get_bool(
-            &build,
-            "artifact_selection_used_bridge_comparator",
-        ),
-        artifact_selection_bridge_tie_codec_improved: get_bool(
-            &build,
-            "artifact_selection_bridge_tie_codec_improved",
-        ),
-        artifact_selection_baseline_chunk_bytes: get_usize(
-            &build,
-            "artifact_selection_baseline_chunk_bytes",
-        ),
-        artifact_selection_overlay_chunk_bytes: get_usize(
-            &build,
-            "artifact_selection_overlay_chunk_bytes",
-        ),
-        frontier_search_mode: get_string(&build, "frontier_search_mode"),
-        frontier_candidate_count: get_usize(&build, "frontier_candidate_count"),
-        frontier_raw_current_winner_kind: get_string(&build, "frontier_raw_current_winner_kind"),
-        frontier_raw_current_winner_reason: get_string(
-            &build,
-            "frontier_raw_current_winner_reason",
-        ),
-        frontier_current_winner_kind: get_string(&build, "frontier_current_winner_kind"),
-        frontier_current_winner_reason: get_string(&build, "frontier_current_winner_reason"),
+        artifact_selection_kind,
+        artifact_selection_reason,
+        artifact_selection_used_bridge_comparator,
+        artifact_selection_bridge_tie_codec_improved,
+        artifact_selection_baseline_chunk_bytes,
+        artifact_selection_overlay_chunk_bytes,
+        frontier_search_mode,
+        frontier_candidate_count,
+        frontier_raw_current_winner_kind,
+        frontier_raw_current_winner_reason,
+        frontier_current_winner_kind,
+        frontier_current_winner_reason,
         frontier_best_non_empty_closure_ordinals: get_string(
             &build,
             "frontier_best_non_empty_closure_ordinals",
@@ -539,21 +660,12 @@ fn load_case_summary(spec: &CaseInput) -> Result<CaseSummary> {
                 "frontier_best_non_empty_bridge_bridge_net_total_delta_exact",
             )
         },
-        anchored_overlay_attempted: get_bool(&build, "anchored_overlay_attempted"),
-        anchored_overlay_accepted: get_bool(&build, "anchored_overlay_accepted"),
-        anchored_overlay_comparator: get_string(&build, "anchored_overlay_comparator"),
-        anchored_overlay_rejection_reason: get_string(
-            &build,
-            "anchored_overlay_rejection_reason",
-        ),
-        anchored_overlay_baseline_chunk_bytes: get_usize(
-            &build,
-            "anchored_overlay_baseline_chunk_bytes",
-        ),
-        anchored_overlay_overlay_chunk_bytes: get_usize(
-            &build,
-            "anchored_overlay_overlay_chunk_bytes",
-        ),
+        anchored_overlay_attempted,
+        anchored_overlay_accepted,
+        anchored_overlay_comparator,
+        anchored_overlay_rejection_reason,
+        anchored_overlay_baseline_chunk_bytes,
+        anchored_overlay_overlay_chunk_bytes,
         anchored_overlay_baseline_selected_total_piecewise_payload_exact: get_i64(
             &build,
             "anchored_overlay_baseline_selected_total_piecewise_payload_exact",
@@ -714,6 +826,16 @@ fn get_string(map: &BTreeMap<String, String>, key: &str) -> String {
     map.get(key).cloned().unwrap_or_default()
 }
 
+fn get_string_fallback(map: &BTreeMap<String, String>, keys: &[&str]) -> String {
+    for key in keys {
+        let value = get_string(map, key);
+        if !value.is_empty() {
+            return value;
+        }
+    }
+    String::new()
+}
+
 fn get_usize(map: &BTreeMap<String, String>, key: &str) -> usize {
     map.get(key)
         .and_then(|v| {
@@ -742,6 +864,14 @@ fn get_bool(map: &BTreeMap<String, String>, key: &str) -> bool {
     map.get(key)
         .map(|v| matches!(v.as_str(), "true" | "1" | "yes"))
         .unwrap_or(false)
+}
+
+fn overlay_comparator_for_objective(raw: &str) -> &'static str {
+    match raw {
+        "closure-total" => "artifact-only-bridge-object-total",
+        "selected-target" => "artifact-only-selected-target",
+        _ => "artifact-only-selected-total",
+    }
 }
 
 fn parse_override_path_mode(raw: &str) -> ParsedOverridePathMode {
@@ -888,7 +1018,7 @@ fn bridge_object_fields(
 
 fn bridge_object_closure_penalty_exact(
     kind: &str,
-    bridge_object_count: usize,
+    _bridge_object_count: usize,
     bridge_object_window_count: usize,
     target_window_count: usize,
 ) -> usize {
@@ -906,8 +1036,7 @@ fn bridge_object_closure_penalty_exact(
         _ => 0,
     };
 
-    base.saturating_add(bridge_object_count)
-        .saturating_add(dense_all_windows_penalty)
+    base.saturating_add(dense_all_windows_penalty)
 }
 
 fn bridge_closure_penalty_exact_from_fields(

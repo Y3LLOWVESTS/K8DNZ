@@ -28,6 +28,7 @@ pub(crate) fn materialize_build(cli_exe: &Path, args: &BuildArgs) -> Result<Buil
     let manifest_positions = load_manifest_positions(cli_exe, args)?;
     let bridge_overlay_requested = should_anchor_bridge_after_body_selection(args, objective);
     let mut materials = Vec::<BuildMaterialized>::new();
+    let mut baseline_material_indexes = Vec::<usize>::new();
 
     for (idx, chunk_bytes) in body_candidates.iter().enumerate() {
         let mut trial_args = args.clone();
@@ -71,13 +72,20 @@ pub(crate) fn materialize_build(cli_exe: &Path, args: &BuildArgs) -> Result<Buil
             artifact,
             surface_scoreboard: None,
         });
+        baseline_material_indexes.push(materials.len() - 1);
     }
 
     let validate_all = should_validate_all_body_candidates(args, materials.len(), objective);
     let finalist_indexes = if validate_all {
-        (0..materials.len()).collect::<Vec<_>>()
+        baseline_material_indexes.clone()
     } else {
-        select_finalist_indexes(&materials, objective, bridge_closure_comparator)?
+        select_finalist_indexes_among(
+            &materials,
+            &baseline_material_indexes,
+            objective,
+            resolve_body_validate_top_k(baseline_material_indexes.len()),
+            bridge_closure_comparator,
+        )?
     };
 
     eprintln!(
@@ -109,7 +117,12 @@ pub(crate) fn materialize_build(cli_exe: &Path, args: &BuildArgs) -> Result<Buil
     }
 
     let baseline_best_idx = if validate_all {
-        select_best_materialized_index(&materials, objective, bridge_closure_comparator)?
+        select_best_materialized_index_among(
+            &materials,
+            &baseline_material_indexes,
+            objective,
+            bridge_closure_comparator,
+        )?
     } else {
         select_best_materialized_index_among(
             &materials,
@@ -124,235 +137,107 @@ pub(crate) fn materialize_build(cli_exe: &Path, args: &BuildArgs) -> Result<Buil
         .summary
         .default_local_chunk_bytes;
 
-    if args.skip_compare_surfaces {
-        let mut best = materials.remove(baseline_best_idx);
-        set_baseline_selection_provenance(&mut best, baseline_best_chunk);
+    let mut overlay_candidate_indexes = Vec::<usize>::new();
 
-        let mut anchored_overlay_rows = None;
+    if bridge_overlay_requested {
+        for &idx in &finalist_indexes {
+            let chunk_bytes = materials[idx].artifact.summary.default_local_chunk_bytes;
+            let overlay = build_bridge_overlay_candidate_for_chunk(
+                cli_exe,
+                args,
+                objective,
+                &manifest_positions,
+                chunk_bytes,
+            )?;
+            overlay_candidate_indexes.push(materials.len());
+            materials.push(overlay);
+        }
+    }
 
-        if let Some(overlay) = maybe_build_bridge_overlay_material(
-            cli_exe,
-            args,
-            objective,
-            &manifest_positions,
-            baseline_best_chunk,
-            false,
-        )? {
-            let accepted =
-                compare_overlay_materialized(&overlay, &best, objective) == std::cmp::Ordering::Less;
+    let mut comparison_indexes = finalist_indexes.clone();
+    comparison_indexes.extend(overlay_candidate_indexes.iter().copied());
+    comparison_indexes.sort_unstable();
+    comparison_indexes.dedup();
 
-            anchored_overlay_rows = Some(build_overlay_diagnostic_rows(
-                &best,
-                &overlay,
+    if !args.skip_compare_surfaces {
+        for &idx in &comparison_indexes {
+            if materials[idx].surface_scoreboard.is_none() {
+                let chunk_bytes = materials[idx].artifact.summary.default_local_chunk_bytes;
+                let surface_scoreboard = run_surface_scoreboard(
+                    cli_exe,
+                    &materials[idx].artifact,
+                    materials[idx]
+                        .artifact
+                        .summary
+                        .selected_total_piecewise_payload_exact,
+                )
+                .with_context(|| format!("surface scoreboard chunk_bytes={}", chunk_bytes))?;
+                materials[idx].surface_scoreboard = Some(surface_scoreboard);
+            }
+        }
+    }
+
+    let best_idx = select_best_materialized_index_among(
+        &materials,
+        &comparison_indexes,
+        objective,
+        bridge_closure_comparator,
+    )?;
+
+    let best_chunk_bytes = materials[best_idx]
+        .artifact
+        .summary
+        .default_local_chunk_bytes;
+    let best_is_overlay = overlay_candidate_indexes.contains(&best_idx);
+
+    let baseline_partner_idx =
+        find_materialized_index_for_chunk(&materials, &finalist_indexes, best_chunk_bytes);
+    let overlay_partner_idx =
+        find_materialized_index_for_chunk(&materials, &overlay_candidate_indexes, best_chunk_bytes);
+
+    let mut anchored_overlay_rows = None;
+
+    match (baseline_partner_idx, overlay_partner_idx) {
+        (Some(base_idx), Some(overlay_idx)) => {
+            let accepted = best_is_overlay && best_idx == overlay_idx;
+            anchored_overlay_rows = Some(build_overlay_diagnostic_rows_from_indexes(
+                &materials,
+                base_idx,
+                overlay_idx,
                 objective,
                 accepted,
             ));
 
             if accepted {
-                eprintln!(
-                    "apex-law-program build: accepted anchored bridge overlay chunk_bytes={} comparator={} baseline_total={} baseline_closure={} baseline_bridge_closure={} overlay_total={} overlay_closure={} overlay_bridge_closure={}",
-                    baseline_best_chunk,
-                    overlay_comparator_label(objective),
-                    best.artifact.summary.selected_total_piecewise_payload_exact,
-                    best.artifact.summary.closure_total_exact,
-                    body_score_from_artifact(
-                        &best.artifact,
-                        best.surface_scoreboard.as_ref(),
-                        BodyCandidateRole::BodyCandidate,
-                    )
-                    .bridge_closure_total_exact,
-                    overlay.artifact.summary.selected_total_piecewise_payload_exact,
-                    overlay.artifact.summary.closure_total_exact,
-                    body_score_from_artifact(
-                        &overlay.artifact,
-                        overlay.surface_scoreboard.as_ref(),
-                        BodyCandidateRole::BodyCandidate,
-                    )
-                    .bridge_closure_total_exact,
-                );
-                let mut accepted_overlay = overlay;
-                set_overlay_selection_provenance(
-                    &mut accepted_overlay,
-                    &best,
+                log_overlay_decision(&materials[base_idx], &materials[overlay_idx], objective, true);
+                set_overlay_selection_provenance_by_index(
+                    &mut materials,
+                    overlay_idx,
+                    base_idx,
                     objective,
                     true,
-                    baseline_best_chunk,
+                    best_chunk_bytes,
                 );
-                best = accepted_overlay;
-            } else {
-                eprintln!(
-                    "apex-law-program build: rejected anchored bridge overlay chunk_bytes={} comparator={} baseline_total={} baseline_closure={} baseline_bridge_closure={} overlay_total={} overlay_closure={} overlay_bridge_closure={}",
-                    baseline_best_chunk,
-                    overlay_comparator_label(objective),
-                    best.artifact.summary.selected_total_piecewise_payload_exact,
-                    best.artifact.summary.closure_total_exact,
-                    body_score_from_artifact(
-                        &best.artifact,
-                        best.surface_scoreboard.as_ref(),
-                        BodyCandidateRole::BodyCandidate,
-                    )
-                    .bridge_closure_total_exact,
-                    overlay.artifact.summary.selected_total_piecewise_payload_exact,
-                    overlay.artifact.summary.closure_total_exact,
-                    body_score_from_artifact(
-                        &overlay.artifact,
-                        overlay.surface_scoreboard.as_ref(),
-                        BodyCandidateRole::BodyCandidate,
-                    )
-                    .bridge_closure_total_exact,
-                );
-                set_overlay_selection_provenance(
-                    &mut best,
-                    &overlay,
+            } else if best_idx == base_idx {
+                log_overlay_decision(&materials[base_idx], &materials[overlay_idx], objective, false);
+                set_overlay_selection_provenance_by_index(
+                    &mut materials,
+                    base_idx,
+                    overlay_idx,
                     objective,
                     false,
-                    baseline_best_chunk,
+                    best_chunk_bytes,
                 );
+            } else {
+                set_baseline_selection_provenance(&mut materials[best_idx], baseline_best_chunk);
             }
         }
-
-        let mut body_scores = materials
-            .into_iter()
-            .map(|m| {
-                body_score_from_artifact(
-                    &m.artifact,
-                    m.surface_scoreboard.as_ref(),
-                    BodyCandidateRole::BodyCandidate,
-                )
-            })
-            .collect::<Vec<_>>();
-
-        body_scores.push(body_score_from_artifact(
-            &best.artifact,
-            best.surface_scoreboard.as_ref(),
-            BodyCandidateRole::BodyCandidate,
-        ));
-
-        if let Some((baseline_row, overlay_row)) = anchored_overlay_rows {
-            body_scores.push(baseline_row);
-            body_scores.push(overlay_row);
+        _ => {
+            set_baseline_selection_provenance(&mut materials[best_idx], baseline_best_chunk);
         }
-
-        body_scores.sort_by_key(|row| (row.chunk_bytes, row.role.sort_rank()));
-        best.body_scores = body_scores;
-
-        let best_chunk_bytes = best.artifact.summary.default_local_chunk_bytes;
-        eprintln!(
-            "apex-law-program build: skip compare-surfaces chunk_bytes={} reason=build-flag",
-            best_chunk_bytes,
-        );
-        return Ok(best);
     }
 
-    for &idx in &finalist_indexes {
-        let chunk_bytes = materials[idx].artifact.summary.default_local_chunk_bytes;
-        let surface_scoreboard = run_surface_scoreboard(
-            cli_exe,
-            &materials[idx].artifact,
-            materials[idx]
-                .artifact
-                .summary
-                .selected_total_piecewise_payload_exact,
-        )
-        .with_context(|| format!("surface scoreboard chunk_bytes={}", chunk_bytes))?;
-        materials[idx].surface_scoreboard = Some(surface_scoreboard);
-    }
-
-    let best_idx = if validate_all {
-        select_best_materialized_index(&materials, objective, bridge_closure_comparator)?
-    } else {
-        select_best_materialized_index_among(
-            &materials,
-            &finalist_indexes,
-            objective,
-            bridge_closure_comparator,
-        )?
-    };
     let mut best = materials.remove(best_idx);
-    set_baseline_selection_provenance(&mut best, baseline_best_chunk);
-
-    let mut anchored_overlay_rows = None;
-
-    if let Some(overlay) = maybe_build_bridge_overlay_material(
-        cli_exe,
-        args,
-        objective,
-        &manifest_positions,
-        baseline_best_chunk,
-        true,
-    )? {
-        let accepted =
-            compare_overlay_materialized(&overlay, &best, objective) == std::cmp::Ordering::Less;
-
-        anchored_overlay_rows = Some(build_overlay_diagnostic_rows(
-            &best,
-            &overlay,
-            objective,
-            accepted,
-        ));
-
-        if accepted {
-            eprintln!(
-                "apex-law-program build: accepted anchored bridge overlay chunk_bytes={} comparator={} baseline_total={} baseline_closure={} baseline_bridge_closure={} overlay_total={} overlay_closure={} overlay_bridge_closure={}",
-                baseline_best_chunk,
-                overlay_comparator_label(objective),
-                best.artifact.summary.selected_total_piecewise_payload_exact,
-                best.artifact.summary.closure_total_exact,
-                body_score_from_artifact(
-                    &best.artifact,
-                    best.surface_scoreboard.as_ref(),
-                    BodyCandidateRole::BodyCandidate,
-                )
-                .bridge_closure_total_exact,
-                overlay.artifact.summary.selected_total_piecewise_payload_exact,
-                overlay.artifact.summary.closure_total_exact,
-                body_score_from_artifact(
-                    &overlay.artifact,
-                    overlay.surface_scoreboard.as_ref(),
-                    BodyCandidateRole::BodyCandidate,
-                )
-                .bridge_closure_total_exact,
-            );
-            let mut accepted_overlay = overlay;
-            set_overlay_selection_provenance(
-                &mut accepted_overlay,
-                &best,
-                objective,
-                true,
-                baseline_best_chunk,
-            );
-            best = accepted_overlay;
-        } else {
-            eprintln!(
-                "apex-law-program build: rejected anchored bridge overlay chunk_bytes={} comparator={} baseline_total={} baseline_closure={} baseline_bridge_closure={} overlay_total={} overlay_closure={} overlay_bridge_closure={}",
-                baseline_best_chunk,
-                overlay_comparator_label(objective),
-                best.artifact.summary.selected_total_piecewise_payload_exact,
-                best.artifact.summary.closure_total_exact,
-                body_score_from_artifact(
-                    &best.artifact,
-                    best.surface_scoreboard.as_ref(),
-                    BodyCandidateRole::BodyCandidate,
-                )
-                .bridge_closure_total_exact,
-                overlay.artifact.summary.selected_total_piecewise_payload_exact,
-                overlay.artifact.summary.closure_total_exact,
-                body_score_from_artifact(
-                    &overlay.artifact,
-                    overlay.surface_scoreboard.as_ref(),
-                    BodyCandidateRole::BodyCandidate,
-                )
-                .bridge_closure_total_exact,
-            );
-            set_overlay_selection_provenance(
-                &mut best,
-                &overlay,
-                objective,
-                false,
-                baseline_best_chunk,
-            );
-        }
-    }
 
     let mut body_scores = materials
         .into_iter()
@@ -379,21 +264,23 @@ pub(crate) fn materialize_build(cli_exe: &Path, args: &BuildArgs) -> Result<Buil
     body_scores.sort_by_key(|row| (row.chunk_bytes, row.role.sort_rank()));
     best.body_scores = body_scores;
 
+    if args.skip_compare_surfaces {
+        eprintln!(
+            "apex-law-program build: skip compare-surfaces chunk_bytes={} reason=build-flag",
+            best.artifact.summary.default_local_chunk_bytes,
+        );
+    }
+
     Ok(best)
 }
 
-fn maybe_build_bridge_overlay_material(
+fn build_bridge_overlay_candidate_for_chunk(
     cli_exe: &Path,
     args: &BuildArgs,
     objective: BodySelectObjective,
     manifest_positions: &BTreeMap<(String, usize), ManifestWindowPos>,
     selected_chunk_bytes: usize,
-    with_surface_scoreboard: bool,
-) -> Result<Option<BuildMaterialized>> {
-    if !should_anchor_bridge_after_body_selection(args, objective) {
-        return Ok(None);
-    }
-
+) -> Result<BuildMaterialized> {
     let mut trial_args = args.clone();
     trial_args.default_local_chunk_bytes = Some(selected_chunk_bytes);
     trial_args.closure_bridge_first = true;
@@ -423,33 +310,15 @@ fn maybe_build_bridge_overlay_material(
         )
     })?;
 
-    let surface_scoreboard = if with_surface_scoreboard && !args.skip_compare_surfaces {
-        Some(
-            run_surface_scoreboard(
-                cli_exe,
-                &artifact,
-                artifact.summary.selected_total_piecewise_payload_exact,
-            )
-            .with_context(|| {
-                format!(
-                    "surface scoreboard anchored bridge overlay chunk_bytes={}",
-                    selected_chunk_bytes
-                )
-            })?,
-        )
-    } else {
-        None
-    };
-
-    Ok(Some(BuildMaterialized {
+    Ok(BuildMaterialized {
         body_scores: vec![body_score_from_artifact(
             &artifact,
-            surface_scoreboard.as_ref(),
+            None,
             BodyCandidateRole::AnchoredOverlayCandidate,
         )],
         artifact,
-        surface_scoreboard,
-    }))
+        surface_scoreboard: None,
+    })
 }
 
 fn should_anchor_bridge_after_body_selection(
@@ -457,6 +326,105 @@ fn should_anchor_bridge_after_body_selection(
     objective: BodySelectObjective,
 ) -> bool {
     args.closure_bridge_first && objective == BodySelectObjective::ClosureTotal
+}
+
+fn find_materialized_index_for_chunk(
+    materials: &[BuildMaterialized],
+    indexes: &[usize],
+    chunk_bytes: usize,
+) -> Option<usize> {
+    indexes.iter().copied().find(|idx| {
+        materials[*idx]
+            .artifact
+            .summary
+            .default_local_chunk_bytes
+            == chunk_bytes
+    })
+}
+
+fn set_overlay_selection_provenance_by_index(
+    materials: &mut [BuildMaterialized],
+    target_idx: usize,
+    other_idx: usize,
+    objective: BodySelectObjective,
+    accepted: bool,
+    baseline_chunk_bytes: usize,
+) {
+    if target_idx == other_idx {
+        return;
+    }
+
+    if target_idx < other_idx {
+        let (left, right) = materials.split_at_mut(other_idx);
+        let target = &mut left[target_idx];
+        let other = &right[0];
+        set_overlay_selection_provenance(
+            target,
+            other,
+            objective,
+            accepted,
+            baseline_chunk_bytes,
+        );
+    } else {
+        let (left, right) = materials.split_at_mut(target_idx);
+        let other = &left[other_idx];
+        let target = &mut right[0];
+        set_overlay_selection_provenance(
+            target,
+            other,
+            objective,
+            accepted,
+            baseline_chunk_bytes,
+        );
+    }
+}
+
+fn build_overlay_diagnostic_rows_from_indexes(
+    materials: &[BuildMaterialized],
+    baseline_idx: usize,
+    overlay_idx: usize,
+    objective: BodySelectObjective,
+    accepted: bool,
+) -> (BodyCandidateScore, BodyCandidateScore) {
+    build_overlay_diagnostic_rows(
+        &materials[baseline_idx],
+        &materials[overlay_idx],
+        objective,
+        accepted,
+    )
+}
+
+fn log_overlay_decision(
+    baseline: &BuildMaterialized,
+    overlay: &BuildMaterialized,
+    objective: BodySelectObjective,
+    accepted: bool,
+) {
+    let baseline_score = body_score_from_artifact(
+        &baseline.artifact,
+        baseline.surface_scoreboard.as_ref(),
+        BodyCandidateRole::BodyCandidate,
+    );
+    let overlay_score = body_score_from_artifact(
+        &overlay.artifact,
+        overlay.surface_scoreboard.as_ref(),
+        BodyCandidateRole::BodyCandidate,
+    );
+
+    let verdict = if accepted { "accepted" } else { "rejected" };
+
+    eprintln!(
+        "apex-law-program build: {} anchored bridge overlay chunk_bytes={} comparator={} baseline_total={} baseline_closure={} baseline_bridge_closure={} overlay_total={} overlay_closure={} overlay_bridge_closure={}",
+        verdict,
+        baseline_score.chunk_bytes,
+        overlay_comparator_label(objective),
+        baseline.artifact.summary.selected_total_piecewise_payload_exact,
+        baseline.artifact.summary.closure_total_exact,
+        baseline_score.bridge_closure_total_exact,
+        overlay.artifact.summary.selected_total_piecewise_payload_exact,
+        overlay.artifact.summary.closure_total_exact,
+        overlay_score.bridge_closure_total_exact,
+    );
 }
 
 fn use_bridge_closure_comparator(
@@ -1110,6 +1078,55 @@ fn select_finalist_indexes(
         wanted,
         use_bridge_closure_comparator,
     )
+}
+
+fn select_finalist_indexes_among(
+    materials: &[BuildMaterialized],
+    candidate_indexes: &[usize],
+    objective: BodySelectObjective,
+    top_k: usize,
+    use_bridge_closure_comparator: bool,
+) -> Result<Vec<usize>> {
+    if materials.is_empty() {
+        bail!("cannot select finalists from empty materialized set");
+    }
+    if candidate_indexes.is_empty() {
+        bail!("cannot select finalists from empty candidate subset");
+    }
+
+    let mut ranked = candidate_indexes.to_vec();
+    ranked.sort_by(|a, b| {
+        compare_materialized(
+            &materials[*a],
+            &materials[*b],
+            objective,
+            use_bridge_closure_comparator,
+        )
+    });
+
+    let cutoff = top_k.clamp(1, ranked.len());
+    let mut finalists = ranked[..cutoff].to_vec();
+
+    if cutoff < ranked.len() {
+        let pivot = ranked[cutoff - 1];
+        for &idx in &ranked[cutoff..] {
+            if compare_materialized(
+                &materials[pivot],
+                &materials[idx],
+                objective,
+                use_bridge_closure_comparator,
+            ) == std::cmp::Ordering::Equal
+            {
+                finalists.push(idx);
+            } else {
+                break;
+            }
+        }
+    }
+
+    finalists.sort_unstable();
+    finalists.dedup();
+    Ok(finalists)
 }
 
 fn select_finalist_indexes_with_top_k(
@@ -2619,6 +2636,23 @@ mod tests {
             compare_materialized(&overlay, &baseline, BodySelectObjective::ClosureTotal, true),
             std::cmp::Ordering::Less
         );
+    }
+
+    #[test]
+    fn closure_total_main_selection_can_choose_overlay_candidate_from_finalists() {
+        let baseline = make_test_materialized(96, 2128, 2128, 508, 0, "none", 12, &[]);
+        let overlay = make_test_materialized(96, 2124, 2128, 507, 1, "bridge", 12, &[7]);
+
+        let materials = vec![baseline, overlay];
+        let idx = select_best_materialized_index_among(
+            &materials,
+            &[0, 1],
+            BodySelectObjective::ClosureTotal,
+            true,
+        )
+        .unwrap();
+
+        assert_eq!(idx, 1);
     }
 
     #[test]

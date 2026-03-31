@@ -1,6 +1,7 @@
+use super::plan::{analyze_override_frontier, select_override_plan};
 use super::types::{
-    LawProgramArtifact, ProgramBridgeSegment, ProgramFile, ProgramOverride, ProgramSummary,
-    ProgramWindow, ReplayConfig,
+    BodySelectObjective, LawProgramArtifact, OverrideCandidateRef, ProgramBridgeSegment,
+    ProgramFile, ProgramOverride, ProgramSummary, ProgramWindow, ReplayConfig,
 };
 
 #[test]
@@ -109,7 +110,7 @@ fn artifact_roundtrip() {
             closure_total_exact: 2284,
             artifact_selection_kind: "anchored-bridge-overlay".to_string(),
             artifact_selection_reason:
-                "bridge comparator accepted overlay: bridge closure tied, codec improved"
+                "bridge object comparator accepted overlay: bridge total tied, codec improved"
                     .to_string(),
             artifact_selection_used_bridge_comparator: true,
             artifact_selection_bridge_tie_codec_improved: true,
@@ -498,7 +499,7 @@ fn artifact_roundtrip_keeps_explicit_bridge_segments_when_overrides_exist() {
             closure_total_exact: 2224,
             artifact_selection_kind: "anchored-bridge-overlay".to_string(),
             artifact_selection_reason:
-                "bridge comparator accepted overlay: bridge closure improved".to_string(),
+                "bridge object comparator accepted overlay: bridge total improved".to_string(),
             artifact_selection_used_bridge_comparator: true,
             artifact_selection_bridge_tie_codec_improved: false,
             artifact_selection_baseline_chunk_bytes: 96,
@@ -599,4 +600,68 @@ fn artifact_roundtrip_keeps_explicit_bridge_segments_when_overrides_exist() {
     assert!(decoded.summary.artifact_selection_used_bridge_comparator);
     assert_eq!(decoded.summary.bridge_object_kind, "run");
     assert_eq!(decoded.files[0].bridge_object_path_mode, "bridge");
+}
+
+#[test]
+fn bridge_frontier_stays_exact_at_sixteen_candidates_even_when_limit_is_lower() {
+    let candidates = (0usize..16usize)
+        .map(|target_ordinal| OverrideCandidateRef {
+            window_idx: target_ordinal,
+            target_ordinal,
+            gain_exact: if target_ordinal % 2 == 0 { 1 } else { 0 },
+        })
+        .collect::<Vec<_>>();
+
+    let diag = analyze_override_frontier(&candidates, 8, 16, true);
+    assert_eq!(diag.search_mode, "exact");
+    assert_eq!(diag.candidate_count, 16);
+    assert!(diag.best_non_empty_bridge.is_some());
+}
+
+#[test]
+fn bridge_first_selection_prefers_bridge_run_at_sixteen_candidate_edge() {
+    let mut candidates = vec![
+        OverrideCandidateRef {
+            window_idx: 0,
+            target_ordinal: 4,
+            gain_exact: 40,
+        },
+        OverrideCandidateRef {
+            window_idx: 1,
+            target_ordinal: 5,
+            gain_exact: 40,
+        },
+        OverrideCandidateRef {
+            window_idx: 2,
+            target_ordinal: 9,
+            gain_exact: 3,
+        },
+        OverrideCandidateRef {
+            window_idx: 3,
+            target_ordinal: 10,
+            gain_exact: 3,
+        },
+    ];
+
+    for target_ordinal in 11usize..23usize {
+        candidates.push(OverrideCandidateRef {
+            window_idx: target_ordinal,
+            target_ordinal,
+            gain_exact: 0,
+        });
+    }
+
+    let plan = select_override_plan(
+        &candidates,
+        8,
+        BodySelectObjective::ClosureTotal,
+        24,
+        true,
+    );
+
+    assert_eq!(plan.mode.as_str(), "bridge");
+    assert_eq!(plan.selected_window_ordinals, vec![4, 5]);
+    assert_eq!(plan.bridge_segment_count, 1);
+    assert_eq!(plan.bridge_window_count, 2);
+    assert_eq!(plan.bridge_object_kind.as_str(), "run");
 }

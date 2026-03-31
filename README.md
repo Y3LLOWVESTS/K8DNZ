@@ -1,18 +1,46 @@
 # K8DNZ / The Cadence Project (Rust)
 
->Update: currently 72% of solving X
->short term goal of 90% lossless compression
+>We just proved an exact program-only / pure-body mode on the tracked Genesis1 truth cases today: the bridge_off runs replay exactly with selected_overrides=0 and bridge_segments=0, which means the engine can now express those cases with body/knob data alone.
+
+>The project has now pivoted from “can program-only exist?” to “how much can we shrink and optimize that pure knob/program description,” while still keeping in mind that the current pure-body totals are about 13 bytes behind the best freeze surface on the tracked probes.
 
 
 # How to run:
 
 ```bash
-K8DNZ_BODY_VALIDATE_TOP_K=3 bash scripts/run_apex_law_program.sh truth
+K8DNZ_RUN_TESTS=0 K8DNZ_QUICK_BRIDGE=0 K8DNZ_QUICK_REPLAY=1 K8DNZ_QUICK_COMPARE_SURFACES=1 bash scripts/run_apex_law_program.sh quick
 ```
-or quick run:
+or 
 
 ```bash
-K8DNZ_BODY_VALIDATE_TOP_K=3 bash scripts/run_apex_law_program.sh quick
+for windows in 12 16 20; do
+  label="g1_program_only_w${windows}"
+  target/debug/apex_law_program build \
+    --recipe configs/tuned_validated.k8r \
+    --in text/Genesis1.txt \
+    --window-bytes 256 \
+    --step-bytes 256 \
+    --max-windows "$windows" \
+    --seed-count 64 \
+    --chunk-sweep 32,64 \
+    --boundary-band-sweep 8,12 \
+    --field-margin-sweep 4,8 \
+    --newline-demote-margin-sweep 0,4 \
+    --local-chunk-sweep 32,64,96,128 \
+    --tune-default-body \
+    --default-body-chunk-sweep 64,96,128 \
+    --body-select-objective closure-total \
+    --skip-compare-surfaces \
+    --emit-body-scoreboard \
+    --min-override-gain-exact 1 \
+    --exact-subset-limit "$windows" \
+    --out "/tmp/${label}.aklp" \
+    --out-report "/tmp/${label}_build.txt"
+  target/debug/apex_law_program replay \
+    --artifact "/tmp/${label}.aklp" \
+    --compare-surfaces \
+    --out-report "/tmp/${label}_replay.txt"
+done
 ```
 
 # How to run example:

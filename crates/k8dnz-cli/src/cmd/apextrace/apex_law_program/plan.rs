@@ -28,9 +28,11 @@ const BRIDGE_OBJECT_FIRST_RUN_BASE_EXACT: usize = 4;
 const BRIDGE_OBJECT_FIRST_SPARSE_FAMILY_BASE_EXACT: usize = 8;
 const BRIDGE_OBJECT_FIRST_DENSE_ALL_WINDOWS_EXACT: usize = 192;
 
-const MAX_EXACT_SUBSET_COUNT: u64 = 1 << 15;
+const MAX_STANDARD_EXACT_SUBSET_COUNT: u64 = 1 << 15;
+const MAX_BRIDGE_EXACT_SUBSET_COUNT: u64 = 1 << 16;
 const BRIDGE_PROMOTE_MAX_GAP_VS_EMPTY_EXACT: i64 = 32;
 const BRIDGE_PROMOTE_MAX_SEGMENTS_EXACT: usize = 2;
+const BRIDGE_EXACT_SUBSET_FLOOR_CANDIDATES: usize = 16;
 
 #[derive(Clone, Copy)]
 enum FrontierLens {
@@ -86,7 +88,13 @@ pub(crate) fn select_override_plan(
     }
 
     let subset_count = exact_subset_count(filtered.len());
-    let best = if filtered.len() <= exact_subset_limit && subset_count <= MAX_EXACT_SUBSET_COUNT {
+    let bridge_exact = objective == BodySelectObjective::ClosureTotal && closure_bridge_first;
+    let best = if should_use_exact_subset_search(
+        filtered.len(),
+        subset_count,
+        exact_subset_limit,
+        bridge_exact,
+    ) {
         select_override_plan_exact(
             &filtered,
             subset_count,
@@ -142,7 +150,12 @@ pub(crate) fn analyze_override_frontier(
     }
 
     let subset_count = exact_subset_count(filtered.len());
-    if filtered.len() <= exact_subset_limit && subset_count <= MAX_EXACT_SUBSET_COUNT {
+    if should_use_exact_subset_search(
+        filtered.len(),
+        subset_count,
+        exact_subset_limit,
+        allow_zero_gain,
+    ) {
         let (best_selected, best_closure, best_bridge) = analyze_override_frontier_exact(
             &filtered,
             subset_count,
@@ -314,10 +327,6 @@ fn maybe_promote_bridge_plan(
         return best.clone();
     }
 
-    if !best.selected_window_ordinals.is_empty() {
-        return best.clone();
-    }
-
     let frontier =
         analyze_override_frontier(candidates, exact_subset_limit, target_window_count, true);
 
@@ -325,11 +334,37 @@ fn maybe_promote_bridge_plan(
         return best.clone();
     };
 
-    if !should_promote_bridge_candidate(candidate, &frontier, target_window_count) {
+    let Some(bridge_score) =
+        score_frontier_candidate(candidate, candidates, target_window_count, true)
+    else {
+        return best.clone();
+    };
+
+    if best.selected_window_ordinals.is_empty() {
+        if !should_promote_bridge_candidate(candidate, &frontier, target_window_count) {
+            return best.clone();
+        }
+        return selected_plan_from_score(&bridge_score);
+    }
+
+    if best.uses_bridge_object_semantics() {
         return best.clone();
     }
 
-    selected_plan_from_frontier_candidate(candidate, target_window_count)
+    let Some(current_score) = score_selected_plan(best, candidates, target_window_count, true) else {
+        return best.clone();
+    };
+
+    if is_better_under_lens(
+        &bridge_score,
+        &current_score,
+        FrontierLens::Bridge,
+        target_window_count,
+    ) {
+        return selected_plan_from_score(&bridge_score);
+    }
+
+    best.clone()
 }
 
 fn should_promote_bridge_candidate(
@@ -361,6 +396,79 @@ fn should_promote_bridge_candidate(
 fn bridge_promote_max_windows(target_window_count: usize) -> usize {
     let quarter = target_window_count / 4;
     quarter.max(2)
+}
+
+fn effective_exact_subset_limit(exact_subset_limit: usize, bridge_aware: bool) -> usize {
+    if bridge_aware {
+        exact_subset_limit.max(BRIDGE_EXACT_SUBSET_FLOOR_CANDIDATES)
+    } else {
+        exact_subset_limit
+    }
+}
+
+fn should_use_exact_subset_search(
+    candidate_count: usize,
+    subset_count: u64,
+    exact_subset_limit: usize,
+    bridge_aware: bool,
+) -> bool {
+    let effective_limit = effective_exact_subset_limit(exact_subset_limit, bridge_aware);
+    if candidate_count > effective_limit {
+        return false;
+    }
+
+    let cap = if bridge_aware {
+        MAX_BRIDGE_EXACT_SUBSET_COUNT
+    } else {
+        MAX_STANDARD_EXACT_SUBSET_COUNT
+    };
+
+    subset_count <= cap
+}
+
+fn score_frontier_candidate(
+    candidate: &OverrideFrontierCandidate,
+    candidates: &[OverrideCandidateRef],
+    target_window_count: usize,
+    allow_bridge_path: bool,
+) -> Option<OverrideSubsetScore> {
+    let subset = collect_subset_for_ordinals(candidates, &candidate.ordinals)?;
+    Some(score_override_subset(
+        &subset,
+        target_window_count,
+        allow_bridge_path,
+    ))
+}
+
+fn score_selected_plan(
+    plan: &SelectedFilePlan,
+    candidates: &[OverrideCandidateRef],
+    target_window_count: usize,
+    allow_bridge_path: bool,
+) -> Option<OverrideSubsetScore> {
+    let subset = collect_subset_for_ordinals(candidates, &plan.selected_window_ordinals)?;
+    Some(score_override_subset(
+        &subset,
+        target_window_count,
+        allow_bridge_path,
+    ))
+}
+
+fn collect_subset_for_ordinals(
+    candidates: &[OverrideCandidateRef],
+    ordinals: &[usize],
+) -> Option<Vec<OverrideCandidateRef>> {
+    let mut out = Vec::with_capacity(ordinals.len());
+
+    for ordinal in ordinals {
+        let row = candidates
+            .iter()
+            .copied()
+            .find(|row| row.target_ordinal == *ordinal)?;
+        out.push(row);
+    }
+
+    Some(out)
 }
 
 fn selected_plan_from_frontier_candidate(
@@ -1493,6 +1601,38 @@ mod tests {
         assert_eq!(bridge.bridge_segment_count, 1);
         assert_eq!(bridge.bridge_window_count, 1);
         assert_eq!(bridge.path_bytes_exact, 1);
+    }
+
+    #[test]
+    fn analyze_override_frontier_uses_exact_search_at_sixteen_bridge_candidates() {
+        let candidates = (0usize..16usize)
+            .map(|target_ordinal| OverrideCandidateRef {
+                window_idx: target_ordinal,
+                target_ordinal,
+                gain_exact: if target_ordinal % 2 == 0 { 1 } else { 0 },
+            })
+            .collect::<Vec<_>>();
+
+        let diag = analyze_override_frontier(&candidates, 20, 16, true);
+        assert_eq!(diag.search_mode, "exact");
+        assert_eq!(diag.candidate_count, 16);
+        assert!(diag.best_non_empty_bridge.is_some());
+    }
+
+    #[test]
+    fn bridge_exact_floor_keeps_sixteen_candidate_bridge_search_exact_even_when_limit_is_lower() {
+        let candidates = (0usize..16usize)
+            .map(|target_ordinal| OverrideCandidateRef {
+                window_idx: target_ordinal,
+                target_ordinal,
+                gain_exact: if target_ordinal % 2 == 0 { 1 } else { 0 },
+            })
+            .collect::<Vec<_>>();
+
+        let diag = analyze_override_frontier(&candidates, 8, 16, true);
+        assert_eq!(diag.search_mode, "exact");
+        assert_eq!(diag.candidate_count, 16);
+        assert!(diag.best_non_empty_bridge.is_some());
     }
 
     #[test]
