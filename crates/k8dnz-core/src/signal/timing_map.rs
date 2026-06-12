@@ -12,13 +12,16 @@ pub struct TimingMap {
 }
 
 impl TimingMap {
-    pub fn new(indices: Vec<u64>) -> Result<Self> {
-        // invariant: strictly increasing
-        for w in indices.windows(2) {
-            if w[1] <= w[0] {
-                return Err(K8Error::Validation("timemap: non-increasing indices".into()));
-            }
-        }
+    pub fn new(mut indices: Vec<u64>) -> Result<Self> {
+        // Canonical form:
+        // - sort ascending
+        // - remove duplicates
+        //
+        // This matches the existing test contract that TimingMap::new(...)
+        // canonicalizes unsorted / duplicate input before roundtripping. :contentReference[oaicite:1]{index=1}
+        indices.sort_unstable();
+        indices.dedup();
+
         Ok(TimingMap { indices })
     }
 
@@ -279,7 +282,7 @@ impl TimingMap {
 
     /// Auto-encoding:
     /// - TM0 if global arithmetic progression
-    /// - else TM2 if runs encoding is smaller than TM1 (and meaningfully segments)
+    /// - else TM2 if runs encoding is smaller than TM1
     /// - else TM1
     pub fn encode_auto(&self) -> Vec<u8> {
         if let Some((start, len, step)) = self.as_arith_prog() {
@@ -290,7 +293,6 @@ impl TimingMap {
         if !segs.is_empty() {
             let est2 = self.estimate_tm2_len_bytes(&segs);
             let est1 = self.estimate_tm1_len_bytes();
-            // Only pick TM2 when it is actually smaller.
             if est2 < est1 {
                 return self.encode_tm2_runs();
             }

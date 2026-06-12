@@ -1,6 +1,6 @@
 // crates/k8dnz-cli/src/main.rs
 
-use clap::{Parser, Subcommand};
+use clap::{Args, Parser, Subcommand};
 
 mod cmd;
 mod io;
@@ -66,6 +66,20 @@ pub enum Commands {
     /// ApexTrace generator / fitter
     #[command(name = "apextrace")]
     ApexTrace(cmd::apextrace::ApexTraceArgs),
+
+    /// Time Experiment primitive probe commands
+    #[command(name = "timeexp")]
+    Timeexp(TimeexpCliArgs),
+}
+
+#[derive(Args, Debug)]
+pub struct TimeexpCliArgs {
+    /// Timeexp subcommand: freeze | fit | replay | sweep | null-analyze | nsg-fit
+    pub subcommand: String,
+
+    /// Remaining arguments passed directly to the timeexp subcommand handler
+    #[arg(trailing_var_arg = true, allow_hyphen_values = true)]
+    pub args: Vec<String>,
 }
 
 fn main() -> anyhow::Result<()> {
@@ -89,5 +103,6 @@ fn main() -> anyhow::Result<()> {
         Commands::OmegaSweep(args) => cmd::omega_sweep::run(args),
         Commands::OmegaHillclimb(args) => cmd::omega_hillclimb::run(args),
         Commands::ApexTrace(args) => cmd::apextrace::run(args),
+        Commands::Timeexp(args) => cmd::timeexp::dispatch(&args.subcommand, &args.args),
     }
 }

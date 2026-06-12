@@ -35196,3 +35196,4373 @@ That is the right fight now.
 
 
 ### END NOTE - MARCH 31 2026 - 14:00 CST
+
+
+### BEGIN NOTE - MARCH 31 2026 - 16:45 CST
+
+Below is a paste-ready carry-over pack for the next instance.
+
+---
+
+# K8DNZ carry-over notes — March 31, 2026 late session
+
+## Executive snapshot
+
+This session produced a **real production-artifact breakthrough**, but it did **not** yet finish the final standalone `.ark2 -> full Genesis text` proof.
+
+The branch now has a real `apex_law_program` production-artifact seam in the current code tree: the module cluster is still `args.rs`, `bincodec.rs`, `build.rs`, `exec.rs`, `parse.rs`, `plan.rs`, `replay.rs`, `report.rs`, `tests.rs`, and `types.rs`, and `build` now has an `--out-ark2` path for a final compressed production artifact. 
+
+The strongest result from the session is still the earlier quick bridge production win:
+
+* `g1_quick_bridge_prod`
+* truth artifact `851` bytes
+* production artifact `207` bytes
+* bytes saved `644`
+* `selected_total_piecewise_payload_exact=2809`
+* `best_surface=artifact`
+* freeze/bridge-freeze both at `2812`
+* exact replay with `drift_exact=0`, `collapse_90_failures=0`, `newline_extinct_failures=0`
+
+That is the run that crossed the **~95.1% compression** threshold versus `Genesis1.txt` at 4201 bytes.
+
+But the later **direct `.ark2` proof attempt** did not preserve that exact object family. The direct build path selected a different, denser winner:
+
+* truth artifact `812` bytes
+* `.ark2` artifact `329` bytes
+* `body_select_objective=selected-total`
+* `override_path_mode=runs`
+* `selected_overrides=11`
+* `bridge_object_kind=none`
+* still `best_surface=artifact`
+* but replay from `.ark2` alone still returned `replay_status=not_yet_supported` 
+
+So the project has **proven production-size shrinkage is real**, but has **not yet proven standalone decode from the final `.ark2` object**.
+
+---
+
+## What is now definitely true
+
+### 1) The production artifact family is real
+
+The codebundle now shows a real `ProductionReplayArtifact` path with:
+
+* `ProductionChunkOverride`
+* `ProductionBridgeSegment`
+* `ProductionWindowManifestRow`
+* `ProductionReplayArtifact { config, summary, window_manifest, chunk_overrides, bridge_segments }` 
+
+The current codec file also shows:
+
+* `PRODUCTION_ARTIFACT_MAGIC = "AKPP"`
+* `PRODUCTION_ARTIFACT_VERSION = 2` 
+
+That means the repo is no longer just talking about a production artifact conceptually. The type surface exists.
+
+### 2) The build path writes `.ark2`
+
+The current `apex_law_program` entry path writes the truth artifact and can also write a production artifact through `--out-ark2`, with `mod.rs` explicitly handling that path.
+
+### 3) Bridge-aware artifact materialization is real
+
+The quick bridge production result proved that a bridge-aware accepted overlay can be the artifact-native winner, not just an external surface hint. The quick run logged:
+
+* accepted anchored bridge overlay
+* `bridge_object_kind=run`
+* `bridge_object_count=1`
+* `bridge_object_window_count=8`
+* `override_path_mode=bridge`
+* `override_path_bytes_exact=2`
+* `best_surface=artifact` at `2809` vs bridge-freeze `2812`
+
+That is a very important doctrinal win.
+
+### 4) Breadth beyond Genesis1 is real, but mixed
+
+The Genesis2–5 smoke pass proved the object family is not just a one-file hallucination.
+
+Strongest concrete breadth facts from the session:
+
+* **Genesis2**: artifact `792`, production `216`, `best_surface=artifact`, stable, exact replay, `2234` vs freeze/bridge-freeze `2276` 
+* **Genesis4**: artifact `870`, production `218`, stable and exact, but `best_surface=bridge-freeze`, with artifact `2789` vs bridge-freeze `2780`, a `-9` gap
+
+Earlier session analysis from the same run established the broader interpretation: G1, G2, and G5 were clean wins; G3 was strong but unstable; G4 was the real stable miss. The next instance should preserve that exact mental model.
+
+---
+
+## What is **not** true yet
+
+### 1) We have **not** yet proved `.ark2` alone regenerates Genesis1
+
+The current replay report for `/tmp/g1_prod.ark2` still says:
+
+* `artifact_kind=ark2`
+* `replay_status=not_yet_supported`
+* reason: current replay is still a validation replay, not a text decoder
+* decoder gap: replay still re-reads original input slices and recomputes payloads
+* missing fields reported: `window_positions,target_window_manifest,selected_window_materialization`
+
+So the strongest honest statement is:
+
+* **Yes**, `.ark2` is real.
+* **No**, `.ark2 -> Genesis1.txt` by itself is not done.
+
+### 2) The current direct `.ark2` path did not preserve the 207-byte frontier
+
+The direct standalone build/replay proof attempt landed on a **329-byte** `.ark2`, not the earlier **207-byte** bridge-aware quick winner. That is because the build selected a different winner shape: dense run-coded chunk overrides instead of the earlier sparse bridge-aware artifact family. 
+
+This is now one of the central tensions:
+
+* **Sparse doctrine winner**: earlier bridge-aware 207-byte production object
+* **Current direct standalone path**: 329-byte dense run-coded object
+
+Do not blur those together.
+
+---
+
+## The exact blocker now
+
+The blocker is no longer vague. It is no longer “maybe the search is wrong” or “maybe the artifact concept is fake.”
+
+It is now a very specific engineering blocker:
+
+> **`replay.rs` is still a validation replay path, not a true production decoder path.**
+
+The production artifact now carries more structure than before, including `window_manifest`, but `replay.rs` has not yet been converted to consume that artifact as a true standalone decoder surface. The repo’s own replay report says so explicitly.
+
+In plain terms:
+
+* the schema side moved forward
+* the file-format side moved forward
+* the build/write/inspect side moved forward
+* the actual **artifact-only decoder** side did **not** finish
+
+That is the seam.
+
+---
+
+## The most important scientific interpretation
+
+The project has crossed an important threshold:
+
+It is no longer mainly about “can a production artifact exist?”
+It is now about **which artifact family should be treated as the true compressed object** and **whether replay can be detached from discovery-time source slices**.
+
+The two most important truths to carry forward are:
+
+1. **A sparse interruption is an object, not a punished list of windows.** The bridge-aware quick run proved that clearly.
+
+2. **The artifact wrapper / truth surface mass is still a huge byte rock.** The README and current notes were already pointing to this, and the session confirmed it again. The current biggest remaining headroom is in the artifact shell and decoder-essential payload split, not in the recipe itself.
+
+---
+
+## Current code state that matters
+
+### Live module seam
+
+The current production-decoder fight is localized in:
+
+* `crates/k8dnz-cli/src/cmd/apextrace/apex_law_program/args.rs`
+* `.../mod.rs`
+* `.../bincodec.rs`
+* `.../replay.rs`
+* `.../report.rs`
+* `.../tests.rs`
+* with `build.rs` and `types.rs` already carrying the production object scaffolding
+
+### Current production artifact shape
+
+The codebundle shows the production object currently includes:
+
+* config
+* summary
+* window manifest
+* chunk overrides
+* bridge segments 
+
+### Current replay status
+
+`render_replay_report(...)` is still being called from the existing replay path, and the repo’s own log/report surface confirms replay is still comparing recomputed payloads rather than reconstructing text from `.ark2` as a pure decoder.
+
+---
+
+## What the next instance should do first
+
+### Priority 1 — finish the real `.ark2` decoder path
+
+This is the highest-value next move. Not warning cleanup. Not new lanes. Not performance first.
+
+The next batch should target these four files first:
+
+* `crates/k8dnz-cli/src/cmd/apextrace/apex_law_program/replay.rs`
+* `crates/k8dnz-cli/src/cmd/apextrace/apex_law_program/mod.rs`
+* `crates/k8dnz-cli/src/cmd/apextrace/apex_law_program/report.rs`
+* `crates/k8dnz-cli/src/cmd/apextrace/apex_law_program/tests.rs`
+
+That should be the final wiring batch for:
+
+* artifact-only replay
+* artifact-only report
+* artifact-only test proof
+* exact replay of standalone `.ark2`
+
+### Priority 2 — preserve the sparse bridge-aware doctrine while doing that
+
+Do **not** let the standalone path quietly collapse into “dense run-coded overrides are the final answer.”
+
+The next instance must preserve separation between:
+
+* the earlier sparse bridge-aware 207-byte winner
+* the later dense 329-byte standalone path
+
+Both are real. They are not the same thing.
+
+### Priority 3 — make report surfaces tell the truth about manifest bytes
+
+The current inspect report for the `.ark2` direct run accounted for:
+
+* header `5`
+* config `143`
+* summary `25`
+* chunk override bytes `37`
+* bridge segment bytes `6`
+* total `329` bytes accounted 
+
+But the artifact now includes `window_manifest`, so the next reporting pass needs to surface that byte mass explicitly and honestly. Right now the artifact shape and the byte story are not fully synchronized in the visible report surface.
+
+### Priority 4 — add one airtight standalone test
+
+The next instance needs one test that proves:
+
+1. build truth `.aklp`
+2. derive `.ark2`
+3. replay from `.ark2` alone
+4. emit exact Genesis text
+5. compare bytes
+
+That is the single most important missing proof.
+
+---
+
+## What the next instance must **not** do
+
+Do not spend the opening of the next session on:
+
+* warning cleanup
+* broad sweeps
+* new lanes
+* punctuation or case side quests
+* timemap experiments
+* speed optimization first
+* README polish first
+
+The bottleneck is now narrow and explicit: **artifact-only decode closure**.
+
+---
+
+## Exact runs to do early in the next instance
+
+Run these after the decoder patch, in this order.
+
+### 1) Build check
+
+```bash
+cargo build
+```
+
+### 2) Direct `.ark2` proof run on Genesis1
+
+```bash
+cargo run -p k8dnz-cli --bin apex_law_program -- build \
+  --in text/Genesis1.txt \
+  --out /tmp/g1_truth.aklp \
+  --out-ark2 /tmp/g1_prod.ark2 \
+  --out-report /tmp/g1_truth_build.txt
+
+ls -lh /tmp/g1_truth.aklp /tmp/g1_prod.ark2
+
+cargo run -p k8dnz-cli --bin apex_law_program -- inspect --artifact /tmp/g1_prod.ark2
+
+cargo run -p k8dnz-cli --bin apex_law_program -- replay \
+  --artifact /tmp/g1_prod.ark2 \
+  --out-report /tmp/g1_prod_replay.txt
+
+printf '\n==== BUILD REPORT ====\n'
+cat /tmp/g1_truth_build.txt
+printf '\n==== REPLAY REPORT ====\n'
+cat /tmp/g1_prod_replay.txt
+```
+
+### 3) After standalone decode works, immediately re-check the earlier sparse quick winner
+
+```bash
+export K8DNZ_LOCAL_MIX_JOBS=2
+export K8DNZ_APEX_MAP_SWEEP_JOBS=2
+export K8DNZ_SURFACE_JOBS=3
+export K8DNZ_BODY_VALIDATE_TOP_K=1
+export K8DNZ_QUICK_INPUT=text/Genesis1.txt
+export K8DNZ_QUICK_LABEL=g1_quick_bridge_prod
+export K8DNZ_QUICK_WINDOWS=16
+export K8DNZ_QUICK_OBJECTIVE=closure-total
+export K8DNZ_QUICK_BRIDGE=1
+bash scripts/run_apex_law_program.sh quick
+cat /tmp/g1_quick_bridge_prod_build.txt
+cat /tmp/g1_quick_bridge_prod_replay.txt
+```
+
+### 4) Then smoke breadth again
+
+Start with Genesis2 and Genesis4, because they currently bracket the story best:
+
+* Genesis2 = clean cross-chapter win
+* Genesis4 = clear stable miss
+
+---
+
+## Honest status / calibrated reading
+
+My grounded carry-forward view is:
+
+* **The 95% Genesis1 production-size result is real** as a measured object-size breakthrough on the earlier sparse bridge-aware quick path.
+* **The final standalone `.ark2` decode claim is not yet justified.**
+* **The project has genuinely generalized beyond Genesis1**, but not yet universally. Genesis2 is strong; Genesis4 still exposes a real gap.
+* The next decisive work is not scientific exploration anymore. It is a **decoder-wiring closure problem** plus a **truthful artifact-family selection problem**.
+
+So the next session should be thought of as:
+
+> **Finish artifact-only decode closure without regressing the sparse bridge-aware object family.**
+
+That is the right fight now.
+
+---
+
+## Suggested opening prompt for the next instance
+
+Continue K8DNZ from the March 31 late-session carry-over pack. The repo now has a real `.ark2` production artifact path with `--out-ark2`, `PRODUCTION_ARTIFACT_VERSION=2`, and a `ProductionReplayArtifact` carrying `window_manifest`, `chunk_overrides`, and `bridge_segments`, but replay from `.ark2` alone still reports `replay_status=not_yet_supported` because `replay.rs` is still a validation replay, not a true decoder. The key facts to preserve are: the earlier `g1_quick_bridge_prod` run produced a truth artifact of 851 bytes and a production artifact of 207 bytes while staying artifact-best at 2809 vs 2812, but the later direct standalone `.ark2` proof path selected a different dense winner and produced 329 bytes instead. Focus first on `replay.rs`, `mod.rs`, `report.rs`, and `tests.rs`. The immediate goal is to make `.ark2` alone regenerate exact Genesis1 text without source slices, then re-check whether the sparse bridge-aware 207-byte object family can remain the real compressed object rather than being displaced by the denser 329-byte path. Do not widen to new lanes, performance work, or warning cleanup until that proof exists.
+
+---
+
+## One-paragraph final handoff
+
+K8DNZ is now in a very strong but very specific place. The production artifact is no longer hypothetical: the code tree has a real `.ark2` path, the production type surface exists, build and inspect work, and an earlier bridge-aware quick run proved a 207-byte production object with artifact-best behavior on Genesis1. But the final standalone proof is still missing because replay from `.ark2` alone still says `not_yet_supported`, and the current direct proof path is drifting toward a denser 329-byte winner. The next instance should not explore broadly. It should finish artifact-only decode closure and preserve the sparse bridge-aware object family while doing it.
+
+
+### END NOTE - MARCH 31 2026 - 16:45 CST
+
+
+### BEGIN NOTE - MARCH 31 2026 - 23:40 CST
+
+Here is the carry-over pack for the next instance.
+
+## Executive snapshot
+
+The project is in a strong late-middle state, but the highest-priority task is now extremely narrow and explicit:
+
+**Finish standalone `.ark2` decode so the program can take `.ark2` alone and regenerate the original file with no dependence on source slices.**
+
+That is now the bottleneck. The codebase snapshot is large but stable: the current uploaded codebundle covers **211 files**, with the production-artifact work concentrated in `crates/k8dnz-cli/src/cmd/apextrace/apex_law_program/*`.  
+
+The strongest honest summary is:
+
+* production artifact family is real
+* `.ark2` write path is real
+* `.ark2` inspect path is real
+* multi-chapter artifact wins are real
+* but **artifact-only decode is still unfinished** because replay still reports `replay_status=not_yet_supported` and says it still re-reads original source slices. The remaining declared gap is now `window_positions,selected_window_materialization`.  
+
+## Current status of the #1 priority task
+
+### Task
+
+“Hand the `.ark2` to the program by itself and have it regenerate the whole file.”
+
+### My current completion estimate
+
+**About 68% complete** for that specific task.
+
+### Why 68% and not higher
+
+The project has already completed most of the hard scaffolding:
+
+* production artifact schema exists
+* truth-to-production conversion exists
+* manifest / chunk override / bridge segment storage exists
+* `.ark2` write path exists
+* `.ark2` inspect path exists
+* decode-plan scaffolding now exists in the code surface
+
+But the central missing leg is still the most important one:
+
+* `replay.rs` is still a validation replay, not a true text decoder
+* the decoder still depends on source slices
+* the one airtight artifact-only roundtrip proof is still missing  
+
+### Completion ladder for the standalone decoder task
+
+* **0% → 20%**: define real production artifact concept
+  Done.
+
+* **20% → 40%**: encode truth artifact into `.ark2` with stable schema
+  Done.
+
+* **40% → 55%**: wire CLI/build/inspect so `.ark2` is emitted and visible
+  Done.
+
+* **55% → 68%**: add decode-plan scaffolding and manifest-aware structures
+  Done in substance; current codebundle now shows `ProductionMaterializedWindow`, `ProductionDecodeInputPlan`, and `ProductionDecodePlan`.
+
+* **68% → 85%**: implement true source-free materialization in `replay.rs`
+  Not done.
+
+* **85% → 95%**: wire `mod.rs` and `report.rs` so artifact-only replay/report surface tells the truth
+  Not done.
+
+* **95% → 100%**: prove exact `.ark2 -> bytes` roundtrip in tests and smoke it on Genesis breadth
+  Not done. 
+
+## What has been accomplished so far
+
+### 1) Production artifact family is no longer hypothetical
+
+The repo now has a real `ProductionReplayArtifact` containing:
+
+* `config`
+* `summary`
+* `window_manifest`
+* `chunk_overrides`
+* `bridge_segments`
+
+That is a major threshold crossing. This is not an idea anymore. It is a concrete object family in the code.
+
+### 2) The repo already contains the right raw ingredients for decode planning
+
+The current codebundle now shows:
+
+* `ProductionMaterializedWindow`
+* `ProductionDecodeInputPlan`
+* `ProductionDecodePlan`
+
+That is important because it means the next step is probably **not** inventing a brand-new schema from scratch. The repo is already moving toward decoder planning. The main missing step is turning that plan into actual reconstructed bytes and making replay use it.
+
+### 3) The quick bridge artifact is a real doctrinal win
+
+The quick bridge run showed:
+
+* `artifact_kind=ark2`
+* `window_manifest_status=present`
+* `window_manifest_count=15`
+* `selected_override_window_count=8`
+* `bridge_segment_count=1`
+* `chunk_override_count=4`
+* `best_surface=artifact`
+* `best_total_piecewise_payload_exact=2809`
+* freeze / bridge-freeze were `2812`
+* production artifact bytes were about **360 bytes** on the current Genesis1 quick run 
+
+That means the bridge-aware artifact is not just a hint from an external surface. It is an artifact-native winner.
+
+### 4) Breadth validation is real, but not uniform
+
+The notes preserve the correct mental model from the session:
+
+* G1, G2, and G5 were clean wins
+* G3 was strong but unstable
+* G4 remained the real stable miss
+
+The notes also lock in two concrete breadth facts:
+
+* **Genesis2**: artifact `792`, production `216`, `best_surface=artifact`, stable, exact replay, `2234` vs freeze/bridge-freeze `2276`
+* **Genesis4**: artifact `870`, production `218`, stable and exact, but `best_surface=bridge-freeze`, with artifact `2789` vs bridge-freeze `2780`, a `-9` gap
+
+That means the object family is genuinely generalizing, but Genesis4 is still the honest counterexample.
+
+## What is not true yet
+
+### 1) `.ark2 -> full file by itself` is not done
+
+This is the central unresolved fact. The replay report still says:
+
+* `replay_status=not_yet_supported`
+* current replay is still a validation replay, not a text decoder
+* decoder gap = current replay path re-reads original input slices and recomputes payloads
+* missing fields = `window_positions,selected_window_materialization` 
+
+That is the seam. The next instance should treat that as the single highest-value target.
+
+### 2) The direct standalone path has not preserved the sparsest frontier object yet
+
+The notes are explicit that:
+
+* earlier sparse doctrine winner = **207-byte** bridge-aware production object
+* current direct standalone proof attempt = **329-byte** dense run-coded object
+
+Do not blur those together. Both are real. They are not the same thing.
+
+This matters because the decoder completion work must not quietly normalize the denser path as “the final answer” unless that is consciously chosen.
+
+## The exact blocker
+
+The blocker is no longer conceptual. It is engineering-localized:
+
+> `replay.rs` is still a validation replay path, not a true production decoder path.
+
+Everything downstream follows from that.
+
+The artifact now already carries `window_manifest`, `chunk_overrides`, and `bridge_segments`. The codebundle also now carries decode-plan structs. So the remaining job is not “discover whether an artifact can exist.” It is to **consume the artifact as a decoder surface**.
+
+## Blueprint for the next instance
+
+## Priority 1 — finish the real `.ark2` decoder path
+
+This is the #1 priority above all else.
+
+### Goal
+
+Take `.ark2` alone and regenerate exact output bytes without reading original source slices.
+
+### Files to target first
+
+In this order:
+
+1. `crates/k8dnz-cli/src/cmd/apextrace/apex_law_program/replay.rs`
+2. `crates/k8dnz-cli/src/cmd/apextrace/apex_law_program/mod.rs`
+3. `crates/k8dnz-cli/src/cmd/apextrace/apex_law_program/report.rs`
+4. `crates/k8dnz-cli/src/cmd/apextrace/apex_law_program/tests.rs`
+
+These are the right first files because the notes already isolate them as the final wiring seam for artifact-only replay, artifact-only report, and exact standalone proof. `build.rs` and `types.rs` are already carrying the production-object scaffolding. 
+
+### Implementation sub-plan
+
+#### Phase A — make replay truly materialize windows from `.ark2`
+
+Target completion after this phase: **68% → 82%**
+
+What `replay.rs` must do:
+
+* consume `ProductionDecodePlan`
+* stop using original input slices as the authoritative source
+* reconstruct ordered target windows from `window_manifest`
+* apply per-window `selected_chunk_bytes`
+* honor `chunk_overrides`
+* preserve segment semantics from `bridge_segments`
+* produce a real byte stream or per-window decoded output that can be concatenated into the target file
+
+The key idea is that `window_manifest` already provides ordered window identity and extents, and the decode-plan structs already point toward a source-free materialized representation.
+
+#### Phase B — tell the truth in command/report surfaces
+
+Target completion after this phase: **82% → 90%**
+
+What `mod.rs` and `report.rs` must do:
+
+* branch clearly between validation replay and true artifact-only replay
+* when `.ark2` artifact-only replay is available, stop printing `not_yet_supported`
+* expose whether replay used source slices or not
+* expose manifest byte mass honestly
+* expose failure surfaces precisely if artifact-only reconstruction fails
+
+One important carry-over note here: the visible report surface still needs to synchronize with the fact that `window_manifest` is part of the production object. The notes explicitly call out that report surfaces should tell the truth about manifest bytes. 
+
+#### Phase C — prove it with one airtight test
+
+Target completion after this phase: **90% → 100%**
+
+The required test sequence is:
+
+1. build truth `.aklp`
+2. derive `.ark2`
+3. replay from `.ark2` alone
+4. emit exact output bytes
+5. compare byte-for-byte with target file
+
+The notes are explicit that this single proof is the most important missing test in the whole branch. 
+
+## Priority 2 — preserve sparse doctrine during decoder completion
+
+Do not let the next patch quietly flatten the distinction between:
+
+* the earlier sparse bridge-aware **207-byte** doctrine winner
+* the later denser **329-byte** standalone path
+
+Decoder completion is allowed to use a denser object temporarily if needed to prove standalone decode. But the notes for the next instance should keep asking:
+
+* are we proving decode on the sparse family,
+* or only on a denser fallback family,
+* and if it is the denser family, is that temporary or doctrinal?
+
+That distinction matters because the long-term compression target depends on it.
+
+## Priority 3 — use Genesis4 as the microscope after decoder proof
+
+Once `.ark2 -> exact bytes` works on Genesis1, the next most valuable target is **Genesis4**, not a broad sweep.
+
+Why:
+
+* G4 is the honest stable miss
+* replay exactness already holds there
+* artifact loses by only **9 bytes**
+* that means the remaining post-decoder fight is likely selection / closure modeling, not branch health 
+
+Genesis4 should be treated as the clean microscope for the next closure adjustment after standalone decode lands.
+
+## What the next instance must not spend opening energy on
+
+Do not start with:
+
+* warning cleanup
+* speed optimization first
+* new lanes
+* timemap side quests
+* README polish
+* broad search sweeps
+* punctuation / case detours
+
+The bottleneck is now narrow and explicit: **artifact-only decode closure**. 
+
+## Concrete next-session run order
+
+After patching the decoder path, run these in order:
+
+```bash
+cargo build
+cargo test -p k8dnz-cli apex_law_program -- --nocapture
+cargo run -p k8dnz-cli --bin apex_law_program -- inspect --artifact /tmp/g1_quick_bridge.ark2
+cargo run -p k8dnz-cli --bin apex_law_program -- replay --artifact /tmp/g1_quick_bridge.ark2 --out-report /tmp/g1_quick_bridge_ark2_replay.txt
+cat /tmp/g1_quick_bridge_ark2_replay.txt
+```
+
+Then, if Genesis1 standalone decode is exact, immediately smoke breadth:
+
+```bash
+export K8DNZ_RUN_TESTS=0
+export K8DNZ_QUICK_REPLAY=1
+export K8DNZ_QUICK_COMPARE_SURFACES=1
+bash scripts/run_apex_law_program.sh quick
+```
+
+And then inspect the new replay reports specifically for:
+
+* `replay_status`
+* whether source slices were used
+* exact byte equality
+* whether G4 remains the only stable miss
+
+## Grounded interpretation of the whole project right now
+
+The project is no longer mainly asking “can a tiny production object exist?” It has already answered that with a real yes. The current state is:
+
+* artifact family exists
+* compression shrinkage is real
+* bridge-aware object semantics are real
+* breadth is real enough to matter
+* but the final decoder closure is still missing
+
+So the real mission for the next instance is not discovery. It is **conversion**:
+
+**convert the existing production artifact from a compact inspected object into a true standalone decoder input.**
+
+That is the #1 priority.
+
+## Final carry-over summary
+
+If the next instance only remembers five things, it should remember these:
+
+1. The standalone `.ark2` decoder is the top priority.
+2. Current completion for that task is about **68%**.
+3. The exact remaining gap is no longer vague: `window_positions,selected_window_materialization`, with replay still depending on source slices. 
+4. The right first files are `replay.rs`, `mod.rs`, `report.rs`, and `tests.rs`, because `types.rs` / production-object scaffolding already exist.
+5. After decode lands, Genesis4 is the right microscope, because the broader artifact family is already real and G4 is the concentrated stable miss. 
+
+Latest uploaded repo snapshot for reference: 
+
+
+### END NOTE - MARCH 31 2026 - 23:40 CST
+
+
+
+### BEGIN NOTE - APRIL 1 2026 - 11:00 CST
+
+Here is the carry-over pack for the next instance.
+
+## Executive snapshot
+
+This session **did not** finish the full user-facing proof of “hand the program only a `.ark2` and get exact file bytes back,” but it **did** narrow the problem sharply and honestly.
+
+The repo **builds** right now; the current terminal output is dominated by warnings, not compile errors. The active breakage is in the `apex_law_program` production replay test surface, not in the overall workspace build. 
+
+The most important current truth is:
+
+**The live blocker is no longer “missing production artifact fields.” The live blocker is now a narrow combination of stale test expectations, fixture path assumptions, and unfinished CLI wiring for `.ark2` replay.** Earlier runs were failing with broad `selected_window_materialization_count=0` breakage across many tests, but the latest run narrows that to **3 remaining failures out of 11 production-focused tests**, with **8 passing**.  
+
+The accepted decode doctrine is now:
+
+**A first successful end-to-end win may be either**
+
+* `.ark2 -> direct exact file bytes`
+* or `.ark2 -> reconstructed internal .aklp -> exact file bytes`
+
+Both count as success as long as `.ark2` is the only retained artifact and the internal reconstruction is deterministic.  
+
+One important nuance to keep stubbed in future notes, without chasing it now:
+
+**One important nuance: based on the current structures, direct `.ark2 -> file` may no longer be impossible.**
+
+But the main doctrine stays the same: **stub that idea, do not widen into it yet, and keep the primary path `.ark2 -> reconstructed .aklp -> original file` fully acceptable.**
+
+---
+
+## What we accomplished so far
+
+The project is still working inside a large but stable workspace. The newest uploaded codebundle shows **211 files** and the active frontier remains concentrated in `crates/k8dnz-cli/src/cmd/apextrace/apex_law_program/`, especially `replay.rs`, `mod.rs`, `report.rs`, `tests.rs`, `types.rs`, and `bincodec.rs`.  
+
+The production artifact family is real and no longer hypothetical. Earlier notes and current code surfaces preserve the same core facts:
+
+* there is a real `.ark2` production path,
+* `ProductionReplayArtifact` exists,
+* decode-planning structs exist,
+* and helper-level retained-artifact replay now exists in code via `replay_production_artifact(...)`, which builds a production decode plan and materializes ordered bytes with `decode_path="artifact_direct"`.  
+
+Historically important project evidence still stands and should remain prominent in the next instance:
+
+* the earlier Genesis1 quick bridge production result hit a **207-byte** production artifact against a **4201-byte** target, about **95.1% compression**, while staying artifact-best at `2809` versus freeze/bridge-freeze at `2812` in that strong run family, and
+* breadth evidence beyond Genesis1 is real: **Genesis2** was a clean stable win, while **Genesis4** remained the honest stable miss.  
+
+That means the project is **not** in crisis. It is in a strong, narrow engineering phase: decoder closure and truthful artifact-family preservation. 
+
+---
+
+## What changed during this stretch
+
+There were effectively two visible sub-phases.
+
+### Phase 1 — broad production replay breakage
+
+An earlier terminal state showed a much broader failure cluster:
+
+* `selected_window_materialization_count=0`
+* stale bridge-span expectation failures
+* stale non-default-chunk expectation failures
+* non-inline recipe expectation failures
+* hardcoded path mismatches like temp-file path vs `"text/Genesis1.txt"`  
+
+That older failure pattern mattered because it proved the branch was still mixing:
+
+* silent degraded production artifact construction,
+* stale fixtures,
+* and old tests that no longer matched the evolving production schema. 
+
+### Phase 2 — narrowed failure surface after stricter production artifact work
+
+The newer terminal output is much better. The latest visible production test state is:
+
+* `running 11 tests`
+* **8 passed**
+* **3 failed** 
+
+The three remaining failures are now highly specific:
+
+1. `production_decode_plan_uses_manifest_as_decoder_seed_surface` fails because the test still expects the external recipe path `"configs/tuned_validated.k8r"` while the code now returns an inline `ARK1S:...` recipe reference. That is a stale assertion, not a structural decode-plan failure. 
+
+2. `production_replay_direct_reconstructs_exact_bytes` fails with `Os { code: 2, kind: NotFound, message: "No such file or directory" }`. 
+
+3. `production_replay_direct_reconstructs_materialized_bytes` fails with the same `No such file or directory` pattern. 
+
+At the same time, several important tests now pass:
+
+* `production_artifact_v2_roundtrip_carries_window_manifest`
+* `production_artifact_validate_rejects_non_default_chunk_without_override_entry`
+* `production_decode_plan_rejects_bridge_segments_that_do_not_match_manifest_span`
+* `production_decode_plan_rejects_non_default_chunk_without_override_entry`
+* helper truthfulness tests for missing materialization and ready status 
+
+That is real progress. It means the branch has largely crossed from “artifact construction / schema churn” into “fixture correctness + CLI integration.”
+
+---
+
+## Current best diagnosis
+
+The live project is now split into **three layers**, not two.
+
+### Layer A — production artifact schema / readiness
+
+This layer is now mostly healthy.
+
+Evidence:
+
+* current code carries manifest-aware production structs,
+* helper-level replay can materialize bytes from the decode plan,
+* earlier broad `selected_window_materialization_count=0` failures are no longer dominating the latest run,
+* and the latest test surface passes most production validation checks.  
+
+Treat this layer as **mostly solved** for next-session purposes.
+
+### Layer B — test fixtures / test expectations
+
+This is now the first immediate cleanup seam.
+
+The remaining failures strongly suggest:
+
+* stale expectation about recipe mode (`ARK1S:` vs external path),
+* exact-byte tests still depending on real files at `truth.config.inputs[0]`,
+* and fixture path assumptions still tied to `text/Genesis1.txt` instead of temp or guaranteed-resolvable files. The codebundle test fixture still shows `inputs: vec!["text/Genesis1.txt".to_string()]` in the current standalone tests surface.  
+
+Treat this layer as the **first thing to fix next session** because it clears the remaining noise.
+
+### Layer C — CLI `.ark2` replay branch
+
+This is still unfinished even though helper-level replay exists.
+
+This is the most important architectural truth to preserve:
+
+The code already contains `replay_production_artifact(...)` and `materialize_production_inputs(...)`, which means helper-level retained-artifact decode is real in code. 
+
+But the current `.ark2` branch in `mod.rs` is still visibly doing this:
+
+* decode production artifact
+* reject compare-surfaces
+* render `render_production_replay_gap_report(...)`
+* return early
+
+It is **not** yet routing the CLI `.ark2` replay path through `replay_production_artifact(...)`.  
+
+This is the exact reason the project should still speak carefully:
+
+* helper decode path exists,
+* CLI retained-artifact replay closure is not fully wired.
+
+That distinction matters.
+
+---
+
+## What is definitely true right now
+
+1. **The workspace builds.** The current terminal output shows `cargo build` succeeding with many warnings but no top-level compile failure. 
+
+2. **The broad old production-artifact breakage has narrowed substantially.** Earlier runs had 8–9 failures clustered around missing materialization and stale expectations; the latest visible run is down to **3 failures, 8 passes**.  
+
+3. **The production artifact now appears complete enough to seed decode.** Earlier carry-over packs captured the key threshold: `recipe_reference_mode=ark1s-inline`, `selected_window_materialization_status=present`, and `decoder_gap_missing_fields=none`. 
+
+4. **Helper-level artifact replay exists and is direct-materialization based.** `replay_production_artifact(...)` builds a production decode plan and reconstructs per-input bytes contiguously from `selected_window_materialization`. 
+
+5. **The CLI `.ark2` replay branch is still not using that helper yet.** It still prints a production replay gap report and returns. 
+
+6. **The remaining visible failures are mostly fixture / expectation issues, not deep schema breakage.** The latest three failures are one stale recipe assertion and two file-not-found exact-byte tests. 
+
+---
+
+## What is not true yet
+
+1. **It is not yet honest to claim that the user can hand only a `.ark2` file to the current CLI and always get exact bytes back.** The CLI replay branch still short-circuits into the readiness/gap report path. 
+
+2. **It is not yet honest to say the sparse bridge-aware family has won the final doctrinal fight.** The historical sparse 207-byte winner remains important, but the project has also shown denser standalone-oriented states such as the 329-byte direct path discussed in the notes. That tension is still live and must be preserved explicitly.  
+
+3. **The current exact-byte proof tests are not yet airtight.** They still use real file reads from fixture-config paths, and the latest failures show those paths are not always present in the test environment.  
+
+---
+
+## The exact remaining blocker
+
+The blocker is now best described like this:
+
+> **The project has crossed the artifact-completeness threshold, but the final retained-artifact replay consumer path is only partially wired.**
+
+More specifically:
+
+* schema side: mostly there
+* helper replay side: present
+* CLI `.ark2` replay path: not switched over
+* test surface: still partly stale / fixture-bound
+
+That is much narrower than earlier sessions.
+
+---
+
+## Highest-priority files for the next instance
+
+Work in this order:
+
+1. `crates/k8dnz-cli/src/cmd/apextrace/apex_law_program/tests.rs`
+2. `crates/k8dnz-cli/src/cmd/apextrace/apex_law_program/replay.rs`
+3. `crates/k8dnz-cli/src/cmd/apextrace/apex_law_program/mod.rs`
+4. `crates/k8dnz-cli/src/cmd/apextrace/apex_law_program/report.rs`
+
+Why this order:
+
+* `tests.rs` first because the current remaining failures are obviously fixture/expectation-related and the signal should be cleaned before more surgery. The test fixture still hardcodes `text/Genesis1.txt`, and exact-byte tests still read `truth.config.inputs[0]` directly.  
+* `replay.rs` second because helper-level replay exists there and one stale recipe assertion still needs to be aligned with inline recipe mode.  
+* `mod.rs` third because the CLI `.ark2` replay path is still returning the gap report instead of calling the replay helper. 
+* `report.rs` fourth because once CLI replay is real, the report must stop saying `not_yet_supported` and instead surface the real decode path and exactness results. Earlier carry-over notes still correctly describe this seam. 
+
+---
+
+## Exact next-session implementation plan
+
+### Priority 1 — make the tests truthful and self-contained
+
+The current remaining failures tell the story:
+
+#### Fix A — recipe expectation
+
+Update any stale tests that still assert:
+
+* `plan.recipe == "configs/tuned_validated.k8r"`
+
+They now need to accept inline recipe mode, likely:
+
+* `assert!(plan.recipe.starts_with("ARK1S:"))`
+
+The latest failure shows this exact mismatch. 
+
+#### Fix B — fixture input paths
+
+Stop relying on `text/Genesis1.txt` in production replay unit tests. The current standalone test fixture still hardcodes that path, and the remaining exact-byte tests fail with `No such file or directory`.  
+
+The next instance should move these tests to a temp-file fixture model:
+
+* write bytes to temp file
+* point `truth.config.inputs[0]` there
+* read expected bytes from that temp file
+* compare exact output
+
+That is the cleanest way to make the tests deterministic and cwd-independent.
+
+#### Fix C — keep the helper tests honest
+
+Preserve the tests that already tell the truth:
+
+* missing materialization should fail
+* ready status should report inline recipe and no missing fields
+* invalid bridge span should fail
+* invalid non-default chunk without override should fail
+
+Those are now useful because they are close to the real seam. 
+
+### Priority 2 — wire CLI `.ark2` replay to the helper decode path
+
+In `mod.rs`, replace the current `.ark2` branch behavior:
+
+current:
+
+* decode production artifact
+* render gap report
+* return
+
+target:
+
+* decode production artifact
+* call `replay_production_artifact(&artifact)`
+* emit truthful report from actual replay outcome
+* only fall back to gap-style reporting on real decode failure
+
+The current early-return gap-report branch is visible in the codebundle and is now the main live blocker. 
+
+### Priority 3 — make report.rs tell the truth after CLI wiring
+
+Once CLI replay is real, `report.rs` should:
+
+* stop reporting `replay_status=not_yet_supported` on successful retained-artifact replay
+* report `decode_path`, such as `artifact_direct` or `artifact_via_reconstructed_aklp`
+* report whether source slices were used
+* report output byte counts
+* report exact-match result if comparison is available
+
+That reporting doctrine is already preserved in the earlier carry-over material and should be implemented after the routing is real. 
+
+### Priority 4 — add one airtight proof test
+
+Required proof:
+
+1. build truth `.aklp`
+2. derive `.ark2`
+3. replay from `.ark2` alone
+4. obtain exact bytes
+5. compare byte-for-byte with target
+
+This can be accepted in either form:
+
+* direct materialized replay
+* or internal deterministic `.aklp` reconstruction
+
+The key is that `.ark2` is the only retained input artifact. 
+
+---
+
+## Current progress estimate for the #1 task
+
+Task:
+**“Hand the `.ark2` to the program by itself and have it regenerate the whole file.”**
+
+My current grounded estimate is:
+
+**about 90–93% complete**, but only if we separate the task into the right layers.
+
+Why it is this high now:
+
+* schema/readiness side is basically in place,
+* helper-level replay exists,
+* broad materialization-gap failures have mostly collapsed,
+* and the remaining visible test failures are narrow and understandable.  
+
+Why it is not 100%:
+
+* CLI `.ark2` replay path still returns the gap report instead of using the replay helper,
+* exact-byte proof tests are not yet self-contained,
+* and the user-facing retained-artifact roundtrip proof still has not been demonstrated cleanly. 
+
+---
+
+## Compression doctrine to preserve
+
+Do **not** let decoder completion quietly blur the distinction between:
+
+* the earlier sparse bridge-aware **207-byte** doctrinal winner
+* and the denser standalone-oriented **329-byte** path discussed in the notes
+
+Decoder completion is allowed to use a denser path temporarily to close correctness, but the next instance must keep asking:
+
+* Are we proving standalone decode on the sparse family?
+* Or only on a denser fallback family?
+* If denser, is that temporary scaffolding or an intentional doctrinal shift?
+
+That distinction is central to the real compression outcome.  
+
+Also preserve this anti-mirage rule for cascading:
+
+The only acceptable cascade remains **program-only artifact streams compressed as law streams**, not corpus/dictionary cheating or generic blob packing. Earlier notes captured that correctly and it still applies after decoder closure. 
+
+---
+
+## What not to spend opening energy on next session
+
+Do **not** start with:
+
+* warning cleanup
+* broad performance work
+* new lane experiments
+* timemap side quests
+* README polish
+* generic sweep expansion
+* non-blocking dead-code cleanup
+
+The current build warnings are real but non-blocking. The next instance should stay disciplined and target retained-artifact replay closure first. 
+
+---
+
+## Recommended first commands next session
+
+Run these in order:
+
+```bash
+cargo test -p k8dnz-cli --bin apex_law_program production_ -- --nocapture
+```
+
+That should confirm whether the visible latest state is still the narrowed **8 passed / 3 failed** pattern. 
+
+After patching the stale test expectations and fixture paths, run:
+
+```bash
+cargo build
+cargo run -p k8dnz-cli --bin apex_law_program -- replay --artifact /tmp/g1_smoke.ark2 --out-report /tmp/g1_smoke_ark2_replay.txt
+cat /tmp/g1_smoke_ark2_replay.txt
+```
+
+Then inspect whether the report still says readiness/gap-only or whether the CLI path now performs real retained-artifact replay. The earlier notes already define the exact truth lines to grep for:
+
+* `artifact_kind`
+* `replay_status`
+* `recipe_reference_mode`
+* `window_manifest_status`
+* `selected_window_materialization_status`
+* `decoder_gap_missing_fields`
+* `next_step` 
+
+Success target for that next session:
+
+* `replay_status=ok`
+* real retained-artifact decode path active
+* exact bytes proof present
+
+---
+
+## Suggested opening prompt for the next instance
+
+Continue K8DNZ from the latest narrowed production-replay state. The workspace builds, and the broad `selected_window_materialization_count=0` failure cluster has collapsed; the newest visible `production_` test run is down to **8 passed, 3 failed**. The remaining failures are now narrow: one stale inline-recipe assertion and two exact-byte tests failing with `No such file or directory`, while helper-level `replay_production_artifact(...)` already exists and materializes `artifact_direct` bytes from `ProductionDecodePlan`. The highest-priority seam is that `mod.rs` still routes `.ark2` replay into `render_production_replay_gap_report(...)` and returns early instead of calling the real replay helper. Fix in this order: `tests.rs`, `replay.rs`, `mod.rs`, `report.rs`. Accepted success path remains either direct `.ark2 -> file` or `.ark2 -> reconstructed internal .aklp -> file`, with `.ark2` as the only retained artifact. Preserve the sparse-vs-dense doctrine distinction and keep the note stubbed that direct `.ark2 -> file` may no longer be impossible, but do not widen into that idea unless it becomes the fastest truthful finish.
+
+---
+
+## One-paragraph final handoff
+
+K8DNZ is now in a strong, late-stage engineering state. The production artifact family is real, helper-level retained-artifact replay now exists, and the old broad materialization-gap failures have largely collapsed. The current build passes; the live breakage is down to a narrow production test seam: one stale inline-recipe assertion, two fixture-path exact-byte failures, and the fact that the CLI `.ark2` replay branch still prints a gap report and returns instead of invoking the replay helper. The next instance should not widen into warnings, speed, or new search work. It should close retained-artifact replay honestly, allow `.ark2 -> reconstructed .aklp -> exact file` as a first win, and then immediately re-check whether the sparse bridge-aware family remains the real compressed object.
+
+
+### END NOTE - APRIL 1 2026 - 11:00 CST
+
+
+### MISSING NOTES: APRIL 1 2026 - MORNING
+
+Here is the updated carry-over pack for the next instance, with the new accepted decode strategy folded in.
+
+Executive snapshot
+
+This session did not finish standalone .ark2 -> exact file bytes, but it did cross the most important remaining schema/readiness threshold.
+
+The strongest verified state still visible in the run history is:
+•	artifact_kind=ark2
+•	recipe_reference_mode=ark1s-inline
+•	window_manifest_status=present
+•	selected_window_materialization_status=present
+•	decoder_gap_missing_fields=none
+•	next_step=wire_replay_to_materialized_production_artifact
+
+That is a real breakthrough. It means the production artifact now appears to carry the ingredients needed for standalone decode. The remaining gap is no longer “artifact missing fields.” The remaining gap is the consumer path: replay.rs / mod.rs still stop at the gap-report surface and do not yet reconstruct output bytes from .ark2.
+
+Also important: the latest clean targeted production_ test state we have on-record got down to 9 passed, 1 failed, with the lone failure being apex_law_program::replay::tests::production_decode_plan_rejects_non_default_chunk_without_override_entry, and that failure happened because the test called unwrap_err() on Ok(()). That strongly suggests the remaining failure is mostly a stale fixture/assertion, not a broad structural regression.
+
+New strategic clarification
+
+This is the most important update to the carry-over doctrine:
+
+A fully acceptable first decode win is now:
+
+source -> .aklp -> .ark2
+then decode as
+.ark2 -> reconstructed .aklp -> original file
+
+That is acceptable as long as .ark2 is the only artifact the user has to keep and the .aklp is reconstructed internally and deterministically during decode.
+
+So the project no longer needs to insist that the first successful decode be a direct .ark2 -> original file path. Direct decode is still desirable later, but the project can honestly count it as a win if the first completed path is:
+•	.ark2 as the final retained compressed file
+•	internal deterministic reconstruction of .aklp
+•	.aklp machinery then regenerates the original file
+
+This matters because it may be the fastest path to a real end-to-end proof.
+
+What has been accomplished so far
+
+1. The production artifact family is now real enough to matter
+
+The repo now has a real ProductionReplayArtifact, and the current notes/codebundle also show the supporting decode-oriented structures such as ProductionMaterializedWindow, ProductionDecodeInputPlan, and ProductionDecodePlan. So the project is no longer asking whether a production artifact can exist. It already does.
+
+2. The old schema blocker appears solved
+
+Earlier states still showed missing production decode fields like selected_window_materialization. The later visible state shows the opposite: inline recipe is present, materialization is present, and decoder_gap_missing_fields=none. That is a major state change. The problem has moved from artifact completeness to artifact consumption.
+
+3. The quick smoke still proves the artifact is competitive as an artifact
+
+The visible smoke run still shows the artifact winning the comparison surface:
+•	artifact selected total 733
+•	replay selected total 733
+•	freeze 829
+•	split-freeze 764
+•	bridge-freeze 764
+•	best_surface=artifact
+
+So even in reduced smoke form, the artifact-native path is not just a placeholder. On that run, the artifact remained the best surface.
+
+4. Production artifact size has improved in some states, but not uniformly
+
+The earlier handoff notes preserve an important tension:
+•	one earlier Genesis1 quick state had production artifact bytes around 360
+•	later standalone-oriented materialized states became much denser
+•	another visible smoke showed truth .aklp = 592, production .ark2 = 1282, which is correctness progress but not compression success
+
+That means the branch has already shown that compact production artifacts are possible, but the recent schema/materialization work can also make .ark2 much heavier. This tension must stay central.
+
+What is not true yet
+
+1. We have not proved .ark2 alone regenerates the full file
+
+The current .ark2 replay path still does not decode. In the current code path, run_replay(...) for ProductionReplayArtifact:
+•	validates the artifact
+•	builds the decode plan
+•	renders the production replay gap report
+•	returns early
+
+So the strongest honest statement remains:
+•	yes, .ark2 is now structurally close to standalone
+•	no, .ark2 -> exact bytes has not been completed yet
+
+2. The final gap is no longer conceptual
+
+The repo notes already captured this correctly: the blocker is localized engineering work in the artifact replay consumer path, especially replay.rs. The project is no longer stuck on “what is the artifact supposed to contain.” It is now stuck on “make replay actually consume it.”
+
+3. The production test surface still has stale fixtures / stale expectations
+
+The visible failure history shows that earlier transition states had many failures caused by selected_window_materialization_count=0, missing production rows, and old expectations about decode readiness. That broad failure cluster has already been narrowed dramatically.
+
+The latest targeted state we have on-record is much narrower: only one replay test still fails, and it fails because it expected an error but got success. That is classic evidence that the code moved forward and the test did not fully catch up.
+
+Best current diagnosis
+
+The project is now split into two layers.
+
+Layer A — schema/readiness layer
+
+This layer is now far along.
+
+It appears to have:
+•	inline recipe support
+•	window manifest
+•	selected window materialization
+•	decode-plan validation surface
+•	honest readiness reporting that, in the latest good state, says no artifact fields are missing
+
+Treat this layer as roughly 90%+ done.
+
+Layer B — real decoder consumption layer
+
+This is still the unfinished part.
+
+It still needs:
+•	mod.rs to route .ark2 replay into a true materialized decode path
+•	replay.rs to reconstruct ordered output bytes from ProductionDecodePlan
+•	report.rs to stop saying not_yet_supported when artifact replay is actually available
+•	one airtight end-to-end test that proves a retained .ark2 can reproduce the original file
+
+Treat this layer as roughly 0–25% done, depending on how much latent code is already present.
+
+End-to-end priority status
+
+For the user-facing goal:
+
+“Hand the .ark2 to the program by itself and regenerate the whole file.”
+
+The honest progress estimate is still around 88–92% overall.
+
+That estimate now includes the newly accepted internal two-step finish:
+•	either .ark2 -> original file
+•	or .ark2 -> reconstructed .aklp -> original file
+
+Both count as success, provided .ark2 is the only retained compressed artifact.
+
+The single most important technical truth
+
+The artifact now seems complete enough; the decoder path is the missing piece.
+
+This is much stronger than earlier sessions, where the artifact itself was still missing decode-essential fields.
+
+The most important test fact
+
+The latest clean targeted production_ run we have on-record ended at:
+•	9 passed
+•	1 failed
+•	failing test: apex_law_program::replay::tests::production_decode_plan_rejects_non_default_chunk_without_override_entry
+
+The failure mode was:
+•	called Result::unwrap_err() on an Ok value: ()
+
+That means the fixture is no longer actually creating the invalid condition it claims to test, or the validation rule has shifted and the test is now asserting the wrong layer.
+
+This should still be fixed first next session because it clears noise and confirms the replay/test surface is aligned.
+
+Why this session still counts as real progress
+
+This session did not finish the decoder, but it did collapse the remaining uncertainty.
+
+Earlier visible states still said the artifact was missing decode-essential fields like selected_window_materialization. Later visible state says:
+•	inline recipe present
+•	materialization present
+•	no missing artifact fields
+•	next step is wiring replay to that materialized artifact
+
+That is not cosmetic. It is exactly the kind of progress that turns the problem from “design the object” into “finish the last consumer seam.”
+
+Main risks / tensions to preserve
+
+1. Don’t confuse readiness with completion
+
+The branch is now decoder-ready, not decoder-finished.
+
+2. Don’t blur sparse and dense production objects
+
+The project has already seen that the production object can be much smaller in one state and much larger in another. The denser materialized .ark2 states are correctness progress, but not final compression success.
+
+3. Don’t let stale tests masquerade as structural regressions
+
+The remaining lone failure looks stale, not doctrinal. Fix it, then focus on the actual replay consumer seam.
+
+4. Don’t over-constrain the first decode win
+
+The project no longer needs to insist that the first successful retained-artifact decode be direct .ark2 -> original file.
+A fully acceptable first win is:
+
+.ark2 -> reconstructed .aklp -> original file
+
+This should reduce risk and speed up completion.
+
+Updated priority order for the next instance
+
+Priority 1 — clear the last stale replay test
+
+Target file first:
+•	crates/k8dnz-cli/src/cmd/apextrace/apex_law_program/replay.rs
+
+In the #[cfg(test)] block:
+•	inspect production_decode_plan_rejects_non_default_chunk_without_override_entry
+•	make the fixture truly produce a non-default selected chunk without the required override entry
+•	or, if validation has moved and that invariant is no longer supposed to fail there, rewrite the test to assert the new truthful behavior
+
+The point is to get the targeted production_ suite clean or nearly clean.
+
+Priority 2 — finish the first complete retained-artifact decode path
+
+This is the key strategic update.
+
+The next instance should be willing to take the easier of these two acceptable paths:
+
+Path A — direct
+.ark2 -> original file
+
+Path B — internal two-step
+.ark2 -> reconstructed .aklp -> original file
+
+Path B is now explicitly acceptable and may be easier because the truth-artifact machinery already exists and is proven, while the current production artifact appears to contain the data needed to rebuild a truth-like representation deterministically.
+
+Priority 3 — finish the real .ark2 decoder path
+
+Files in this order:
+1.	crates/k8dnz-cli/src/cmd/apextrace/apex_law_program/replay.rs
+2.	crates/k8dnz-cli/src/cmd/apextrace/apex_law_program/mod.rs
+3.	crates/k8dnz-cli/src/cmd/apextrace/apex_law_program/report.rs
+4.	crates/k8dnz-cli/src/cmd/apextrace/apex_law_program/tests.rs
+
+Priority 4 — prove retained-artifact replay with one airtight test
+
+Required proof can now be defined in either of two acceptable forms.
+
+Acceptable proof form 1
+1.	build truth .aklp
+2.	derive .ark2
+3.	replay from .ark2 alone
+4.	emit exact bytes
+5.	byte-compare with target
+
+Acceptable proof form 2
+1.	build truth .aklp
+2.	derive .ark2
+3.	reconstruct .aklp from .ark2 internally
+4.	decode reconstructed .aklp
+5.	byte-compare with target
+
+Until one of those tests exists, the project should still say standalone retained-artifact decode is unfinished.
+
+Exact implementation doctrine for next session
+
+In replay.rs
+
+The next instance should focus on artifact decode consumption, not validation scoring.
+
+Two acceptable implementations exist.
+
+Option 1 — direct materialized decode
+•	consume ProductionDecodePlan
+•	iterate manifest-ordered windows
+•	use selected_window_materialization as authoritative production data
+•	apply per-window chunk override semantics only as needed for consistency
+•	reconstruct output bytes in order
+•	return actual decoded bytes or per-input decoded buffers
+
+Option 2 — reconstruct truth artifact internally first
+•	consume ProductionDecodePlan
+•	deterministically rebuild an internal truth-like LawProgramArtifact or equivalent replayable structure from .ark2
+•	hand that reconstructed structure into the already-existing .aklp replay/decode machinery
+•	emit final bytes
+
+This second route is now fully acceptable if it is faster and safer.
+
+The key shift is:
+•	today replay is still a validation path
+•	it must become a decode path for .ark2, either directly or through deterministic internal .aklp reconstruction
+
+In mod.rs
+
+The .ark2 branch of run_replay(...) should stop here:
+•	validate artifact
+•	build decode plan
+•	print gap report
+
+and instead go here:
+•	validate artifact
+•	build decode plan
+•	run retained-artifact decode
+•	either decode directly from production materialization
+•	or reconstruct internal .aklp and decode that
+•	write output or replay report based on actual decode result
+
+In report.rs
+
+Once decode is real:
+•	remove replay_status=not_yet_supported for successful artifact replay
+•	report which decode path was used:
+•	artifact_direct
+•	or artifact_via_reconstructed_aklp
+•	report whether source slices were used or not
+•	expose output byte count
+•	expose exact match result if target comparison is part of the command
+
+In tests.rs
+
+Add the final proof test and keep it brutally simple:
+•	tiny deterministic input file
+•	truth artifact
+•	production artifact
+•	replay from .ark2
+•	exact bytes equality
+
+Allow the test to pass if the implementation internally reconstructs .aklp, as long as:
+•	.ark2 is the only retained input artifact
+•	reconstruction is deterministic
+•	output bytes are exact
+
+Recommended first commands next session
+
+Start here:
+
+cargo test -p k8dnz-cli --bin apex_law_program production_ -- --nocapture
+
+If the one stale replay test is still the only failure, fix that first.
+
+After that, the next confirmation sequence should still be:
+
+cargo build
+target/debug/apex_law_program build 
+--recipe configs/tuned_validated.k8r 
+--in text/Genesis1.txt 
+--window-bytes 256 
+--step-bytes 256 
+--max-windows 4 
+--seed-count 64 
+--chunk-sweep 32,64 
+--boundary-band-sweep 8,12 
+--field-margin-sweep 4,8 
+--newline-demote-margin-sweep 0,4 
+--local-chunk-sweep 32,64,96,128 
+--out /tmp/g1_smoke.aklp 
+--out-ark2 /tmp/g1_smoke.ark2 
+--out-report /tmp/g1_smoke_build.txt
+
+target/debug/apex_law_program replay 
+--artifact /tmp/g1_smoke.ark2 
+--out-report /tmp/g1_smoke_ark2_replay.txt
+
+Then grep the same truth lines:
+•	artifact_kind
+•	replay_status
+•	recipe_reference_mode
+•	window_manifest_status
+•	selected_window_materialization_status
+•	decoder_gap_missing_fields
+•	next_step
+
+Right now, the best visible state is still:
+•	replay_status=not_yet_supported
+•	decoder_gap_missing_fields=none
+•	next_step=wire_replay_to_materialized_production_artifact
+
+The next instance should aim to make that become:
+•	replay_status=ok
+•	retained-artifact decode path active
+•	exact output proof present
+
+The correct emotional interpretation
+
+This session did not fail. It narrowed the problem.
+
+At the start of this stretch, the project was still bouncing between:
+•	missing fields
+•	broken tests
+•	schema mismatch
+•	compile noise
+
+By the latest strong visible checkpoint, the project had reached:
+•	one stale replay test left
+•	smoke run proving inline recipe + materialization present
+•	no remaining artifact-field gap
+•	explicit next-step string naming the exact remaining seam
+
+That is real convergence.
+
+Bottom-line carry-over doctrine
+
+The next instance should operate from these truths:
+1.	The production artifact is now close enough.
+2.	The last real blocker is the artifact replay consumer path.
+3.	Fix the lone stale replay test first so the signal is clean.
+4.	Then finish retained-artifact decode in replay.rs + mod.rs.
+5.	A first successful path of .ark2 -> reconstructed .aklp -> original file is fully acceptable.
+6.	Do not confuse correctness progress with compression success; the denser materialized .ark2 states are staging points, not necessarily the final compression answer.
+
+Short carry-over summary
+
+Latest visible verified state:
+•	targeted production_ tests: 9 passed, 1 failed
+•	smoke build: artifact still wins on surface at 733 vs 764/764/829
+•	production .ark2 latest good visible state: recipe_reference_mode=ark1s-inline, selected_window_materialization_status=present, decoder_gap_missing_fields=none
+•	replay still says not_yet_supported because the retained-artifact decode consumer path is not wired yet
+
+Next session should resume by targeting these four files first:
+•	replay.rs
+•	mod.rs
+•	report.rs
+•	tests.rs
+### END MISSING NOTES - APRIL 1 2026 
+
+
+### BEGIN NOTE - APRIL 1 2026 - 19:20 CST
+
+Here is the carry-over pack for the next instance.
+
+## Executive snapshot
+
+This session achieved the most important remaining **correctness breakthrough** on the standalone decoder path, but it did **not** restore the earlier good `.ark2` size regime.
+
+What is now proven by a real CLI run is:
+
+* `artifact_kind=ark2`
+* `replay_status=ok`
+* `replay_mode=artifact-only`
+* `decode_path=artifact_direct`
+* `used_source_slices=false`
+* `recipe_reference_mode=ark1s-inline`
+* `decoder_gap_missing_fields=none`
+* `standalone_decode_ready=true` 
+
+That means the old production replay blocker is no longer “missing fields” or “CLI not wired.” The user-facing `.ark2` replay path now genuinely runs artifact-only standalone decode for the bounded quick probe. The old decoder-gap failure `expected start=1536 but saw 1792` is gone. 
+
+However, the run also proved that the current branch is still in a **quality regression** on production artifact size:
+
+* truth artifact `.aklp` = `695` bytes
+* production artifact `.ark2` = `2406` bytes
+* `production_bytes_saved_exact=-1711` 
+
+So correctness advanced sharply, but the production artifact family is still wrong for compression. The branch is now in a much narrower state:
+
+> **Standalone bounded `.ark2` decode works, but the artifact shape is too dense and no longer matches the earlier sparse 200–300 byte regime.**
+
+---
+
+## What was accomplished this session
+
+### 1) The production replay unit-test seam was fully cleaned up
+
+The earlier production replay test cluster was reduced from several failures down to zero by fixing:
+
+* stale external recipe assertions that still expected `configs/tuned_validated.k8r`
+* tests that were incorrectly tied to `text/Genesis1.txt` existing on disk
+* helper/test mismatches around inline `ARK1S:` recipe references and exact-byte replay fixtures
+
+By the end of that phase, the production replay test cluster was fully green at `11 passed, 0 failed`. This was the prerequisite for moving from “helper readiness” to “real CLI proof.”
+
+### 2) The CLI `.ark2` replay path was actually wired
+
+`mod.rs` and `report.rs` were patched so the user-facing replay command no longer stopped at the old blanket readiness surface. Instead, it now calls the production replay helper and renders a truthful replay report. That wiring was validated by the later CLI run because the replay report now shows real standalone decode success rather than the old “not yet supported” style output. 
+
+### 3) The old contiguity failure was eliminated
+
+Before the final patch, the quick Genesis1 standalone replay failed because the decoder required a physically contiguous manifest stream and hit:
+
+* expected start `1536`
+* saw `1792`
+
+That seam was attacked by patching `types.rs` and `replay.rs` around production manifest/materialization handling.
+
+The current successful replay report shows that this failure is gone, and the artifact now replays standalone with:
+
+* `window_manifest_count=8`
+* `selected_window_materialization_count=8`
+* `decoded_output_status=exact_materialized_bytes`
+* `decoded_output_bytes=2048` 
+
+### 4) The branch now proves real artifact-only standalone replay on a bounded Genesis1 slice
+
+This is the most important new truth.
+
+The run proves:
+
+* the replay is artifact-only
+* no source slices are used
+* the recipe is inline and standalone-ready
+* the decoded output is materialized bytes coming from the artifact path itself
+* the decoded slice length is 2048 bytes 
+
+This is no longer a hypothetical decode plan or a helper-only proof. It is a real CLI replay success.
+
+---
+
+## What is **not** solved yet
+
+### 1) Full Genesis1 standalone decode is not yet proven
+
+The successful run used:
+
+* `--max-windows 8`
+
+and the replay report shows:
+
+* `decoded_output_bytes=2048` 
+
+Genesis1 is about 4201 bytes, so this was a bounded quick-slice proof, not the whole chapter. The next correctness milestone is a full Genesis1 standalone `.ark2` replay with the whole file materialized exactly.
+
+### 2) Production artifact size is still badly regressed
+
+This is the main remaining quality problem.
+
+The current quick build ended with:
+
+* `.aklp` = `695` bytes
+* `.ark2` = `2406` bytes
+* `production_bytes_saved_exact=-1711` 
+
+That is dramatically worse than the earlier good regime the user remembers, where `.ark2` was around a quarter to a third of the `.aklp` size. So the current branch has traded compactness for correctness.
+
+### 3) The selected artifact family is still the wrong family
+
+The current build report says:
+
+* `artifact_selection_kind=baseline`
+* `override_path_mode=runs`
+* `selected_overrides=7`
+* `bridge_object_kind=none`
+* `bridge_object_count=0`
+* `bridge_object_window_count=0` 
+
+That is the dense baseline/runs family, not the sparse bridge-aware production family that previously yielded the strong `.ark2` numbers.
+
+### 4) The artifact is still not the best surface
+
+The current quick run still shows:
+
+* `artifact_selected_total_piecewise_payload_exact=1441`
+* `best_surface=bridge-freeze`
+* `best_total_piecewise_payload_exact=1437`
+* `best_delta_vs_piecewise_exact=-4` 
+
+So even before thinking about artifact bytes, the selected artifact body still trails the best external surface by 4 bytes.
+
+---
+
+## The most important interpretation of the current state
+
+The project is no longer in broad fog.
+
+It has crossed out these old blocker classes:
+
+* “artifact missing required decode fields”
+* “helper replay path not ready”
+* “CLI still stuck on gap-report surface”
+* “standalone replay impossible in the current branch”
+
+Those are done for the bounded quick slice. 
+
+The remaining problem is now much more concrete:
+
+> **How do we keep standalone artifact-only decode while restoring the sparse bridge-aware production artifact family?**
+
+That is now the central engineering target.
+
+This is a much better place to be than earlier in the project, because the problem is no longer abstract. It is a direct comparison problem between:
+
+* current dense materialized production path that decodes
+* older sparse production path that was much smaller
+
+---
+
+## Why the artifact got larger
+
+The current successful replay report strongly suggests the correctness patch inserted extra materialized structure:
+
+* `target_window_count=7`
+* `window_manifest_count=8`
+* `selected_window_materialization_count=8` 
+
+That mismatch almost certainly reflects the synthetic/internal gap-fill approach introduced to make the manifest replayable end to end.
+
+That was the correct move for proving correctness, but it likely bloated the production artifact because the branch is now storing more direct materialization than the earlier sparse family did.
+
+This is the exact place where the older codebundle from the good `.ark2` era will matter in the next session.
+
+---
+
+## The likely explanation for the regression
+
+The branch now appears to be doing this:
+
+1. build a production artifact from the current selected baseline/runs family
+2. fill internal gaps so the manifest becomes replayable
+3. materialize enough bytes to guarantee exact artifact-only decode
+4. succeed on correctness
+5. pay a large byte penalty
+
+That means the branch currently favors **decode safety** over **artifact sparsity**.
+
+The older good branch likely had better logic around one or more of these:
+
+* bridge object metadata
+* bridge segment derivation
+* sparse selected-window semantics
+* artifact assembly for production
+* replay plan shape that did not require such a fat materialized stream
+
+That is why the next session should compare current files against the older codebundle with good `.ark2` runs.
+
+---
+
+## Current grounded status assessment
+
+### Correctness status
+
+Strongly improved.
+
+The bounded standalone `.ark2` path is now real and proven. 
+
+### Compression status
+
+Still regressed.
+
+Current `.ark2` is much too large relative to `.aklp`. 
+
+### Selection/status of X
+
+Not solved.
+
+This is not yet the elegant closure solution. The artifact is still baseline/runs-heavy and still trails bridge-freeze slightly. 
+
+### Risk level
+
+Lower than before.
+
+The project has moved from “will standalone `.ark2` even work?” to “how do we make the working standalone `.ark2` small again?”
+
+That is a much narrower and healthier risk profile.
+
+---
+
+## What the next instance should do first
+
+### Priority 1: use the older codebundle with the good `.ark2` runs
+
+The user said they found an older codebundle from when `.ark2` had the good size behavior. That is now the most important artifact for the next session.
+
+The next instance should compare the current branch against that older codebundle, focusing first on:
+
+* `crates/k8dnz-cli/src/cmd/apextrace/apex_law_program/build.rs`
+* `crates/k8dnz-cli/src/cmd/apextrace/apex_law_program/types.rs`
+* `crates/k8dnz-cli/src/cmd/apextrace/apex_law_program/replay.rs`
+* possibly `plan.rs` if bridge object semantics drifted there
+
+### Priority 2: preserve the current standalone replay correctness
+
+Do **not** regress the new bounded standalone replay proof while shrinking artifact size.
+
+The new invariant to preserve is:
+
+* `replay_status=ok`
+* `replay_mode=artifact-only`
+* `used_source_slices=false`
+* `recipe_reference_mode=ark1s-inline`
+* `standalone_decode_ready=true` 
+
+### Priority 3: test full Genesis1 standalone replay
+
+After the size logic is corrected or compared with the older codebundle, run a full-file Genesis1 standalone `.ark2` proof, not just the `--max-windows 8` quick slice.
+
+### Priority 4: restore sparse bridge-aware artifact selection
+
+The next instance should try to recover an artifact family closer to:
+
+* bridge-aware
+* sparse object semantics
+* low production materialization mass
+* `.ark2` much smaller than `.aklp`
+
+instead of the current:
+
+* `artifact_selection_kind=baseline`
+* `override_path_mode=runs`
+* `bridge_object_kind=none` 
+
+---
+
+## Exact current proof commands
+
+### Quick bounded standalone proof that now succeeds
+
+```bash
+cargo run -p k8dnz-cli --bin apex_law_program -- build --recipe configs/tuned_validated.k8r --in text/Genesis1.txt --window-bytes 256 --step-bytes 256 --max-windows 8 --seed-count 32 --chunk-sweep 32,64,96,128 --boundary-band-sweep 8,12 --field-margin-sweep 4,8 --newline-demote-margin-sweep 0,4 --local-chunk-sweep 32,64,96,128 --tune-default-body --default-body-chunk-sweep 64,96 --body-select-objective selected-total --out /tmp/g1_quick.aklp --out-ark2 /tmp/g1_quick.ark2 --out-report /tmp/g1_quick_build.txt
+
+cargo run -p k8dnz-cli --bin apex_law_program -- replay --artifact /tmp/g1_quick.ark2 --out-report /tmp/g1_quick_replay.txt
+
+cat /tmp/g1_quick_replay.txt
+```
+
+### Important expected replay truths from the current branch
+
+* `replay_status=ok`
+* `replay_mode=artifact-only`
+* `decode_path=artifact_direct`
+* `used_source_slices=false`
+* `recipe_reference_mode=ark1s-inline`
+* `decoder_gap_missing_fields=none`
+* `standalone_decode_ready=true`
+* `decoded_output_status=exact_materialized_bytes`
+* `decoded_output_bytes=2048` 
+
+---
+
+## Current doctrine to preserve
+
+1. Do not confuse **correctness proof** with **artifact quality**
+2. Do not accept the current 2406-byte `.ark2` as the new normal
+3. The project still wants the earlier sparse production family back
+4. Standalone artifact-only replay must remain intact while shrinking size
+5. The real target is still elegant closure, not just carrying more bytes in the artifact
+
+---
+
+## One-sentence state summary for the next instance
+
+**We have now proven bounded standalone artifact-only `.ark2` replay on Genesis1 through the real CLI path, but the current production artifact is badly size-regressed and baseline/runs-heavy, so the next job is to use the older good codebundle to restore the sparse bridge-aware `.ark2` family without losing the new standalone decode correctness.**
+
+
+### END NOTE - APRIL 1 2026 - 19:20 CST
+
+
+### BEGIN NOTE - APRIL 1 2026 - 20:40 CST
+
+Here is the updated carry-over pack for the next instance.
+
+Executive snapshot
+
+This session recovered the compact production-artifact path and proved it still scales on a larger file. The current branch is no longer in the bloated default-production-artifact regime. Genesis1 quick now lands at `.aklp = 647` bytes and `.ark2 = 269` bytes, while the larger Genesis1-5 full run lands at `.aklp = 2384` bytes and `.ark2 = 1024` bytes, with `best_surface=artifact` on the larger file.  
+
+That means the project has already re-proved something important: compact artifacts are real again, and on the larger file the artifact body itself can beat the compared freeze-family surfaces. 
+
+But the next session must now become radically narrower.
+
+The only thing that matters next session is this exact proof path:
+
+**`.ark2 -> reconstructed .aklp (or exact internal .aklp-equivalent) -> exact original bytes`**
+
+Not direct `.ark2 -> bytes` first.
+Not broader decode exploration.
+Not performance work.
+Not new surface sweeps.
+Not warning cleanup.
+
+The preferred and highest-probability route is now explicitly the staged route:
+
+**`.ark2 -> aklp -> bytes`**
+
+As long as the reconstructed `.aklp` is derived from `.ark2` alone and not loaded from disk or rebuilt using hidden source slices, this is an honest standalone decode proof. The current repo structure still clearly isolates the law-program cluster where this work belongs: `types.rs`, `bincodec.rs`, `build.rs`, `replay.rs`, `report.rs`, `mod.rs`, `tests.rs`. 
+
+Current truth state
+
+The following should be treated as the current source of truth.
+
+Genesis1 quick:
+
+* `.aklp = 647`
+* `.ark2 = 269`
+* `selected_total_piecewise_payload_exact = 1440`
+* `artifact_selection_kind=baseline`
+* `override_path_mode=delta`
+* `bridge_object_kind=none`
+* `replay_status=decoder_gap`
+* `recipe_reference_mode=external-path`
+* `selected_window_materialization_status=missing`
+* `decoder_gap_missing_fields=recipe_reference,selected_window_materialization` 
+
+Genesis1-5 full:
+
+* `.aklp = 2384`
+* `.ark2 = 1024`
+* `selected_total_piecewise_payload_exact = 11511`
+* `closure_penalty_exact = 3200`
+* `closure_total_exact = 14711`
+* `override_path_mode=runs`
+* `bridge_object_kind=none`
+* `best_surface=artifact`
+* `replay_status=decoder_gap`
+* `recipe_reference_mode=external-path`
+* `selected_window_materialization_status=missing`
+* `decoder_gap_missing_fields=recipe_reference,selected_window_materialization` 
+
+Historical target still matters:
+
+* earlier Genesis1 quick bridge production reached a **207-byte** production artifact against a **4201-byte** target, around **95.1% compression**
+* that earlier strong artifact remained artifact-best at `2809` vs freeze/bridge-freeze at `2812` 
+
+The core conclusion is:
+
+**Compression is already real. Standalone decode on the current compact default is not yet proven.**
+
+Why the next session must choose `.ark2 -> aklp -> bytes`
+
+This should now be treated as doctrine for the next session.
+
+The staged route is the best route because:
+
+1. It is the most likely to work quickly.
+2. It reuses the already existing truth-artifact replay machinery instead of forcing a brand-new direct compact decoder first.
+3. It gives a cleaner debugging ladder:
+
+   * first prove `.ark2 -> aklp`
+   * then prove `aklp -> exact bytes`
+   * then chain them together
+4. It avoids overcommitting to a denser retained decode family as the final architecture.
+5. It still counts as a valid standalone proof, provided `.ark2` is the only retained external input.
+
+The key philosophical distinction is:
+
+* **strongest final elegance** would be direct `.ark2 -> bytes`
+* **highest-probability engineering win next session** is `.ark2 -> reconstructed aklp -> bytes`
+
+The next session should optimize for the engineering win.
+
+Updated next-session doctrine
+
+The next instance should follow these rules rigidly.
+
+1. Genesis1 only.
+2. Small bounded quick run only.
+3. Patch only the decode/proof seam first.
+4. Treat `.ark2 -> aklp -> bytes` as the sole intended implementation path.
+5. Do not attempt direct `.ark2 -> bytes` first.
+6. Do not normalize any hidden-source-slice replay as success.
+7. Do not spend opening energy on warnings, speed, README work, or new search experiments.
+8. The proof is only accepted if `.ark2` is the only retained external input to the decode path.
+
+The exact success criterion for next session
+
+Success is:
+
+1. Build a small Genesis1 truth artifact and compact `.ark2`.
+2. Hand only the `.ark2` to replay.
+3. Replay reconstructs a deterministic `.aklp` or exact internal `.aklp`-equivalent from `.ark2`.
+4. That reconstructed truth-like artifact replays to exact Genesis1 bytes.
+5. Output bytes match Genesis1 exactly by byte compare or hash compare.
+6. Reports clearly show no source-slice cheating.
+
+Acceptable proof wording:
+
+**“The compact `.ark2` alone is sufficient retained input to reconstruct a replayable truth artifact which then regenerates the exact original file.”**
+
+That is enough to support the compression claim honestly.
+
+The central unresolved problem, rewritten more precisely
+
+The problem is no longer vague.
+
+The problem is:
+
+**Current compact `.ark2` artifacts are tiny and valid, but replay still reports a decoder gap because the compact production artifact is missing the retained fields needed for direct standalone decode. The next session must close this by teaching replay how to deterministically reconstruct a replayable truth `.aklp` from `.ark2` alone, then decode that reconstructed truth artifact to exact Genesis1 bytes.**  
+
+This should be treated as the single most important line in the notes.
+
+Implementation blueprint for the next session
+
+Priority 1 — make the decode target explicit in code and tests
+
+The next session should begin by hard-coding the intended decode path in the developer’s mind and in tests:
+
+**preferred path = `artifact_via_reconstructed_aklp`**
+
+Do not start by trying to make `artifact_direct` work on the compact default.
+
+First goal:
+
+* given a compact `ProductionReplayArtifact`
+* derive a replayable `LawProgramArtifact` or exact internal equivalent
+* then reuse the existing replay machinery
+
+Files to target first, in order:
+
+1. `crates/k8dnz-cli/src/cmd/apextrace/apex_law_program/replay.rs`
+2. `crates/k8dnz-cli/src/cmd/apextrace/apex_law_program/mod.rs`
+3. `crates/k8dnz-cli/src/cmd/apextrace/apex_law_program/report.rs`
+4. `crates/k8dnz-cli/src/cmd/apextrace/apex_law_program/tests.rs` 
+
+Why this order:
+
+* `replay.rs` is the decode seam
+* `mod.rs` routes the replay command
+* `report.rs` must tell the truth about the decode path
+* `tests.rs` must lock the proof in place
+
+Priority 2 — implement deterministic `.ark2 -> aklp` reconstruction
+
+This is the heart of the next session.
+
+The replay code should do something like this conceptually:
+
+* parse the compact `ProductionReplayArtifact`
+* validate it as a compact production artifact, not a malformed retained artifact
+* reconstruct a `LawProgramArtifact`-like object using:
+
+  * replay config
+  * program summary
+  * window manifest
+  * chunk overrides
+  * bridge segments
+  * any recipe reference representation available from the compact artifact path
+* then invoke the existing replay path on that reconstructed object
+
+The important thing is not whether the intermediate object is literally serialized to disk as `.aklp`. It can be an in-memory exact equivalent.
+
+The important thing is:
+
+* it must be derived from `.ark2` alone
+* it must be deterministic
+* it must be sufficient to regenerate exact bytes
+* no source text reads
+* no hidden temp slice dependency
+* no “if original file exists nearby, use it” behavior
+
+Priority 3 — treat recipe handling as part of reconstruction, not as an excuse to defer proof
+
+The current compact replay reports:
+
+* `recipe_reference_mode=external-path`
+* `decoder_gap_missing_fields=recipe_reference,selected_window_materialization`  
+
+The next session should not try to solve this by going back to bloated retained default artifacts.
+
+Instead, for the staged proof route, the replay path should decide one of these honest approaches:
+
+Approach A:
+
+* compact `.ark2` already carries enough recipe identity/reference to reconstruct the truth artifact in-memory without needing selected-window materialization
+
+Approach B:
+
+* compact `.ark2` is converted into a replayable truth artifact that still references recipe information in a deterministic allowed way, but without reading original source slices
+
+If recipe path inlining is needed for the proof, do it only as much as necessary to make `.ark2 -> aklp -> bytes` honest. Do not automatically re-bloat the whole production artifact.
+
+Priority 4 — add proof-first tests before running full CLI proof
+
+The first tests next session should be tiny and explicit.
+
+Required new or updated test categories:
+
+1. Compact production artifact can reconstruct truth artifact
+
+* input: compact `.ark2`
+* output: reconstructed `LawProgramArtifact`-equivalent
+* assert key fields are preserved faithfully
+
+2. Reconstructed truth artifact replays to exact Genesis1 bytes
+
+* no source slices
+* no hidden original input usage
+
+3. End-to-end proof test
+
+* build Genesis1 quick `.aklp`
+* derive compact `.ark2`
+* replay `.ark2`
+* internally reconstruct truth artifact
+* emit bytes
+* exact match to Genesis1 target
+
+4. Report truthfulness test
+
+* `decode_path=artifact_via_reconstructed_aklp`
+* `used_source_slices=false`
+* `replay_status=ok`
+* `decoder_gap_missing_fields=none`
+* `standalone_decode_ready=true`
+
+Priority 5 — only after proof passes, run the clean-room CLI proof
+
+After the tests pass, run the real human-facing proof:
+
+1. build Genesis1 quick `.ark2`
+2. compute Genesis1 hash
+3. enter clean temp directory
+4. place only:
+
+   * decoder binary
+   * `.ark2`
+5. replay `.ark2`
+6. reconstruct truth artifact internally
+7. emit bytes
+8. compare output hash to original Genesis1 hash
+
+The final human-readable report should say something like:
+
+* `replay_status=ok`
+* `replay_mode=artifact-only`
+* `decode_path=artifact_via_reconstructed_aklp`
+* `used_source_slices=false`
+* `standalone_decode_ready=true`
+* `decoder_gap_missing_fields=none`
+* `decoded_output_status=exact_reconstructed_artifact_bytes`
+* `decoded_output_bytes=4201`
+
+What not to do next session
+
+These are traps.
+
+Do not:
+
+* chase the old 207-byte target first
+* switch back to retained-by-default production artifacts
+* spend time on larger Genesis1-5 decode proof before Genesis1 is closed
+* broaden into bridge-aware frontier work before the proof seam is solved
+* call success if replay still depends on original file slices
+* confuse “compact artifact exists” with “compact artifact standalone-decodes”
+* insist on direct `.ark2 -> bytes` if `.ark2 -> aklp -> bytes` is available faster
+
+The old 207-byte sparse bridge-aware frontier remains important, but it is not the next session’s job. The next session’s job is proof closure first. 
+
+Concrete opening commands for the next instance
+
+Start here:
+
+```bash
+cargo test -p k8dnz-cli --bin apex_law_program production_ -- --nocapture
+```
+
+Then do the proof-oriented Genesis1 quick build:
+
+```bash
+cargo build -p k8dnz-cli --bin k8dnz-cli --bin apex_law_program --bin apex_law_program_audit
+
+rm -f /tmp/g1_proof.aklp /tmp/g1_proof.ark2 /tmp/g1_proof_build.txt /tmp/g1_proof_replay.txt
+
+target/debug/apex_law_program build --recipe configs/tuned_validated.k8r --in text/Genesis1.txt --window-bytes 256 --step-bytes 256 --max-windows 8 --seed-count 32 --chunk-sweep 32,64,96,128 --boundary-band-sweep 8,12 --field-margin-sweep 4,8 --newline-demote-margin-sweep 0,4 --local-chunk-sweep 32,64,96,128 --tune-default-body --default-body-chunk-sweep 64,96 --body-select-objective selected-total --out /tmp/g1_proof.aklp --out-ark2 /tmp/g1_proof.ark2 --out-report /tmp/g1_proof_build.txt
+
+target/debug/apex_law_program replay --artifact /tmp/g1_proof.ark2 --out-report /tmp/g1_proof_replay.txt
+```
+
+Then inspect specifically:
+
+* `replay_status`
+* `replay_mode`
+* `decode_path`
+* `used_source_slices`
+* `recipe_reference_mode`
+* `selected_window_materialization_status`
+* `decoder_gap_missing_fields`
+* `standalone_decode_ready`
+* `next_step`
+
+Expected target state for success next session:
+
+* `replay_status=ok`
+* `decode_path=artifact_via_reconstructed_aklp`
+* `used_source_slices=false`
+* `decoder_gap_missing_fields=none`
+
+Progress estimate for the #1 task
+
+Task:
+**“Take a compact Genesis1 `.ark2`, reconstruct `.aklp`, then reconstruct the original bytes.”**
+
+Grounded estimate now:
+
+**about 93–95% complete conceptually, about 80–88% likely to succeed next session if the session stays narrow**
+
+Why it is this high:
+
+* compact artifact path is recovered
+* Genesis1 quick is small again
+* larger-file artifact behavior is already strong
+* the missing work is now concentrated in replay/consumer logic
+* the staged route removes the hardest direct-decoder risk  
+
+Why it is not near-certain:
+
+* replay-path detail bugs can still consume time
+* recipe reconstruction/report truthfulness must be handled carefully
+* it is easy to accidentally build a hidden-source-slice proof and misread it as success
+
+Honest odds for next session
+
+If the next session follows this exact plan and refuses to get distracted, my honest odds are:
+
+**around 85%**
+
+That is higher than the direct `.ark2 -> bytes` route because the staged route is simpler, safer, and more compatible with the current architecture.
+
+Suggested opening prompt for the next instance
+
+Use this almost verbatim:
+
+Continue K8DNZ from the latest compact-artifact recovery state. Genesis1 quick is `.aklp=647` and `.ark2=269`; Genesis1-5 full is `.aklp=2384` and `.ark2=1024`, with `best_surface=artifact` on the larger run. The only goal this session is to prove the staged standalone path `.ark2 -> reconstructed .aklp (or exact in-memory .aklp-equivalent) -> exact Genesis1 bytes`. Do not pursue direct `.ark2 -> bytes` first. Stay narrow and patch only `replay.rs`, `mod.rs`, `report.rs`, and `tests.rs` first. Success requires `.ark2` to be the only retained external input, `used_source_slices=false`, truthful reporting, and exact byte equality to Genesis1. Do not spend opening energy on warnings, speed work, broader runs, or new experiments until this proof exists.
+
+Final handoff summary
+
+The project is in a strong but very specific state.
+
+Compression has been re-proved.
+Compact artifacts are back.
+The larger-file run is impressive.
+The artifact can win outright on the broader case. 
+
+The right fight now is no longer “can we compress?”
+
+The right fight is:
+
+**Can we take one of these tiny Genesis1 compact `.ark2` artifacts, reconstruct a replayable truth `.aklp` from it alone, and then regenerate the exact original bytes with no cheating?**
+
+That is now the only mission for the next session.
+
+
+### END NOTE - APRIL 1 2026 - 20:40 CST
+
+
+
+### BEGIN NOTE - APRIL 1 2026 - 21:35 CST
+
+Here is the carry-over pack for the next instance.
+
+Executive snapshot
+
+This session delivered the most important correctness milestone yet:
+
+We proved that a standalone `.ark2` can now be handed back to the program by itself and replay exact bytes with no source slices. The decisive smoke-run report showed `replay_status=ok`, `replay_mode=artifact-only`, `decode_path=artifact_direct`, `used_source_slices=false`, `recipe_reference_mode=ark1s-inline`, `selected_window_materialization_status=present`, `decoder_gap_missing_fields=none`, `standalone_decode_ready=true`, and `decoded_output_status=exact_materialized_bytes`. 
+
+That is a real breakthrough. The old blocker is gone. The decoder gap was real before and was explicitly caused by the emitted `.ark2` lacking inline recipe reference and selected window materialization; the earlier smoke replay report said `replay_status=decoder_gap`, `recipe_reference_mode=external-path`, `selected_window_materialization_status=missing`, and `decoder_gap_missing_fields=recipe_reference,selected_window_materialization`. 
+
+So the project has crossed the line from “can `.ark2` be standalone?” to “how do we recover compact standalone `.ark2` without losing this proof?”
+
+That is now the central problem.
+
+What we accomplished in this session
+
+1. The replay/test seam was cleaned up enough to get truthful standalone replay status instead of vague failures.
+2. The builder was patched away from the compact non-standalone production path and into the retained standalone-ready path.
+3. The smoke loop now completes quickly enough to be practical for iteration.
+4. We now have a gold-standard retained `.ark2` path that can act as the oracle while compact mode is redesigned.
+
+This matters because it changes the risk profile of the project. Before, correctness and compactness were entangled. Now correctness is anchored and compactness can be optimized against a known-good decoder path.
+
+Current truth state
+
+There are now effectively two historical `.ark2` regimes:
+
+Regime A: compact-but-not-standalone
+Earlier smoke runs produced a very small `.ark2` around 234 bytes, but replay reported a decoder gap because it lacked inline recipe reference and selected window materialization. 
+
+Regime B: standalone-but-bloated
+After the retained-path patch, the smoke run produced a standalone `.ark2` that replayed exact bytes correctly, but `production_artifact_bytes=1282`, with `decoded_output_bytes=1024`, so the retained artifact is now larger than the output and much larger than the prior compact `.ark2`. The same run reported `production_bytes_saved_exact=-690`. 
+
+That means:
+
+* correctness is proven
+* compactness regressed
+* the regression is understandable
+* the next task is not debugging correctness anymore
+* the next task is artifact-shape redesign
+
+The key insight
+
+The new large `.ark2` is not “mysteriously inefficient.” It is large for a very specific reason: it is carrying enough retained material to support `artifact_direct` replay.
+
+That is why it succeeded.
+That is also why it grew.
+
+So the right response is not to randomly strip fields. The right response is to split artifact strategy into two intentional modes:
+
+* a retained/direct oracle mode that must never regress
+* a compact/reconstructive mode that becomes the shipping target
+
+The retained mode preserves the milestone.
+The compact mode recovers the byte target.
+
+Core doctrine going forward
+
+Do not collapse back into the old compact-only path.
+Do not delete the retained proof path.
+Do not let “make it small again” destroy the only currently proven standalone decode surface.
+
+Instead:
+
+* keep retained direct `.ark2` as the oracle
+* add compact standalone `.ark2` as a second mode
+* let compact replay reconstruct windows rather than storing full materialized bytes
+* store explicit bytes only when reconstruction fails
+
+This is the safest and most likely successful path.
+
+Final target for next phase
+
+The explicit practical target is:
+
+“Recover a standalone `.ark2` for `Genesis1.txt` in the neighborhood of ~250 bytes again, while preserving exact replay and keeping the retained oracle path available.”
+
+Important nuance:
+
+The ~250-byte target should not be treated as “guaranteed on the first next patch.”
+It is the north star.
+
+The likely successful next session should aim for:
+
+1. dual-mode artifact support
+2. standalone compact mode that still replays exact bytes
+3. first meaningful size collapse from 1282 downward
+4. oracle-vs-compact comparison on the same smoke case
+5. then push aggressively toward the old ~250-byte frontier
+
+Most likely source of the current size explosion
+
+The dominant byte mass is almost certainly `selected_window_materialization`.
+
+Why this is the strongest inference:
+
+* the standalone replay report now says `selected_window_materialization_status=present`
+* the output was `decoded_output_bytes=1024`
+* the artifact was `production_artifact_bytes=1282`
+
+That is a very strong signal that the retained artifact is storing something close to full materialized window payloads rather than a sparse reconstructive description. 
+
+Inline recipe reference also adds bytes, but it is unlikely to explain the bulk of the increase by itself. The big win will come from removing full retained materialization from the default compact mode.
+
+What the next session must do
+
+The next session should be centered on `types.rs` first, then `replay.rs`, then possibly a small follow-up in `build.rs`.
+
+The reason is simple:
+
+* `build.rs` is now doing the right thing for retained correctness
+* `replay.rs` already has a proven direct path
+* `types.rs` is where artifact shape must be redesigned so compact mode can exist without regressing retained mode
+
+The next session should not begin by patching `build.rs` again unless `types.rs` forces it.
+
+Recommended architecture for the next session
+
+Add an explicit production artifact strategy split.
+
+Recommended model:
+
+1. Retained / direct mode
+
+* current proven mode
+* carries inline recipe
+* carries selected window materialization
+* decodes through `artifact_direct`
+* must remain untouched as proof oracle
+
+2. Compact / reconstructive mode
+
+* standalone
+* carries inline recipe or tiny inline recipe-equivalent
+* carries manifest/window positions
+* carries selected chunk choices and override path
+* carries sparse correction payload only where needed
+* decodes through a new reconstructive replay path
+
+3. Optional dual output mode
+
+* emits both retained and compact artifacts in one run
+* same source truth
+* same smoke case
+* lets us compare correctness and bytes immediately
+
+What compact standalone should look like
+
+Compact standalone must keep enough information to deterministically regenerate the selected windows without storing all their bytes.
+
+That means it should retain:
+
+* recipe identity, preferably inline but compressed
+* input/window manifest positions
+* selected/default/best chunk decisions as needed
+* override path / bridge structure
+* chunk override table
+* sparse residual or patch data only for windows that do not regenerate exactly
+
+What it should not retain by default:
+
+* full selected window materialization for every selected window
+
+This is the heart of the next design.
+
+Replay strategy that should exist after the next session
+
+`replay.rs` should eventually support this order:
+
+1. If retained materialization exists:
+
+   * use direct replay
+   * `decode_path=artifact_direct`
+
+2. Else if compact reconstructive ingredients exist:
+
+   * reconstruct each selected window deterministically from recipe + manifest + chunk plan + overrides
+   * compare / merge sparse residuals where needed
+   * emit something like `decode_path=artifact_reconstructive`
+
+3. Else:
+
+   * truthful decoder gap report
+
+That preserves the proof and restores compactness as an optimization problem rather than a correctness gamble.
+
+Best mental model for compact replay
+
+Think in terms of per-window reconstruction classes.
+
+For each selected window:
+
+Class 1: exact from engine
+
+* no stored bytes needed
+
+Class 2: exact from engine plus tiny sparse patch
+
+* store only the sparse patch
+
+Class 3: stubborn window
+
+* temporarily allow fallback retained bytes for that window only
+
+This lets the artifact become hybrid and only pay byte cost where truly necessary.
+
+That is how a standalone artifact gets back toward compactness honestly.
+
+Near-term engineering plan for next instance
+
+Phase 1: freeze the oracle
+
+Goal:
+Make retained/direct mode explicit and stable.
+
+Work:
+
+* in `types.rs`, give the retained constructor a clearly intentional role
+* do not delete or weaken the retained fields
+* make sure retained replay tests remain green
+
+Acceptance:
+
+* retained `.ark2` still replays with:
+
+  * `replay_status=ok`
+  * `decode_path=artifact_direct`
+  * `used_source_slices=false`
+  * exact bytes
+
+Phase 2: introduce compact artifact mode in `types.rs`
+
+Goal:
+Create a second artifact shape that is standalone but not fully retained.
+
+Work:
+
+* add a compact constructor separate from retained
+* keep inline recipe or tiny inline equivalent
+* omit `selected_window_materialization` by default
+* add optional sparse residual field family
+* preserve manifest and chunk override structures
+
+Acceptance:
+
+* build can emit compact `.ark2` again without touching retained mode
+
+Phase 3: add reconstructive replay path in `replay.rs`
+
+Goal:
+Allow standalone exact replay from compact mode.
+
+Work:
+
+* add compact replay helper that reconstructs selected windows
+* apply sparse residual if present
+* keep truthful decode-path reporting
+
+Acceptance:
+
+* compact `.ark2` replays standalone with:
+
+  * `replay_status=ok`
+  * `used_source_slices=false`
+  * exact bytes
+  * `decode_path=artifact_reconstructive` or similar
+
+Phase 4: aggressively collapse bytes
+
+Goal:
+Drive compact `.ark2` toward the old frontier.
+
+Work priority:
+
+1. eliminate full materialization from default compact mode
+2. compress recipe representation
+3. compress sparse residual encoding
+4. only retain bytes for pathological windows
+
+Acceptance:
+
+* compact `.ark2` substantially below 1282
+* ideally below `.aklp`
+* then below 500
+* then push toward ~250
+
+Specific file priorities for next session
+
+1. `types.rs`
+   This is the top priority. It defines the production artifact shape and constructors. The next session should start here.
+
+2. `replay.rs`
+   After `types.rs`, add compact reconstructive replay.
+
+3. `build.rs`
+   Only patch as needed to expose retained vs compact vs both output strategies cleanly.
+
+4. `tests.rs`
+   Lock the doctrine with explicit retained and compact tests.
+
+Suggested concrete feature additions
+
+In `types.rs`:
+
+* explicit production mode enum:
+
+  * `RetainedDirect`
+  * `CompactReconstructive`
+* distinct constructors:
+
+  * `try_from_truth_artifact_retained`
+  * `try_from_truth_artifact_compact`
+* optional sparse residual collection:
+
+  * per-window patch or residual blob
+* a smaller recipe reference representation if possible
+
+In `replay.rs`:
+
+* `replay_production_artifact_direct(...)`
+* `replay_production_artifact_compact(...)`
+* unified top-level dispatcher
+* truthful decode-path string reporting
+
+In `build.rs`:
+
+* CLI/output toggle:
+
+  * retained only
+  * compact only
+  * both
+* emit comparison metrics in build report
+
+In `tests.rs`:
+
+* retained standalone replay exact bytes
+* compact standalone replay exact bytes
+* compact bytes less than retained bytes
+* retained remains fallback oracle
+* no source slices in either path
+
+Acceptance criteria for next session
+
+Minimum successful next session:
+
+* retained mode still works
+* compact mode exists
+* compact standalone replay works exactly
+* compact artifact is materially smaller than retained
+
+Very good next session:
+
+* compact standalone `.ark2` goes below `.aklp`
+* compact replay exact
+* dual-mode reporting works
+
+Excellent next session:
+
+* compact standalone `.ark2` gets back into the low hundreds
+* ideally near prior ~250-byte region for `Genesis1.txt`
+
+What not to do next session
+
+Do not:
+
+* remove retained direct mode
+* merge retained and compact back into one ambiguous constructor
+* treat the new 1282-byte artifact as final failure
+* optimize based only on build-side bytes without replay proof
+* reintroduce dependency on source slices
+* silently degrade standalone correctness for compactness
+
+The retained path is now precious. Keep it.
+
+Grounded odds
+
+Current state is much stronger than before because the correctness problem has been isolated and solved.
+
+My present odds for the next session:
+
+* around 90% that we preserve standalone correctness
+* around 80% that we successfully introduce dual retained/compact strategy
+* around 70% that we get a meaningful compact standalone reduction in the next session
+* around 45–55% that we get all the way back near ~250 bytes in the very next session
+
+Why not higher on the last one:
+
+* the old compact artifact was tiny because it was missing exactly the fields needed for standalone replay
+* the hard part is not making it small in a vacuum
+* the hard part is making it small while remaining standalone and exact
+
+Still, this is now a very well-shaped problem. That makes it much more likely to yield.
+
+Best short-form doctrine to carry forward
+
+We have already won the correctness milestone.
+
+The next mission is:
+
+“Turn retained standalone proof into compact standalone proof by replacing stored materialized bytes with deterministic reconstruction plus sparse residuals, while preserving the retained oracle path at all times.”
+
+Recommended first prompt for next instance
+
+Use something like this:
+
+“We proved standalone `.ark2 -> exact bytes` through retained direct replay. Current retained smoke artifact is large (`production_artifact_bytes=1282`) but replay is correct (`replay_status=ok`, `decode_path=artifact_direct`, `used_source_slices=false`, `standalone_decode_ready=true`). Earlier compact `.ark2` was around 234 bytes but failed because `recipe_reference` and `selected_window_materialization` were missing. The next task is to patch `types.rs` first to introduce dual artifact modes: retained-direct oracle and compact-reconstructive standalone. Goal: recover exact standalone replay while driving compact `Genesis1` `.ark2` back toward ~250 bytes. Preserve the retained oracle path at all times.”
+
+Key proof lines to preserve in future notes
+
+Old compact failure state:
+
+* `replay_status=decoder_gap`
+* `recipe_reference_mode=external-path`
+* `selected_window_materialization_status=missing`
+* `decoder_gap_missing_fields=recipe_reference,selected_window_materialization` 
+
+New retained success state:
+
+* `replay_status=ok`
+* `decode_path=artifact_direct`
+* `used_source_slices=false`
+* `recipe_reference_mode=ark1s-inline`
+* `selected_window_materialization_status=present`
+* `decoder_gap_missing_fields=none`
+* `standalone_decode_ready=true`
+* `decoded_output_status=exact_materialized_bytes` 
+
+Size contrast to remember:
+
+* old compact smoke `.ark2`: 234 bytes, but not standalone 
+* new retained smoke `.ark2`: 1282 bytes, standalone and exact 
+
+Final carry-over verdict
+
+This session was a real project-level success.
+
+We did not merely fix tests.
+We did not merely clean reports.
+We crossed the standalone decode line.
+
+The project is now in a much stronger state than before because the main uncertainty has been replaced by a solvable optimization problem. The path forward is not vague:
+
+* preserve retained direct oracle
+* add compact reconstructive artifact mode
+* remove default full materialization
+* store sparse residual only where needed
+* push compact standalone `.ark2` back toward ~250 bytes for `Genesis1.txt`
+
+That is the correct next-session mission.
+
+
+### END NOTE - APRIL 1 2026 - 21:35 CST
+
+
+
+### BEGIN NOTE - APRIL 1 2026 - 23:30 CST
+
+Here is my grounded read.
+
+Your odds of fully fixing the remaining missing piece in **one more batch** are now **high**.
+
+My current estimates:
+
+* **Compact `.ark2` standalone replay works exactly on `g1_quick_bridge` in one more batch:** **87%**
+* **Retained/oracle path stays intact while we add compact reconstructive replay:** **95%**
+* **Compact standalone replay lands while keeping `g1_quick_bridge.ark2` in the same rough low-hundreds regime rather than re-bloating:** **72%**
+* **We get back near the old ~250-byte neighborhood immediately:** **58%**
+* **We finish both Genesis1 compact replay and a cleaner generic byte-domain proof for frog in that same batch:** **45%**  
+
+Why I’m putting the odds that high now:
+
+The branch is no longer vague. On the live `g1_quick_bridge` truth probe, the compact production artifact is already down to **282 bytes**, the recipe is already inline, and the compact replay gap has narrowed to exactly **one remaining missing piece**: `selected_window_materialization`, with the report explicitly saying `next_step=wire_reconstructive_replay_for_compact_artifact`. That is a radically better problem than the older state where compact artifacts were missing both recipe reference and materialization. 
+
+The codebundle also confirms the remaining blocker is surgically localized: `replay_production_artifact(...)` already routes the “only missing `selected_window_materialization`” case into `replay_production_artifact_compact(...)`, and that compact helper currently just bails with “compact and recipe/manifest standalone-ready, but reconstructive replay is not implemented yet.” In other words, the branch already knows what path it wants; it just does not execute it yet. 
+
+That is why I think one more batch can plausibly finish the missing piece.
+
+## One-batch plan to fix everything missing
+
+The right goal for the next batch is not “more tuning.”
+
+The right goal is:
+
+**Implement compact reconstructive replay for `.ark2`, keep retained direct replay untouched as oracle, and prove exact standalone decode on `g1_quick_bridge` without source slices.** 
+
+### What “success” means now
+
+Minimum success:
+
+* retained `.ark2` still decodes exactly through `artifact_direct`
+* compact `.ark2` on `g1_quick_bridge` decodes exactly from the artifact alone
+* `used_source_slices=false`
+* `decode_path=artifact_reconstructive` or equivalent
+* compact bytes stay materially below `.aklp` and do not bounce back into retained-size territory 
+
+Very good success:
+
+* `g1_quick_bridge.ark2` still lives in the low hundreds
+* replay is exact
+* truthful reporting cleanly distinguishes retained vs compact paths
+* `g1_quick_bridge` remains stable and artifact-best or at least does not regress badly on the build side 
+
+Excellent success:
+
+* compact standalone replay works
+* bytes stay near the current **282-byte** result or improve toward the older ~250-byte frontier
+* frog can later be replayed through the same generic compact path without special-casing images  
+
+## Exact patch order for the next batch
+
+### 1) `replay.rs` is now the top file
+
+This is the real center of gravity.
+
+The current code already does this:
+
+* if nothing is missing, use direct retained replay
+* if the only missing thing is `selected_window_materialization`, route into compact replay
+* but compact replay currently bails instead of reconstructing output bytes 
+
+So the first job is to replace that bail with a real compact reconstructive path.
+
+The cleanest implementation strategy is:
+
+* build a compact decode plan from the existing manifest + inline recipe + window/chunk/override structures
+* reconstruct selected windows deterministically
+* assemble the decoded input bytes in target order
+* return `ProductionReplayOutcome` with:
+
+  * `decode_path=artifact_reconstructive`
+  * `used_source_slices=false`
+  * `recipe_reference_mode=ark1s-inline`
+
+This is the highest-probability patch because it uses the current artifact shape rather than redesigning the whole system first. 
+
+### 2) Use a hybrid compact fallback, but only if needed
+
+The best notes already pointed at the right mental model:
+
+* Class 1: window reconstructs exactly from engine, store nothing
+* Class 2: window reconstructs from engine plus tiny sparse patch
+* Class 3: stubborn window, allow explicit bytes only for that window, not for all windows
+
+This is important because it gives you a one-batch success path even if some windows do not reconstruct cleanly from the current compact metadata alone.
+
+So the rule for the next batch should be:
+
+**Do not reintroduce full `selected_window_materialization`. If replay implementation discovers pathological windows, add per-window sparse residual or tiny retained blobs only for those windows.** 
+
+That is how you preserve compactness while maximizing the chance of exact standalone decode in one batch.
+
+### 3) Patch `types.rs` only if replay proves one field family is still missing
+
+At the moment, the live truth surface says the compact artifact is standalone-ready except for materialization. The code’s own missing-field logic agrees. That means you should not begin by redesigning `types.rs` again.
+
+But if `replay.rs` implementation reveals that compact replay truly needs a tiny additional field family, then patch `types.rs` minimally to add one of these:
+
+* sparse per-window patch payload
+* compact residual blob
+* minimal reconstructive plan metadata
+
+What you should **not** add is any default full-window byte retention.
+
+### 4) `mod.rs` and `report.rs` should only be truth-surface cleanup after replay works
+
+Once reconstructive replay exists, reports should show:
+
+* `replay_status=ok`
+* `decode_path=artifact_reconstructive`
+* `used_source_slices=false`
+* `standalone_decode_ready=true`
+* exact decoded output status
+
+But do not spend the batch starting here. Reports are now downstream. The real missing logic is in compact replay.
+
+### 5) `tests.rs` should lock the doctrine
+
+The next batch should end by freezing these tests:
+
+* retained direct replay exact bytes still green
+* compact standalone replay exact bytes green
+* compact bytes < retained bytes
+* no source slices in either mode
+* `g1_quick_bridge` compact replay path explicitly asserts reconstructive decode, not accidental direct decode
+
+## Why I think this plan can work in one more batch
+
+Because the branch has already solved the hard uncertainty layers:
+
+* artifact build path is real again
+* compact bytes are real again
+* retained oracle is already proven
+* live Genesis1 quick bridge is stable and artifact-best at **2809**
+* compact artifact is already **282 bytes**
+* the compact replay gap is now exactly one named missing piece, not a shapeless schema failure 
+
+That is why I do **not** think the next batch is mainly a search problem. It is now a decoder-completion problem.
+
+## Comprehensive carry-over notes for the next instance
+
+You can paste this forward almost verbatim.
+
+---
+
+# K8DNZ carry-over notes — April 2, 2026
+
+## Executive snapshot
+
+This instance was a real milestone.
+
+The byte regression on the live `g1_quick_bridge` production artifact is essentially solved for the bridge case. The current truth probe builds:
+
+* `g1_quick_bridge.aklp = 851 bytes`
+* `g1_quick_bridge.ark2 = 282 bytes`
+* `production_bytes_saved_exact = 569`
+
+The law-program artifact remains stable and artifact-best on the quick bridge truth case:
+
+* `selected_total_piecewise_payload_exact = 2809`
+* `best_surface = artifact`
+* `stable = true`
+* `drift_exact = 0`
+* `collapse_90_failures = 0`
+* `newline_extinct_failures = 0` 
+
+The compact `.ark2` replay path is now narrowed to a single honest remaining gap:
+
+* `artifact_kind=ark2`
+* `replay_status=decoder_gap`
+* `recipe_reference_mode=ark1s-inline`
+* `selected_window_materialization_status=missing`
+* `decoder_gap_missing_fields=selected_window_materialization`
+* `standalone_decode_ready=false`
+* `next_step=wire_reconstructive_replay_for_compact_artifact` 
+
+That is the current source of truth.
+
+## What the branch has already accomplished
+
+### 1) Retained/oracle standalone replay was already proven
+
+Earlier notes established the retained direct path as the correctness oracle:
+
+* retained smoke `.ark2` around `1282` bytes
+* `replay_status=ok`
+* `decode_path=artifact_direct`
+* `used_source_slices=false`
+* `standalone_decode_ready=true`
+* exact materialized bytes
+
+That proof must not be lost.
+
+### 2) Compact artifacts are small again
+
+Earlier compact production artifacts were recovered to the low hundreds, and the current live branch now shows `g1_quick_bridge.ark2 = 282 bytes`, not the bloated retained-sized artifacts from the bad regression phase.
+
+### 3) The remaining problem is no longer size-first
+
+The old compact failure used to be:
+
+* external recipe reference
+* missing materialization
+* multi-field decoder gap
+
+That is no longer the current truth on `g1_quick_bridge`.
+
+Now compact production replay is missing only the reconstructive replay implementation. The branch has already moved from schema confusion to a sharply local decoder task.
+
+### 4) Artifact-side doctrine is still intact
+
+The top doctrine remains:
+
+**X = closed-form law-to-engine closure.**
+
+Do not confuse:
+
+* packed empirical search history
+* with small regenerable law structure plus sparse interruptions
+
+The current bridge case is good precisely because it stays sparse and replay-exact while being artifact-best.
+
+## Current live truth state
+
+### Genesis1 quick bridge
+
+Current best truth probe:
+
+* `.aklp = 851`
+* `.ark2 = 282`
+* `selected_total_piecewise_payload_exact = 2809`
+* `best_surface = artifact`
+* `stable = true`
+* `artifact_selection_kind = anchored-bridge-overlay`
+* `default_local_chunk_bytes = 96`
+* `bridge_object_kind = run`
+* `bridge_object_count = 1`
+* `bridge_object_window_count = 8`
+* `bridge_object_path_bytes_exact = 2` 
+
+Compact replay truth:
+
+* inline recipe already present
+* only `selected_window_materialization` missing
+* explicit next step is reconstructive replay wiring
+
+### Frog PNG universality probe
+
+The frog PNG test proved the current byte-domain pipeline can ingest image bytes too.
+
+Current frog result:
+
+* PNG size: user reported 4650 bytes
+* `.aklp = 756`
+* `.ark2 = 236`
+
+But the frog run is only a **universality signal**, not the primary truth probe:
+
+* selected artifact lost to freeze by 23
+* run was marked `UNSTABLE`
+* `collapse_90_failures = 5` 
+
+So frog is interesting, but it is not the main mission yet.
+
+## What remains missing
+
+Only one central engineering task remains on the compact bridge truth path:
+
+**Implement `replay_production_artifact_compact(...)` so a compact `.ark2` can reconstruct exact bytes without stored full selected-window materialization and without source slices.** 
+
+The codebundle confirms the current compact replay helper still just bails after validation, even though the artifact is already recipe/manifest standalone-ready in shape.
+
+## Exact plan for the next instance
+
+### Phase 1 — Freeze the oracle
+
+Do not weaken retained direct mode.
+
+Acceptance:
+
+* retained direct `.ark2` still exact
+* `decode_path=artifact_direct`
+* `used_source_slices=false` 
+
+### Phase 2 — Implement compact reconstructive replay in `replay.rs`
+
+Top target:
+
+* `replay_production_artifact_compact(...)`
+
+Acceptance:
+
+* `replay_status=ok`
+* `decode_path=artifact_reconstructive`
+* `used_source_slices=false`
+* exact bytes on `g1_quick_bridge`
+
+### Phase 3 — Add sparse residual fallback only if needed
+
+If some windows do not reconstruct exactly from existing compact ingredients:
+
+* add tiny per-window residual/patch support
+* do not reintroduce default full materialization
+* only pay explicit bytes for pathological windows
+
+### Phase 4 — Lock tests
+
+Add tests for:
+
+* retained exact standalone replay
+* compact exact standalone replay
+* no source slices
+* compact bytes remain < retained bytes
+* `g1_quick_bridge` reconstructive replay truth surface
+
+## File priority for next instance
+
+1. `crates/k8dnz-cli/src/cmd/apextrace/apex_law_program/replay.rs`
+2. `crates/k8dnz-cli/src/cmd/apextrace/apex_law_program/mod.rs`
+3. `crates/k8dnz-cli/src/cmd/apextrace/apex_law_program/tests.rs`
+4. `crates/k8dnz-cli/src/cmd/apextrace/apex_law_program/types.rs` only if replay implementation proves a tiny new compact metadata field is truly required
+
+## What not to do next instance
+
+Do not:
+
+* remove retained direct/oracle mode
+* merge retained and compact back into one ambiguous mode
+* widen into new lanes, performance work, or warning cleanup first
+* optimize only build bytes without replay proof
+* reintroduce dependency on source slices
+* call frog “solved” before compact standalone replay is clean on Genesis1
+
+## Recommended opening prompt for the next instance
+
+“Continue K8DNZ from the current April 2 carry-over state. Focus only on `g1_quick_bridge`. Current truth: `.aklp=851`, compact production `.ark2=282`, `best_surface=artifact`, `stable=true`, and compact production replay is down to a single missing piece: `selected_window_materialization`, with `next_step=wire_reconstructive_replay_for_compact_artifact`. Inspect `replay.rs`, `mod.rs`, `tests.rs`, and only patch `types.rs` if replay proves a minimal sparse residual field is needed. Preserve retained direct replay as oracle. Do not widen to new lanes or warning cleanup. Goal: exact standalone compact `.ark2` replay with `used_source_slices=false` while keeping bytes in the low hundreds.”
+
+---
+
+Bottom line:
+
+You are now much closer than you were a few sessions ago. The byte regression is substantially beaten on the live bridge case, the oracle exists, the compact artifact is already tiny, and the remaining missing work is finally small enough to describe in one sentence:
+
+**wire reconstructive replay for the compact artifact.**
+
+
+### END NOTE - APRIL 2026 - 23:30 CST
+
+
+### ARK2 NOTES - APRIL 2 2026 - 11:30 CST
+
+Here is a return-ready ark2 carry-over note you can use later.
+
+## Ark2 carry-over reference
+
+### Executive snapshot
+
+The ark2 situation is no longer vague. The compact production artifact path is real, recipe-inline, and still small, but compact standalone replay is not finished. The live compact replay gap remains exactly: `selected_window_materialization` missing, with the explicit next step still reported as `wire_reconstructive_replay_for_compact_artifact`.  
+
+The most important code fact is that the dispatcher already knows this is the only remaining compact gap: if nothing is missing it takes the direct path, and if the only missing field is `selected_window_materialization`, it routes to `replay_production_artifact_compact(...)`. But that compact helper still just bails with “reconstructive replay is not implemented yet.”  
+
+So the ark2 task is now a localized decoder-consumption problem, not a broad schema mystery. 
+
+---
+
+### What has already been proven
+
+There are archived notes preserving a **retained/oracle** ark2 regime where standalone artifact-only replay worked with:
+
+* `replay_status=ok`
+* `decode_path=artifact_direct`
+* `used_source_slices=false`
+* `recipe_reference_mode=ark1s-inline`
+* `standalone_decode_ready=true`
+* `decoded_output_status=exact_materialized_bytes`  
+
+That retained/oracle path must be treated as the correctness anchor. Multiple notes explicitly say to preserve it while compact replay is finished.  
+
+The branch also re-proved that compact artifacts themselves are real again. The archived Genesis1 quick bridge truth state records `.ark2 = 282 bytes`, artifact-best behavior, inline recipe, and only the single remaining compact replay gap.  
+
+---
+
+### What is not finished yet
+
+The compact `.ark2` path is still **not** doing standalone reconstructive replay. The current compact replay report still says:
+
+* `artifact_kind=ark2`
+* `replay_status=decoder_gap`
+* `recipe_reference_mode=ark1s-inline`
+* `selected_window_materialization_status=missing`
+* `decoder_gap_missing_fields=selected_window_materialization`
+* `standalone_decode_ready=false`
+* `next_step=wire_reconstructive_replay_for_compact_artifact`  
+
+That exact same compact gap also appeared in the newer chained artifact experiment on the bundled five-aklp file, which is important because it shows the issue is not Genesis-only; the same compact replay blocker remains on broader artifact-layer experiments too. 
+
+So the current honest state is:
+
+* retained/oracle standalone ark2 proof existed and must be preserved
+* compact ark2 build path is alive and small
+* compact ark2 standalone replay is still unfinished
+
+---
+
+### Why compact ark2 is blocked
+
+The first key blocker is explicit in code: `replay_production_artifact_compact(...)` does not implement replay yet. It validates and immediately bails. 
+
+The second blocker is structural. The compact artifact builder intentionally strips most replay config state:
+
+* `out.inputs.clear()`
+* `out.max_ticks = 0`
+* `out.window_bytes = 0`
+* `out.step_bytes = 0`
+* seeds and sweep fields are cleared too 
+
+But the ordinary decode-plan builder still expects `config.inputs[input_index]` to exist when it assembles decoded input plans. If those inputs are gone, the direct decode-plan route cannot simply be reused unchanged for compact replay. 
+
+That is why compact replay is not a one-line fix. The current compact artifact shape erased too much of the direct path’s scaffolding, so compact replay needs either:
+
+* a separate reconstructive path that does **not** depend on `config.inputs`, or
+* a minimal compact input-descriptor layer added back in a size-conscious way. 
+
+---
+
+### The exact engineering problem now
+
+The project is no longer stuck on “what fields should a production artifact contain?” The code and notes both show that the compact artifact already has the right high-level shape:
+
+* inline recipe
+* window manifest
+* compact production form
+* truthful next-step reporting  
+
+The remaining problem is:
+
+**Make compact `.ark2` reconstruct exact bytes without full selected-window materialization and without source slices.** 
+
+That is the core missing part.
+
+---
+
+### The acceptable first finish
+
+The archived notes are very clear that the first acceptable standalone win does **not** have to be direct `.ark2 -> bytes`. An honest staged finish is acceptable:
+
+`.ark2 -> reconstructed .aklp (or exact in-memory .aklp-equivalent) -> exact original bytes`
+
+as long as `.ark2` is the only retained artifact and the intermediate `.aklp` is reconstructed internally rather than loaded from elsewhere.  
+
+That means when ark2 work resumes, the team should not force a direct-bytes path first if `.ark2 -> aklp -> bytes` is the fastest honest finish.  
+
+---
+
+### File-by-file resume plan
+
+#### 1) `replay.rs` is the center of gravity
+
+This is the top file. The compact helper currently bails, and that is where reconstructive replay should be implemented first. The notes explicitly put `replay.rs` first in the patch order.  
+
+Target behavior for compact replay:
+
+* `replay_status=ok`
+* `decode_path=artifact_reconstructive`
+* `used_source_slices=false`
+* exact bytes or exact internally reconstructed `.aklp` equivalent  
+
+#### 2) `types.rs` may need a minimal compact-support patch
+
+Because `production_compact_replay_config(...)` clears `inputs` and other decode scaffolding while `decode_plan()` still expects them, `types.rs` likely needs a small change so compact replay can reconstruct outputs without dragging back the full retained/oracle payload shape. 
+
+This should be a **minimal** patch. The doctrine explicitly warns against default full-window retention and against bloating compact artifacts back toward retained size.  
+
+#### 3) `report.rs` and `mod.rs` come after replay works
+
+Once compact replay exists, reports should truthfully distinguish the compact reconstructive path from retained direct decode. The notes say these files are downstream cleanup, not the place to start. 
+
+#### 4) `tests.rs` must freeze the doctrine
+
+When ark2 work resumes, the tests should lock:
+
+* retained direct replay exact bytes still green
+* compact reconstructive replay exact bytes green
+* compact bytes remain smaller than retained bytes
+* `used_source_slices=false` in both paths
+* the compact path is explicitly reconstructive, not accidental direct replay 
+
+---
+
+### What should not happen when we return to ark2
+
+The notes are emphatic here. The next ark2 session should **not** widen into:
+
+* warnings cleanup
+* speed work
+* new surface sweeps
+* broad experiments
+* default full materialization
+* bloating compact artifacts back into retained-size artifacts  
+
+The ark2 task is narrow now. It should stay narrow.
+
+---
+
+### The quality doctrine to preserve
+
+There are two different wins here, and they must not be confused.
+
+One win is **correctness**:
+
+* retained/oracle artifact-only replay exact bytes
+* no source slices
+* truthful decode reporting  
+
+The other win is **artifact quality**:
+
+* compact artifacts in the low hundreds
+* sparse bridge-aware structure
+* no regression back into dense retained-size production artifacts  
+
+The project must preserve the first while restoring the second. That tension is central.
+
+---
+
+### Current live compact source of truth to resume from
+
+When we return to ark2 later, the compact truth state to anchor on is:
+
+* Genesis1 quick bridge compact `.ark2` around `282 bytes`
+* recipe already inline
+* only missing compact replay ingredient reported is `selected_window_materialization`
+* next step still explicitly says `wire_reconstructive_replay_for_compact_artifact`  
+
+And the current code truth to anchor on is:
+
+* compact helper still bails
+* compact config clears `inputs`
+* direct decode-plan path still expects `config.inputs`  
+
+That combination is the real resume point.
+
+---
+
+### The newest broader artifact-layer evidence worth remembering
+
+The recent chained bundle test of five prior `.aklp` files produced:
+
+* new `.aklp = 992`
+* compact `.ark2 = 318`
+* artifact-best surface on the bundled case
+* compact replay still blocked by the same `selected_window_materialization` gap 
+
+That matters because it suggests the compact ark2 blocker is now a reusable systems issue, not just a one-off Genesis1 quick bridge problem.
+
+---
+
+### Best one-paragraph resume prompt for later
+
+Continue K8DNZ from the compact-ark2 decoder-completion state. Preserve the retained/oracle standalone replay proof, but resume from the live compact truth where recipe is inline and the only remaining compact replay gap is `selected_window_materialization`. Do not widen into warnings, speed work, or new sweeps. Patch `replay.rs` first, use a minimal `types.rs` change only if needed because compact config cleared `inputs`, allow `.ark2 -> reconstructed .aklp -> exact bytes` as the first honest standalone win, and keep `used_source_slices=false` throughout.  
+
+If you want, next I can turn this into a tighter “carry-over pack” version optimized for copy-pasting into the next session.
+
+
+### END ARK2 NOTES - APRIL 2 2026 - 11:30 CST
+
+### BEGIN NOTE - APRIL 2 2026 - 11:35 CST
+
+Absolutely. Here is a carry-over pack for the next instance, with the new `.ark1` rename and `comp/` → `decomp/` proof workflow folded in.
+
+## Executive snapshot
+
+The branch has already proved three important things:
+
+1. The **truth artifact path** is real and strong: current law-program builds are producing small `.aklp` artifacts and exact replay reports with `drift_exact=0` on the proven path. 
+2. The **compact production artifact path** is also real and small, but compact standalone replay is still blocked by the same remaining decoder seam: `selected_window_materialization` missing, with `next_step=wire_reconstructive_replay_for_compact_artifact`.
+3. The recent chained bundle experiment proved that **artifact-layer compression is real**: bundling five prior truth artifacts into one raw file and re-running the law-program path produced a new artifact at `992` bytes, with a compact `.ark2` at `318` bytes, and the artifact itself won the surface comparison. 
+
+The next session should **not** resume with ark2 first. Ark2 should be parked. The next session should instead do the **productization/proof UX step**:
+
+* rename truth artifacts from **`.aklp` → `.ark1`**
+* create a simple visible workflow using **`comp/`** and **`decomp/`**
+* make it easy to:
+
+  * place an input file in `comp/`
+  * produce a `.ark1` file in `comp/`
+  * replay that `.ark1` into `decomp/` as the reconstructed original file
+
+That gives the repo a concrete “see it with your own eyes” workflow instead of relying on terminal trust alone.
+
+---
+
+## What has been accomplished so far
+
+### 1) Truth artifacts are working and exact on the current proven path
+
+The law-program replay path still produces exact replay totals when replaying the truth artifact. In the chained bundle run, replay matched the artifact total exactly and reported `drift_exact=0`, while also showing `best_surface=artifact`. 
+
+That means the project is **not** blocked by “does the truth artifact replay at all?” That part is already functioning in its current report-driven form.
+
+### 2) Compact artifacts remain strong, but compact decode is unfinished
+
+The compact replay report for the chained bundle case still says:
+
+* `artifact_kind=ark2`
+* `replay_status=decoder_gap`
+* `recipe_reference_mode=ark1s-inline`
+* `selected_window_materialization_status=missing`
+* `decoder_gap_missing_fields=selected_window_materialization`
+* `standalone_decode_ready=false`
+* `next_step=wire_reconstructive_replay_for_compact_artifact`
+
+That is the same narrow compact-decoder seam we already identified. Ark2 is therefore **close enough to preserve**, but not the right first target for the next session.
+
+### 3) Chained artifact compression is now a real measured signal
+
+The bundled-artifact run matters a lot.
+
+From the five-artifact bundle experiment:
+
+* bundled input artifact stream: `4048` bytes
+* new truth artifact: `992` bytes
+* new compact artifact: `318` bytes
+* replay stayed exact on the truth-artifact path
+* artifact beat freeze/split/bridge surfaces on that run
+* the run was still graded unstable because `collapse_90_failures=9` 
+
+This does **not** prove infinite chain compression, but it does prove that **a second artifact layer can still carry strong compressible structure**.
+
+---
+
+## The current repo truth relevant to next session
+
+### The build path already supports writing artifacts wherever you want
+
+`run_build(...)` writes the artifact to `args.out`, and if `--out-ark2` is provided it writes the compact production artifact to that path as well. If `--out-ark2` is omitted, it infers an ark2 path from the truth artifact path.
+
+That means the future `comp/` UX is not fighting the build system. The build system is already compatible with explicit output paths.
+
+### The replay path still writes reports, not decoded user output files
+
+The current `run_replay(...)` path renders a replay report and either writes it via `--out-report` or prints it. The current replay surface does **not** expose a user output file for reconstructed bytes.
+
+That is the most important UX gap for the next session. The user wants visible proof in folders, not just report text.
+
+### The scripts still hard-code `/tmp/*.aklp`
+
+The quick script currently creates:
+
+* `/tmp/${label}.aklp`
+* `/tmp/${label}.ark2`
+* replay/build report files in `/tmp/...` as well
+
+So the `.ark1` rename and `comp/` / `decomp/` proof workflow will require changing script-level defaults, not just internal Rust code.
+
+### The extension inference logic is still keyed on `.aklp`
+
+The current helper logic still says:
+
+* if a truth artifact ends with `.aklp`, infer `.ark2`
+* if it already ends with `.ark2`, keep it
+* otherwise no inference
+
+That means extension renaming is a real code change, not a cosmetic README edit.
+
+---
+
+## The new top-priority objective for the next session
+
+### Primary deliverable
+
+Make the repo support this visible workflow:
+
+1. Put a source file into `comp/`
+2. Run a simple command that creates a **`.ark1`** truth artifact in `comp/`
+3. Replay that `.ark1` artifact into **`decomp/`**
+4. See the reconstructed file appear in `decomp/`
+5. Compare bytes or hash to prove it is exact
+
+This should become the first clean demo path for repo visitors.
+
+### Why this is now the right next move
+
+Because right now the project can say:
+
+* “the truth artifact replays correctly according to reports”
+* “compact artifacts are small and close”
+* “ark2 is still missing compact reconstructive replay”
+
+But it cannot yet give a first-time user the simple experience:
+
+> “Here is the file I compressed. Here is the `.ark1`. Here is the decompressed result in another folder.”
+
+That is the cleanest next trust surface.
+
+---
+
+## Exact changes to carry into next session
+
+## A. Rename `.aklp` → `.ark1`
+
+This is now a project-level naming decision.
+
+### Meaning of the rename
+
+* `.aklp` = old truth artifact extension
+* `.ark1` = new truth artifact extension going forward
+* `.ark2` = compact production artifact remains `.ark2`
+
+The rename should be treated as a UX clarification:
+
+* `.ark1` = truth / replayable first-layer artifact
+* `.ark2` = compact production artifact
+
+### Places that must change
+
+#### 1) Script defaults and emitted paths
+
+`scripts/run_apex_law_program.sh` currently hard-codes `/tmp/${label}.aklp` in both build_case and quick mode. That must become `/tmp/${label}.ark1` or, better, be generalized so the session can target `comp/` and `decomp/` cleanly.
+
+The tuned script also still uses `.aklp` in its sample commands. 
+
+#### 2) Path inference logic
+
+`infer_ark2_path(...)` currently checks for `.aklp` and maps it to `.ark2`. That logic must switch to `.ark1` as the truth-artifact extension.
+
+#### 3) Reports / status wording / grep patterns
+
+Anything that prints “artifact path” or assumes `.aklp` in human-facing output should be updated so the repo’s public language now says `.ark1` for truth artifacts. The quick script’s current status/report posture is still built around the older extension. 
+
+#### 4) Notes / docs / tests / examples
+
+The old notes still refer everywhere to `.aklp`, including acceptable proof forms and next-step doctrine. Those references need to be translated conceptually to `.ark1`, while preserving the same architecture.
+
+---
+
+## B. Add the `comp/` and `decomp/` proof workflow
+
+### Desired UX
+
+Repo root should contain:
+
+* `comp/`
+* `decomp/`
+
+And the workflow should be obvious:
+
+* **compress**: source file goes into `comp/`, resulting `.ark1` appears in `comp/`
+* **decompress**: read `.ark1` from `comp/`, reconstruct original file into `decomp/`
+
+### Why this matters
+
+The current replay surface is still fundamentally **report-first**. The user wants **artifact-first and file-visible** proof. That is the right productization move.
+
+### What the next session should implement
+
+There are two acceptable levels:
+
+#### Option 1 — direct CLI upgrade
+
+Add output-file support directly to the law-program replay command so:
+
+```bash
+target/debug/apex_law_program replay --artifact comp/example.ark1 --out-file decomp/example.bin
+```
+
+writes the reconstructed bytes to disk.
+
+This is the cleanest long-term UX.
+
+#### Option 2 — wrapper-script first
+
+If the Rust replay CLI is not yet ready to emit user files cleanly, create a thin wrapper script that orchestrates build/replay into `comp/` and `decomp/` while the underlying Rust code is patched.
+
+This is acceptable only as a temporary bridge.
+
+### Strong recommendation
+
+Do **not** stop at wrapper-only if the Rust replay command can be patched in the same session. The best proof surface is:
+
+* artifact path chosen by user
+* decoded output path chosen by user
+* no hidden `/tmp` dependence for the main demo path
+
+---
+
+## Exact next-session file targets
+
+### Priority 1 — replay/output UX
+
+1. `crates/k8dnz-cli/src/cmd/apextrace/apex_law_program/args.rs`
+2. `crates/k8dnz-cli/src/cmd/apextrace/apex_law_program/mod.rs`
+3. `crates/k8dnz-cli/src/cmd/apextrace/apex_law_program/replay.rs`
+
+Why:
+
+* `args.rs` likely needs a new `--out-file` or `--out-dir`
+* `mod.rs` currently writes replay reports, not decoded files
+* `replay.rs` is where the actual truth-artifact replay data can be surfaced as bytes rather than only summarized as report totals
+
+### Priority 2 — extension rename
+
+4. `crates/k8dnz-cli/src/cmd/apextrace/apex_law_program/mod.rs`
+5. `scripts/run_apex_law_program.sh`
+6. `scripts/run_apex_law_program_tuned.sh`
+
+Why:
+
+* `infer_ark2_path(...)` still assumes `.aklp` → `.ark2`
+* the quick/tuned scripts still hard-code `.aklp` in output paths and examples
+
+### Priority 3 — tests and proof fixtures
+
+7. `crates/k8dnz-cli/src/cmd/apextrace/apex_law_program/tests.rs`
+
+Why:
+
+* once `.ark1` and file-output replay exist, the proof should be locked by a tiny deterministic artifact roundtrip test
+* the next truth-artifact proof should stop being “terminal-only” and become a real byte-output assertion
+
+---
+
+## Exact next-session implementation doctrine
+
+### Part 1 — finish truth-artifact visible decode before returning to ark2
+
+The next session should prioritize:
+
+**`.ark1` file in `comp/` → exact reconstructed original file in `decomp/``**
+
+before reopening ark2.
+
+Why:
+
+* truth-artifact replay is already the proven path
+* replay currently has exact totals and `drift_exact=0` on that path 
+* making that visible as a file output is the shortest path to a repo-level proof UX
+
+### Part 2 — ark2 remains parked, but its doctrine stays preserved
+
+Ark2 should remain paused with this retained doctrine:
+
+* compact replay still blocked only by reconstructive consumer wiring
+* acceptable future proof remains either:
+
+  * direct `.ark2 -> bytes`
+  * or `.ark2 -> reconstructed .ark1 -> bytes` internally
+
+That doctrine should **not** be lost while `.ark1` UX is being productized.
+
+---
+
+## What must remain true after the next session
+
+The next session should be considered successful only if all of these are true:
+
+1. `.aklp` has been renamed to `.ark1` consistently enough that the main workflow no longer teaches the old extension.
+2. A user can place a file in `comp/`, run one clear command, and get a `.ark1` artifact in `comp/`.
+3. A user can point replay at that `.ark1` and produce the reconstructed original file into `decomp/`.
+4. The repo demonstrates the proof by visible filesystem artifacts, not only replay reports.
+5. Existing truth-artifact exactness remains intact.
+6. Ark2 doctrine is preserved, but ark2 itself is not allowed to distract the session.
+
+---
+
+## Guardrails for the next session
+
+Do **not** widen into:
+
+* ark2 compact replay completion
+* warnings cleanup
+* README polishing before the workflow works
+* new search/surface experiments
+* performance work
+* changing the scientific doctrine around chain compression
+
+The next session is a **UX + naming + visible proof** session.
+
+---
+
+## Current scientific truth to preserve in the notes
+
+### Compression truth
+
+* Compression is real.
+* Truth artifacts are strong and replay-exact on the current proven path.
+* Compact artifacts are real and small but still lack finished standalone compact replay.
+
+### Chain-compression truth
+
+* A second artifact layer can still compress strongly.
+* The bundled five-artifact test produced `992`-byte truth artifact and `318`-byte compact artifact from a `4048`-byte bundled input stream. 
+* That is a real research signal, but not proof of infinite chaining.
+
+### Ark2 truth
+
+* Compact `.ark2` still reports `decoder_gap`
+* missing field remains `selected_window_materialization`
+* next step remains reconstructive replay wiring
+
+---
+
+## Best next-session acceptance test
+
+The next instance should aim to make this possible:
+
+```bash
+mkdir -p comp decomp
+cp path/to/input.file comp/
+
+target/debug/apex_law_program build \
+  --recipe configs/tuned_validated.k8r \
+  --in comp/input.file \
+  --out comp/input.ark1 \
+  --out-ark2 comp/input.ark2 \
+  --out-report comp/input_build.txt
+
+target/debug/apex_law_program replay \
+  --artifact comp/input.ark1 \
+  --out-file decomp/input.file \
+  --out-report decomp/input_replay.txt
+```
+
+Then validate with byte-compare or hash-compare.
+
+That is the repo proof target.
+
+The key point is not the exact flag names. The key point is that the **workflow shape** must become real.
+
+---
+
+## Best one-paragraph resume prompt for the next instance
+
+Continue K8DNZ from the current truth-artifact-success / compact-ark2-paused state. Do not work on ark2 first. Rename the truth artifact extension from `.aklp` to `.ark1`, patch all main script and path-inference surfaces that still hard-code `.aklp`, and implement a visible repo-root proof workflow using `comp/` and `decomp/`: build a `.ark1` into `comp/`, then replay that `.ark1` into `decomp/` as the original file. The current build system already supports explicit artifact output paths, but replay still writes reports instead of reconstructed user files, so the next coding center of gravity should be `args.rs`, `mod.rs`, and `replay.rs`, with script cleanup afterward. Preserve the parked ark2 doctrine exactly as-is for a later session.
+
+If you want, next session can start from the smallest required file set for this `.ark1` + `comp/decomp` patch, and keep it strictly to full paste-ready files.
+
+
+### END NOTE - APRIL 2 2026 - 11:35 CST
+
+
+
+### BEGIN NOTE - APRIL 2 2026 - 19:45 CST
+
+Here is the carry-over pack I would use for the next instance.
+
+# K8DNZ carry-over notes — April 2, 2026 late-night state
+
+## 1) Non-negotiable project goal
+
+The goal is **real file compression**, not a hash, not a pointer, not a recipe that still needs the source file on disk. `ark1` is supposed to behave like a genuine compressed archive object: one file in, one standalone `.ark1` out, and that `.ark1` alone must regenerate the original bytes with `used_source_slices=false`. The broader K8DNZ doctrine still remains the same: deterministic cadence engine, fixed-point turns, no π dependence in core correctness, same recipe+seed reproduces the same output.  
+
+Put even more plainly for the next instance:
+
+**We are building a compressor in the spirit of 7zip/zstd, but with our own cadence/law-program architecture.**
+We are **not** trying to build a hash, a locator, a pointer to the source file, or a fake replay surface.
+
+---
+
+## 2) The top doctrine that must stay at the top
+
+The project-wide doctrine is still:
+
+**The missing X is closed-form law-to-engine closure.**
+
+That means ApexTrace and atlas can discover empirical local winners, but the final codec still needs a low-dimensional cadence family that regenerates the dominant `law_path` without per-window brute search. The prototype shape is still **dominant core + sparse interruptions**, not dense arbitrary packing. In practical artifact terms, the winner must stay exact, stable, sparse, and cheap enough that the artifact itself absorbs the best surface rather than always losing to freeze / bridge-freeze.  
+
+This doctrine matters because the next batch should not devolve into “make bytes smaller by any means.”
+The bytes have to get smaller **while preserving exact standalone replay** and while still looking like cadence closure instead of brute-force retained blobs.
+
+---
+
+## 3) What has genuinely been accomplished so far
+
+A lot of the project is real and should not be mentally discarded.
+
+First, the original cadence machine doctrine is still intact in the repo: counter-rotating FREE_ORBIT, deterministic alignment window, LOCKSTEP on the frustum, fixed separation in lockstep, deterministic field sampling, fixed-point turns, and same recipe+seed reproducibility. That part of the project remains structurally sound.  
+
+Second, the workspace is now real and substantial. The current bundle shows `k8dnz-core`, `k8dnz-cli`, and `k8dnz-apextrace`, plus the law-program cluster, atlas/freeze/manifest surfaces, merkle tools, timemap tools, and the public `ark1` binary. This is not a sketch anymore.  
+
+Third, the project has already shown strong compression signals on the truth-artifact side. Earlier tracked Genesis1 pure-body work hit **701 bytes from 4201 bytes**, about **83.3% total file compression** on that artifact family. That is an important milestone and should stay in the notes as real evidence that the system can collapse structure honestly in at least part of the stack. 
+
+Fourth, the compact-vs-retained production-artifact doctrine is now much clearer than it used to be. The notes already preserved a retained/oracle path where standalone replay worked with `decode_path=artifact_direct` and `used_source_slices=false`, and they explicitly say that retained/oracle mode must be preserved as the correctness anchor while compact standalone replay is finished.  
+
+So the project is not fake, and it is not back at zero.
+The current problem is narrow and concrete.
+
+---
+
+## 4) The honest current live state after this latest batch
+
+The latest public `ark1` work corrected one problem and exposed the next one.
+
+Before, public `ark1` had been routed through a retained standalone path, which made replay honest but blew artifact size up badly. That was the wrong shipping behavior. The current code has now switched public `ark1` to write a **compact shipping artifact** under the `.ark1` extension instead of the bloated retained form. The build side literally writes a compact artifact, marks it as `public_ark1_mode=compact_shipping`, reports whether `selected_window_materialization` is present or missing, and records `next_step` from the decoder-gap logic. 
+
+On replay, the public path now behaves honestly too. When it sees a compact-shipping `.ark1` that is not yet standalone-decodable, it writes a replay-gap report and fails with the explicit message:
+
+`compact public .ark1 detected: size-first shipping artifact is not yet standalone-decodable; next_step=wire_reconstructive_replay_for_compact_artifact`
+
+That exact public failure mode is now in the current codebundle.  
+
+That means the latest user-visible state is:
+
+* public `.ark1` is now on the **right artifact-shape direction**
+* but public `.ark1` is **not yet a finished standalone decompressor**
+* the failure is now honest, explicit, and narrowed to the compact reconstructive replay seam
+
+This is why your latest terminal session ended in:
+
+* successful compact `.ark1` build
+* explicit standalone-decode refusal
+* final `MISMATCH`
+
+That mismatch is expected under the current code path because decode is intentionally refusing to fake success.
+
+---
+
+## 5) The core unresolved problem, stated as simply as possible
+
+The project is now blocked on one main engineering problem:
+
+**Make compact `.ark1` reconstruct exact bytes from the artifact alone, without source slices, without default full-window materialization, and without re-bloating into retained size.**
+
+The notes have been converging on this for a while under the `.ark2` language, and the same doctrine now applies directly to public `.ark1`: compact shipping artifacts are real and small, but reconstructive replay is not finished yet. The compact replay gap is still centered on `selected_window_materialization`, and the right next step is still `wire_reconstructive_replay_for_compact_artifact`.  
+
+The most important warning from the notes is also still correct:
+
+**Do not reintroduce full `selected_window_materialization` as the default compact solution.**
+That is exactly how artifact size explodes back toward retained/oracle mode. The next patch must prefer deterministic reconstruction, then sparse per-window residual only where truly necessary, and only retain explicit bytes for pathological windows as a last resort.  
+
+So the live project tension is now perfectly clear:
+
+* **retained/oracle** = correct, standalone, but too big
+* **compact/shipping** = small and honest, but not yet standalone-decodable
+
+The next mission is to close that gap without cheating.
+
+---
+
+## 6) Current file-level reality and why the failure is localized
+
+The current code already knows how to distinguish the modes.
+
+On the build side, the public helper now writes compact `.ark1`, records whether materialization is present, whether the window manifest is present, whether standalone decode is ready, and what the next decoder step is. That is why the build surface is already reporting the compact-shipping truth clearly. 
+
+On the replay side, the public helper already tries to decode `ProductionReplayArtifact` first, and if replay fails it turns the decoder-gap into a truthful public error rather than a fake decode. It already computes `missing_fields`, `next_step`, and `compact_reconstructive_pending`, and it uses those to decide whether to emit the compact-public-ark1 failure.  
+
+That means the current bottleneck is not a repo-wide mystery.
+It is a localized decoder-completion problem in the law-program production-artifact path.
+
+---
+
+## 7) What the next instance must do first
+
+The next instance should stay extremely narrow.
+
+Do **not** start with:
+
+* new lanes
+* performance work
+* warning cleanup
+* README polish
+* new big sweeps
+* broad experimentation
+* retuning the whole engine
+
+The next session should focus on **compact standalone replay for public `.ark1`**.
+
+The correct first engineering target is:
+
+**Implement reconstructive replay for compact production artifacts so that public `ark1 -d` can succeed on compact-shipping `.ark1` with `used_source_slices=false`.**
+
+The notes already gave the right shape for this:
+
+1. Build a compact decode plan from inline recipe + manifest + chunk/override/bridge structures.
+2. Deterministically reconstruct windows.
+3. Use sparse residual / tiny retained blobs only for pathological windows if reconstruction is not exact.
+4. Reassemble final decoded bytes in order.
+5. Return a truthful replay outcome such as `decode_path=artifact_reconstructive`, `used_source_slices=false`. 
+
+That remains the highest-probability route.
+
+---
+
+## 8) Updated file priority for the next instance
+
+Given the current public compact `.ark1` state, I would set the file priority like this:
+
+### First priority
+
+`crates/k8dnz-cli/src/cmd/apextrace/apex_law_program/replay.rs`
+
+Why: this is where compact replay must stop bailing and start reconstructing.
+
+### Second priority
+
+`crates/k8dnz-cli/src/cmd/apextrace/apex_law_program/mod.rs`
+
+Why: public `ark1` behavior is routed here, and once compact replay works this is the place that needs to surface the success path truthfully.
+
+### Third priority
+
+`crates/k8dnz-cli/src/cmd/apextrace/apex_law_program/tests.rs`
+
+Why: once replay is implemented, the doctrine has to be frozen with exact no-cheating tests.
+
+### Fourth priority, only if replay proves it is necessary
+
+`crates/k8dnz-cli/src/cmd/apextrace/apex_law_program/types.rs`
+
+Why: do not redesign types first unless replay implementation proves that one minimal compact residual field family is truly needed. The notes explicitly warn against starting by bloating types again.  
+
+I would **not** start with `build.rs` unless replay proves a missing build/output toggle is still needed after reconstructive replay exists.
+
+---
+
+## 9) Acceptance criteria for the next instance
+
+The next instance should be considered successful only if all of these are true:
+
+### Minimum success
+
+* public `ark1 -c text/Genesis1.txt -o comp` produces a compact `.ark1`
+* public `ark1 -d comp/Genesis1.ark1 -o decomp` succeeds
+* the original source file can be moved out of the way before decode
+* byte compare returns exact match
+* replay reports `used_source_slices=false`
+
+### Very good success
+
+* compact standalone `.ark1` is materially smaller than retained/oracle mode
+* the public replay report clearly says it used a reconstructive standalone path
+* the retained/oracle path still exists as fallback proof and test anchor
+
+### Excellent success
+
+* Genesis1 standalone `.ark1` lands back near the intended **~800 byte** region, or better
+* exact standalone replay remains green
+* no source slices
+* no default full-window retention
+* the result is still clearly a real compressed archive object, not a disguised retained blob
+
+That is the standard.
+Nothing weaker should be called “done.”
+
+---
+
+## 10) What not to do next time
+
+Do not:
+
+* reintroduce dependency on source slices
+* silently map public `ark1` back to bloated retained mode just to make replay pass
+* call compact standalone solved before exact byte proof exists
+* optimize only build-side bytes without replay proof
+* merge retained and compact back into one ambiguous artifact mode
+* widen into new lanes or broad search before this replay seam is closed
+
+The retained/oracle path is precious.
+The compact/shipping path is the product target.
+Those two should stay conceptually separate until compact standalone replay is truly finished.  
+
+---
+
+## 11) Grounded odds from the current state
+
+My current read for the next instance:
+
+* **Preserve retained/oracle correctness while continuing compact work:** about **95%**
+* **Get compact public `.ark1` to standalone exact replay in the next focused batch:** about **80%**
+* **Do that without reintroducing source slices:** about **90%**
+* **Get Genesis1 compact standalone `.ark1` back near the desired ~800-byte region in that same batch:** about **55%**
+* **Get all the way into the older low-hundreds style frontier immediately:** about **30–40%**
+
+Why I’m not lower:
+the failure is now narrow, public, and explicit; the code already routes compact shipping honestly; the project already has a retained correctness anchor; and the replay seam is concentrated in the law-program production-artifact path.
+
+Why I’m not higher on the size target:
+exact standalone + small bytes is the hard part, and the notes are right that the challenge is not merely “make it small,” but “make it small while remaining exact and standalone.” 
+
+---
+
+## 12) Best opening prompt for the next instance
+
+Use this almost verbatim:
+
+> Continue K8DNZ from the April 2 late-night compact-public-ark1 state. The goal is real standalone file compression, not hashes, pointers, or source-backed replay. Public `ark1 -c` now writes a compact shipping `.ark1`, and public `ark1 -d` honestly fails with `compact public .ark1 detected ... next_step=wire_reconstructive_replay_for_compact_artifact`. Do not revert to bloated retained mode as the shipping answer. Focus first on `replay.rs`, then `mod.rs`, then `tests.rs`, and only patch `types.rs` if replay proves a minimal compact residual field is required. Preserve retained/oracle replay as the correctness anchor. Goal: `Genesis1.ark1` around the ~800-byte class, standalone exact replay, `used_source_slices=false`, and no cheating.
+
+---
+
+## 13) One-paragraph handoff summary
+
+K8DNZ is no longer confused about what it is building. The project is trying to become a real standalone compressor, not a recipe pointer or a hash-like locator. The cadence engine doctrine is still intact, the workspace is real, and strong compression signals already exist on the truth-artifact side, including a tracked Genesis1 pure-body artifact around 701 bytes. The latest public `ark1` work corrected the product direction by switching away from bloated retained output and onto compact shipping artifacts, but replay now honestly stops at the remaining seam: compact reconstructive standalone decode is not implemented yet. The next instance should stay narrow and solve exactly that problem: compact `.ark1` must reconstruct exact bytes from the artifact alone, with `used_source_slices=false`, without default full-window materialization, and without inflating back into retained size.
+
+
+### END NOTE - APRIL 2 2026 - 19:45 CST
+
+
+
+### BEGIN NOTE - APRIL 2 2026 - 20:45 CST
+
+Here is a clean carry-over pack for the next instance.
+
+## Executive snapshot
+
+This session should be treated as an **exploratory clarification session**, and that was valuable. We did not close the compact decode seam, but we did remove a lot of confusion. The project is now much clearer about what the real artifact families are, what the actual missing decoder pieces are, and what the next branches should be. The repo is substantial and real, the cadence doctrine is still intact, and the public `ark1` path is now aimed at the right shipping shape rather than the bloated retained one.  
+
+The single most important truth is this:
+
+**public `.ark1` is now the compact shipping artifact, but compact standalone replay is still not implemented.** The current public path honestly builds compact `.ark1`, and honestly refuses to fake decode success. The remaining reported next step is still `wire_reconstructive_replay_for_compact_artifact`.   
+
+---
+
+## What the project has already accomplished
+
+The project is not at zero, and it is not just a thought experiment.
+
+The original cadence-machine doctrine is still the same: deterministic FREE_ORBIT, deterministic alignment, LOCKSTEP on the frustum, deterministic field influence, fixed-point turns, same recipe+seed reproducibility. The workspace now includes `k8dnz-core`, `k8dnz-cli`, `k8dnz-apextrace`, the law-program cluster, timemap tools, merkle tools, atlas/freeze/manifest surfaces, and the public `ark1` binary.  
+
+On the truth-artifact side, Genesis1 has already shown strong compression signals. The tracked pure-body Genesis1 artifact reached about **701 bytes from 4201 bytes**, which is about **83.3% compression** on that artifact family. That remains an important real milestone and should stay in the notes. 
+
+The artifact-family naming truth is also clearer now:
+
+* old `.aklp`
+* renamed `.ark1`
+* compact public shipping artifact
+
+are now the **same intended target family** from the project/product perspective. The real distinction is not “truth artifact vs public artifact.” The real distinction is **compact/shipping target** versus **retained/oracle correctness anchor**.  
+
+---
+
+## Honest current live state
+
+The current public `ark1` work corrected one major product-direction mistake.
+
+Before, public `ark1` had been routed through retained standalone output, which made replay honest but made the artifact too large to be the true shipping answer. The current code now writes a **compact shipping `.ark1`**, records its decoder-gap truth, and refuses to pretend that compact decode works when it does not. That is good. The branch is now honest.  
+
+The current blocker is narrow:
+
+**Make compact `.ark1` reconstruct exact bytes from the artifact alone, with `used_source_slices=false`, without default full-window materialization, and without re-bloating into retained size.** The notes and code both agree that the current compact replay gap is centered on `selected_window_materialization`, and the explicit next step is still `wire_reconstructive_replay_for_compact_artifact`.   
+
+This means the current state is:
+
+* **retained/oracle** = correct and standalone, but too large
+* **compact/shipping** = small and honest, but not yet standalone-decodable. 
+
+---
+
+## Why encode exists but compact decode still does not
+
+This session clarified a very important conceptual point.
+
+We **do** know how to build the artifact, but the compact build currently throws away information that the trivial inverse would need. In compact mode, `ProductionReplayArtifact` keeps the inline recipe, `window_manifest`, `chunk_overrides`, and `bridge_segments`, but `selected_window_materialization` is empty by design. It also strips most replay scaffolding from compact config, including `inputs`, ticks, window sizing, seeds, and sweep fields. That is why the direct retained decode path cannot simply be reused unchanged for compact replay. 
+
+So the forward path is using more information than the compact reverse path preserves. That is the whole reason compact decode is still missing. This is not because the repo is incoherent. It is because the compact artifact is intentionally sparse and the reconstructive inverse has not been finished yet.  
+
+---
+
+## The two decode directions explored in this session
+
+We surfaced two real candidate routes for finishing compact standalone replay.
+
+### Path A: engine-leaning reconstructive replay
+
+One path is to lean heavily on the existing K8DNZ engine. The engine is real, deterministic, and already used elsewhere in the repo for exact keystream-style decode in another artifact family. That makes it plausible that compact `.ark1` replay could reconstruct window bytes from inline recipe + cadence law + manifest-like timing structure, then apply tiny correction only where necessary. This is the more doctrine-aligned path because it tries to let the cadence machine do more of the regeneration.   
+
+### Path B: localized reconstructive replay in `apex_law_program`
+
+The other path is more local and pragmatic: keep the current compact artifact shape, implement reconstructive replay directly inside the law-program production-artifact path, and only add a **minimal** compact support field if replay proves one is unavoidable. This path is strongly supported by the notes because the current missing seam is already localized in `replay.rs`, and the dispatcher already knows that the only remaining compact gap is missing materialization.   
+
+### Shared doctrine for both paths
+
+Both paths must obey the same rule:
+
+**Do not reintroduce full `selected_window_materialization` as the default compact solution.** The right compact hierarchy is:
+
+1. window reconstructs exactly from deterministic structure, store nothing
+2. window reconstructs with tiny sparse patch, store only that
+3. only stubborn pathological windows get explicit bytes.  
+
+---
+
+## File-level reality
+
+The files that matter most are still concentrated in the law-program production-artifact path.
+
+Highest priority remains:
+
+1. `crates/k8dnz-cli/src/cmd/apextrace/apex_law_program/replay.rs`
+2. `crates/k8dnz-cli/src/cmd/apextrace/apex_law_program/mod.rs`
+3. `crates/k8dnz-cli/src/cmd/apextrace/apex_law_program/tests.rs`
+4. `crates/k8dnz-cli/src/cmd/apextrace/apex_law_program/types.rs` only if replay proves a tiny additional compact field is truly required. 
+
+The current replay truth is explicit in code: if nothing is missing, it takes the retained direct path; if the only missing field is `selected_window_materialization`, it routes to compact replay; and compact replay still just bails because reconstructive replay is not implemented yet. 
+
+That means the bottleneck is **localized**, not repo-wide.
+
+---
+
+## Ark1 status, target, and standard
+
+The current public `.ark1` path is now correctly trying to be the real archive object. That is the right product direction. The target standard remains:
+
+* standalone exact replay
+* no source slices
+* compact shipping shape
+* no default full-window retention
+* Genesis1 `.ark1` back in the intended **~800-byte class**, or better. 
+
+The notes are also clear that nothing weaker should be called “done.” Exact standalone + small bytes is the hard part. “Small but not standalone” is not enough. “Standalone but secretly bloated retained mode” is also not enough.  
+
+Known Genesis1 target-family signals worth remembering:
+
+* tracked pure-body Genesis1 truth artifact around **701 bytes**
+* quick-bridge truth artifact around **851 bytes**
+* historical Genesis1 target class therefore roughly **~700–850 bytes** rather than “one fixed magic number.”  
+
+---
+
+## Ark2 status and whether it is still worth exploring
+
+Yes, ark2 remains a viable exploratory branch, but the current truth should be stated carefully.
+
+What is already proven for ark2:
+
+* a **retained/oracle** standalone `.ark2` path existed and replayed exact bytes with `decode_path=artifact_direct`, `used_source_slices=false`, and `standalone_decode_ready=true`
+* the retained smoke artifact size documented in the notes is about **1282 bytes**
+* the compact `.ark2` path is also real and small, with the live quick-bridge compact artifact around **282 bytes**
+* but compact standalone replay is still unfinished, with the same remaining missing piece centered on `selected_window_materialization`.   
+
+So the current ark2 exploratory verdict is:
+
+* **retained/oracle ark2 is real and exact**
+* **known retained smoke size is above your hoped sub-1KB threshold**
+* **compact ark2 is much smaller**
+* **compact ark2 still needs reconstructive replay**
+* **ark2 is still a valid fallback branch, but it is not yet the easy finished answer**.  
+
+That means your new exploratory idea is sensible:
+
+If next time we determine that a non-compact or lightly-retained ark2 can be kept near **~1KB or less** while replaying truthfully and standalone, then ark2 may become a reasonable temporary productization branch. But based on the currently documented retained smoke number, that exact proof has **not** yet been shown below 1KB. 
+
+---
+
+## UX/product direction to preserve
+
+Whether the next branch focuses on `ark1` or `ark2`, the UX goal should stay simple.
+
+For `ark1`, the public binary already exists and already follows the right kind of interface:
+
+* `ark1 -c <file> -o <dir>`
+* `ark1 -d <artifact> -o <dir>` 
+
+If ark2 becomes the active branch later, the desired UX should mirror that exactly:
+
+* `ark2 -c <path_to_file> -o <out_dir>`
+* `ark2 -d <path_to_artifact> -o <out_dir>`
+
+But the important sequencing rule is:
+
+**do not spend a session polishing ark2 UX before ark2 standalone replay truth is clear.** First prove exact standalone behavior, then wrap it in a friendly binary.
+
+---
+
+## What not to do next time
+
+Do not:
+
+* reintroduce source slices
+* silently map public `ark1` back to bloated retained mode just to make replay pass
+* call compact standalone solved before exact byte proof exists
+* optimize only build bytes without replay proof
+* merge retained and compact back into one ambiguous artifact mode
+* widen into new lanes, big sweeps, performance work, or warning cleanup before this replay seam is closed.   
+
+---
+
+## Best decision framing for the next instance
+
+The next instance should begin by making an explicit branch choice:
+
+### Branch 1: finish compact `.ark1`
+
+This is still the mainline product branch.
+Goal: standalone exact compact `.ark1`, around the historical Genesis1 target class, with `used_source_slices=false`, and no default full-window retention. 
+
+### Branch 2: run a focused ark2 viability check
+
+This is the fallback exploration branch.
+Goal: determine whether there is a truthful ark2 regime that is:
+
+* standalone
+* exact
+* easy to wrap in `ark2 -c` / `ark2 -d`
+* and not much bigger than ~1KB on Genesis1.
+  Known current retained smoke proof is about 1282 bytes, so this branch may still need size work even if correctness is already present. 
+
+My own read is that Branch 1 remains the cleaner mainline, but Branch 2 is now reasonable enough to justify one sharply-bounded exploratory pass.
+
+---
+
+## Grounded odds snapshot
+
+From the current state, the retained/oracle correctness anchor is strong and compact replay failure is narrow and explicit. That is why the notes still put preservation of retained correctness very high, compact standalone completion moderately high, and hitting the desired size target somewhat lower than decode completion itself. In other words, “make it exact and standalone” looks easier than “make it exact, standalone, and back in the ideal size class immediately.” 
+
+A grounded carry-forward reading is:
+
+* preserve retained/oracle correctness: very likely
+* get compact standalone decode working in a focused batch: plausible/high
+* hit ideal size target in the same batch: possible but harder. 
+
+---
+
+## Best opening prompt for the next instance
+
+Use this almost verbatim:
+
+> Continue K8DNZ from the April 3 exploratory carry-over state. Treat public `.ark1` as the real compact shipping artifact and the retained/oracle artifact as the correctness anchor. Current truth: public `ark1 -c` writes compact `.ark1`, public `ark1 -d` honestly fails with `next_step=wire_reconstructive_replay_for_compact_artifact`, and compact replay is still blocked on reconstructive decode around the `selected_window_materialization` seam. Do not revert shipping `ark1` back to bloated retained mode. First decide between two narrow branches: (1) finish compact `.ark1` reconstructive replay in `replay.rs` without source slices and without default full-window retention, or (2) run one focused ark2 viability pass to see whether retained-oracle or lightly-retained `.ark2` can be kept near ~1KB and wrapped in simple `ark2 -c/-d` UX. Preserve retained/oracle correctness in all cases. Do not widen into new lanes, sweeps, performance work, or warning cleanup.
+
+---
+
+## One-paragraph handoff summary
+
+K8DNZ is no longer confused about what it is trying to build. The cadence doctrine is still real, the repo is substantial, Genesis1 already showed real artifact compression in the ~700–850 byte class on the target artifact family, and public `ark1` is now aimed at the correct compact shipping shape rather than the bloated retained one. The remaining blocker is narrow: compact standalone replay is still missing, and the current public failure is honest instead of fake. The next instance should either finish compact `.ark1` reconstructive replay or run one sharply bounded ark2 viability check, but it should not widen into broad experimentation before that decoder seam is settled.
+
+
+### END NOTE - APRIL 2 2026 - 20:45 CST
+
+
+### BEGIN NOTE - APRIL 2 2026 - 20:50 CST
+
+
+Here is the carry-over pack I would use for the next instance.
+
+# K8DNZ carry-over notes — freeze ark1, return to ark2
+
+## Executive snapshot
+
+This session clarified the project more than it advanced the shipping artifact, and that clarification matters. The current public `.ark1` path is now a real standalone proof harness, but it is not behaving like the engine-native compressor the project set out to build. On plain Genesis1, the public compact `.ark1` replays exactly with `used_source_slices=false`, but the artifact is still `1529` bytes and is dominated by `artifact_override_bytes=1407`, which means most of the shipping artifact is still reconstructive payload rather than cadence law carrying the file. On the zstd test, the failure became even clearer: `Genesis1.txt.zst` was `1212` bytes, while the resulting `.ark1` was `1410` bytes, so the current path expanded already-compressed input instead of compressing it.
+
+So the right interpretation is not “the repo is fake.” The right interpretation is that we drifted from the original doctrine into a standalone reconstructive wrapper path. That path was useful because it proved artifact-only replay honestly, but it is no longer the branch to optimize if the goal is the original K8DNZ mechanism. The next instance should therefore **stub/freeze ark1**, preserve it as an exact standalone oracle/demo path, and explicitly return to **ark2 exploration** as the higher-potential branch for the original cadence-engine compression goal.
+
+---
+
+## 1) Original doctrine to preserve
+
+The project’s source doctrine has not changed. K8DNZ is supposed to be a deterministic cadence machine:
+
+* FREE_ORBIT: A and C move at different speeds in opposite directions.
+* Alignment within ε triggers LOCKSTEP.
+* LOCKSTEP occurs on the conceptual frustum with fixed Δ, typically 0.5 turns.
+* A deterministic field/wave influences sampling.
+* Emission occurs at the large rim as a paired token.
+* Core math is fixed-point turns, no floats, no π dependence in correctness.
+* Real compression is supposed to come from **recipe/model + residual**, not from smuggling near-materialized bytes into the artifact.
+
+That doctrine still stands. The mistake was not in the doctrine. The mistake was allowing the current ark1 artifact path to become dominated by reconstructive blob bytes.
+
+---
+
+## 2) Honest correction of what happened on ark1
+
+The most important reality correction to carry forward is this:
+
+We made **real progress on standalone exact replay**, but that progress was not the same thing as proving the original K8DNZ compression idea.
+
+What ark1 now proves:
+
+* artifact-only decode can work
+* `used_source_slices=false`
+* public `comp/` and `decomp/` proof workflow is real
+* exact byte equality is real
+
+What ark1 does **not** prove:
+
+* that the cadence engine is doing the compression work
+* that the artifact is small because of law/field structure
+* that the current shipping representation is the intended final codec
+
+The ledger makes that explicit. On Genesis1, the public compact `.ark1` is `1529` bytes, with `artifact_override_bytes=1407`, while the recipe itself is only `15` bytes in minimal production form. That means the artifact is mostly reconstructive payload. On the zstd pass, the same pattern persisted: only `5` manifest rows, `0` overrides, `0` bridge segments, but still `artifact_override_bytes=1284` out of a `1410`-byte artifact. That is the signature of a sparse wrapper around stored outcome, not engine-native closure.
+
+So the next instance should **not** spend more time trying to “save” ark1 as the mainline compression branch. Ark1 should be frozen as a correctness/proof harness unless and until a future engine-native redesign makes it honest again.
+
+---
+
+## 3) Current repo reality
+
+The repo is substantial and still worth continuing. The current codebundle shows a large workspace with:
+
+* `k8dnz-core`
+* `k8dnz-cli`
+* `k8dnz-apextrace`
+* public binaries including `ark1.rs`, `arkc.rs`, `arku.rs`
+* `apex_law_program.rs` and `apex_law_program_audit.rs`
+* the whole law-program cluster under `crates/k8dnz-cli/src/cmd/apextrace/apex_law_program/`
+* timemap, merkle, atlas, freeze, manifest, and related tooling. 
+
+So this is not a “start over from nothing” situation. It is a branch-selection and doctrine-reset situation.
+
+---
+
+## 4) Ark1 status at freeze time
+
+Ark1 should now be treated as a **stubbed proof branch**.
+
+### What to preserve
+
+* public UX shape: `ark1 -c <file> -o <dir>` and `ark1 -d <artifact> -o <dir>`
+* exact standalone replay
+* `used_source_slices=false`
+* visible `comp/` and `decomp/` workflow
+* truthful reports
+
+### What to stop calling it
+
+Do **not** call the current ark1 path “the real cadence compressor.” It is currently a standalone replay proof harness with reconstructive payload dominance.
+
+### Freeze summary
+
+* Genesis1 standalone exact replay works from public `.ark1`
+* artifact is too large for target class
+* zstd→ark1 expands instead of compresses
+* current ark1 path is therefore useful as an oracle/demo surface, not as the main compression branch.
+
+---
+
+## 5) Why we are going back to ark2
+
+Ark2 is the better exploratory branch now because it still matches the project’s original risk/reward profile better than current ark1.
+
+The notes already preserve three crucial ark2 truths:
+
+1. **Retained/oracle ark2 exact replay was already proven.** There are preserved runs with `replay_status=ok`, `decode_path=artifact_direct`, `used_source_slices=false`, `recipe_reference_mode=ark1s-inline`, and `standalone_decode_ready=true`. That path must be treated as the correctness anchor.
+
+2. **Compact ark2 artifacts were genuinely small again.** The archived quick-bridge notes preserve compact `.ark2` around `269–282` bytes on Genesis1-class runs, and broader artifact-layer runs like Genesis1–5 around `1024` bytes. Those are exactly the kind of signals that justify returning to ark2.
+
+3. **The remaining ark2 blocker is narrow and explicit.** The compact path is not vague anymore. The remaining compact replay gap is centered on `selected_window_materialization`, with the dispatcher already routing that seam to `replay_production_artifact_compact(...)`, which still just bails. That is a localized decoder-consumption problem, not a repo-wide mystery.
+
+That combination is why ark2 is now the better branch to resume.
+
+---
+
+## 6) Current ark2 truth state
+
+The ark2 branch currently has two regimes, and the next instance must keep them distinct.
+
+### Regime A: retained/oracle ark2
+
+This regime already proved exact standalone replay from the artifact alone. It is the correctness anchor and must never be regressed away. It can be larger than ideal, but it proves truth.
+
+### Regime B: compact/shipping ark2
+
+This regime is the promising small artifact family. It already showed low-hundreds artifacts on Genesis1-class quick runs, but compact standalone replay is still unfinished because the compact path strips too much direct-decode scaffolding and currently stops at the reconstructive replay seam.
+
+The whole ark2 mission now is to **preserve Regime A while finishing Regime B**.
+
+---
+
+## 7) Exact ark2 blocker
+
+The notes are unusually clear here, and this should be restated bluntly for the next instance:
+
+The current compact ark2 blocker is **not** “invent new schema.”
+It is **not** “run more sweeps.”
+It is **not** “tune surfaces harder.”
+
+It is:
+
+**Wire reconstructive replay for the compact artifact.**
+
+The reason compact replay still fails is that compact artifacts intentionally clear replay scaffolding such as `config.inputs`, `max_ticks`, `window_bytes`, `step_bytes`, and related fields, while also omitting retained `selected_window_materialization`. The direct decode-plan path still expects those retained pieces, so compact replay now needs either:
+
+* a separate reconstructive path that does not depend on `config.inputs`, or
+* a tiny compact support descriptor added back in a size-conscious way.
+
+That is the real engineering seam.
+
+---
+
+## 8) Acceptable first finish for ark2
+
+The next instance should **not** force “direct `.ark2 -> bytes` first” if that is slower than the staged honest path.
+
+The archived notes explicitly bless the first acceptable standalone win as:
+
+**`.ark2 -> reconstructed .aklp` (or exact in-memory `.aklp` equivalent) `-> exact original bytes`**
+
+That is acceptable as long as:
+
+* `.ark2` is the only retained external input
+* the intermediate truth-artifact equivalent is reconstructed internally
+* `used_source_slices=false`
+* exact byte equality is proven.
+
+That staged path should be treated as the preferred near-term mission.
+
+---
+
+## 9) Branch decision for the next instance
+
+The next instance should begin with an explicit branch decision already resolved:
+
+### Chosen branch: ark2
+
+Ark1 is stubbed/frozen.
+Ark2 is the active exploratory branch.
+
+Not because ark2 is finished.
+Not because ark2 is guaranteed.
+But because ark2 still has the best surviving evidence of the original K8DNZ goal:
+
+* exact retained/oracle replay proof exists
+* compact artifacts can still be very small
+* the missing seam is narrow and known.
+
+---
+
+## 10) File priority when ark2 work resumes
+
+These files should be treated as the highest-priority patch order:
+
+1. `crates/k8dnz-cli/src/cmd/apextrace/apex_law_program/replay.rs`
+2. `crates/k8dnz-cli/src/cmd/apextrace/apex_law_program/mod.rs`
+3. `crates/k8dnz-cli/src/cmd/apextrace/apex_law_program/tests.rs`
+4. `crates/k8dnz-cli/src/cmd/apextrace/apex_law_program/types.rs` only if replay implementation proves a minimal compact support field is truly required.
+
+That priority should remain strict.
+
+---
+
+## 11) What not to do next instance
+
+Do not:
+
+* remove retained direct/oracle mode
+* merge retained and compact back into one ambiguous artifact mode
+* widen into warnings cleanup, speed work, performance work, new lane sweeps, or broad experiments
+* reintroduce source slices
+* optimize only build bytes without replay proof
+* default back to full selected-window materialization
+* bloat compact artifacts toward retained size
+* spend opening energy on ark2 UX polish before compact standalone truth is re-established.
+
+---
+
+## 12) Current mission for the next session
+
+The mission is now narrow and should stay narrow:
+
+**Prove standalone compact ark2 replay through the staged reconstructive path, with `.ark2` as the only retained external input, `used_source_slices=false`, exact byte equality, and retained/oracle replay preserved throughout.**
+
+Everything else is secondary.
+
+---
+
+## 13) One-paragraph ark1 freeze note
+
+Public ark1 should remain in the repo, but be treated as a stubbed proof branch rather than the active compression branch. It now proves exact standalone replay honestly, but the current shipping representation is dominated by reconstructive payload and failed the zstd second-stage check, so it should not be mistaken for the cadence-engine compression path. Keep it as a visible oracle/demo surface and regression harness; do not spend the next session optimizing it.
+
+---
+
+## 14) One-paragraph ark2 resume note
+
+Ark2 remains the strongest active exploratory branch because the retained/oracle correctness anchor is already real, compact artifacts in the low hundreds were re-proved on Genesis1 quick runs, and the remaining compact replay blocker is now localized to reconstructive replay around `selected_window_materialization`. The next session should preserve retained direct replay, patch replay first, allow `.ark2 -> reconstructed .aklp -> exact bytes` as the first honest standalone win, and only then reconsider size polishing or UX wrapping.
+
+---
+
+## 15) Recommended opening prompt for the next instance
+
+Use this almost verbatim:
+
+> Continue K8DNZ from the ark2-focused carry-over state. Ark1 is stubbed for now as a standalone proof harness and is not the active compression branch. Resume from the compact-ark2 decoder seam. Preserve retained/oracle standalone replay as correctness anchor. Current truth: compact quick-bridge `.ark2` is in the low hundreds, recipe is inline, and the remaining compact replay gap is still `selected_window_materialization`, with `next_step=wire_reconstructive_replay_for_compact_artifact`. Do not widen into warnings, speed work, new sweeps, or UX polish. Patch `replay.rs` first, then `mod.rs`, then `tests.rs`, and only touch `types.rs` if replay proves a tiny compact support field is unavoidable. First acceptable win is `.ark2 -> reconstructed .aklp (or exact in-memory equivalent) -> exact bytes`, with `used_source_slices=false` throughout.
+
+---
+
+## Final verdict
+
+The project should not be scrapped from this checkpoint.
+
+But it **does** need a doctrine reset:
+
+* freeze ark1
+* stop optimizing the reconstructive blob branch
+* return to ark2
+* keep retained/oracle truth
+* finish compact reconstructive replay
+* judge progress only by whether more bytes move from explicit retained payload into honest artifact-only regeneration.
+
+That is the correct next-instance mission.
+
+
+
+### END NOTE - APRIL 2 2026 - 20:50 CST

@@ -1,0 +1,12 @@
+recipe_id=timeexp.stub.v1
+mode=mode8
+seed_hex=1337cade01020308
+v_a=997
+v_c=1009
+epsilon=17
+v_l=256
+delta_turns_q32=2147483648
+phase_bias=324508639
+field_seed=610839789
+quant_bias=0
+null_symbol=none

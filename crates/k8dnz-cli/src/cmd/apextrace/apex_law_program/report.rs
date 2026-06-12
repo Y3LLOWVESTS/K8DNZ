@@ -2,14 +2,19 @@ use crc32fast::Hasher;
 use k8dnz_core::recipe::{ark_key, format as recipe_format};
 use std::fs;
 
-use super::bincodec::ArtifactByteLedger;
+use super::bincodec::{ArtifactByteLedger, ProductionArtifactByteLedger};
+use super::replay::{
+    production_replay_missing_fields, production_replay_next_step,
+    production_recipe_reference_mode, ProductionReplayOutcome,
+};
 use super::plan::{
     analyze_override_frontier, choose_best_override_path_plan, compute_bridge_closure_penalty_exact,
 };
 use super::types::{
     BodyCandidateRole, BodyCandidateScore, BodySelectObjective, LawProgramArtifact,
     OverrideCandidateRef, OverrideFrontierCandidate, OverrideFrontierDiagnostics,
-    ProgramBridgeSegment, ReplayEvalRow, ReplayFileSummary, SurfaceScoreboard,
+    ProductionReplayArtifact, ProgramBridgeSegment, ReplayEvalRow, ReplayFileSummary,
+    SurfaceScoreboard,
 };
 
 fn override_path_mode_from_str(raw: &str) -> super::types::OverridePathMode {
@@ -222,6 +227,293 @@ fn load_recipe_metrics(recipe_ref: &str) -> Option<RecipeMetrics> {
         minimal_savings_bytes: breakdown.minimal_savings_bytes,
         ark1s_chars: ark_key::ark1s_char_len(&recipe),
     })
+}
+
+fn production_window_manifest_status(artifact: &ProductionReplayArtifact) -> &'static str {
+    if artifact.window_manifest.is_empty() {
+        "absent"
+    } else {
+        "present"
+    }
+}
+
+fn production_selected_window_materialization_status(
+    artifact: &ProductionReplayArtifact,
+) -> &'static str {
+    if !artifact.selected_window_materialization.is_empty() {
+        "present"
+    } else if artifact.has_compact_selected_window_materialization_zstd() {
+        "reconstructive-blob"
+    } else {
+        "missing"
+    }
+}
+
+fn production_decoded_output_status(outcome: &ProductionReplayOutcome) -> &'static str {
+    match outcome.decode_path.as_str() {
+        "artifact_direct" => "exact_materialized_bytes",
+        "artifact_via_compact_materialization_blob" => "exact_compact_reconstructive_blob_bytes",
+        "artifact_via_reconstructed_aklp" => "exact_reconstructed_artifact_bytes",
+        _ => "exact_decoded_bytes",
+    }
+}
+
+fn production_standalone_decode_mode(artifact: &ProductionReplayArtifact) -> &'static str {
+    if artifact.is_compact_shipping_artifact() {
+        if artifact.has_compact_selected_window_materialization_zstd() {
+            "compact_reconstructive_blob"
+        } else {
+            "compact_decoder_gap"
+        }
+    } else if artifact.has_selected_window_materialization() {
+        "retained_materialized"
+    } else {
+        "decoder_gap"
+    }
+}
+
+fn production_compact_blob_uncompressed_bytes(artifact: &ProductionReplayArtifact) -> usize {
+    artifact
+        .window_manifest
+        .iter()
+        .map(|row| row.span_bytes)
+        .sum::<usize>()
+}
+
+
+pub(crate) fn render_production_artifact_report(
+    artifact: &ProductionReplayArtifact,
+    bytes: &[u8],
+    path: &str,
+) -> String {
+    let mut hasher = Hasher::new();
+    hasher.update(bytes);
+    let crc32 = hasher.finalize();
+    let ledger: ProductionArtifactByteLedger = artifact.byte_ledger();
+    let recipe_metrics = load_recipe_metrics(&artifact.config.recipe);
+
+    let mut out = String::new();
+    out.push_str(&format!("artifact_path={}\n", path));
+    out.push_str("artifact_kind=ark2\n");
+    out.push_str(&format!("artifact_bytes={}\n", bytes.len()));
+    out.push_str(&format!("artifact_crc32=0x{:08X}\n", crc32));
+    out.push_str(&format!("artifact_header_bytes={}\n", ledger.header_bytes));
+    out.push_str(&format!("artifact_config_bytes={}\n", ledger.config_bytes));
+    out.push_str(&format!("artifact_summary_bytes={}\n", ledger.summary_bytes));
+    out.push_str(&format!("artifact_window_manifest_bytes={}\n", ledger.window_manifest_bytes));
+    out.push_str(&format!("artifact_window_manifest_count={}\n", artifact.window_manifest.len()));
+    out.push_str(&format!(
+        "artifact_selected_window_materialization_bytes={}\n",
+        ledger.selected_window_materialization_bytes
+    ));
+    out.push_str(&format!(
+        "artifact_selected_window_materialization_count={}\n",
+        artifact.selected_window_materialization.len()
+    ));
+    out.push_str(&format!("artifact_chunk_overrides_bytes={}\n", ledger.chunk_override_bytes));
+    out.push_str(&format!("artifact_bridge_segments_bytes={}\n", ledger.bridge_segment_bytes));
+    out.push_str(&format!("artifact_control_bytes={}\n", ledger.control_bytes()));
+    out.push_str(&format!("artifact_override_bytes={}\n", ledger.override_bytes()));
+    out.push_str(&format!("artifact_total_bytes_accounted={}\n", ledger.total_bytes));
+    out.push_str(&format!("artifact_unaccounted_bytes={}\n", bytes.len().saturating_sub(ledger.total_bytes)));
+    if let Some(metrics) = recipe_metrics {
+        out.push_str(&format!("recipe_bytes_k8r1={}\n", metrics.standard_k8r1_bytes));
+        out.push_str(&format!("recipe_bytes_minimal_production={}\n", metrics.minimal_production_bytes));
+        out.push_str(&format!("recipe_bytes_saved_exact={}\n", metrics.minimal_savings_bytes));
+        out.push_str(&format!("recipe_ark1s_chars={}\n", metrics.ark1s_chars));
+    } else {
+        out.push_str("recipe_bytes_k8r1=na\n");
+        out.push_str("recipe_bytes_minimal_production=na\n");
+        out.push_str("recipe_bytes_saved_exact=na\n");
+        out.push_str("recipe_ark1s_chars=na\n");
+    }
+    out.push_str(&format!("recipe={}\n", artifact.config.recipe));
+    out.push_str(&format!(
+        "recipe_reference_mode={}\n",
+        production_recipe_reference_mode(artifact)
+    ));
+    out.push_str(&format!(
+        "recipe_reference_standalone_ready={}\n",
+        production_recipe_reference_mode(artifact) == "ark1s-inline"
+    ));
+    out.push_str(&format!(
+        "window_manifest_status={}\n",
+        if artifact.window_manifest.is_empty() { "absent" } else { "present" }
+    ));
+    out.push_str(&format!(
+        "selected_window_materialization_status={}\n",
+        production_selected_window_materialization_status(artifact)
+    ));
+    out.push_str(&format!("input_count={}\n", artifact.config.inputs.len()));
+    out.push_str(&format!("target_global_law_id={}\n", artifact.summary.target_global_law_id));
+    out.push_str(&format!("default_local_chunk_bytes={}\n", artifact.summary.default_local_chunk_bytes));
+    out.push_str(&format!("target_window_count={}\n", artifact.summary.target_window_count));
+    out.push_str(&format!("override_path_mode={}\n", artifact.summary.override_path_mode));
+    out.push_str(&format!("override_path_bytes_exact={}\n", artifact.summary.override_path_bytes_exact));
+    out.push_str(&format!("selected_override_window_count={}\n", artifact.summary.selected_override_window_count));
+    out.push_str(&format!("bridge_object_kind={}\n", artifact.summary.bridge_object_kind));
+    out.push_str(&format!("bridge_object_count={}\n", artifact.summary.bridge_object_count));
+    out.push_str(&format!("bridge_object_window_count={}\n", artifact.summary.bridge_object_window_count));
+    out.push_str(&format!("bridge_object_path_mode={}\n", artifact.summary.bridge_object_path_mode));
+    out.push_str(&format!("bridge_object_path_bytes_exact={}\n", artifact.summary.bridge_object_path_bytes_exact));
+    out.push_str(&format!("chunk_override_count={}\n", artifact.chunk_overrides.len()));
+    out.push_str(&format!("bridge_segment_count={}\n", artifact.bridge_segments.len()));
+    let standalone_decode_ready = production_replay_missing_fields(artifact)
+        .map(|missing| missing.is_empty())
+        .unwrap_or(false);
+    out.push_str(&format!("standalone_decode_ready={}\n", standalone_decode_ready));
+    out
+}
+
+pub(crate) fn render_production_replay_report(
+    artifact: &ProductionReplayArtifact,
+    artifact_path: &str,
+    outcome: &ProductionReplayOutcome,
+) -> String {
+    let recipe_reference_standalone_ready = outcome.recipe_reference_mode == "ark1s-inline";
+
+    let mut out = String::new();
+    out.push_str(&format!("artifact_path={}\n", artifact_path));
+    out.push_str("artifact_kind=ark2\n");
+    out.push_str("replay_status=ok\n");
+    out.push_str("replay_mode=artifact-only\n");
+    out.push_str(&format!("decode_path={}\n", outcome.decode_path));
+    out.push_str(&format!("used_source_slices={}\n", outcome.used_source_slices));
+    out.push_str(&format!(
+        "recipe_reference_mode={}\n",
+        outcome.recipe_reference_mode
+    ));
+    out.push_str(&format!(
+        "recipe_reference_standalone_ready={}\n",
+        recipe_reference_standalone_ready
+    ));
+    out.push_str(&format!(
+        "window_manifest_status={}\n",
+        production_window_manifest_status(artifact)
+    ));
+    out.push_str(&format!(
+        "window_manifest_count={}\n",
+        artifact.window_manifest.len()
+    ));
+    out.push_str(&format!(
+        "selected_window_materialization_status={}\n",
+        production_selected_window_materialization_status(artifact)
+    ));
+    out.push_str(&format!(
+        "selected_window_materialization_count={}\n",
+        artifact.selected_window_materialization.len()
+    ));
+    out.push_str("decoder_gap_missing_fields=none\n");
+    out.push_str("standalone_decode_ready=true\n");
+    out.push_str("next_step=none\n");
+    out.push_str(&format!(
+        "decoded_output_status={}\n",
+        production_decoded_output_status(outcome)
+    ));
+    out.push_str(&format!("decoded_input_count={}\n", outcome.inputs.len()));
+    out.push_str(&format!(
+        "decoded_output_bytes={}\n",
+        outcome.total_output_bytes()
+    ));
+    out.push_str(&format!(
+        "target_global_law_id={}\n",
+        artifact.summary.target_global_law_id
+    ));
+    out.push_str(&format!(
+        "target_window_count={}\n",
+        artifact.summary.target_window_count
+    ));
+    out.push_str(&format!(
+        "selected_override_window_count={}\n",
+        artifact.summary.selected_override_window_count
+    ));
+    out.push_str(&format!("bridge_segment_count={}\n", artifact.bridge_segments.len()));
+    out.push_str(&format!("chunk_override_count={}\n", artifact.chunk_overrides.len()));
+
+    for input in &outcome.inputs {
+        let mut hasher = Hasher::new();
+        hasher.update(&input.bytes);
+        let crc32 = hasher.finalize();
+        out.push_str(&format!(
+            "decoded_input={} input_index={} decoded_bytes={} decoded_crc32=0x{:08X}\n",
+            input.input,
+            input.input_index,
+            input.bytes.len(),
+            crc32,
+        ));
+    }
+
+    out
+}
+
+pub(crate) fn render_production_replay_gap_report(
+    artifact: &ProductionReplayArtifact,
+    artifact_path: &str,
+) -> String {
+    let recipe_reference_mode = production_recipe_reference_mode(artifact);
+    let recipe_reference_standalone_ready = recipe_reference_mode == "ark1s-inline";
+
+    let mut validation_error = None::<String>;
+    let decoder_gap_missing_fields = match production_replay_missing_fields(artifact) {
+        Ok(missing) => {
+            if missing.is_empty() {
+                "none".to_string()
+            } else {
+                missing.join(",")
+            }
+        }
+        Err(err) => {
+            validation_error = Some(format!("{err:#}"));
+            "validation-error".to_string()
+        }
+    };
+    let standalone_decode_ready = decoder_gap_missing_fields == "none";
+    let next_step = production_replay_next_step(artifact)
+        .unwrap_or_else(|_| "inspect_production_decode_validation_error".to_string());
+
+    let mut out = String::new();
+    out.push_str(&format!("artifact_path={}\n", artifact_path));
+    out.push_str("artifact_kind=ark2\n");
+    out.push_str("replay_status=decoder_gap\n");
+    out.push_str("replay_mode=artifact-only\n");
+    out.push_str("reason=production_artifact_decode_preconditions_not_met\n");
+    out.push_str("decoder_gap=production_replay_helper_could_not_complete_standalone_decode\n");
+    out.push_str(&format!("recipe_reference_mode={}\n", recipe_reference_mode));
+    out.push_str(&format!(
+        "recipe_reference_standalone_ready={}\n",
+        recipe_reference_standalone_ready
+    ));
+    out.push_str(&format!(
+        "window_manifest_status={}\n",
+        production_window_manifest_status(artifact)
+    ));
+    out.push_str(&format!("window_manifest_count={}\n", artifact.window_manifest.len()));
+    out.push_str(&format!(
+        "selected_window_materialization_status={}\n",
+        production_selected_window_materialization_status(artifact)
+    ));
+    out.push_str(&format!(
+        "selected_window_materialization_count={}\n",
+        artifact.selected_window_materialization.len()
+    ));
+    out.push_str(&format!("decoder_gap_missing_fields={}\n", decoder_gap_missing_fields));
+    out.push_str(&format!("standalone_decode_ready={}\n", standalone_decode_ready));
+    out.push_str(&format!("target_global_law_id={}\n", artifact.summary.target_global_law_id));
+    out.push_str(&format!("target_window_count={}\n", artifact.summary.target_window_count));
+    out.push_str(&format!(
+        "selected_override_window_count={}\n",
+        artifact.summary.selected_override_window_count
+    ));
+    out.push_str(&format!("bridge_segment_count={}\n", artifact.bridge_segments.len()));
+    out.push_str(&format!("chunk_override_count={}\n", artifact.chunk_overrides.len()));
+    out.push_str(&format!("next_step={}\n", next_step));
+    if let Some(err) = validation_error {
+        out.push_str(&format!(
+            "production_decode_validation_error={}\n",
+            err.replace("\n", " ").replace("\r", " ")
+        ));
+    }
+    out
 }
 
 pub(crate) fn render_artifact_report(
@@ -1778,3 +2070,4 @@ fn opt_usize(value: Option<usize>) -> String {
 fn opt_string_ref(value: Option<&String>) -> String {
     value.cloned().unwrap_or_else(|| "na".to_string())
 }
+

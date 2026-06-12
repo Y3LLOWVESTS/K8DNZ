@@ -111,6 +111,11 @@ pub(crate) struct BuildArgs {
     pub(crate) out: String,
     #[arg(long)]
     pub(crate) out_report: Option<String>,
+    #[arg(
+        long,
+        help = "Optional path for the final compressed production artifact (.ark2)"
+    )]
+    pub(crate) out_ark2: Option<String>,
 }
 
 #[derive(Parser, Debug)]
@@ -125,6 +130,11 @@ pub(crate) struct ReplayArgs {
     pub(crate) artifact: String,
     #[arg(long)]
     pub(crate) out_report: Option<String>,
+    #[arg(
+        long,
+        help = "Write decoded output bytes. For single-input artifacts this is a file path; for multi-input artifacts this is treated as an output directory."
+    )]
+    pub(crate) out_file: Option<String>,
     #[arg(long, default_value_t = false)]
     pub(crate) compare_surfaces: bool,
 }

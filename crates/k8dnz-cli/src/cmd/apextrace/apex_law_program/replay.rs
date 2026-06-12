@@ -11,8 +11,9 @@ use tempfile::tempdir;
 use super::parse::parse_best_line;
 use super::plan::bridge_object_kind_from_shape;
 use super::types::{
-    BridgeObjectKind, FrozenEvalRow, LawProgramArtifact, ProgramBridgeSegment, ProgramOverride,
-    ReplayEvalRow, ReplayFileSummary,
+    BridgeObjectKind, FrozenEvalRow, LawProgramArtifact, ProductionDecodePlan,
+    ProductionReplayArtifact, ProgramBridgeSegment, ProgramOverride, ReplayEvalRow,
+    ReplayFileSummary,
 };
 
 pub(crate) fn replay_artifact(
@@ -63,6 +64,367 @@ pub(crate) fn canonicalize_artifact_selected_payloads(
 ) -> Result<()> {
     let (rows, file_summaries) = replay_artifact(cli_exe, artifact)?;
     apply_replay_rows_to_artifact(artifact, &rows, &file_summaries)
+}
+
+pub(crate) fn validate_production_artifact_for_decoder(
+    artifact: &ProductionReplayArtifact,
+) -> Result<()> {
+    artifact.validate_for_decode()
+}
+
+pub(crate) fn validate_production_artifact_for_reconstructive_decoder(
+    artifact: &ProductionReplayArtifact,
+) -> Result<()> {
+    artifact.validate_for_reconstructive_decode()
+}
+
+pub(crate) fn build_production_decode_plan(
+    artifact: &ProductionReplayArtifact,
+) -> Result<ProductionDecodePlan> {
+    artifact.decode_plan()
+}
+
+pub(crate) fn production_recipe_reference_is_inline(
+    artifact: &ProductionReplayArtifact,
+) -> bool {
+    artifact.config.recipe.starts_with("ARK1S:")
+}
+
+pub(crate) fn production_recipe_reference_mode(
+    artifact: &ProductionReplayArtifact,
+) -> &'static str {
+    if production_recipe_reference_is_inline(artifact) {
+        "ark1s-inline"
+    } else {
+        "external-path"
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub(crate) struct ProductionDecodedInput {
+    pub(crate) input_index: usize,
+    pub(crate) input: String,
+    pub(crate) bytes: Vec<u8>,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub(crate) struct ProductionReplayOutcome {
+    pub(crate) decode_path: String,
+    pub(crate) used_source_slices: bool,
+    pub(crate) recipe_reference_mode: &'static str,
+    pub(crate) inputs: Vec<ProductionDecodedInput>,
+}
+
+impl ProductionReplayOutcome {
+    pub(crate) fn total_output_bytes(&self) -> usize {
+        self.inputs.iter().map(|row| row.bytes.len()).sum()
+    }
+}
+
+pub(crate) fn materialize_truth_artifact_inputs(
+    artifact: &LawProgramArtifact,
+) -> Result<Vec<ProductionDecodedInput>> {
+    artifact
+        .config
+        .inputs
+        .iter()
+        .enumerate()
+        .map(|(input_index, input)| {
+            let bytes = fs::read(input)
+                .with_context(|| format!("read truth-artifact configured input {}", input))?;
+            Ok(ProductionDecodedInput {
+                input_index,
+                input: input.clone(),
+                bytes,
+            })
+        })
+        .collect()
+}
+
+pub(crate) fn production_replay_missing_fields(
+    artifact: &ProductionReplayArtifact,
+) -> Result<Vec<String>> {
+    let mut missing = Vec::<String>::new();
+    if artifact.window_manifest.is_empty() {
+        missing.push("window_manifest".to_string());
+    }
+    if !production_recipe_reference_is_inline(artifact) {
+        missing.push("recipe_reference".to_string());
+    }
+    if artifact.selected_window_materialization.is_empty()
+        && !artifact.has_compact_selected_window_materialization_zstd()
+    {
+        missing.push("selected_window_materialization".to_string());
+    }
+
+    if missing.is_empty() {
+        artifact.validate_for_decode()?;
+    } else if missing.len() == 1 && missing[0] == "selected_window_materialization" {
+        artifact.validate_for_reconstructive_decode()?;
+    }
+
+    Ok(missing)
+}
+
+pub(crate) fn production_replay_next_step(
+    artifact: &ProductionReplayArtifact,
+) -> Result<String> {
+    let missing = production_replay_missing_fields(artifact)?;
+    let has_window_manifest = missing.iter().any(|row| row == "window_manifest");
+    let has_recipe_reference = missing.iter().any(|row| row == "recipe_reference");
+    let has_materialization = missing
+        .iter()
+        .any(|row| row == "selected_window_materialization");
+
+    let step = if has_window_manifest {
+        if has_recipe_reference && has_materialization {
+            "add_window_manifest_inline_recipe_reference_and_selected_window_materialization_to_production_artifact"
+        } else if has_recipe_reference {
+            "add_window_manifest_and_inline_recipe_reference_to_production_artifact"
+        } else if has_materialization {
+            "add_window_manifest_and_selected_window_materialization_to_production_artifact"
+        } else {
+            "add_window_manifest_to_production_artifact"
+        }
+    } else if has_recipe_reference {
+        if has_materialization {
+            "inline_recipe_reference_and_add_selected_window_materialization_to_production_artifact"
+        } else {
+            "inline_recipe_reference_to_make_artifact_standalone"
+        }
+    } else if has_materialization {
+        if artifact.has_compact_selected_window_materialization_zstd() {
+            "wire_reconstructive_replay_for_compact_artifact"
+        } else {
+            "add_selected_window_materialization_to_production_artifact"
+        }
+    } else {
+        "none"
+    };
+    Ok(step.to_string())
+}
+
+fn replay_production_artifact_direct(
+    artifact: &ProductionReplayArtifact,
+) -> Result<ProductionReplayOutcome> {
+    let plan = build_production_decode_plan(artifact)?;
+    let inputs = materialize_production_inputs(&plan)?;
+
+    Ok(ProductionReplayOutcome {
+        decode_path: "artifact_direct".to_string(),
+        used_source_slices: false,
+        recipe_reference_mode: production_recipe_reference_mode(artifact),
+        inputs,
+    })
+}
+
+fn replay_production_artifact_compact(
+    artifact: &ProductionReplayArtifact,
+) -> Result<ProductionReplayOutcome> {
+    artifact.validate_for_reconstructive_decode()?;
+
+    let reconstructed_rows = artifact
+        .decode_compact_selected_window_materialization_zstd()
+        .context("decode compact reconstructive materialization blob")?;
+    if reconstructed_rows.is_empty() {
+        bail!(
+            "production artifact is compact and recipe/manifest standalone-ready, but compact reconstructive materialization blob is missing"
+        );
+    }
+
+    let mut retained_like = artifact.clone();
+    retained_like.selected_window_materialization = reconstructed_rows;
+    let plan = build_production_decode_plan(&retained_like)
+        .context("build production decode plan from compact reconstructive materialization blob")?;
+    let inputs = materialize_production_inputs(&plan)
+        .context("materialize decoded bytes from compact reconstructive materialization blob")?;
+
+    Ok(ProductionReplayOutcome {
+        decode_path: "artifact_via_compact_materialization_blob".to_string(),
+        used_source_slices: false,
+        recipe_reference_mode: production_recipe_reference_mode(artifact),
+        inputs,
+    })
+}
+
+pub(crate) fn production_artifact_is_compact_reconstructive_ready(
+    artifact: &ProductionReplayArtifact,
+) -> Result<bool> {
+    let missing = production_replay_missing_fields(artifact)?;
+    Ok(
+        missing.is_empty()
+            && artifact.is_compact_shipping_artifact()
+            && artifact.has_compact_selected_window_materialization_zstd(),
+    )
+}
+
+pub(crate) fn production_replay_is_missing_only_materialization(
+    artifact: &ProductionReplayArtifact,
+) -> Result<bool> {
+    let missing = production_replay_missing_fields(artifact)?;
+    Ok(missing.len() == 1 && missing[0] == "selected_window_materialization")
+}
+
+pub(crate) fn replay_production_artifact(
+    artifact: &ProductionReplayArtifact,
+) -> Result<ProductionReplayOutcome> {
+    let missing = production_replay_missing_fields(artifact)?;
+    if missing.is_empty() {
+        if artifact.selected_window_materialization.is_empty()
+            && artifact.has_compact_selected_window_materialization_zstd()
+        {
+            return replay_production_artifact_compact(artifact);
+        }
+        return replay_production_artifact_direct(artifact);
+    }
+
+    if missing.len() == 1 && missing[0] == "selected_window_materialization" {
+        return replay_production_artifact_compact(artifact);
+    }
+
+    bail!(
+        "production artifact missing fields for standalone replay: {}",
+        missing.join(",")
+    );
+}
+
+fn materialize_production_inputs(
+    plan: &ProductionDecodePlan,
+) -> Result<Vec<ProductionDecodedInput>> {
+    let mut out = Vec::<ProductionDecodedInput>::with_capacity(plan.inputs.len());
+
+    for input in &plan.inputs {
+        if input.windows.is_empty() {
+            out.push(ProductionDecodedInput {
+                input_index: input.input_index,
+                input: input.input.clone(),
+                bytes: Vec::new(),
+            });
+            continue;
+        }
+
+        let mut ordered_windows = input.windows.clone();
+        ordered_windows.sort_by_key(|row| (row.start, row.window_idx, row.target_ordinal));
+
+        let first_start = ordered_windows
+            .first()
+            .map(|row| row.start)
+            .expect("ordered_windows should have first row");
+        let last_end = ordered_windows
+            .last()
+            .map(|row| row.end)
+            .expect("ordered_windows should have last row");
+
+        if last_end < first_start {
+            bail!(
+                "production decode plan input_index={} input={} has invalid span: first_start={} last_end={}",
+                input.input_index,
+                input.input,
+                first_start,
+                last_end
+            );
+        }
+
+        let total_span = last_end.saturating_sub(first_start);
+        let mut bytes = vec![0u8; total_span];
+        let mut covered = vec![false; total_span];
+
+        for window in &ordered_windows {
+            if window.end < window.start {
+                bail!(
+                    "production decode plan input_index={} input={} target_ordinal={} window_idx={} has end < start ({} < {})",
+                    input.input_index,
+                    input.input,
+                    window.target_ordinal,
+                    window.window_idx,
+                    window.end,
+                    window.start
+                );
+            }
+
+            if window.materialized_bytes.len() != window.span_bytes {
+                bail!(
+                    "production decode plan input_index={} input={} target_ordinal={} window_idx={} materialized_bytes.len()={} but span_bytes={}",
+                    input.input_index,
+                    input.input,
+                    window.target_ordinal,
+                    window.window_idx,
+                    window.materialized_bytes.len(),
+                    window.span_bytes
+                );
+            }
+
+            let start = window.start.saturating_sub(first_start);
+            let end = window.end.saturating_sub(first_start);
+
+            if end > bytes.len() || start > end {
+                bail!(
+                    "production decode plan input_index={} input={} target_ordinal={} window_idx={} maps out of output range start={} end={} total_span={}",
+                    input.input_index,
+                    input.input,
+                    window.target_ordinal,
+                    window.window_idx,
+                    start,
+                    end,
+                    bytes.len()
+                );
+            }
+
+            if window.materialized_bytes.len() != end.saturating_sub(start) {
+                bail!(
+                    "production decode plan input_index={} input={} target_ordinal={} window_idx={} materialized_bytes.len()={} but mapped_span={}",
+                    input.input_index,
+                    input.input,
+                    window.target_ordinal,
+                    window.window_idx,
+                    window.materialized_bytes.len(),
+                    end.saturating_sub(start)
+                );
+            }
+
+            for (offset, byte) in window.materialized_bytes.iter().copied().enumerate() {
+                let idx = start + offset;
+                if covered[idx] && bytes[idx] != byte {
+                    bail!(
+                        "production decode plan input_index={} input={} has conflicting overlap at absolute_offset={} target_ordinal={} window_idx={}",
+                        input.input_index,
+                        input.input,
+                        first_start + idx,
+                        window.target_ordinal,
+                        window.window_idx
+                    );
+                }
+                bytes[idx] = byte;
+                covered[idx] = true;
+            }
+        }
+
+        if let Some(first_gap) = covered.iter().position(|flag| !*flag) {
+            let absolute_start = first_start + first_gap;
+            let gap_len = covered[first_gap..]
+                .iter()
+                .take_while(|flag| !**flag)
+                .count();
+            let absolute_end = absolute_start + gap_len;
+            bail!(
+                "production decode plan input_index={} input={} leaves uncovered gap at absolute_start={} absolute_end={} (relative_start={} len={})",
+                input.input_index,
+                input.input,
+                absolute_start,
+                absolute_end,
+                first_gap,
+                gap_len
+            );
+        }
+
+        out.push(ProductionDecodedInput {
+            input_index: input.input_index,
+            input: input.input.clone(),
+            bytes,
+        });
+    }
+
+    Ok(out)
 }
 
 pub(crate) fn apply_replay_rows_to_artifact(
@@ -227,18 +589,13 @@ fn refresh_bridge_object_metadata(artifact: &mut LawProgramArtifact) {
 
     for (file_idx, file) in artifact.files.iter_mut().enumerate() {
         let bridge_segment_count = segments_by_input.get(&file_idx).map(|v| v.len()).unwrap_or(0);
-        let (
-            kind,
-            object_count,
-            object_window_count,
-            path_mode,
-            path_bytes,
-        ) = bridge_object_metadata_from_parts(
-            &file.override_path_mode,
-            file.selected_override_window_count,
-            bridge_segment_count,
-            file.override_path_bytes_exact,
-        );
+        let (kind, object_count, object_window_count, path_mode, path_bytes) =
+            bridge_object_metadata_from_parts(
+                &file.override_path_mode,
+                file.selected_override_window_count,
+                bridge_segment_count,
+                file.override_path_bytes_exact,
+            );
 
         file.bridge_object_kind = kind;
         file.bridge_object_count = object_count;
@@ -247,18 +604,13 @@ fn refresh_bridge_object_metadata(artifact: &mut LawProgramArtifact) {
         file.bridge_object_path_bytes_exact = path_bytes;
     }
 
-    let (
-        kind,
-        object_count,
-        object_window_count,
-        path_mode,
-        path_bytes,
-    ) = bridge_object_metadata_from_parts(
-        &artifact.summary.override_path_mode,
-        artifact.summary.selected_override_window_count,
-        artifact.bridge_segments.len(),
-        artifact.summary.override_path_bytes_exact,
-    );
+    let (kind, object_count, object_window_count, path_mode, path_bytes) =
+        bridge_object_metadata_from_parts(
+            &artifact.summary.override_path_mode,
+            artifact.summary.selected_override_window_count,
+            artifact.bridge_segments.len(),
+            artifact.summary.override_path_bytes_exact,
+        );
 
     artifact.summary.bridge_object_kind = kind;
     artifact.summary.bridge_object_count = object_count;
@@ -281,13 +633,7 @@ fn bridge_object_metadata_from_parts(
     );
 
     if kind == BridgeObjectKind::None {
-        return (
-            "none".to_string(),
-            0,
-            0,
-            "none".to_string(),
-            0,
-        );
+        return ("none".to_string(), 0, 0, "none".to_string(), 0);
     }
 
     (
@@ -515,14 +861,7 @@ fn replay_rows_serial(
     let mut rows = Vec::with_capacity(total);
 
     for (idx, window) in artifact.windows.iter().enumerate() {
-        let row = replay_single_window(
-            cli_exe,
-            artifact,
-            temp_root,
-            input_data,
-            window,
-            idx,
-        )?;
+        let row = replay_single_window(cli_exe, artifact, temp_root, input_data, window, idx)?;
         rows.push(row);
 
         let done = idx + 1;
@@ -577,10 +916,7 @@ fn replay_rows_parallel(
             .with_context(|| {
                 format!(
                     "parallel replay worker={} input={} window_idx={} target_ordinal={}",
-                    worker_id,
-                    window.input,
-                    window.window_idx,
-                    window.target_ordinal
+                    worker_id, window.input, window.window_idx, window.target_ordinal
                 )
             });
 
@@ -675,11 +1011,7 @@ fn replay_single_window(
     let slice = &input_bytes[window.start..window.end];
     let slice_path = temp_root.join(format!(
         "window_{:02}_{:04}_{:08}_{:08}_{:04}.bin",
-        window.input_index,
-        window.window_idx,
-        window.start,
-        window.end,
-        ordinal
+        window.input_index, window.window_idx, window.start, window.end, ordinal
     ));
 
     fs::write(&slice_path, slice)
@@ -885,6 +1217,63 @@ fn eval_window_fixed(
 #[cfg(test)]
 mod tests {
     use super::*;
+    use std::fs;
+    use std::path::PathBuf;
+    use std::time::{SystemTime, UNIX_EPOCH};
+
+    struct TempInputFixture {
+        path: PathBuf,
+        bytes: Vec<u8>,
+    }
+
+    impl TempInputFixture {
+        fn new(len: usize) -> Self {
+            let bytes = (0..len)
+                .map(|i| ((i * 31 + 7) % 251) as u8)
+                .collect::<Vec<_>>();
+
+            let unique = SystemTime::now()
+                .duration_since(UNIX_EPOCH)
+                .expect("system clock should be after unix epoch")
+                .as_nanos();
+
+            let path = std::env::temp_dir().join(format!(
+                "k8dnz_apex_law_program_replay_tests_{}_{}.bin",
+                std::process::id(),
+                unique
+            ));
+
+            fs::write(&path, &bytes).expect("temp fixture input should be writable");
+
+            Self { path, bytes }
+        }
+
+        fn path_string(&self) -> String {
+            self.path.to_string_lossy().into_owned()
+        }
+    }
+
+    impl Drop for TempInputFixture {
+        fn drop(&mut self) {
+            let _ = fs::remove_file(&self.path);
+        }
+    }
+
+    fn fixture_artifact_with_input(input_path: &str) -> LawProgramArtifact {
+        let mut artifact = fixture_artifact();
+        artifact.config.inputs = vec![input_path.to_string()];
+        artifact.files[0].input = input_path.to_string();
+        for window in &mut artifact.windows {
+            window.input = input_path.to_string();
+        }
+        for override_row in &mut artifact.overrides {
+            override_row.input = input_path.to_string();
+        }
+        for segment in &mut artifact.bridge_segments {
+            segment.input = input_path.to_string();
+        }
+        artifact
+    }
 
     fn fixture_artifact() -> LawProgramArtifact {
         LawProgramArtifact {
@@ -1086,9 +1475,10 @@ mod tests {
     #[test]
     fn derive_bridge_segments_for_replay_prefers_selected_windows_for_zero_gain_fillers() {
         let mut artifact = fixture_artifact();
+        let input_path = artifact.config.inputs[0].clone();
         artifact.overrides = vec![super::super::types::ProgramOverride {
             input_index: 0,
-            input: "text/Genesis1.txt".to_string(),
+            input: input_path.clone(),
             window_idx: 1,
             target_ordinal: 8,
             best_chunk_bytes: 64,
@@ -1123,14 +1513,14 @@ mod tests {
         assert_eq!(bridge_segments[0].best_payload_exact, 356);
     }
 
-
     #[test]
     fn apply_replay_rows_keeps_explicit_bridge_segments_when_overrides_are_empty() {
         let mut artifact = fixture_artifact();
+        let input_path = artifact.config.inputs[0].clone();
         artifact.overrides.clear();
         artifact.bridge_segments = vec![super::super::types::ProgramBridgeSegment {
             input_index: 0,
-            input: "text/Genesis1.txt".to_string(),
+            input: input_path.clone(),
             segment_idx: 0,
             start_window_idx: 0,
             end_window_idx: 1,
@@ -1179,7 +1569,7 @@ mod tests {
         let rows = vec![
             ReplayEvalRow {
                 input_index: 0,
-                input: "text/Genesis1.txt".to_string(),
+                input: input_path.clone(),
                 window_idx: 0,
                 target_ordinal: 7,
                 start: 0,
@@ -1197,7 +1587,7 @@ mod tests {
             },
             ReplayEvalRow {
                 input_index: 0,
-                input: "text/Genesis1.txt".to_string(),
+                input: input_path.clone(),
                 window_idx: 1,
                 target_ordinal: 8,
                 start: 256,
@@ -1215,7 +1605,7 @@ mod tests {
             },
         ];
         let file_summaries = vec![ReplayFileSummary {
-            input: "text/Genesis1.txt".to_string(),
+            input: input_path.clone(),
             searched_total_piecewise_payload_exact: 1000,
             artifact_selected_total_piecewise_payload_exact: 985,
             replay_selected_total_piecewise_payload_exact: 989,
@@ -1248,6 +1638,7 @@ mod tests {
     #[test]
     fn apply_replay_rows_keeps_explicit_bridge_segments_even_when_overrides_exist() {
         let mut artifact = fixture_artifact();
+        let input_path = artifact.config.inputs[0].clone();
         artifact.windows[0].target_ordinal = 7;
         artifact.windows[1].target_ordinal = 8;
         artifact.summary.override_path_mode = "bridge".to_string();
@@ -1268,7 +1659,7 @@ mod tests {
         artifact.files[0].bridge_object_path_bytes_exact = 2;
         artifact.bridge_segments = vec![super::super::types::ProgramBridgeSegment {
             input_index: 0,
-            input: "text/Genesis1.txt".to_string(),
+            input: input_path.clone(),
             segment_idx: 0,
             start_window_idx: 0,
             end_window_idx: 1,
@@ -1283,7 +1674,7 @@ mod tests {
         let rows = vec![
             ReplayEvalRow {
                 input_index: 0,
-                input: "text/Genesis1.txt".to_string(),
+                input: input_path.clone(),
                 window_idx: 0,
                 target_ordinal: 7,
                 start: 0,
@@ -1301,7 +1692,7 @@ mod tests {
             },
             ReplayEvalRow {
                 input_index: 0,
-                input: "text/Genesis1.txt".to_string(),
+                input: input_path.clone(),
                 window_idx: 1,
                 target_ordinal: 8,
                 start: 256,
@@ -1319,7 +1710,7 @@ mod tests {
             },
         ];
         let file_summaries = vec![ReplayFileSummary {
-            input: "text/Genesis1.txt".to_string(),
+            input: input_path.clone(),
             searched_total_piecewise_payload_exact: 1000,
             artifact_selected_total_piecewise_payload_exact: 985,
             replay_selected_total_piecewise_payload_exact: 990,
@@ -1350,10 +1741,11 @@ mod tests {
     #[test]
     fn apply_replay_rows_to_artifact_updates_canonical_selected_totals() {
         let mut artifact = fixture_artifact();
+        let input_path = artifact.config.inputs[0].clone();
         let rows = vec![
             ReplayEvalRow {
                 input_index: 0,
-                input: "text/Genesis1.txt".to_string(),
+                input: input_path.clone(),
                 window_idx: 0,
                 target_ordinal: 0,
                 start: 0,
@@ -1371,7 +1763,7 @@ mod tests {
             },
             ReplayEvalRow {
                 input_index: 0,
-                input: "text/Genesis1.txt".to_string(),
+                input: input_path.clone(),
                 window_idx: 1,
                 target_ordinal: 1,
                 start: 256,
@@ -1389,7 +1781,7 @@ mod tests {
             },
         ];
         let file_summaries = vec![ReplayFileSummary {
-            input: "text/Genesis1.txt".to_string(),
+            input: input_path.clone(),
             searched_total_piecewise_payload_exact: 1000,
             artifact_selected_total_piecewise_payload_exact: 985,
             replay_selected_total_piecewise_payload_exact: 989,
@@ -1419,5 +1811,171 @@ mod tests {
         assert_eq!(artifact.bridge_segments[0].gain_exact, 0);
         assert_eq!(artifact.summary.bridge_object_kind, "singleton");
         assert_eq!(artifact.files[0].bridge_object_path_mode, "bridge");
+    }
+
+    #[test]
+    fn production_decode_plan_uses_manifest_as_decoder_seed_surface() {
+        let truth = fixture_artifact();
+        let production = ProductionReplayArtifact::from_truth_artifact_retained(&truth);
+
+        validate_production_artifact_for_decoder(&production).unwrap();
+        let plan = build_production_decode_plan(&production).unwrap();
+
+        assert!(plan.recipe.starts_with("ARK1S:"));
+        assert_eq!(plan.target_global_law_id, "G1");
+        assert_eq!(plan.default_local_chunk_bytes, 96);
+        assert_eq!(plan.target_window_count, 2);
+        assert_eq!(plan.inputs.len(), 1);
+        assert_eq!(plan.inputs[0].input, truth.config.inputs[0]);
+        assert_eq!(plan.inputs[0].target_window_count, 2);
+        assert_eq!(plan.inputs[0].windows[0].start, 0);
+        assert_eq!(plan.inputs[0].windows[0].end, 256);
+        assert_eq!(plan.inputs[0].windows[1].target_ordinal, 1);
+        assert_eq!(plan.inputs[0].windows[1].selected_chunk_bytes, 96);
+    }
+
+    #[test]
+    fn production_decode_plan_rejects_non_default_chunk_without_override_entry() {
+        let mut truth = fixture_artifact();
+        truth.windows[1].best_chunk_bytes = 64;
+        truth.windows[1].selected_chunk_bytes = 64;
+        truth.overrides[0].best_chunk_bytes = 64;
+
+        let mut production = ProductionReplayArtifact::from_truth_artifact_retained(&truth);
+        production.chunk_overrides.clear();
+
+        let err = validate_production_artifact_for_decoder(&production).unwrap_err();
+        let rendered = format!("{err:#}");
+        assert!(rendered.contains("without chunk override entry"));
+    }
+
+    #[test]
+    fn production_decode_plan_rejects_bridge_segments_that_do_not_match_manifest_span() {
+        let truth = fixture_artifact();
+        let mut production = ProductionReplayArtifact::from_truth_artifact_retained(&truth);
+        production.bridge_segments[0].window_count = 2;
+
+        let err = validate_production_artifact_for_decoder(&production).unwrap_err();
+        let rendered = format!("{err:#}");
+        assert!(rendered.contains("covers 1 manifest rows but window_count=2"));
+    }
+
+    #[test]
+    fn production_replay_helpers_report_ready_when_materialization_is_present() {
+        let truth = fixture_artifact();
+        let production = ProductionReplayArtifact::from_truth_artifact_retained(&truth);
+
+        assert!(production_recipe_reference_is_inline(&production));
+        assert_eq!(production_recipe_reference_mode(&production), "ark1s-inline");
+        assert_eq!(production_replay_missing_fields(&production).unwrap(), Vec::<String>::new());
+        assert_eq!(production_replay_next_step(&production).unwrap(), "none");
+    }
+
+    #[test]
+    fn production_replay_helpers_report_compact_blob_ready_when_present() {
+        let truth = fixture_artifact();
+        let production = ProductionReplayArtifact::from_truth_artifact(&truth);
+
+        assert!(production_recipe_reference_is_inline(&production));
+        assert_eq!(production_recipe_reference_mode(&production), "ark1s-inline");
+        assert!(production.has_compact_selected_window_materialization_zstd());
+        production.validate_for_reconstructive_decode().unwrap();
+        assert_eq!(
+            production_replay_missing_fields(&production).unwrap(),
+            Vec::<String>::new()
+        );
+        assert_eq!(production_replay_next_step(&production).unwrap(), "none");
+    }
+
+    #[test]
+    fn production_compact_artifact_inlines_recipe_and_keeps_compact_shape() {
+        let truth = fixture_artifact();
+        let production = ProductionReplayArtifact::from_truth_artifact(&truth);
+
+        assert!(production_recipe_reference_is_inline(&production));
+        assert!(production.selected_window_materialization.is_empty());
+        assert!(production.has_compact_selected_window_materialization_zstd());
+        production.validate_for_reconstructive_decode().unwrap();
+    }
+
+    #[test]
+    fn production_replay_direct_reconstructs_exact_bytes() {
+        let input = TempInputFixture::new(512);
+        let truth = fixture_artifact_with_input(&input.path_string());
+        let production = ProductionReplayArtifact::from_truth_artifact_retained(&truth);
+
+        let outcome = replay_production_artifact(&production).unwrap();
+
+        assert_eq!(outcome.decode_path, "artifact_direct");
+        assert!(!outcome.used_source_slices);
+        assert_eq!(outcome.inputs.len(), 1);
+        assert_eq!(outcome.inputs[0].bytes, input.bytes);
+    }
+
+    #[test]
+    fn production_replay_compact_reconstructs_exact_bytes_from_reconstructive_blob() {
+        let input = TempInputFixture::new(512);
+        let truth = fixture_artifact_with_input(&input.path_string());
+        let production = ProductionReplayArtifact::from_truth_artifact(&truth);
+
+        let outcome = replay_production_artifact(&production).unwrap();
+
+        assert_eq!(outcome.decode_path, "artifact_via_compact_materialization_blob");
+        assert!(!outcome.used_source_slices);
+        assert_eq!(outcome.inputs.len(), 1);
+        assert_eq!(outcome.inputs[0].bytes, input.bytes);
+    }
+
+    #[test]
+    fn production_replay_compact_reconstructs_exact_bytes_even_after_source_file_is_removed() {
+        let input = TempInputFixture::new(512);
+        let original_bytes = input.bytes.clone();
+        let original_path = input.path.clone();
+
+        let truth = fixture_artifact_with_input(&input.path_string());
+        let production = ProductionReplayArtifact::from_truth_artifact(&truth);
+
+        drop(input);
+        assert!(
+            !original_path.exists(),
+            "fixture source path should be removed before compact replay proof"
+        );
+
+        let outcome = replay_production_artifact(&production).unwrap();
+
+        assert_eq!(outcome.decode_path, "artifact_via_compact_materialization_blob");
+        assert!(!outcome.used_source_slices);
+        assert_eq!(outcome.inputs.len(), 1);
+        assert_eq!(outcome.inputs[0].bytes, original_bytes);
+    }
+
+    #[test]
+    fn production_replay_direct_reconstructs_exact_bytes_with_internal_gap_fill() {
+        let input = TempInputFixture::new(768);
+        let mut truth = fixture_artifact_with_input(&input.path_string());
+        truth.windows[1].window_idx = 2;
+        truth.windows[1].start = 512;
+        truth.windows[1].end = 768;
+        truth.windows[1].span_bytes = 256;
+
+        let production = ProductionReplayArtifact::from_truth_artifact_retained(&truth);
+
+        assert_eq!(production.summary.target_window_count, 2);
+        assert_eq!(production.window_manifest.len(), 3);
+        assert_eq!(production.selected_window_materialization.len(), 3);
+        assert!(production
+            .window_manifest
+            .iter()
+            .any(|row| row.start == 256 && row.end == 512 && row.selected_chunk_bytes == 96));
+
+        let plan = build_production_decode_plan(&production).unwrap();
+        assert_eq!(plan.inputs.len(), 1);
+        assert_eq!(plan.inputs[0].windows.len(), 3);
+
+        let outcome = replay_production_artifact(&production).unwrap();
+        assert_eq!(outcome.decode_path, "artifact_direct");
+        assert!(!outcome.used_source_slices);
+        assert_eq!(outcome.inputs.len(), 1);
+        assert_eq!(outcome.inputs[0].bytes, input.bytes);
     }
 }

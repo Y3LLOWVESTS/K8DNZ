@@ -20,5 +20,7 @@ pub mod lane_sweep;
 
 pub mod omega;
 pub mod omega_sweep;
-
 pub mod omega_hillclimb;
+
+// NEW (Time Experiment scaffold)
+pub mod timeexp;

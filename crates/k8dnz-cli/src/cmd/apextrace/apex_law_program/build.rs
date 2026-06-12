@@ -21,6 +21,79 @@ use super::types::{
     ProgramSummary, ProgramWindow, ReplayConfig, SurfaceScoreboard,
 };
 
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum ProductionArtifactMode {
+    Compact,
+    Retained,
+}
+
+fn resolve_production_artifact_mode() -> ProductionArtifactMode {
+    match env::var("K8DNZ_PRODUCTION_ARTIFACT_MODE") {
+        Ok(raw) => {
+            let normalized = raw.trim().to_ascii_lowercase();
+            match normalized.as_str() {
+                "retained" | "direct" | "oracle" | "full" => ProductionArtifactMode::Retained,
+                "compact" | "shipping" | "minimal" | "prod" | "production" | "" => ProductionArtifactMode::Compact,
+                _ => {
+                    eprintln!(
+                        "apex-law-program build: unrecognized K8DNZ_PRODUCTION_ARTIFACT_MODE={} defaulting=compact",
+                        raw
+                    );
+                    ProductionArtifactMode::Compact
+                }
+            }
+        }
+        Err(_) => ProductionArtifactMode::Compact,
+    }
+}
+
+fn build_retained_production_artifact(
+    artifact: &LawProgramArtifact,
+    stage: &str,
+) -> Result<ProductionReplayArtifact> {
+    ProductionReplayArtifact::try_from_truth_artifact_retained(artifact).with_context(|| {
+        format!(
+            "build production artifact chunk_bytes={} target={} {}",
+            artifact.summary.default_local_chunk_bytes,
+            artifact.summary.target_global_law_id,
+            stage,
+        )
+    })
+}
+
+fn build_compact_production_artifact(
+    artifact: &LawProgramArtifact,
+    stage: &str,
+) -> Result<ProductionReplayArtifact> {
+    ProductionReplayArtifact::try_from_truth_artifact_compact(artifact).with_context(|| {
+        format!(
+            "build compact production artifact chunk_bytes={} target={} {}",
+            artifact.summary.default_local_chunk_bytes,
+            artifact.summary.target_global_law_id,
+            stage,
+        )
+    })
+}
+
+fn build_production_artifact(
+    artifact: &LawProgramArtifact,
+    stage: &str,
+) -> Result<ProductionReplayArtifact> {
+    match resolve_production_artifact_mode() {
+        ProductionArtifactMode::Retained => build_retained_production_artifact(artifact, stage),
+        ProductionArtifactMode::Compact => build_compact_production_artifact(artifact, stage),
+    }
+}
+
+pub(crate) fn materialize_build_public_ark1(
+    cli_exe: &Path,
+    args: &BuildArgs,
+) -> Result<(BuildMaterialized, ProductionReplayArtifact)> {
+    let materialized = materialize_build(cli_exe, args)?;
+    let production = build_compact_production_artifact(&materialized.artifact, "public_ark1")?;
+    Ok((materialized, production))
+}
+
 pub(crate) fn materialize_build(cli_exe: &Path, args: &BuildArgs) -> Result<BuildMaterialized> {
     let objective = BodySelectObjective::parse(&args.body_select_objective)?;
     let bridge_closure_comparator = use_bridge_closure_comparator(args, objective);
@@ -68,7 +141,10 @@ pub(crate) fn materialize_build(cli_exe: &Path, args: &BuildArgs) -> Result<Buil
             None,
             BodyCandidateRole::BodyCandidate,
         );
-        let production_artifact = Some(ProductionReplayArtifact::from_truth_artifact(&artifact));
+        let production_artifact = Some(build_production_artifact(
+            &artifact,
+            "baseline_candidate",
+        )?);
         materials.push(BuildMaterialized {
             artifact,
             production_artifact,
@@ -318,7 +394,10 @@ fn build_bridge_overlay_candidate_for_chunk(
         None,
         BodyCandidateRole::AnchoredOverlayCandidate,
     );
-    let production_artifact = Some(ProductionReplayArtifact::from_truth_artifact(&artifact));
+    let production_artifact = Some(build_production_artifact(
+        &artifact,
+        "anchored_overlay",
+    )?);
     Ok(BuildMaterialized {
         artifact,
         production_artifact,
@@ -1387,25 +1466,29 @@ fn compare_materialized_with_surface_mode(
                 bsu.default_local_chunk_bytes,
             )),
         BodySelectObjective::SelectedTotal if surface_validated => (
-            ash.best_total_piecewise_payload_exact,
-            usize::from(!ash.surface_beats_piecewise),
             asu.selected_total_piecewise_payload_exact,
             asu.projected_default_total_piecewise_payload_exact,
             ash.closure_total_exact,
             asu.selected_target_window_payload_exact,
             ash.selected_override_window_count,
             ash.override_run_count,
+            ash.override_path_bytes_exact,
+            std::cmp::Reverse(ash.max_override_run_length),
+            ash.best_total_piecewise_payload_exact,
+            usize::from(!ash.surface_beats_piecewise),
             asu.default_local_chunk_bytes,
         )
             .cmp(&(
-                bsh.best_total_piecewise_payload_exact,
-                usize::from(!bsh.surface_beats_piecewise),
                 bsu.selected_total_piecewise_payload_exact,
                 bsu.projected_default_total_piecewise_payload_exact,
                 bsh.closure_total_exact,
                 bsu.selected_target_window_payload_exact,
                 bsh.selected_override_window_count,
                 bsh.override_run_count,
+                bsh.override_path_bytes_exact,
+                std::cmp::Reverse(bsh.max_override_run_length),
+                bsh.best_total_piecewise_payload_exact,
+                usize::from(!bsh.surface_beats_piecewise),
                 bsu.default_local_chunk_bytes,
             )),
         BodySelectObjective::SelectedTotal => (
@@ -2339,7 +2422,7 @@ mod tests {
 
         BuildMaterialized {
             artifact: artifact.clone(),
-            production_artifact: Some(ProductionReplayArtifact::from_truth_artifact(&artifact)),
+            production_artifact: Some(ProductionReplayArtifact::from_truth_artifact_compact(&artifact)),
             body_scores: Vec::new(),
             surface_scoreboard: None,
         }
@@ -2428,7 +2511,7 @@ mod tests {
     }
 
     #[test]
-    fn selected_total_prefers_lower_artifact_total_without_surface_frontier() {
+    fn selected_total_keeps_artifact_total_priority_even_with_surface_frontier() {
         let mut codec_best = make_test_materialized(
             64,
             2123,
@@ -2467,7 +2550,7 @@ mod tests {
         let items = vec![codec_best, frontier_best];
         let idx =
             select_best_materialized_index(&items, BodySelectObjective::SelectedTotal, false).unwrap();
-        assert_eq!(idx, 1);
+        assert_eq!(idx, 0);
     }
 
     #[test]
@@ -2514,7 +2597,7 @@ mod tests {
     }
 
     #[test]
-    fn closure_total_prefers_surface_frontier_when_piecewise_is_worse() {
+    fn closure_total_prefers_surface_frontier_only_after_closure_and_codec_totals_agree() {
         let mut codec_best = make_test_materialized(
             64,
             2123,
@@ -2750,6 +2833,7 @@ mod tests {
             top_rows: 10,
             out: "/tmp/out.aklp".to_string(),
             out_report: None,
+            out_ark2: None,
         };
 
         assert_eq!(select_body_candidates(&args).unwrap(), vec![64, 96, 128]);

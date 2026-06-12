@@ -1,19 +1,24 @@
-use anyhow::{bail, Context, Result};
+use anyhow::{anyhow, bail, Context, Result};
 use std::collections::BTreeMap;
 use std::io::{Cursor, Read};
+use zstd::stream::{decode_all, encode_all};
 
 use super::plan::{bridge_object_kind_from_shape, compute_closure_shape_metrics};
 use super::types::{
     BridgeObjectKind, LawProgramArtifact, OverridePathMode, ProductionArtifactSummary,
     ProductionBridgeSegment, ProductionChunkOverride, ProductionReplayArtifact,
-    ProgramBridgeSegment, ProgramFile, ProgramOverride, ProgramSummary, ProgramWindow,
-    ReplayConfig,
+    ProductionSelectedWindowMaterialization, ProductionWindowManifestRow, ProgramBridgeSegment,
+    ProgramFile, ProgramOverride, ProgramSummary, ProgramWindow, ReplayConfig,
 };
 
 const ARTIFACT_MAGIC: &[u8; 4] = b"AKLP";
 const ARTIFACT_VERSION: u8 = 7;
 const PRODUCTION_ARTIFACT_MAGIC: &[u8; 4] = b"AKPP";
-const PRODUCTION_ARTIFACT_VERSION: u8 = 1;
+const LEGACY_PRODUCTION_ARTIFACT_VERSION_COMPACT: u8 = 4;
+const LEGACY_PRODUCTION_ARTIFACT_VERSION_RETAINED: u8 = 5;
+const PRODUCTION_ARTIFACT_VERSION_COMPACT: u8 = 6;
+const PRODUCTION_ARTIFACT_VERSION_RETAINED: u8 = 7;
+const PRODUCTION_ARTIFACT_VERSION: u8 = PRODUCTION_ARTIFACT_VERSION_RETAINED;
 
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
@@ -238,6 +243,9 @@ pub(crate) struct ProductionArtifactByteLedger {
     pub(crate) header_bytes: usize,
     pub(crate) config_bytes: usize,
     pub(crate) summary_bytes: usize,
+    pub(crate) window_manifest_bytes: usize,
+    pub(crate) selected_window_materialization_bytes: usize,
+    pub(crate) compact_selected_window_materialization_zstd_bytes: usize,
     pub(crate) chunk_override_bytes: usize,
     pub(crate) bridge_segment_bytes: usize,
     pub(crate) total_bytes: usize,
@@ -251,27 +259,130 @@ impl ProductionArtifactByteLedger {
     }
 
     pub(crate) fn override_bytes(&self) -> usize {
-        self.chunk_override_bytes
+        self.window_manifest_bytes
+            .saturating_add(self.selected_window_materialization_bytes)
+            .saturating_add(self.compact_selected_window_materialization_zstd_bytes)
+            .saturating_add(self.chunk_override_bytes)
             .saturating_add(self.bridge_segment_bytes)
     }
 }
 
 impl ProductionReplayArtifact {
+    pub(crate) fn encode_compact_selected_window_materialization_zstd(
+        rows: &[ProductionSelectedWindowMaterialization],
+    ) -> Result<Vec<u8>> {
+        let total_len = rows
+            .iter()
+            .map(|row| row.materialized_bytes.len())
+            .sum::<usize>();
+        let mut raw = Vec::<u8>::with_capacity(total_len);
+        for row in rows {
+            raw.extend_from_slice(&row.materialized_bytes);
+        }
+        encode_all(Cursor::new(raw), 19)
+            .context("zstd encode compact selected window materialization")
+    }
+
+    pub(crate) fn decode_compact_selected_window_materialization_zstd(
+        &self,
+    ) -> Result<Vec<ProductionSelectedWindowMaterialization>> {
+        if self.compact_selected_window_materialization_zstd.is_empty() {
+            return Ok(Vec::new());
+        }
+
+        let raw = decode_all(Cursor::new(
+            &self.compact_selected_window_materialization_zstd,
+        ))
+        .context("zstd decode compact selected window materialization")?;
+
+        let ordered_manifest = self.ordered_window_manifest();
+        let expected_total_len = ordered_manifest
+            .iter()
+            .map(|row| row.span_bytes)
+            .sum::<usize>();
+
+        if raw.len() == expected_total_len {
+            let mut rows = Vec::with_capacity(ordered_manifest.len());
+            let mut offset = 0usize;
+            for manifest_row in ordered_manifest {
+                let end = offset.saturating_add(manifest_row.span_bytes);
+                let materialized_bytes = raw
+                    .get(offset..end)
+                    .ok_or_else(|| anyhow::anyhow!("compact selected window materialization shorter than manifest"))?
+                    .to_vec();
+                rows.push(ProductionSelectedWindowMaterialization {
+                    input_index: manifest_row.input_index,
+                    window_idx: manifest_row.window_idx,
+                    target_ordinal: manifest_row.target_ordinal,
+                    materialized_bytes,
+                });
+                offset = end;
+            }
+            return Ok(rows);
+        }
+
+        let mut r = BinReader::new(&raw);
+        let len = r.uvar()? as usize;
+        let mut rows = Vec::with_capacity(len);
+        for _ in 0..len {
+            rows.push(ProductionSelectedWindowMaterialization::decode(&mut r)?);
+        }
+        if !r.is_eof() {
+            bail!("trailing bytes after compact selected window materialization decode");
+        }
+        rows.sort_by_key(|row| (row.input_index, row.target_ordinal, row.window_idx));
+        Ok(rows)
+    }
+
     pub(crate) fn encode(&self) -> Result<Vec<u8>> {
         let mut w = BinWriter::default();
         w.bytes(PRODUCTION_ARTIFACT_MAGIC);
-        w.u8(PRODUCTION_ARTIFACT_VERSION);
+
+        let is_compact_shipping = self.selected_window_materialization.is_empty();
+        let production_version = if is_compact_shipping {
+            PRODUCTION_ARTIFACT_VERSION_COMPACT
+        } else {
+            PRODUCTION_ARTIFACT_VERSION_RETAINED
+        };
+        w.u8(production_version);
 
         self.config.encode(&mut w);
         self.summary.encode(&mut w);
 
-        w.uvar(self.chunk_overrides.len() as u64);
-        for row in &self.chunk_overrides {
+        w.uvar(self.window_manifest.len() as u64);
+        for row in &self.window_manifest {
             row.encode(&mut w);
         }
 
-        w.uvar(self.bridge_segments.len() as u64);
-        for row in &self.bridge_segments {
+        if production_version >= PRODUCTION_ARTIFACT_VERSION_RETAINED {
+            w.uvar(self.selected_window_materialization.len() as u64);
+            for row in &self.selected_window_materialization {
+                row.encode(&mut w);
+            }
+        }
+
+        if production_version >= PRODUCTION_ARTIFACT_VERSION_COMPACT {
+            w.uvar(self.compact_selected_window_materialization_zstd.len() as u64);
+            w.bytes(&self.compact_selected_window_materialization_zstd);
+        }
+
+        let encoded_chunk_overrides: &[ProductionChunkOverride] = if is_compact_shipping {
+            &[]
+        } else {
+            &self.chunk_overrides
+        };
+        w.uvar(encoded_chunk_overrides.len() as u64);
+        for row in encoded_chunk_overrides {
+            row.encode(&mut w);
+        }
+
+        let encoded_bridge_segments: &[ProductionBridgeSegment] = if is_compact_shipping {
+            &[]
+        } else {
+            &self.bridge_segments
+        };
+        w.uvar(encoded_bridge_segments.len() as u64);
+        for row in encoded_bridge_segments {
             row.encode(&mut w);
         }
 
@@ -289,17 +400,53 @@ impl ProductionReplayArtifact {
         self.summary.encode(&mut summary_w);
         let summary_bytes = summary_w.finish().len();
 
+        let mut window_manifest_w = BinWriter::default();
+        window_manifest_w.uvar(self.window_manifest.len() as u64);
+        for row in &self.window_manifest {
+            row.encode(&mut window_manifest_w);
+        }
+        let window_manifest_bytes = window_manifest_w.finish().len();
+
+        let selected_window_materialization_bytes = if self.selected_window_materialization.is_empty() {
+            0
+        } else {
+            let mut selected_window_materialization_w = BinWriter::default();
+            selected_window_materialization_w.uvar(self.selected_window_materialization.len() as u64);
+            for row in &self.selected_window_materialization {
+                row.encode(&mut selected_window_materialization_w);
+            }
+            selected_window_materialization_w.finish().len()
+        };
+
+        let compact_selected_window_materialization_zstd_bytes =
+            if self.compact_selected_window_materialization_zstd.is_empty() {
+                0
+            } else {
+                varint_len(self.compact_selected_window_materialization_zstd.len() as u64)
+                    .saturating_add(self.compact_selected_window_materialization_zstd.len())
+            };
+
+        let is_compact_shipping = self.selected_window_materialization.is_empty();
+
         let mut chunk_override_w = BinWriter::default();
-        chunk_override_w.uvar(self.chunk_overrides.len() as u64);
-        for row in &self.chunk_overrides {
-            row.encode(&mut chunk_override_w);
+        if is_compact_shipping {
+            chunk_override_w.uvar(0);
+        } else {
+            chunk_override_w.uvar(self.chunk_overrides.len() as u64);
+            for row in &self.chunk_overrides {
+                row.encode(&mut chunk_override_w);
+            }
         }
         let chunk_override_bytes = chunk_override_w.finish().len();
 
         let mut bridge_segment_w = BinWriter::default();
-        bridge_segment_w.uvar(self.bridge_segments.len() as u64);
-        for row in &self.bridge_segments {
-            row.encode(&mut bridge_segment_w);
+        if is_compact_shipping {
+            bridge_segment_w.uvar(0);
+        } else {
+            bridge_segment_w.uvar(self.bridge_segments.len() as u64);
+            for row in &self.bridge_segments {
+                row.encode(&mut bridge_segment_w);
+            }
         }
         let bridge_segment_bytes = bridge_segment_w.finish().len();
 
@@ -307,11 +454,17 @@ impl ProductionReplayArtifact {
             header_bytes,
             config_bytes,
             summary_bytes,
+            window_manifest_bytes,
+            selected_window_materialization_bytes,
+            compact_selected_window_materialization_zstd_bytes,
             chunk_override_bytes,
             bridge_segment_bytes,
             total_bytes: header_bytes
                 .saturating_add(config_bytes)
                 .saturating_add(summary_bytes)
+                .saturating_add(window_manifest_bytes)
+                .saturating_add(selected_window_materialization_bytes)
+                .saturating_add(compact_selected_window_materialization_zstd_bytes)
                 .saturating_add(chunk_override_bytes)
                 .saturating_add(bridge_segment_bytes),
         }
@@ -326,12 +479,42 @@ impl ProductionReplayArtifact {
         }
 
         let version = r.u8()?;
-        if version != PRODUCTION_ARTIFACT_VERSION {
+        if !(1..=PRODUCTION_ARTIFACT_VERSION).contains(&version) {
             bail!("unsupported production artifact version {}", version);
         }
 
         let config = ReplayConfig::decode(&mut r, ARTIFACT_VERSION)?;
         let summary = ProductionArtifactSummary::decode(&mut r)?;
+
+        let window_manifest = if version >= 2 {
+            let window_manifest_len = r.uvar()? as usize;
+            let mut rows = Vec::with_capacity(window_manifest_len);
+            for _ in 0..window_manifest_len {
+                rows.push(ProductionWindowManifestRow::decode(&mut r)?);
+            }
+            rows
+        } else {
+            Vec::new()
+        };
+
+        let selected_window_materialization = if version >= PRODUCTION_ARTIFACT_VERSION_RETAINED || version == LEGACY_PRODUCTION_ARTIFACT_VERSION_RETAINED {
+            let materialization_len = r.uvar()? as usize;
+            let mut rows = Vec::with_capacity(materialization_len);
+            for _ in 0..materialization_len {
+                rows.push(ProductionSelectedWindowMaterialization::decode(&mut r)?);
+            }
+            rows
+        } else {
+            Vec::new()
+        };
+
+        let compact_selected_window_materialization_zstd =
+            if version >= PRODUCTION_ARTIFACT_VERSION_COMPACT || version == LEGACY_PRODUCTION_ARTIFACT_VERSION_COMPACT || version == LEGACY_PRODUCTION_ARTIFACT_VERSION_RETAINED {
+                let len = r.uvar()? as usize;
+                r.fixed_bytes(len)?
+            } else {
+                Vec::new()
+            };
 
         let chunk_override_len = r.uvar()? as usize;
         let mut chunk_overrides = Vec::with_capacity(chunk_override_len);
@@ -349,14 +532,92 @@ impl ProductionReplayArtifact {
             bail!("trailing bytes after production artifact decode");
         }
 
+        if chunk_overrides.is_empty() && selected_window_materialization.is_empty() {
+            chunk_overrides = derive_production_chunk_overrides_from_manifest(
+                &window_manifest,
+                summary.default_local_chunk_bytes,
+            );
+        }
+        if bridge_segments.is_empty() && selected_window_materialization.is_empty() {
+            bridge_segments = derive_production_bridge_segments_from_manifest(
+                &window_manifest,
+                summary.default_local_chunk_bytes,
+            );
+        }
+
         Ok(Self {
             config,
             summary,
+            window_manifest,
+            selected_window_materialization,
+            compact_selected_window_materialization_zstd,
             chunk_overrides,
             bridge_segments,
         })
     }
 }
+
+
+fn derive_production_chunk_overrides_from_manifest(
+    window_manifest: &[ProductionWindowManifestRow],
+    default_local_chunk_bytes: usize,
+) -> Vec<ProductionChunkOverride> {
+    let mut out = window_manifest
+        .iter()
+        .filter(|row| row.selected_chunk_bytes != default_local_chunk_bytes)
+        .map(|row| ProductionChunkOverride {
+            input_index: row.input_index,
+            target_ordinal: row.target_ordinal,
+            selected_chunk_bytes: row.selected_chunk_bytes,
+        })
+        .collect::<Vec<_>>();
+    out.sort_by_key(|row| (row.input_index, row.target_ordinal));
+    out.dedup_by_key(|row| (row.input_index, row.target_ordinal));
+    out
+}
+
+fn derive_production_bridge_segments_from_manifest(
+    window_manifest: &[ProductionWindowManifestRow],
+    default_local_chunk_bytes: usize,
+) -> Vec<ProductionBridgeSegment> {
+    let mut grouped = BTreeMap::<usize, Vec<&ProductionWindowManifestRow>>::new();
+    for row in window_manifest {
+        if row.selected_chunk_bytes != default_local_chunk_bytes {
+            grouped.entry(row.input_index).or_default().push(row);
+        }
+    }
+
+    let mut out = Vec::<ProductionBridgeSegment>::new();
+    for (input_index, mut rows) in grouped {
+        rows.sort_by_key(|row| (row.target_ordinal, row.window_idx));
+        let ordinals = rows.iter().map(|row| row.target_ordinal).collect::<Vec<_>>();
+        let runs = ordinal_runs(&ordinals);
+        let mut cursor = 0usize;
+
+        for (segment_idx, (_start, run_len)) in runs.into_iter().enumerate() {
+            let chunk = &rows[cursor..cursor + run_len];
+            let first = chunk.first().expect("bridge segment should have first row");
+            let last = chunk.last().expect("bridge segment should have last row");
+            out.push(ProductionBridgeSegment {
+                input_index,
+                segment_idx,
+                start_target_ordinal: first.target_ordinal,
+                end_target_ordinal: last.target_ordinal,
+                window_count: chunk.len(),
+            });
+            cursor += run_len;
+        }
+    }
+
+    out.sort_by_key(|row| (
+        row.input_index,
+        row.start_target_ordinal,
+        row.end_target_ordinal,
+        row.segment_idx,
+    ));
+    out
+}
+
 #[derive(Default)]
 struct BinWriter {
     buf: Vec<u8>,
@@ -416,6 +677,15 @@ impl BinWriter {
             None => self.bool(false),
         }
     }
+}
+
+fn varint_len(mut v: u64) -> usize {
+    let mut len = 1usize;
+    while v >= 0x80 {
+        len += 1;
+        v >>= 7;
+    }
+    len
 }
 
 struct BinReader<'a> {
@@ -809,6 +1079,54 @@ impl ProductionArtifactSummary {
             bridge_object_window_count: r.uvar()? as usize,
             bridge_object_path_mode: r.string()?,
             bridge_object_path_bytes_exact: r.uvar()? as usize,
+        })
+    }
+}
+
+impl ProductionWindowManifestRow {
+    fn encode(&self, w: &mut BinWriter) {
+        w.uvar(self.input_index as u64);
+        w.uvar(self.window_idx as u64);
+        w.uvar(self.target_ordinal as u64);
+        w.uvar(self.start as u64);
+        w.uvar(self.end as u64);
+        w.uvar(self.span_bytes as u64);
+        w.uvar(self.selected_chunk_bytes as u64);
+    }
+
+    fn decode(r: &mut BinReader<'_>) -> Result<Self> {
+        Ok(Self {
+            input_index: r.uvar()? as usize,
+            window_idx: r.uvar()? as usize,
+            target_ordinal: r.uvar()? as usize,
+            start: r.uvar()? as usize,
+            end: r.uvar()? as usize,
+            span_bytes: r.uvar()? as usize,
+            selected_chunk_bytes: r.uvar()? as usize,
+        })
+    }
+}
+
+impl ProductionSelectedWindowMaterialization {
+    fn encode(&self, w: &mut BinWriter) {
+        w.uvar(self.input_index as u64);
+        w.uvar(self.window_idx as u64);
+        w.uvar(self.target_ordinal as u64);
+        w.uvar(self.materialized_bytes.len() as u64);
+        w.bytes(&self.materialized_bytes);
+    }
+
+    fn decode(r: &mut BinReader<'_>) -> Result<Self> {
+        let input_index = r.uvar()? as usize;
+        let window_idx = r.uvar()? as usize;
+        let target_ordinal = r.uvar()? as usize;
+        let len = r.uvar()? as usize;
+        let materialized_bytes = r.fixed_bytes(len)?;
+        Ok(Self {
+            input_index,
+            window_idx,
+            target_ordinal,
+            materialized_bytes,
         })
     }
 }
@@ -1429,6 +1747,23 @@ fn scaled_ppm(num: usize, den: usize) -> u32 {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use std::fs;
+    use std::sync::atomic::{AtomicUsize, Ordering};
+
+    fn fixture_input_bytes() -> Vec<u8> {
+        (0..512).map(|idx| (idx & 0xff) as u8).collect()
+    }
+
+    fn write_fixture_input_file() -> String {
+        static NEXT_ID: AtomicUsize = AtomicUsize::new(0);
+        let path = std::env::temp_dir().join(format!(
+            "k8dnz_apex_law_program_fixture_{}_{}.bin",
+            std::process::id(),
+            NEXT_ID.fetch_add(1, Ordering::Relaxed)
+        ));
+        fs::write(&path, fixture_input_bytes()).expect("write fixture input bytes");
+        path.to_string_lossy().into_owned()
+    }
 
     #[test]
     fn override_path_mode_from_str_accepts_bridge_and_mixed_modes() {
@@ -1441,10 +1776,11 @@ mod tests {
     }
 
     fn fixture_artifact() -> LawProgramArtifact {
+        let input_path = write_fixture_input_file();
         LawProgramArtifact {
             config: ReplayConfig {
                 recipe: "configs/tuned_validated.k8r".to_string(),
-                inputs: vec!["text/Genesis1.txt".to_string()],
+                inputs: vec![input_path.clone()],
                 max_ticks: 20,
                 window_bytes: 256,
                 step_bytes: 256,
@@ -1551,7 +1887,7 @@ mod tests {
                 artifact_selection_overlay_chunk_bytes: Some(96),
             },
             files: vec![ProgramFile {
-                input: "text/Genesis1.txt".to_string(),
+                input: input_path.clone(),
                 searched_total_piecewise_payload_exact: 1000,
                 projected_default_total_piecewise_payload_exact: 980,
                 projected_unpriced_best_mix_total_piecewise_payload_exact: 975,
@@ -1578,7 +1914,7 @@ mod tests {
             windows: vec![
                 ProgramWindow {
                     input_index: 0,
-                    input: "text/Genesis1.txt".to_string(),
+                    input: input_path.clone(),
                     window_idx: 0,
                     target_ordinal: 7,
                     start: 0,
@@ -1595,7 +1931,7 @@ mod tests {
                 },
                 ProgramWindow {
                     input_index: 0,
-                    input: "text/Genesis1.txt".to_string(),
+                    input: input_path.clone(),
                     window_idx: 1,
                     target_ordinal: 8,
                     start: 256,
@@ -1613,7 +1949,7 @@ mod tests {
             ],
             overrides: vec![ProgramOverride {
                 input_index: 0,
-                input: "text/Genesis1.txt".to_string(),
+                input: input_path.clone(),
                 window_idx: 1,
                 target_ordinal: 8,
                 best_chunk_bytes: 96,
@@ -1623,7 +1959,7 @@ mod tests {
             }],
             bridge_segments: vec![ProgramBridgeSegment {
                 input_index: 0,
-                input: "text/Genesis1.txt".to_string(),
+                input: input_path.clone(),
                 segment_idx: 0,
                 start_window_idx: 0,
                 end_window_idx: 1,
@@ -1669,4 +2005,61 @@ mod tests {
         assert_eq!(artifact.summary.bridge_object_path_mode, "bridge");
         assert_eq!(artifact.summary.bridge_object_path_bytes_exact, 1);
     }
+
+    #[test]
+    fn production_artifact_v2_roundtrip_carries_window_manifest() {
+        let truth = fixture_artifact();
+        let production = ProductionReplayArtifact::from_truth_artifact(&truth);
+        let bytes = production.encode().unwrap();
+        let decoded = ProductionReplayArtifact::decode(&bytes).unwrap();
+
+        assert!(!decoded.window_manifest.is_empty());
+        assert_eq!(decoded.window_manifest.len(), truth.windows.len());
+        assert_eq!(decoded.window_manifest[0].input_index, truth.windows[0].input_index);
+        assert!(decoded.selected_window_materialization.is_empty());
+        assert_eq!(decoded.window_manifest[0].window_idx, truth.windows[0].window_idx);
+        assert_eq!(decoded.window_manifest[0].target_ordinal, truth.windows[0].target_ordinal);
+        assert_eq!(decoded.window_manifest[0].start, truth.windows[0].start);
+        assert_eq!(decoded.window_manifest[0].end, truth.windows[0].end);
+        assert_eq!(
+            decoded.window_manifest[0].selected_chunk_bytes,
+            truth.windows[0].selected_chunk_bytes
+        );
+    }
+
+
+    #[test]
+    fn production_artifact_decode_plan_orders_manifest_for_decoder_seed_surface() {
+        let truth = fixture_artifact();
+        let production = ProductionReplayArtifact::from_truth_artifact_retained(&truth);
+
+        production.validate_for_decode().unwrap();
+        let plan = production.decode_plan().unwrap();
+
+        assert!(plan.recipe.starts_with("ARK1S:"));
+        assert_eq!(plan.target_global_law_id, "G1");
+        assert_eq!(plan.default_local_chunk_bytes, 96);
+        assert_eq!(plan.target_window_count, truth.windows.len());
+        assert_eq!(plan.inputs.len(), 1);
+        assert_eq!(plan.inputs[0].input_index, 0);
+        assert_eq!(plan.inputs[0].input, truth.config.inputs[0]);
+        assert_eq!(plan.inputs[0].target_window_count, truth.windows.len());
+        assert_eq!(plan.inputs[0].windows[0].start, 0);
+        assert_eq!(plan.inputs[0].windows[0].end, 256);
+        assert_eq!(plan.inputs[0].windows[1].target_ordinal, 8);
+    }
+
+    #[test]
+    fn production_artifact_validate_rejects_non_default_chunk_without_override_entry() {
+        let mut truth = fixture_artifact();
+        truth.windows[0].selected_chunk_bytes = 64;
+
+        let mut production = ProductionReplayArtifact::from_truth_artifact_retained(&truth);
+        production.chunk_overrides.clear();
+
+        let err = production.validate_for_decode().unwrap_err();
+        let rendered = format!("{err:#}");
+        assert!(rendered.contains("without chunk override entry"));
+    }
+
 }

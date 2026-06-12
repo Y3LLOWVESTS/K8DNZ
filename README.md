@@ -1,3 +1,8 @@
+<!-- K8DNZ-STATUS-NOTICE:BEGIN -->
+> [!IMPORTANT]
+> **Development status: paused.** Active development on K8DNZ is currently paused while project development is focused on **RustyOnions**. K8DNZ remains an experimental research prototype and is not production-ready or independently security-audited. Its compression, decompression, round-trip fidelity, data-integrity, compatibility, performance, and resource-use behavior are not guaranteed for every input, build, configuration, or failure condition. Do not use K8DNZ as the only copy or archive of important data. Keep independently verified backups and verify reconstructed output with cryptographic hashes or another independent integrity mechanism.
+<!-- K8DNZ-STATUS-NOTICE:END -->
+
 
 # K8DNZ / The Cadence Project (Rust)
 

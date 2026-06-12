@@ -9,6 +9,7 @@ MODE="${1:-quick}"
 : "${K8DNZ_BODY_VALIDATE_TOP_K:=3}"
 : "${K8DNZ_COMPARE_SURFACES_ON_REPLAY:=0}"
 : "${K8DNZ_RUN_TESTS:=0}"
+: "${K8DNZ_PRODUCTION_ARTIFACT_MODE:=compact}"
 
 : "${K8DNZ_QUICK_INPUT:=text/Genesis1.txt}"
 : "${K8DNZ_QUICK_LABEL:=g1_quick_bridge}"
@@ -18,6 +19,8 @@ MODE="${1:-quick}"
 : "${K8DNZ_QUICK_REPLAY:=1}"
 : "${K8DNZ_QUICK_COMPARE_SURFACES:=1}"
 : "${K8DNZ_QUICK_EXACT_SUBSET_LIMIT:=20}"
+: "${K8DNZ_QUICK_REPLAY_ARK2:=1}"
+: "${K8DNZ_QUICK_STATUS_GREP:=1}"
 
 export K8DNZ_LOCAL_MIX_JOBS
 export K8DNZ_APEX_MAP_SWEEP_JOBS
@@ -25,6 +28,7 @@ export K8DNZ_REPLAY_JOBS
 export K8DNZ_SURFACE_JOBS
 export K8DNZ_BODY_VALIDATE_TOP_K
 export K8DNZ_COMPARE_SURFACES_ON_REPLAY
+export K8DNZ_PRODUCTION_ARTIFACT_MODE
 
 cargo build -p k8dnz-cli --bin apex_law_program --bin apex_law_program_audit
 
@@ -36,35 +40,61 @@ fi
 LAW_BIN="target/debug/apex_law_program"
 AUDIT_BIN="target/debug/apex_law_program_audit"
 
+status_grep() {
+  local pattern='^(artifact_kind|artifact_bytes|production_artifact_bytes|production_bytes_saved_exact|replay_status|decode_path|used_source_slices|recipe_reference_mode|selected_window_materialization_status|decoder_gap_missing_fields|standalone_decode_ready|decoded_output_status|next_step)='
+  grep -E "$pattern" "$@" 2>/dev/null || true
+}
+
+run_replay_command() {
+  local artifact_path="$1"
+  local out_report="$2"
+  local compare_surfaces="$3"
+
+  if [ "$compare_surfaces" = "1" ]; then
+    "$LAW_BIN" replay --artifact "$artifact_path" --compare-surfaces --out-report "$out_report"
+  else
+    "$LAW_BIN" replay --artifact "$artifact_path" --out-report "$out_report"
+  fi
+}
+
 build_case() {
   local label="$1"
   shift
 
   local artifact="/tmp/${label}.aklp"
+  local ark2_artifact="/tmp/${label}.ark2"
   local build_report="/tmp/${label}_build.txt"
   local replay_report="/tmp/${label}_replay.txt"
+  local ark2_replay_report="/tmp/${label}_ark2_replay.txt"
 
   echo "== build_case ${label}: build =="
-  "$LAW_BIN" build "$@" --out "$artifact" --out-report "$build_report"
+  "$LAW_BIN" build "$@" --out "$artifact" --out-ark2 "$ark2_artifact" --out-report "$build_report"
 
   echo "== build_case ${label}: replay =="
-  if [ "$K8DNZ_COMPARE_SURFACES_ON_REPLAY" = "1" ]; then
-    "$LAW_BIN" replay --artifact "$artifact" --compare-surfaces --out-report "$replay_report"
-  else
-    "$LAW_BIN" replay --artifact "$artifact" --out-report "$replay_report"
+  run_replay_command "$artifact" "$replay_report" "$K8DNZ_COMPARE_SURFACES_ON_REPLAY"
+
+  if [ -f "$ark2_artifact" ]; then
+    echo "== build_case ${label}: production replay =="
+    if ! run_replay_command "$ark2_artifact" "$ark2_replay_report" "0"; then
+      echo "apex-law-program build_case: production replay exited non-zero artifact=${ark2_artifact}"
+    fi
   fi
 
   echo "built_case=${label}"
   echo "artifact=${artifact}"
+  echo "production_artifact=${ark2_artifact}"
   echo "build_report=${build_report}"
   echo "replay_report=${replay_report}"
+  echo "production_replay_report=${ark2_replay_report}"
   echo
 }
 
 run_quick_mode() {
   local artifact="/tmp/${K8DNZ_QUICK_LABEL}.aklp"
+  local ark2_artifact="/tmp/${K8DNZ_QUICK_LABEL}.ark2"
   local build_report="/tmp/${K8DNZ_QUICK_LABEL}_build.txt"
   local replay_report="/tmp/${K8DNZ_QUICK_LABEL}_replay.txt"
+  local ark2_replay_report="/tmp/${K8DNZ_QUICK_LABEL}_ark2_replay.txt"
   local use_bridge=0
   local use_compare=0
 
@@ -94,6 +124,7 @@ run_quick_mode() {
       --min-override-gain-exact 1 \
       --exact-subset-limit "$K8DNZ_QUICK_EXACT_SUBSET_LIMIT" \
       --out "$artifact" \
+      --out-ark2 "$ark2_artifact" \
       --out-report "$build_report"
   else
     "$LAW_BIN" build \
@@ -115,11 +146,13 @@ run_quick_mode() {
       --min-override-gain-exact 1 \
       --exact-subset-limit "$K8DNZ_QUICK_EXACT_SUBSET_LIMIT" \
       --out "$artifact" \
+      --out-ark2 "$ark2_artifact" \
       --out-report "$build_report"
   fi
 
   echo "built_case=${K8DNZ_QUICK_LABEL}"
   echo "artifact=${artifact}"
+  echo "production_artifact=${ark2_artifact}"
   echo "build_report=${build_report}"
 
   if [ "$K8DNZ_QUICK_REPLAY" = "1" ]; then
@@ -128,19 +161,23 @@ run_quick_mode() {
     fi
 
     echo "== quick replay ${K8DNZ_QUICK_LABEL} =="
-    if [ "$use_compare" = "1" ]; then
-      "$LAW_BIN" replay \
-        --artifact "$artifact" \
-        --compare-surfaces \
-        --out-report "$replay_report"
-    else
-      "$LAW_BIN" replay \
-        --artifact "$artifact" \
-        --out-report "$replay_report"
+    run_replay_command "$artifact" "$replay_report" "$use_compare"
+
+    if [ "$K8DNZ_QUICK_REPLAY_ARK2" = "1" ] && [ -f "$ark2_artifact" ]; then
+      echo "== quick production replay ${K8DNZ_QUICK_LABEL} =="
+      if ! run_replay_command "$ark2_artifact" "$ark2_replay_report" "0"; then
+        echo "apex-law-program quick: production replay exited non-zero artifact=${ark2_artifact}"
+      fi
     fi
 
     echo "replay_report=${replay_report}"
-    echo
+    echo "production_replay_report=${ark2_replay_report}"
+
+    if [ "$K8DNZ_QUICK_STATUS_GREP" = "1" ]; then
+      status_grep "$build_report" "$replay_report" "$ark2_replay_report"
+      echo
+    fi
+
     "$AUDIT_BIN" \
       --case "${K8DNZ_QUICK_LABEL}|${build_report}|${replay_report}"
   else
