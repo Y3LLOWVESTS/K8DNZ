@@ -13,3 +13,7 @@ pub use field::color_at;
 
 pub use recipe::{Geometry, Section, VisionError, VisionRecipe};
 pub mod math;
+pub mod wave_field;
+
+#[cfg(test)]
+mod wave_field_tests;

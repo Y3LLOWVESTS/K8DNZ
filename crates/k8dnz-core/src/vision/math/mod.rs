@@ -27,3 +27,7 @@ pub use inverse::{
 pub use period::{analyze_period, sampled_hue_period, PeriodReport, FIELD_PERIOD_TICKS};
 
 pub use sequence::{SequenceError, SequenceIndex};
+
+mod wave_sequence;
+
+pub use wave_sequence::{WaveSequenceError, WaveSequenceIndex};

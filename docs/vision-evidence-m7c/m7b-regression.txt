@@ -1,0 +1,62 @@
+warning: unused imports: `same_free`, `same_lock`, and `same_quant`
+ --> crates/k8dnz-core/src/recipe/format.rs:7:83
+  |
+7 |     default_recipe, recipe_matches_default_profile, same_field, same_field_clamp, same_free,
+  |                                                                                   ^^^^^^^^^
+8 |     same_lock, same_quant, same_rgb, DEFAULT_PROFILE_ID_TUNED_V4,
+  |     ^^^^^^^^^  ^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `gen_pred_stream_with_omega` is never used
+   --> crates/k8dnz-core/src/lane/mod.rs:635:4
+    |
+635 | fn gen_pred_stream_with_omega(eng: &mut Engine, symbols: u64, max_ticks: u64, omega: LaneOmega) -> Result<Vec<u8>> {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `k8dnz-core` (lib) generated 2 warnings (run `cargo fix --lib -p k8dnz-core` to apply 1 suggestion)
+   Compiling k8dnz-core v0.1.0 (/Users/mymac/Desktop/K8DNZ/crates/k8dnz-core)
+    Finished `release` profile [optimized] target(s) in 1.36s
+     Running tests/vision_field_wave_math.rs (target/release/deps/vision_field_wave_math-ccfa3c1e8e85b2c7)
+
+running 7 tests
+M7B_DIVERSITY cycle=256 seed=00000000 period=16 distinct=16
+M7B_DIVERSITY cycle=256 seed=00004000 period=16 distinct=16
+M7B_DIVERSITY cycle=256 seed=00008000 period=16 distinct=16
+M7B_DIVERSITY cycle=256 seed=12345678 period=16 distinct=16
+M7B_DIVERSITY cycle=256 seed=ffffffff period=16 distinct=16
+M7B_CAPACITY cycle=256 prefix=1 sequences=2340900
+test vision_m7b_reference_and_negative_controls ... ok
+test vision_m7b_reduced_lattice_kernel ... ok
+test vision_m7b_integer_decomposition ... ok
+M7B_CAPACITY cycle=256 prefix=2 sequences=9363600
+M7B_CAPACITY cycle=256 prefix=4 sequences=37454400
+M7B_CAPACITY cycle=256 prefix=8 sequences=149817600
+test vision_m7b_triangle_symmetry ... ok
+M7B_CAPACITY cycle=256 prefix=16 sequences=149817600
+M7B_CAPACITY cycle=255 prefix=1 sequences=2340900
+M7B_CAPACITY cycle=255 prefix=2 sequences=9363600
+M7B_CAPACITY cycle=255 prefix=4 sequences=37454400
+M7B_CAPACITY cycle=255 prefix=8 sequences=139420800
+M7B_DIVERSITY cycle=255 seed=00000000 period=4096 distinct=1530
+M7B_CAPACITY cycle=255 prefix=16 sequences=505699200
+M7B_CAPACITY cycle=255 prefix=32 sequences=1835954468
+M7B_DIVERSITY cycle=255 seed=00004000 period=4096 distinct=1530
+M7B_CAPACITY cycle=255 prefix=64 sequences=2146875248
+M7B_DIVERSITY cycle=255 seed=00008000 period=4096 distinct=1530
+M7B_CAPACITY cycle=255 prefix=66 sequences=2147483648
+M7B_DIVERSITY cycle=255 seed=12345678 period=4096 distinct=3060
+M7B_FIXED_SATURATION=8
+M7B_SHIFTED_SATURATION=66
+test vision_m7b_exact_sequence_capacity ... ok
+M7B_DIVERSITY cycle=255 seed=ffffffff period=4096 distinct=1722
+test vision_m7b_authorized_timing_and_periods ... ok
+M7B_RANK_WIDTH_42=254
+M7B_RANK_WIDTH_43=1276
+M7B_WITNESSES=2340900
+test vision_m7b_full_rank_pair_witnesses ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
+

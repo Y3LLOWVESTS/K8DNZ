@@ -1,0 +1,57 @@
+   Compiling k8dnz-core v0.1.0 (/Users/mymac/Desktop/K8DNZ/crates/k8dnz-core)
+warning: unused imports: `same_free`, `same_lock`, and `same_quant`
+ --> crates/k8dnz-core/src/recipe/format.rs:7:83
+  |
+7 |     default_recipe, recipe_matches_default_profile, same_field, same_field_clamp, same_free,
+  |                                                                                   ^^^^^^^^^
+8 |     same_lock, same_quant, same_rgb, DEFAULT_PROFILE_ID_TUNED_V4,
+  |     ^^^^^^^^^  ^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `gen_pred_stream_with_omega` is never used
+   --> crates/k8dnz-core/src/lane/mod.rs:635:4
+    |
+635 | fn gen_pred_stream_with_omega(eng: &mut Engine, symbols: u64, max_ticks: u64, omega: LaneOmega) -> Result<Vec<u8>> {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `k8dnz-core` (lib) generated 2 warnings (run `cargo fix --lib -p k8dnz-core` to apply 1 suggestion)
+    Finished `release` profile [optimized] target(s) in 4.74s
+     Running tests/vision_wave_sequence.rs (target/release/deps/vision_wave_sequence-3c837bbe62655501)
+
+running 8 tests
+test vision_m7e_actual_motion_replay ... M7E_ACTUAL_MOTION_REPLAY=PASS
+ok
+test vision_m7e_empty_prefix_and_clock_limits ... ok
+test vision_m7e_exact_capacities ... M7E_CAPACITY n=1 fixed=2340900 shifted=2340900
+M7E_CAPACITY n=2 fixed=9363600 shifted=9363600
+M7E_CAPACITY n=4 fixed=37454400 shifted=37454400
+M7E_CAPACITY n=7 fixed=114704100 shifted=108855900
+M7E_CAPACITY n=8 fixed=149817600 shifted=139420800
+M7E_CAPACITY n=16 fixed=149817600 shifted=505699200
+M7E_CAPACITY n=32 fixed=149817600 shifted=1835954468
+M7E_CAPACITY n=64 fixed=149817600 shifted=2146875248
+M7E_CAPACITY n=65 fixed=149817600 shifted=2147331548
+M7E_CAPACITY n=66 fixed=149817600 shifted=2147483648
+ok
+test vision_m7e_exhaustive_first_emission_selectors ... M7E_EXHAUSTIVE recipe=FixedV1 selectors=2340900
+M7E_EXHAUSTIVE recipe=ShiftedV1 selectors=2340900
+ok
+test vision_m7e_forward_prefix_equivalence ... ok
+test vision_m7e_large_family_rank_unrank ... M7E_LARGE_FAMILY recipe=FixedV1 n=4 probes=65537
+M7E_LARGE_FAMILY recipe=FixedV1 n=8 probes=65537
+M7E_LARGE_FAMILY recipe=ShiftedV1 n=8 probes=65537
+M7E_LARGE_FAMILY recipe=ShiftedV1 n=32 probes=65537
+M7E_LARGE_FAMILY recipe=ShiftedV1 n=65 probes=65537
+M7E_LARGE_FAMILY recipe=ShiftedV1 n=66 probes=65537
+ok
+test vision_m7e_prefix_is_not_always_full_equivalence ... M7E_PREFIX_WITNESS seed=00000000 canonical=7fe68000
+ok
+test vision_m7e_saturated_period_equivalence ... M7E_SATURATION recipe=FixedV1 prefix=8 period=16
+M7E_SATURATION recipe=ShiftedV1 prefix=66 period=4096
+ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.66s
+

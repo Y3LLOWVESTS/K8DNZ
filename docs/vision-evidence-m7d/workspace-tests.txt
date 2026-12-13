@@ -1,0 +1,2555 @@
+warning: unused imports: `same_free`, `same_lock`, and `same_quant`
+ --> crates/k8dnz-core/src/recipe/format.rs:7:83
+  |
+7 |     default_recipe, recipe_matches_default_profile, same_field, same_field_clamp, same_free,
+  |                                                                                   ^^^^^^^^^
+8 |     same_lock, same_quant, same_rgb, DEFAULT_PROFILE_ID_TUNED_V4,
+  |     ^^^^^^^^^  ^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `gen_pred_stream_with_omega` is never used
+   --> crates/k8dnz-core/src/lane/mod.rs:635:4
+    |
+635 | fn gen_pred_stream_with_omega(eng: &mut Engine, symbols: u64, max_ticks: u64, omega: LaneOmega) -> Result<Vec<u8>> {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `k8dnz-core` (lib) generated 2 warnings (run `cargo fix --lib -p k8dnz-core` to apply 1 suggestion)
+warning: `k8dnz-core` (lib test) generated 2 warnings (2 duplicates)
+   Compiling k8dnz-core v0.1.0 (/Users/mymac/Desktop/K8DNZ/crates/k8dnz-core)
+warning: unused variable: `field_stats`
+   --> crates/k8dnz-cli/src/cmd/apextrace/apex_map_dibit.rs:284:39
+    |
+284 |                 let (field_predicted, field_stats) = map.refine_boundaries(&chunked.predicted, &boundaries, refine_cfg)?;
+    |                                       ^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_field_stats`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `field_stats`
+   --> crates/k8dnz-cli/src/cmd/apextrace/apex_map_dibit_other.rs:296:39
+    |
+296 |                 let (field_predicted, field_stats) = map.refine_boundaries(&chunked.predicted, &boundaries, refine_cfg)?;
+    |                                       ^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_field_stats`
+
+warning: unused variable: `input`
+    --> crates/k8dnz-cli/src/cmd/apextrace/apex_map_dibit_other.rs:1048:20
+     |
+1048 | fn render_rows_txt(input: &[u8], target_symbols: &[u8], rows: &[DibitRunArtifacts], best_idx: usize) -> String {
+     |                    ^^^^^ help: if this is intentional, prefix it with an underscore: `_input`
+
+warning: variable does not need to be mutable
+   --> crates/k8dnz-cli/src/cmd/apextrace/apex_map_lane.rs:429:9
+    |
+429 |     let mut runs = run_apex_map_lane_sweep(
+    |         ----^^^^
+    |         |
+    |         help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: fields `windows_analyzed` and `shared_header_bytes_exact` are never read
+  --> crates/k8dnz-cli/src/cmd/apextrace/apex_lane_law_freeze.rs:67:5
+   |
+63 | struct FileReport {
+   |        ---------- fields in this struct
+...
+67 |     windows_analyzed: usize,
+   |     ^^^^^^^^^^^^^^^^
+68 |     honest_non_overlapping: bool,
+69 |     shared_header_bytes_exact: usize,
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `FileReport` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: multiple fields are never read
+   --> crates/k8dnz-cli/src/cmd/apextrace/apex_lane_law_freeze.rs:85:5
+    |
+ 77 | struct LawProfile {
+    |        ---------- fields in this struct
+...
+ 85 |     weighted_mean_compact_field_total_payload_exact: f64,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 86 |     weighted_mean_field_match_pct: f64,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 87 |     weighted_mean_field_match_vs_majority_pct: f64,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 88 |     weighted_mean_field_balanced_accuracy_pct: f64,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 89 |     weighted_mean_field_macro_f1_pct: f64,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 90 |     weighted_mean_field_f1_newline_pct: f64,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 91 |     mean_window_payload_exact: f64,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^
+ 92 |     mean_window_match_pct: f64,
+    |     ^^^^^^^^^^^^^^^^^^^^^
+ 93 |     best_window_payload_exact: usize,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^
+ 94 |     best_window_input: String,
+    |     ^^^^^^^^^^^^^^^^^
+ 95 |     best_window_idx: usize,
+    |     ^^^^^^^^^^^^^^^
+ 96 |     worst_window_payload_exact: usize,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 97 |     worst_window_input: String,
+    |     ^^^^^^^^^^^^^^^^^^
+ 98 |     worst_window_idx: usize,
+    |     ^^^^^^^^^^^^^^^^
+ 99 |     dominant_knob_signature: String,
+100 |     dominant_knob_count: usize,
+    |     ^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `LawProfile` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: multiple fields are never read
+   --> crates/k8dnz-cli/src/cmd/apextrace/apex_lane_law_freeze.rs:115:5
+    |
+111 | struct FrozenEvalRow {
+    |        ------------- fields in this struct
+...
+115 |     field_patch_bytes: usize,
+    |     ^^^^^^^^^^^^^^^^^
+...
+121 |     field_pred_dominant_label: String,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^
+122 |     field_pred_dominant_share_pct: f64,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+123 |     field_pred_collapse_90_flag: bool,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+124 |     field_pred_newline_delta: i64,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^
+125 |     field_newline_demoted: usize,
+    |     ^^^^^^^^^^^^^^^^^^^^^
+126 |     field_newline_after_demote: usize,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+127 |     field_newline_floor_used: usize,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^
+128 |     field_newline_extinct_flag: bool,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `FrozenEvalRow` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: field `searched_local_law_id` is never read
+   --> crates/k8dnz-cli/src/cmd/apextrace/apex_lane_law_freeze.rs:138:5
+    |
+132 | struct WindowDeltaRow {
+    |        -------------- field in this struct
+...
+138 |     searched_local_law_id: String,
+    |     ^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `WindowDeltaRow` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: multiple fields are never read
+   --> crates/k8dnz-cli/src/cmd/apextrace/apex_lane_law_freeze.rs:177:5
+    |
+176 | struct SegmentRow {
+    |        ---------- fields in this struct
+177 |     segment_idx: usize,
+    |     ^^^^^^^^^^^
+...
+182 |     window_count: usize,
+    |     ^^^^^^^^^^^^
+183 |     first_window_idx: usize,
+    |     ^^^^^^^^^^^^^^^^
+184 |     last_window_idx: usize,
+    |     ^^^^^^^^^^^^^^^
+185 |     mean_compact_field_total_payload_exact: f64,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+186 |     mean_field_match_pct: f64,
+    |     ^^^^^^^^^^^^^^^^^^^^
+187 |     mean_field_balanced_accuracy_pct: f64,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+188 |     mean_field_macro_f1_pct: f64,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^
+189 |     mean_field_f1_newline_pct: f64,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `SegmentRow` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: multiple fields are never read
+   --> crates/k8dnz-cli/src/cmd/apextrace/apex_lane_law_freeze.rs:196:5
+    |
+193 | struct FrozenLawSummary {
+    |        ---------------- fields in this struct
+...
+196 |     window_count: usize,
+    |     ^^^^^^^^^^^^
+197 |     segment_count: usize,
+    |     ^^^^^^^^^^^^^
+198 |     covered_bytes: usize,
+    |     ^^^^^^^^^^^^^
+199 |     mean_compact_field_total_payload_exact: f64,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+200 |     mean_field_match_pct: f64,
+    |     ^^^^^^^^^^^^^^^^^^^^
+201 |     mean_field_match_vs_majority_pct: f64,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+202 |     mean_field_balanced_accuracy_pct: f64,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+203 |     mean_field_macro_f1_pct: f64,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^
+204 |     mean_field_f1_newline_pct: f64,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `FrozenLawSummary` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: fields `windows_analyzed` and `shared_header_bytes_exact` are never read
+  --> crates/k8dnz-cli/src/cmd/apextrace/apex_lane_law_split_freeze.rs:67:5
+   |
+63 | struct FileReport {
+   |        ---------- fields in this struct
+...
+67 |     windows_analyzed: usize,
+   |     ^^^^^^^^^^^^^^^^
+68 |     honest_non_overlapping: bool,
+69 |     shared_header_bytes_exact: usize,
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `FileReport` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: multiple fields are never read
+   --> crates/k8dnz-cli/src/cmd/apextrace/apex_lane_law_split_freeze.rs:85:5
+    |
+ 77 | struct LawProfile {
+    |        ---------- fields in this struct
+...
+ 85 |     weighted_mean_compact_field_total_payload_exact: f64,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 86 |     weighted_mean_field_match_pct: f64,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 87 |     weighted_mean_field_match_vs_majority_pct: f64,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 88 |     weighted_mean_field_balanced_accuracy_pct: f64,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 89 |     weighted_mean_field_macro_f1_pct: f64,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 90 |     weighted_mean_field_f1_newline_pct: f64,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 91 |     mean_window_payload_exact: f64,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^
+ 92 |     mean_window_match_pct: f64,
+    |     ^^^^^^^^^^^^^^^^^^^^^
+ 93 |     best_window_payload_exact: usize,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^
+ 94 |     best_window_input: String,
+    |     ^^^^^^^^^^^^^^^^^
+ 95 |     best_window_idx: usize,
+    |     ^^^^^^^^^^^^^^^
+ 96 |     worst_window_payload_exact: usize,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 97 |     worst_window_input: String,
+    |     ^^^^^^^^^^^^^^^^^^
+ 98 |     worst_window_idx: usize,
+    |     ^^^^^^^^^^^^^^^^
+ 99 |     dominant_knob_signature: String,
+100 |     dominant_knob_count: usize,
+    |     ^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `LawProfile` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: multiple fields are never read
+   --> crates/k8dnz-cli/src/cmd/apextrace/apex_lane_law_split_freeze.rs:117:5
+    |
+113 | struct FrozenEvalRow {
+    |        ------------- fields in this struct
+...
+117 |     field_patch_bytes: usize,
+    |     ^^^^^^^^^^^^^^^^^
+...
+123 |     field_pred_dominant_label: String,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^
+124 |     field_pred_dominant_share_pct: f64,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+125 |     field_pred_collapse_90_flag: bool,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+126 |     field_pred_newline_delta: i64,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^
+127 |     field_newline_demoted: usize,
+    |     ^^^^^^^^^^^^^^^^^^^^^
+128 |     field_newline_after_demote: usize,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+129 |     field_newline_floor_used: usize,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^
+130 |     field_newline_extinct_flag: bool,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `FrozenEvalRow` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: field `searched_local_law_id` is never read
+   --> crates/k8dnz-cli/src/cmd/apextrace/apex_lane_law_split_freeze.rs:140:5
+    |
+134 | struct WindowDeltaRow {
+    |        -------------- field in this struct
+...
+140 |     searched_local_law_id: String,
+    |     ^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `WindowDeltaRow` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: multiple fields are never read
+   --> crates/k8dnz-cli/src/cmd/apextrace/apex_lane_law_split_freeze.rs:179:5
+    |
+178 | struct SegmentRow {
+    |        ---------- fields in this struct
+179 |     segment_idx: usize,
+    |     ^^^^^^^^^^^
+...
+184 |     window_count: usize,
+    |     ^^^^^^^^^^^^
+185 |     first_window_idx: usize,
+    |     ^^^^^^^^^^^^^^^^
+186 |     last_window_idx: usize,
+    |     ^^^^^^^^^^^^^^^
+187 |     mean_compact_field_total_payload_exact: f64,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+188 |     mean_field_match_pct: f64,
+    |     ^^^^^^^^^^^^^^^^^^^^
+189 |     mean_field_balanced_accuracy_pct: f64,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+190 |     mean_field_macro_f1_pct: f64,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^
+191 |     mean_field_f1_newline_pct: f64,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `SegmentRow` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: multiple fields are never read
+   --> crates/k8dnz-cli/src/cmd/apextrace/apex_lane_law_split_freeze.rs:198:5
+    |
+195 | struct FrozenLawSummary {
+    |        ---------------- fields in this struct
+...
+198 |     window_count: usize,
+    |     ^^^^^^^^^^^^
+199 |     segment_count: usize,
+    |     ^^^^^^^^^^^^^
+200 |     covered_bytes: usize,
+    |     ^^^^^^^^^^^^^
+201 |     mean_compact_field_total_payload_exact: f64,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+202 |     mean_field_match_pct: f64,
+    |     ^^^^^^^^^^^^^^^^^^^^
+203 |     mean_field_match_vs_majority_pct: f64,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+204 |     mean_field_balanced_accuracy_pct: f64,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+205 |     mean_field_macro_f1_pct: f64,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^
+206 |     mean_field_f1_newline_pct: f64,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `FrozenLawSummary` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: fields `recipe`, `windows_analyzed`, and `shared_header_bytes_exact` are never read
+  --> crates/k8dnz-cli/src/cmd/apextrace/apex_lane_law_bridge_freeze.rs:65:5
+   |
+63 | struct FileReport {
+   |        ---------- fields in this struct
+64 |     input: String,
+65 |     recipe: String,
+   |     ^^^^^^
+66 |     input_bytes: usize,
+67 |     windows_analyzed: usize,
+   |     ^^^^^^^^^^^^^^^^
+68 |     honest_non_overlapping: bool,
+69 |     shared_header_bytes_exact: usize,
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `FileReport` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: multiple fields are never read
+   --> crates/k8dnz-cli/src/cmd/apextrace/apex_lane_law_bridge_freeze.rs:85:5
+    |
+ 77 | struct LawProfile {
+    |        ---------- fields in this struct
+...
+ 85 |     weighted_mean_compact_field_total_payload_exact: f64,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 86 |     weighted_mean_field_match_pct: f64,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 87 |     weighted_mean_field_match_vs_majority_pct: f64,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 88 |     weighted_mean_field_balanced_accuracy_pct: f64,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 89 |     weighted_mean_field_macro_f1_pct: f64,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 90 |     weighted_mean_field_f1_newline_pct: f64,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 91 |     mean_window_payload_exact: f64,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^
+ 92 |     mean_window_match_pct: f64,
+    |     ^^^^^^^^^^^^^^^^^^^^^
+ 93 |     best_window_payload_exact: usize,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^
+ 94 |     best_window_input: String,
+    |     ^^^^^^^^^^^^^^^^^
+ 95 |     best_window_idx: usize,
+    |     ^^^^^^^^^^^^^^^
+ 96 |     worst_window_payload_exact: usize,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 97 |     worst_window_input: String,
+    |     ^^^^^^^^^^^^^^^^^^
+ 98 |     worst_window_idx: usize,
+    |     ^^^^^^^^^^^^^^^^
+ 99 |     dominant_knob_signature: String,
+100 |     dominant_knob_count: usize,
+    |     ^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `LawProfile` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: multiple fields are never read
+   --> crates/k8dnz-cli/src/cmd/apextrace/apex_lane_law_bridge_freeze.rs:114:5
+    |
+113 | struct FrozenEvalRow {
+    |        ------------- fields in this struct
+114 |     law: ReplayLawTuple,
+    |     ^^^
+...
+117 |     field_patch_bytes: usize,
+    |     ^^^^^^^^^^^^^^^^^
+...
+123 |     field_pred_dominant_label: String,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^
+124 |     field_pred_dominant_share_pct: f64,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+125 |     field_pred_collapse_90_flag: bool,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+126 |     field_pred_newline_delta: i64,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^
+127 |     field_newline_demoted: usize,
+    |     ^^^^^^^^^^^^^^^^^^^^^
+128 |     field_newline_after_demote: usize,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+129 |     field_newline_floor_used: usize,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^
+130 |     field_newline_extinct_flag: bool,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `FrozenEvalRow` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: field `searched_local_law_id` is never read
+   --> crates/k8dnz-cli/src/cmd/apextrace/apex_lane_law_bridge_freeze.rs:140:5
+    |
+134 | struct WindowDeltaRow {
+    |        -------------- field in this struct
+...
+140 |     searched_local_law_id: String,
+    |     ^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `WindowDeltaRow` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: multiple fields are never read
+   --> crates/k8dnz-cli/src/cmd/apextrace/apex_lane_law_bridge_freeze.rs:179:5
+    |
+178 | struct SegmentRow {
+    |        ---------- fields in this struct
+179 |     segment_idx: usize,
+    |     ^^^^^^^^^^^
+...
+184 |     window_count: usize,
+    |     ^^^^^^^^^^^^
+185 |     first_window_idx: usize,
+    |     ^^^^^^^^^^^^^^^^
+186 |     last_window_idx: usize,
+    |     ^^^^^^^^^^^^^^^
+187 |     mean_compact_field_total_payload_exact: f64,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+188 |     mean_field_match_pct: f64,
+    |     ^^^^^^^^^^^^^^^^^^^^
+189 |     mean_field_balanced_accuracy_pct: f64,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+190 |     mean_field_macro_f1_pct: f64,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^
+191 |     mean_field_f1_newline_pct: f64,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `SegmentRow` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: multiple fields are never read
+   --> crates/k8dnz-cli/src/cmd/apextrace/apex_lane_law_bridge_freeze.rs:198:5
+    |
+195 | struct FrozenLawSummary {
+    |        ---------------- fields in this struct
+...
+198 |     window_count: usize,
+    |     ^^^^^^^^^^^^
+199 |     segment_count: usize,
+    |     ^^^^^^^^^^^^^
+200 |     covered_bytes: usize,
+    |     ^^^^^^^^^^^^^
+201 |     mean_compact_field_total_payload_exact: f64,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+202 |     mean_field_match_pct: f64,
+    |     ^^^^^^^^^^^^^^^^^^^^
+203 |     mean_field_match_vs_majority_pct: f64,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+204 |     mean_field_balanced_accuracy_pct: f64,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+205 |     mean_field_macro_f1_pct: f64,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^
+206 |     mean_field_f1_newline_pct: f64,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `FrozenLawSummary` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: fields `candidate_idx`, `start`, `end`, and `span_bytes` are never read
+   --> crates/k8dnz-cli/src/cmd/apextrace/apex_lane_law_bridge_freeze.rs:320:5
+    |
+319 | struct BridgeCandidate {
+    |        --------------- fields in this struct
+320 |     candidate_idx: usize,
+    |     ^^^^^^^^^^^^^
+...
+323 |     start: usize,
+    |     ^^^^^
+324 |     end: usize,
+    |     ^^^
+325 |     span_bytes: usize,
+    |     ^^^^^^^^^^
+    |
+    = note: `BridgeCandidate` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: multiple fields are never read
+  --> crates/k8dnz-cli/src/cmd/apextrace/apex_lane_law_local_profile.rs:61:5
+   |
+45 | struct ManifestWindowRow {
+   |        ----------------- fields in this struct
+...
+61 |     field_pred_dominant_label: String,
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^
+62 |     field_pred_dominant_share_pct: f64,
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+63 |     field_pred_collapse_90_flag: bool,
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+64 |     field_pred_newline_delta: i64,
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^
+65 |     field_newline_demoted: usize,
+   |     ^^^^^^^^^^^^^^^^^^^^^
+66 |     field_newline_after_demote: usize,
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+67 |     field_newline_floor_used: usize,
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^
+68 |     field_newline_extinct_flag: bool,
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `ManifestWindowRow` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: field `windows_analyzed` is never read
+  --> crates/k8dnz-cli/src/cmd/apextrace/apex_lane_law_local_profile.rs:75:5
+   |
+72 | struct FileReport {
+   |        ---------- field in this struct
+...
+75 |     windows_analyzed: usize,
+   |     ^^^^^^^^^^^^^^^^
+   |
+   = note: `FileReport` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: multiple fields are never read
+   --> crates/k8dnz-cli/src/cmd/apextrace/apex_lane_law_local_profile.rs:93:5
+    |
+ 84 | struct LawProfile {
+    |        ---------- fields in this struct
+...
+ 93 |     weighted_mean_field_match_pct: f64,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 94 |     weighted_mean_field_match_vs_majority_pct: f64,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 95 |     weighted_mean_field_balanced_accuracy_pct: f64,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 96 |     weighted_mean_field_macro_f1_pct: f64,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 97 |     weighted_mean_field_f1_newline_pct: f64,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 98 |     mean_window_payload_exact: f64,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^
+ 99 |     mean_window_match_pct: f64,
+    |     ^^^^^^^^^^^^^^^^^^^^^
+100 |     best_window_payload_exact: usize,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^
+101 |     best_window_input: String,
+    |     ^^^^^^^^^^^^^^^^^
+102 |     best_window_idx: usize,
+    |     ^^^^^^^^^^^^^^^
+103 |     worst_window_payload_exact: usize,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+104 |     worst_window_input: String,
+    |     ^^^^^^^^^^^^^^^^^^
+105 |     worst_window_idx: usize,
+    |     ^^^^^^^^^^^^^^^^
+106 |     dominant_knob_signature: String,
+107 |     dominant_knob_count: usize,
+    |     ^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `LawProfile` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: multiple fields are never read
+   --> crates/k8dnz-cli/src/cmd/apextrace/apex_lane_law_local_profile.rs:139:5
+    |
+138 | struct CandidateEvalRow {
+    |        ---------------- fields in this struct
+139 |     input: String,
+    |     ^^^^^
+140 |     window_idx: usize,
+    |     ^^^^^^^^^^
+141 |     candidate_chunk_bytes: usize,
+    |     ^^^^^^^^^^^^^^^^^^^^^
+142 |     searched_payload_exact: usize,
+    |     ^^^^^^^^^^^^^^^^^^^^^^
+...
+145 |     searched_patch_bytes: usize,
+    |     ^^^^^^^^^^^^^^^^^^^^
+...
+148 |     searched_match_pct: f64,
+    |     ^^^^^^^^^^^^^^^^^^
+149 |     candidate_match_pct: f64,
+150 |     searched_match_vs_majority_pct: f64,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+151 |     candidate_match_vs_majority_pct: f64,
+152 |     searched_balanced_accuracy_pct: f64,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+153 |     candidate_balanced_accuracy_pct: f64,
+154 |     searched_macro_f1_pct: f64,
+    |     ^^^^^^^^^^^^^^^^^^^^^
+155 |     candidate_macro_f1_pct: f64,
+156 |     searched_f1_newline_pct: f64,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^
+157 |     candidate_f1_newline_pct: f64,
+158 |     candidate_pred_dominant_label: String,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+162 |     candidate_newline_demoted: usize,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^
+163 |     candidate_newline_after_demote: usize,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+164 |     candidate_newline_floor_used: usize,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `CandidateEvalRow` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: fields `input_bytes`, `windows_analyzed`, and `shared_header_bytes_exact` are never read
+  --> crates/k8dnz-cli/src/cmd/apextrace/apex_lane_law_local_mix_freeze/types.rs:48:16
+   |
+45 | pub(crate) struct FileReport {
+   |                   ---------- fields in this struct
+...
+48 |     pub(crate) input_bytes: usize,
+   |                ^^^^^^^^^^^
+49 |     pub(crate) windows_analyzed: usize,
+   |                ^^^^^^^^^^^^^^^^
+50 |     pub(crate) honest_non_overlapping: bool,
+51 |     pub(crate) shared_header_bytes_exact: usize,
+   |                ^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `FileReport` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: multiple fields are never read
+  --> crates/k8dnz-cli/src/cmd/apextrace/apex_lane_law_local_mix_freeze/types.rs:67:16
+   |
+59 | pub(crate) struct LawProfile {
+   |                   ---------- fields in this struct
+...
+67 |     pub(crate) weighted_mean_compact_field_total_payload_exact: f64,
+   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+68 |     pub(crate) weighted_mean_field_match_pct: f64,
+   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+69 |     pub(crate) weighted_mean_field_match_vs_majority_pct: f64,
+   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+70 |     pub(crate) weighted_mean_field_balanced_accuracy_pct: f64,
+   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+71 |     pub(crate) weighted_mean_field_macro_f1_pct: f64,
+   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+72 |     pub(crate) weighted_mean_field_f1_newline_pct: f64,
+   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+73 |     pub(crate) mean_window_payload_exact: f64,
+   |                ^^^^^^^^^^^^^^^^^^^^^^^^^
+74 |     pub(crate) mean_window_match_pct: f64,
+   |                ^^^^^^^^^^^^^^^^^^^^^
+75 |     pub(crate) best_window_payload_exact: usize,
+   |                ^^^^^^^^^^^^^^^^^^^^^^^^^
+76 |     pub(crate) best_window_input: String,
+   |                ^^^^^^^^^^^^^^^^^
+77 |     pub(crate) best_window_idx: usize,
+   |                ^^^^^^^^^^^^^^^
+78 |     pub(crate) worst_window_payload_exact: usize,
+   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^
+79 |     pub(crate) worst_window_input: String,
+   |                ^^^^^^^^^^^^^^^^^^
+80 |     pub(crate) worst_window_idx: usize,
+   |                ^^^^^^^^^^^^^^^^
+81 |     pub(crate) dominant_knob_signature: String,
+82 |     pub(crate) dominant_knob_count: usize,
+   |                ^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `LawProfile` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: multiple fields are never read
+   --> crates/k8dnz-cli/src/cmd/apextrace/apex_lane_law_local_mix_freeze/types.rs:93:16
+    |
+ 92 | pub(crate) struct FrozenEvalRow {
+    |                   ------------- fields in this struct
+ 93 |     pub(crate) law: ReplayLawTuple,
+    |                ^^^
+ 94 |     pub(crate) search: SearchKnobTuple,
+    |                ^^^^^^
+ 95 |     pub(crate) compact_field_total_payload_exact: usize,
+ 96 |     pub(crate) field_patch_bytes: usize,
+    |                ^^^^^^^^^^^^^^^^^
+ 97 |     pub(crate) field_match_pct: f64,
+    |                ^^^^^^^^^^^^^^^
+ 98 |     pub(crate) field_match_vs_majority_pct: f64,
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 99 |     pub(crate) field_balanced_accuracy_pct: f64,
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+100 |     pub(crate) field_macro_f1_pct: f64,
+    |                ^^^^^^^^^^^^^^^^^^
+101 |     pub(crate) field_f1_newline_pct: f64,
+    |                ^^^^^^^^^^^^^^^^^^^^
+102 |     pub(crate) field_pred_dominant_label: String,
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^^
+103 |     pub(crate) field_pred_dominant_share_pct: f64,
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+104 |     pub(crate) field_pred_collapse_90_flag: bool,
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+105 |     pub(crate) field_pred_newline_delta: i64,
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^
+106 |     pub(crate) field_newline_demoted: usize,
+    |                ^^^^^^^^^^^^^^^^^^^^^
+107 |     pub(crate) field_newline_after_demote: usize,
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^
+108 |     pub(crate) field_newline_floor_used: usize,
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^
+109 |     pub(crate) field_newline_extinct_flag: bool,
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `FrozenEvalRow` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: fields `start`, `end`, `span_bytes`, `searched_local_law_id`, `searched_global_law_id`, and `default_gain_exact` are never read
+   --> crates/k8dnz-cli/src/cmd/apextrace/apex_lane_law_local_mix_freeze/types.rs:117:16
+    |
+113 | pub(crate) struct WindowEvalRow {
+    |                   ------------- fields in this struct
+...
+117 |     pub(crate) start: usize,
+    |                ^^^^^
+118 |     pub(crate) end: usize,
+    |                ^^^
+119 |     pub(crate) span_bytes: usize,
+    |                ^^^^^^^^^^
+120 |     pub(crate) searched_local_law_id: String,
+    |                ^^^^^^^^^^^^^^^^^^^^^
+121 |     pub(crate) searched_global_law_id: String,
+    |                ^^^^^^^^^^^^^^^^^^^^^^
+...
+129 |     pub(crate) default_gain_exact: i64,
+    |                ^^^^^^^^^^^^^^^^^^
+    |
+    = note: `WindowEvalRow` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: multiple fields are never read
+  --> crates/k8dnz-cli/src/cmd/apextrace/apex_lane_manifest_compare.rs:24:5
+   |
+21 | struct LawRow {
+   |        ------ fields in this struct
+...
+24 |     window_count: usize,
+   |     ^^^^^^^^^^^^
+25 |     segment_count: usize,
+   |     ^^^^^^^^^^^^^
+26 |     covered_bytes: usize,
+   |     ^^^^^^^^^^^^^
+27 |     mean_compact_field_total_payload_exact: f64,
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+28 |     mean_field_match_pct: f64,
+   |     ^^^^^^^^^^^^^^^^^^^^
+29 |     mean_field_match_vs_majority_pct: f64,
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+30 |     mean_field_balanced_accuracy_pct: f64,
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+31 |     mean_field_macro_f1_pct: f64,
+   |     ^^^^^^^^^^^^^^^^^^^^^^^
+32 |     mean_field_f1_newline_pct: f64,
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `LawRow` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: fields `window_bytes`, `step_bytes`, `allow_overlap_scout`, `window_path_bytes_exact`, and `segment_path_bytes_exact` are never read
+  --> crates/k8dnz-cli/src/cmd/apextrace/apex_lane_manifest_compare.rs:40:5
+   |
+36 | struct FileReport {
+   |        ---------- fields in this struct
+...
+40 |     window_bytes: usize,
+   |     ^^^^^^^^^^^^
+41 |     step_bytes: usize,
+   |     ^^^^^^^^^^
+...
+47 |     allow_overlap_scout: bool,
+   |     ^^^^^^^^^^^^^^^^^^^
+...
+54 |     window_path_bytes_exact: usize,
+   |     ^^^^^^^^^^^^^^^^^^^^^^^
+55 |     segment_path_bytes_exact: usize,
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `FileReport` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: multiple fields are never read
+  --> crates/k8dnz-cli/src/cmd/apextrace/apex_punct_kind_manifest_compare.rs:23:5
+   |
+20 | struct LawRow {
+   |        ------ fields in this struct
+...
+23 |     window_count: usize,
+   |     ^^^^^^^^^^^^
+24 |     segment_count: usize,
+   |     ^^^^^^^^^^^^^
+25 |     covered_bytes: usize,
+   |     ^^^^^^^^^^^^^
+26 |     mean_field_total_payload_exact: f64,
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+27 |     mean_field_match_pct: f64,
+   |     ^^^^^^^^^^^^^^^^^^^^
+28 |     mean_field_balanced_accuracy_pct: f64,
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+29 |     mean_field_macro_f1_pct: f64,
+   |     ^^^^^^^^^^^^^^^^^^^^^^^
+30 |     mean_field_non_majority_macro_f1_pct: f64,
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `LawRow` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: multiple fields are never read
+  --> crates/k8dnz-cli/src/cmd/apextrace/apex_punct_kind_manifest_compare.rs:36:5
+   |
+34 | struct FileReport {
+   |        ---------- fields in this struct
+35 |     input: String,
+36 |     input_bytes: usize,
+   |     ^^^^^^^^^^^
+37 |     windows_analyzed: usize,
+38 |     total_window_span_bytes: usize,
+   |     ^^^^^^^^^^^^^^^^^^^^^^^
+...
+42 |     allow_overlap_scout: bool,
+   |     ^^^^^^^^^^^^^^^^^^^
+43 |     distinct_law_count: usize,
+44 |     segment_count: usize,
+   |     ^^^^^^^^^^^^^
+45 |     law_switch_count: usize,
+   |     ^^^^^^^^^^^^^^^^
+46 |     local_compact_payload_bytes_exact: usize,
+47 |     shared_header_bytes_exact: usize,
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^
+48 |     law_dictionary_bytes_exact: usize,
+49 |     window_path_bytes_exact: usize,
+   |     ^^^^^^^^^^^^^^^^^^^^^^^
+50 |     segment_path_bytes_exact: usize,
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `FileReport` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: fields `chunk_index`, `end`, `patch_entries`, and `patch_bytes` are never read
+  --> crates/k8dnz-cli/src/cmd/apextrace/apex_map_case.rs:42:5
+   |
+41 | struct LaneChunkBest {
+   |        ------------- fields in this struct
+42 |     chunk_index: usize,
+   |     ^^^^^^^^^^^
+43 |     start: usize,
+44 |     end: usize,
+   |     ^^^
+45 |     key: ApexKey,
+46 |     patch_entries: usize,
+   |     ^^^^^^^^^^^^^
+47 |     patch_bytes: usize,
+   |     ^^^^^^^^^^^
+   |
+   = note: `LaneChunkBest` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: field `key` is never read
+  --> crates/k8dnz-cli/src/cmd/apextrace/apex_map_case_anchor.rs:37:5
+   |
+36 | struct LaneBest {
+   |        -------- field in this struct
+37 |     key: ApexKey,
+   |     ^^^
+   |
+   = note: `LaneBest` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: field `hybrid_predicted` is never read
+   --> crates/k8dnz-cli/src/cmd/apextrace/apex_map_case_anchor.rs:152:5
+    |
+149 | struct CaseAnchorRun {
+    |        ------------- field in this struct
+...
+152 |     hybrid_predicted: Vec<u8>,
+    |     ^^^^^^^^^^^^^^^^
+    |
+    = note: `CaseAnchorRun` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: fields `diag`, `patch_entries`, and `patch_bytes` are never read
+  --> crates/k8dnz-cli/src/cmd/apextrace/apex_map_dibit.rs:93:5
+   |
+86 | struct DibitChunkBest {
+   |        -------------- fields in this struct
+...
+93 |     diag: DibitDiagnostics,
+   |     ^^^^
+94 |     patch_entries: usize,
+   |     ^^^^^^^^^^^^^
+95 |     patch_bytes: usize,
+   |     ^^^^^^^^^^^
+   |
+   = note: `DibitChunkBest` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: multiple fields are never read
+   --> crates/k8dnz-cli/src/cmd/apextrace/apex_map_dibit.rs:125:5
+    |
+117 | struct DibitRunRow {
+    |        ----------- fields in this struct
+...
+125 |     global_balanced_accuracy_pct: f64,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+126 |     global_macro_f1_pct: f64,
+    |     ^^^^^^^^^^^^^^^^^^^
+127 |     global_pred_dominant_label: &'static str,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+128 |     global_pred_dominant_share_pct: f64,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+129 |     global_pred_collapse_90_flag: bool,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+133 |     chunk_match_vs_majority_pct: f64,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+134 |     chunk_balanced_accuracy_pct: f64,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+135 |     chunk_macro_f1_pct: f64,
+    |     ^^^^^^^^^^^^^^^^^^
+136 |     chunk_pred_dominant_label: &'static str,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^
+137 |     chunk_pred_dominant_share_pct: f64,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+138 |     chunk_pred_collapse_90_flag: bool,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+148 |     map_node_count: usize,
+    |     ^^^^^^^^^^^^^^
+149 |     map_depth_seen: u8,
+    |     ^^^^^^^^^^^^^^
+150 |     map_max_depth_arg: u8,
+    |     ^^^^^^^^^^^^^^^^^
+151 |     map_depth_shift: u8,
+    |     ^^^^^^^^^^^^^^^
+...
+181 |     field_conf_t0_p0: u64,
+    |     ^^^^^^^^^^^^^^^^
+182 |     field_conf_t0_p1: u64,
+    |     ^^^^^^^^^^^^^^^^
+183 |     field_conf_t0_p2: u64,
+    |     ^^^^^^^^^^^^^^^^
+184 |     field_conf_t0_p3: u64,
+    |     ^^^^^^^^^^^^^^^^
+185 |     field_conf_t1_p0: u64,
+    |     ^^^^^^^^^^^^^^^^
+186 |     field_conf_t1_p1: u64,
+    |     ^^^^^^^^^^^^^^^^
+187 |     field_conf_t1_p2: u64,
+    |     ^^^^^^^^^^^^^^^^
+188 |     field_conf_t1_p3: u64,
+    |     ^^^^^^^^^^^^^^^^
+189 |     field_conf_t2_p0: u64,
+    |     ^^^^^^^^^^^^^^^^
+190 |     field_conf_t2_p1: u64,
+    |     ^^^^^^^^^^^^^^^^
+191 |     field_conf_t2_p2: u64,
+    |     ^^^^^^^^^^^^^^^^
+192 |     field_conf_t2_p3: u64,
+    |     ^^^^^^^^^^^^^^^^
+193 |     field_conf_t3_p0: u64,
+    |     ^^^^^^^^^^^^^^^^
+194 |     field_conf_t3_p1: u64,
+    |     ^^^^^^^^^^^^^^^^
+195 |     field_conf_t3_p2: u64,
+    |     ^^^^^^^^^^^^^^^^
+196 |     field_conf_t3_p3: u64,
+    |     ^^^^^^^^^^^^^^^^
+197 |     target_hist: [u64; DIBIT_CLASS_COUNT],
+198 |     global_pred_hist: [u64; DIBIT_CLASS_COUNT],
+    |     ^^^^^^^^^^^^^^^^
+199 |     chunk_pred_hist: [u64; DIBIT_CLASS_COUNT],
+    |     ^^^^^^^^^^^^^^^
+    |
+    = note: `DibitRunRow` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: fields `diag`, `patch_entries`, and `patch_bytes` are never read
+  --> crates/k8dnz-cli/src/cmd/apextrace/apex_map_dibit_other.rs:94:5
+   |
+87 | struct DibitChunkBest {
+   |        -------------- fields in this struct
+...
+94 |     diag: DibitDiagnostics,
+   |     ^^^^
+95 |     patch_entries: usize,
+   |     ^^^^^^^^^^^^^
+96 |     patch_bytes: usize,
+   |     ^^^^^^^^^^^
+   |
+   = note: `DibitChunkBest` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: multiple fields are never read
+   --> crates/k8dnz-cli/src/cmd/apextrace/apex_map_dibit_other.rs:129:5
+    |
+118 | struct DibitRunRow {
+    |        ----------- fields in this struct
+...
+129 |     global_match_vs_majority_pct: f64,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+130 |     global_balanced_accuracy_pct: f64,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+131 |     global_macro_f1_pct: f64,
+    |     ^^^^^^^^^^^^^^^^^^^
+132 |     global_pred_dominant_label: &'static str,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+133 |     global_pred_dominant_share_pct: f64,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+134 |     global_pred_collapse_90_flag: bool,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+138 |     chunk_match_vs_majority_pct: f64,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+139 |     chunk_balanced_accuracy_pct: f64,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+140 |     chunk_macro_f1_pct: f64,
+    |     ^^^^^^^^^^^^^^^^^^
+141 |     chunk_pred_dominant_label: &'static str,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^
+142 |     chunk_pred_dominant_share_pct: f64,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+143 |     chunk_pred_collapse_90_flag: bool,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+153 |     map_node_count: usize,
+    |     ^^^^^^^^^^^^^^
+154 |     map_depth_seen: u8,
+    |     ^^^^^^^^^^^^^^
+155 |     map_max_depth_arg: u8,
+    |     ^^^^^^^^^^^^^^^^^
+156 |     map_depth_shift: u8,
+    |     ^^^^^^^^^^^^^^^
+...
+187 |     field_conf_t0_p0: u64,
+    |     ^^^^^^^^^^^^^^^^
+188 |     field_conf_t0_p1: u64,
+    |     ^^^^^^^^^^^^^^^^
+189 |     field_conf_t0_p2: u64,
+    |     ^^^^^^^^^^^^^^^^
+190 |     field_conf_t0_p3: u64,
+    |     ^^^^^^^^^^^^^^^^
+191 |     field_conf_t1_p0: u64,
+    |     ^^^^^^^^^^^^^^^^
+192 |     field_conf_t1_p1: u64,
+    |     ^^^^^^^^^^^^^^^^
+193 |     field_conf_t1_p2: u64,
+    |     ^^^^^^^^^^^^^^^^
+194 |     field_conf_t1_p3: u64,
+    |     ^^^^^^^^^^^^^^^^
+195 |     field_conf_t2_p0: u64,
+    |     ^^^^^^^^^^^^^^^^
+196 |     field_conf_t2_p1: u64,
+    |     ^^^^^^^^^^^^^^^^
+197 |     field_conf_t2_p2: u64,
+    |     ^^^^^^^^^^^^^^^^
+198 |     field_conf_t2_p3: u64,
+    |     ^^^^^^^^^^^^^^^^
+199 |     field_conf_t3_p0: u64,
+    |     ^^^^^^^^^^^^^^^^
+200 |     field_conf_t3_p1: u64,
+    |     ^^^^^^^^^^^^^^^^
+201 |     field_conf_t3_p2: u64,
+    |     ^^^^^^^^^^^^^^^^
+202 |     field_conf_t3_p3: u64,
+    |     ^^^^^^^^^^^^^^^^
+203 |     target_hist: [u64; DIBIT_CLASS_COUNT],
+204 |     global_pred_hist: [u64; DIBIT_CLASS_COUNT],
+    |     ^^^^^^^^^^^^^^^^
+205 |     chunk_pred_hist: [u64; DIBIT_CLASS_COUNT],
+    |     ^^^^^^^^^^^^^^^
+    |
+    = note: `DibitRunRow` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: field `diag` is never read
+  --> crates/k8dnz-cli/src/cmd/apextrace/apex_map_punct.rs:52:5
+   |
+47 | struct GenericLaneChunkBest {
+   |        -------------------- field in this struct
+...
+52 |     diag: GenericLaneDiagnostics,
+   |     ^^^^
+   |
+   = note: `GenericLaneChunkBest` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: field `diag` is never read
+  --> crates/k8dnz-cli/src/cmd/apextrace/apex_map_punct.rs:62:5
+   |
+58 | struct GenericLaneChunkedBest {
+   |        ---------------------- field in this struct
+...
+62 |     diag: GenericLaneDiagnostics,
+   |     ^^^^
+   |
+   = note: `GenericLaneChunkedBest` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: fields `global_pred_entropy_bits`, `global_hist_l1_pct`, `chunk_pred_entropy_bits`, and `chunk_hist_l1_pct` are never read
+   --> crates/k8dnz-cli/src/cmd/apextrace/apex_map_punct.rs:97:5
+    |
+ 77 | struct ApexMapPunctReport {
+    |        ------------------ fields in this struct
+...
+ 97 |     global_pred_entropy_bits: f64,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^
+ 98 |     global_hist_l1_pct: f64,
+    |     ^^^^^^^^^^^^^^^^^^
+...
+111 |     chunk_pred_entropy_bits: f64,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^
+112 |     chunk_hist_l1_pct: f64,
+    |     ^^^^^^^^^^^^^^^^^
+    |
+    = note: `ApexMapPunctReport` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: fields `chunk_bytes` and `chunk_key_bytes_exact` are never read
+  --> crates/k8dnz-cli/src/cmd/apextrace/apex_map_punct_kind.rs:51:5
+   |
+50 | struct GenericLaneChunkedBest {
+   |        ---------------------- fields in this struct
+51 |     chunk_bytes: usize,
+   |     ^^^^^^^^^^^
+52 |     chunk_key_bytes_exact: usize,
+   |     ^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `GenericLaneChunkedBest` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: method `encoded_len` is never used
+   --> crates/k8dnz-cli/src/cmd/apextrace/compact_manifest.rs:136:12
+    |
+ 23 | impl CompactChunkManifest {
+    | ------------------------- method in this implementation
+...
+136 |     pub fn encoded_len(&self) -> usize {
+    |            ^^^^^^^^^^^
+
+warning: fields `ver`, `total_len`, `other_len`, `max_ticks`, `recipe_bytes`, and `trailing_len` are never read
+   --> crates/k8dnz-cli/src/cmd/encode2kb.rs:108:5
+    |
+107 | struct K8L1View {
+    |        -------- fields in this struct
+108 |     ver: u8,
+    |     ^^^
+109 |     total_len: usize,
+    |     ^^^^^^^^^
+110 |     other_len: usize,
+    |     ^^^^^^^^^
+111 |     max_ticks: u64,
+    |     ^^^^^^^^^
+112 |     recipe_bytes: Vec<u8>,
+    |     ^^^^^^^^^^^^
+...
+116 |     trailing_len: usize,
+    |     ^^^^^^^^^^^^
+    |
+    = note: `K8L1View` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: field `shared_header_bytes_exact` is never read
+  --> crates/k8dnz-cli/src/cmd/apextrace/apex_lane_law_freeze.rs:69:5
+   |
+63 | struct FileReport {
+   |        ---------- field in this struct
+...
+69 |     shared_header_bytes_exact: usize,
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `FileReport` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: field `shared_header_bytes_exact` is never read
+  --> crates/k8dnz-cli/src/cmd/apextrace/apex_lane_law_split_freeze.rs:69:5
+   |
+63 | struct FileReport {
+   |        ---------- field in this struct
+...
+69 |     shared_header_bytes_exact: usize,
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `FileReport` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: fields `recipe` and `shared_header_bytes_exact` are never read
+  --> crates/k8dnz-cli/src/cmd/apextrace/apex_lane_law_bridge_freeze.rs:65:5
+   |
+63 | struct FileReport {
+   |        ---------- fields in this struct
+64 |     input: String,
+65 |     recipe: String,
+   |     ^^^^^^
+...
+69 |     shared_header_bytes_exact: usize,
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `FileReport` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: fields `field_pred_dominant_label`, `field_pred_dominant_share_pct`, `field_newline_demoted`, `field_newline_after_demote`, `field_newline_floor_used`, and `field_newline_extinct_flag` are never read
+  --> crates/k8dnz-cli/src/cmd/apextrace/apex_lane_law_local_profile.rs:61:5
+   |
+45 | struct ManifestWindowRow {
+   |        ----------------- fields in this struct
+...
+61 |     field_pred_dominant_label: String,
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^
+62 |     field_pred_dominant_share_pct: f64,
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+65 |     field_newline_demoted: usize,
+   |     ^^^^^^^^^^^^^^^^^^^^^
+66 |     field_newline_after_demote: usize,
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+67 |     field_newline_floor_used: usize,
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^
+68 |     field_newline_extinct_flag: bool,
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `ManifestWindowRow` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: `k8dnz-cli` (lib) generated 48 warnings (run `cargo fix --lib -p k8dnz-cli` to apply 4 suggestions)
+warning: `k8dnz-cli` (lib test) generated 48 warnings (44 duplicates)
+warning: unused import: `anyhow`
+ --> crates/k8dnz-cli/src/bin/../cmd/apextrace/apex_law_program/bincodec.rs:1:14
+  |
+1 | use anyhow::{anyhow, bail, Context, Result};
+  |              ^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `main_entry` is never used
+  --> crates/k8dnz-cli/src/bin/../cmd/apextrace/apex_law_program/mod.rs:34:15
+   |
+34 | pub(crate) fn main_entry() -> Result<()> {
+   |               ^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `run_build` is never used
+   --> crates/k8dnz-cli/src/bin/../cmd/apextrace/apex_law_program/mod.rs:345:4
+    |
+345 | fn run_build(args: BuildArgs) -> Result<()> {
+    |    ^^^^^^^^^
+
+warning: function `run_build_with_options` is never used
+   --> crates/k8dnz-cli/src/bin/../cmd/apextrace/apex_law_program/mod.rs:349:4
+    |
+349 | fn run_build_with_options(args: BuildArgs, allow_auto_ark2: bool) -> Result<()> {
+    |    ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `run_inspect` is never used
+   --> crates/k8dnz-cli/src/bin/../cmd/apextrace/apex_law_program/mod.rs:433:4
+    |
+433 | fn run_inspect(args: InspectArgs) -> Result<()> {
+    |    ^^^^^^^^^^^
+
+warning: function `run_replay` is never used
+   --> crates/k8dnz-cli/src/bin/../cmd/apextrace/apex_law_program/mod.rs:451:4
+    |
+451 | fn run_replay(args: ReplayArgs) -> Result<()> {
+    |    ^^^^^^^^^^
+
+warning: function `infer_ark2_path` is never used
+   --> crates/k8dnz-cli/src/bin/../cmd/apextrace/apex_law_program/mod.rs:631:4
+    |
+631 | fn infer_ark2_path(truth_path: &str) -> Option<String> {
+    |    ^^^^^^^^^^^^^^^
+
+warning: struct `ArtifactByteLedger` is never constructed
+  --> crates/k8dnz-cli/src/bin/../cmd/apextrace/apex_law_program/bincodec.rs:25:19
+   |
+25 | pub(crate) struct ArtifactByteLedger {
+   |                   ^^^^^^^^^^^^^^^^^^
+
+warning: methods `provenance_bytes` and `closure_table_bytes` are never used
+  --> crates/k8dnz-cli/src/bin/../cmd/apextrace/apex_law_program/bincodec.rs:37:19
+   |
+36 | impl ArtifactByteLedger {
+   | ----------------------- methods in this implementation
+37 |     pub(crate) fn provenance_bytes(&self) -> usize {
+   |                   ^^^^^^^^^^^^^^^^
+...
+44 |     pub(crate) fn closure_table_bytes(&self) -> usize {
+   |                   ^^^^^^^^^^^^^^^^^^^
+
+warning: method `byte_ledger` is never used
+  --> crates/k8dnz-cli/src/bin/../cmd/apextrace/apex_law_program/bincodec.rs:93:19
+   |
+51 | impl LawProgramArtifact {
+   | ----------------------- method in this implementation
+...
+93 |     pub(crate) fn byte_ledger(&self) -> ArtifactByteLedger {
+   |                   ^^^^^^^^^^^
+
+warning: function `select_finalist_indexes` is never used
+    --> crates/k8dnz-cli/src/bin/../cmd/apextrace/apex_law_program/build.rs:1154:4
+     |
+1154 | fn select_finalist_indexes(
+     |    ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `selected_plan_from_frontier_candidate` is never used
+   --> crates/k8dnz-cli/src/bin/../cmd/apextrace/apex_law_program/plan.rs:474:4
+    |
+474 | fn selected_plan_from_frontier_candidate(
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `materialize_truth_artifact_inputs` is never used
+   --> crates/k8dnz-cli/src/bin/../cmd/apextrace/apex_law_program/replay.rs:124:15
+    |
+124 | pub(crate) fn materialize_truth_artifact_inputs(
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `production_replay_is_missing_only_materialization` is never used
+   --> crates/k8dnz-cli/src/bin/../cmd/apextrace/apex_law_program/replay.rs:261:15
+    |
+261 | pub(crate) fn production_replay_is_missing_only_materialization(
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `override_path_mode_from_str` is never used
+  --> crates/k8dnz-cli/src/bin/../cmd/apextrace/apex_law_program/report.rs:20:4
+   |
+20 | fn override_path_mode_from_str(raw: &str) -> super::types::OverridePathMode {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `bridge_closure_penalty_exact_for_mode` is never used
+  --> crates/k8dnz-cli/src/bin/../cmd/apextrace/apex_law_program/report.rs:59:4
+   |
+59 | fn bridge_closure_penalty_exact_for_mode(
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: struct `ParsedOverridePathMode` is never constructed
+  --> crates/k8dnz-cli/src/bin/../cmd/apextrace/apex_law_program/report.rs:76:8
+   |
+76 | struct ParsedOverridePathMode {
+   |        ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `parse_override_path_mode` is never used
+  --> crates/k8dnz-cli/src/bin/../cmd/apextrace/apex_law_program/report.rs:84:4
+   |
+84 | fn parse_override_path_mode(raw: &str) -> ParsedOverridePathMode {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `bridge_object_kind_from_parts` is never used
+   --> crates/k8dnz-cli/src/bin/../cmd/apextrace/apex_law_program/report.rs:117:4
+    |
+117 | fn bridge_object_kind_from_parts(
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `bridge_object_fields` is never used
+   --> crates/k8dnz-cli/src/bin/../cmd/apextrace/apex_law_program/report.rs:142:4
+    |
+142 | fn bridge_object_fields(
+    |    ^^^^^^^^^^^^^^^^^^^^
+
+warning: function `production_standalone_decode_mode` is never used
+   --> crates/k8dnz-cli/src/bin/../cmd/apextrace/apex_law_program/report.rs:261:4
+    |
+261 | fn production_standalone_decode_mode(artifact: &ProductionReplayArtifact) -> &'static str {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `production_compact_blob_uncompressed_bytes` is never used
+   --> crates/k8dnz-cli/src/bin/../cmd/apextrace/apex_law_program/report.rs:275:4
+    |
+275 | fn production_compact_blob_uncompressed_bytes(artifact: &ProductionReplayArtifact) -> usize {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `render_artifact_report` is never used
+   --> crates/k8dnz-cli/src/bin/../cmd/apextrace/apex_law_program/report.rs:519:15
+    |
+519 | pub(crate) fn render_artifact_report(
+    |               ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `render_replay_report` is never used
+    --> crates/k8dnz-cli/src/bin/../cmd/apextrace/apex_law_program/report.rs:1391:15
+     |
+1391 | pub(crate) fn render_replay_report(
+     |               ^^^^^^^^^^^^^^^^^^^^
+
+warning: function `derive_frontier_diagnostics_for_input` is never used
+    --> crates/k8dnz-cli/src/bin/../cmd/apextrace/apex_law_program/report.rs:1615:4
+     |
+1615 | fn derive_frontier_diagnostics_for_input(
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `selected_ordinals_for_input` is never used
+    --> crates/k8dnz-cli/src/bin/../cmd/apextrace/apex_law_program/report.rs:1656:4
+     |
+1656 | fn selected_ordinals_for_input(artifact: &LawProgramArtifact, input: &str) -> Vec<usize> {
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `classify_current_candidate` is never used
+    --> crates/k8dnz-cli/src/bin/../cmd/apextrace/apex_law_program/report.rs:1675:4
+     |
+1675 | fn classify_current_candidate(
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `explain_current_candidate` is never used
+    --> crates/k8dnz-cli/src/bin/../cmd/apextrace/apex_law_program/report.rs:1713:4
+     |
+1713 | fn explain_current_candidate(
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `effective_frontier_current_winner_kind` is never used
+    --> crates/k8dnz-cli/src/bin/../cmd/apextrace/apex_law_program/report.rs:1770:4
+     |
+1770 | fn effective_frontier_current_winner_kind(
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `effective_frontier_current_winner_reason` is never used
+    --> crates/k8dnz-cli/src/bin/../cmd/apextrace/apex_law_program/report.rs:1780:4
+     |
+1780 | fn effective_frontier_current_winner_reason(
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `append_frontier_candidate_lines` is never used
+    --> crates/k8dnz-cli/src/bin/../cmd/apextrace/apex_law_program/report.rs:1796:4
+     |
+1796 | fn append_frontier_candidate_lines(
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `frontier_candidate_mode_string` is never used
+    --> crates/k8dnz-cli/src/bin/../cmd/apextrace/apex_law_program/report.rs:1901:4
+     |
+1901 | fn frontier_candidate_mode_string(candidate: &OverrideFrontierCandidate) -> String {
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `derive_bridge_segments_from_overrides` is never used
+    --> crates/k8dnz-cli/src/bin/../cmd/apextrace/apex_law_program/report.rs:1912:4
+     |
+1912 | fn derive_bridge_segments_from_overrides(
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `ordinal_runs_for_rows` is never used
+    --> crates/k8dnz-cli/src/bin/../cmd/apextrace/apex_law_program/report.rs:1968:4
+     |
+1968 | fn ordinal_runs_for_rows(rows: &[&super::types::ProgramOverride]) -> Vec<(usize, usize)> {
+     |    ^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `codec_gap_vs_empty` is never used
+    --> crates/k8dnz-cli/src/bin/../cmd/apextrace/apex_law_program/report.rs:1994:4
+     |
+1994 | fn codec_gap_vs_empty(
+     |    ^^^^^^^^^^^^^^^^^^
+
+warning: function `closure_gap_vs_empty` is never used
+    --> crates/k8dnz-cli/src/bin/../cmd/apextrace/apex_law_program/report.rs:2003:4
+     |
+2003 | fn closure_gap_vs_empty(
+     |    ^^^^^^^^^^^^^^^^^^^^
+
+warning: function `bridge_gap_vs_empty` is never used
+    --> crates/k8dnz-cli/src/bin/../cmd/apextrace/apex_law_program/report.rs:2012:4
+     |
+2012 | fn bridge_gap_vs_empty(
+     |    ^^^^^^^^^^^^^^^^^^^
+
+warning: type alias `OverrideFrontierDiagnosticsCandidateAlias` is never used
+    --> crates/k8dnz-cli/src/bin/../cmd/apextrace/apex_law_program/report.rs:2023:6
+     |
+2023 | type OverrideFrontierDiagnosticsCandidateAlias = OverrideFrontierCandidate;
+     |      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `find_anchored_overlay_rows` is never used
+    --> crates/k8dnz-cli/src/bin/../cmd/apextrace/apex_law_program/report.rs:2025:4
+     |
+2025 | fn find_anchored_overlay_rows(
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `ordinals_to_string` is never used
+    --> crates/k8dnz-cli/src/bin/../cmd/apextrace/apex_law_program/report.rs:2039:4
+     |
+2039 | fn ordinals_to_string(ordinals: &[usize]) -> String {
+     |    ^^^^^^^^^^^^^^^^^^
+
+warning: function `sanitize_key` is never used
+    --> crates/k8dnz-cli/src/bin/../cmd/apextrace/apex_law_program/report.rs:2050:4
+     |
+2050 | fn sanitize_key(raw: &str) -> String {
+     |    ^^^^^^^^^^^^
+
+warning: function `ppm_to_pct` is never used
+    --> crates/k8dnz-cli/src/bin/../cmd/apextrace/apex_law_program/report.rs:2056:4
+     |
+2056 | fn ppm_to_pct(ppm: u32) -> f64 {
+     |    ^^^^^^^^^^
+
+warning: function `opt_i64` is never used
+    --> crates/k8dnz-cli/src/bin/../cmd/apextrace/apex_law_program/report.rs:2060:4
+     |
+2060 | fn opt_i64(value: Option<i64>) -> String {
+     |    ^^^^^^^
+
+warning: function `opt_usize` is never used
+    --> crates/k8dnz-cli/src/bin/../cmd/apextrace/apex_law_program/report.rs:2064:4
+     |
+2064 | fn opt_usize(value: Option<usize>) -> String {
+     |    ^^^^^^^^^
+
+warning: function `opt_string_ref` is never used
+    --> crates/k8dnz-cli/src/bin/../cmd/apextrace/apex_law_program/report.rs:2070:4
+     |
+2070 | fn opt_string_ref(value: Option<&String>) -> String {
+     |    ^^^^^^^^^^^^^^
+
+warning: associated items `try_from_truth_artifact` and `selected_window_materialization_map` are never used
+   --> crates/k8dnz-cli/src/bin/../cmd/apextrace/apex_law_program/types.rs:294:19
+    |
+293 | impl ProductionReplayArtifact {
+    | ----------------------------- associated items in this implementation
+294 |     pub(crate) fn try_from_truth_artifact(artifact: &LawProgramArtifact) -> Result<Self> {
+    |                   ^^^^^^^^^^^^^^^^^^^^^^^
+...
+597 |     pub(crate) fn selected_window_materialization_map(
+    |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: multiple fields are never read
+    --> crates/k8dnz-cli/src/bin/../cmd/apextrace/apex_law_program/types.rs:1140:16
+     |
+1138 | pub(crate) struct ReplayEvalRow {
+     |                   ------------- fields in this struct
+1139 |     pub(crate) input_index: usize,
+1140 |     pub(crate) input: String,
+     |                ^^^^^
+...
+1143 |     pub(crate) start: usize,
+     |                ^^^^^
+1144 |     pub(crate) end: usize,
+     |                ^^^
+1145 |     pub(crate) selected_chunk_bytes: usize,
+     |                ^^^^^^^^^^^^^^^^^^^^
+1146 |     pub(crate) searched_payload_exact: usize,
+     |                ^^^^^^^^^^^^^^^^^^^^^^
+1147 |     pub(crate) artifact_selected_payload_exact: usize,
+     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+1148 |     pub(crate) replay_payload_exact: usize,
+1149 |     pub(crate) delta_vs_artifact_exact: i64,
+     |                ^^^^^^^^^^^^^^^^^^^^^^^
+1150 |     pub(crate) delta_vs_searched_exact: i64,
+1151 |     pub(crate) field_match_pct: f64,
+     |                ^^^^^^^^^^^^^^^
+1152 |     pub(crate) collapse_90_flag: bool,
+     |                ^^^^^^^^^^^^^^^^
+1153 |     pub(crate) newline_extinct_flag: bool,
+     |                ^^^^^^^^^^^^^^^^^^^^
+1154 |     pub(crate) newline_floor_used: usize,
+     |                ^^^^^^^^^^^^^^^^^^
+     |
+     = note: `ReplayEvalRow` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: multiple fields are never read
+    --> crates/k8dnz-cli/src/bin/../cmd/apextrace/apex_law_program/types.rs:1160:16
+     |
+1158 | pub(crate) struct ReplayFileSummary {
+     |                   ----------------- fields in this struct
+1159 |     pub(crate) input: String,
+1160 |     pub(crate) searched_total_piecewise_payload_exact: i64,
+     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+1161 |     pub(crate) artifact_selected_total_piecewise_payload_exact: i64,
+     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+1162 |     pub(crate) replay_selected_total_piecewise_payload_exact: i64,
+1163 |     pub(crate) searched_target_window_payload_exact: usize,
+     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+1164 |     pub(crate) artifact_selected_target_window_payload_exact: usize,
+     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+1165 |     pub(crate) replay_target_window_payload_exact: usize,
+     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+1166 |     pub(crate) override_path_bytes_exact: usize,
+     |                ^^^^^^^^^^^^^^^^^^^^^^^^^
+1167 |     pub(crate) target_window_count: usize,
+1168 |     pub(crate) drift_exact: i64,
+     |                ^^^^^^^^^^^
+1169 |     pub(crate) improved_vs_searched_count: usize,
+     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^
+1170 |     pub(crate) equal_vs_searched_count: usize,
+     |                ^^^^^^^^^^^^^^^^^^^^^^^
+1171 |     pub(crate) worsened_vs_searched_count: usize,
+     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^
+     |
+     = note: `ReplayFileSummary` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: method `as_str` is never used
+    --> crates/k8dnz-cli/src/bin/../cmd/apextrace/apex_law_program/types.rs:1206:19
+     |
+1205 | impl BodyCandidateRole {
+     | ---------------------- method in this implementation
+1206 |     pub(crate) fn as_str(self) -> &'static str {
+     |                   ^^^^^^
+
+warning: struct `ArtifactByteLedger` is never constructed
+    --> crates/k8dnz-cli/src/bin/../cmd/apextrace/apex_law_program/types.rs:1224:19
+     |
+1224 | pub(crate) struct ArtifactByteLedger {
+     |                   ^^^^^^^^^^^^^^^^^^
+
+warning: methods `core_bytes_exact`, `table_count_bytes_exact`, `metadata_rows_bytes_exact`, and `non_header_bytes_exact` are never used
+    --> crates/k8dnz-cli/src/bin/../cmd/apextrace/apex_law_program/types.rs:1240:19
+     |
+1239 | impl ArtifactByteLedger {
+     | ----------------------- methods in this implementation
+1240 |     pub(crate) fn core_bytes_exact(&self) -> usize {
+     |                   ^^^^^^^^^^^^^^^^
+...
+1245 |     pub(crate) fn table_count_bytes_exact(&self) -> usize {
+     |                   ^^^^^^^^^^^^^^^^^^^^^^^
+...
+1252 |     pub(crate) fn metadata_rows_bytes_exact(&self) -> usize {
+     |                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+1259 |     pub(crate) fn non_header_bytes_exact(&self) -> usize {
+     |                   ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: methods `effective_total_piecewise_payload_exact` and `effective_closure_total_exact` are never used
+    --> crates/k8dnz-cli/src/bin/../cmd/apextrace/apex_law_program/types.rs:1361:19
+     |
+1360 | impl BodyCandidateScore {
+     | ----------------------- methods in this implementation
+1361 |     pub(crate) fn effective_total_piecewise_payload_exact(&self) -> i64 {
+     |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+1365 |     pub(crate) fn effective_closure_total_exact(&self, use_bridge_closure: bool) -> i64 {
+     |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `build_truth_artifact_default` is never used
+  --> crates/k8dnz-cli/src/bin/../cmd/apextrace/apex_law_program/mod.rs:43:15
+   |
+43 | pub(crate) fn build_truth_artifact_default(
+   |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `replay_truth_artifact_default` is never used
+   --> crates/k8dnz-cli/src/bin/../cmd/apextrace/apex_law_program/mod.rs:198:15
+    |
+198 | pub(crate) fn replay_truth_artifact_default(
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `recommended_public_max_windows` is never used
+   --> crates/k8dnz-cli/src/bin/../cmd/apextrace/apex_law_program/mod.rs:723:4
+    |
+723 | fn recommended_public_max_windows(
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `windows_needed_for_full_span` is never used
+   --> crates/k8dnz-cli/src/bin/../cmd/apextrace/apex_law_program/mod.rs:740:4
+    |
+740 | fn windows_needed_for_full_span(
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `input_stem` is never used
+   --> crates/k8dnz-cli/src/bin/../cmd/apextrace/apex_law_program/mod.rs:755:4
+    |
+755 | fn input_stem(path: &Path) -> Result<String> {
+    |    ^^^^^^^^^^
+
+warning: function `materialize_build_public_ark1` is never used
+  --> crates/k8dnz-cli/src/bin/../cmd/apextrace/apex_law_program/build.rs:88:15
+   |
+88 | pub(crate) fn materialize_build_public_ark1(
+   |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: fields `has_none`, `has_delta`, `has_runs`, and `has_ordinals` are never read
+  --> crates/k8dnz-cli/src/bin/../cmd/apextrace/apex_law_program/report.rs:77:5
+   |
+76 | struct ParsedOverridePathMode {
+   |        ---------------------- fields in this struct
+77 |     has_none: bool,
+   |     ^^^^^^^^
+78 |     has_bridge: bool,
+79 |     has_delta: bool,
+   |     ^^^^^^^^^
+80 |     has_runs: bool,
+   |     ^^^^^^^^
+81 |     has_ordinals: bool,
+   |     ^^^^^^^^^^^^
+   |
+   = note: `ParsedOverridePathMode` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: associated items `try_from_truth_artifact`, `selected_window_materialization_map`, and `has_selected_window_materialization` are never used
+   --> crates/k8dnz-cli/src/bin/../cmd/apextrace/apex_law_program/types.rs:294:19
+    |
+293 | impl ProductionReplayArtifact {
+    | ----------------------------- associated items in this implementation
+294 |     pub(crate) fn try_from_truth_artifact(artifact: &LawProgramArtifact) -> Result<Self> {
+    |                   ^^^^^^^^^^^^^^^^^^^^^^^
+...
+597 |     pub(crate) fn selected_window_materialization_map(
+    |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+645 |     pub(crate) fn has_selected_window_materialization(&self) -> bool {
+    |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: method `effective_closure_total_exact` is never used
+    --> crates/k8dnz-cli/src/bin/../cmd/apextrace/apex_law_program/types.rs:1365:19
+     |
+1360 | impl BodyCandidateScore {
+     | ----------------------- method in this implementation
+...
+1365 |     pub(crate) fn effective_closure_total_exact(&self, use_bridge_closure: bool) -> i64 {
+     |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: `k8dnz-cli` (bin "k8dnz-cli" test) generated 48 warnings (48 duplicates)
+warning: `k8dnz-cli` (bin "ark1" test) generated 52 warnings (run `cargo fix --bin "ark1" -p k8dnz-cli --tests` to apply 1 suggestion)
+warning: `k8dnz-cli` (bin "apex_law_program" test) generated 17 warnings (8 duplicates)
+warning: fields `has_none`, `has_delta`, and `has_runs` are never read
+   --> crates/k8dnz-cli/src/bin/apex_law_program_audit.rs:912:5
+    |
+911 | struct ParsedOverridePathMode {
+    |        ---------------------- fields in this struct
+912 |     has_none: bool,
+    |     ^^^^^^^^
+913 |     has_bridge: bool,
+914 |     has_delta: bool,
+    |     ^^^^^^^^^
+915 |     has_runs: bool,
+    |     ^^^^^^^^
+    |
+    = note: `ParsedOverridePathMode` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: methods `encode` and `byte_ledger` are never used
+  --> crates/k8dnz-cli/src/bin/../cmd/apextrace/apex_law_program/bincodec.rs:52:19
+   |
+51 | impl LawProgramArtifact {
+   | ----------------------- methods in this implementation
+52 |     pub(crate) fn encode(&self) -> Result<Vec<u8>> {
+   |                   ^^^^^^
+...
+93 |     pub(crate) fn byte_ledger(&self) -> ArtifactByteLedger {
+   |                   ^^^^^^^^^^^
+
+warning: method `ivar` is never used
+   --> crates/k8dnz-cli/src/bin/../cmd/apextrace/apex_law_program/bincodec.rs:651:8
+    |
+626 | impl BinWriter {
+    | -------------- method in this implementation
+...
+651 |     fn ivar(&mut self, v: i64) {
+    |        ^^^^
+
+warning: method `encode` is never used
+   --> crates/k8dnz-cli/src/bin/../cmd/apextrace/apex_law_program/bincodec.rs:882:8
+    |
+881 | impl ProgramSummary {
+    | ------------------- method in this implementation
+882 |     fn encode(&self, w: &mut BinWriter) {
+    |        ^^^^^^
+
+warning: method `encode` is never used
+    --> crates/k8dnz-cli/src/bin/../cmd/apextrace/apex_law_program/bincodec.rs:1171:8
+     |
+1170 | impl ProgramFile {
+     | ---------------- method in this implementation
+1171 |     fn encode(&self, w: &mut BinWriter) {
+     |        ^^^^^^
+
+warning: method `encode` is never used
+    --> crates/k8dnz-cli/src/bin/../cmd/apextrace/apex_law_program/bincodec.rs:1249:8
+     |
+1248 | impl ProgramWindow {
+     | ------------------ method in this implementation
+1249 |     fn encode(&self, w: &mut BinWriter, version: u8) {
+     |        ^^^^^^
+
+warning: method `encode` is never used
+    --> crates/k8dnz-cli/src/bin/../cmd/apextrace/apex_law_program/bincodec.rs:1305:8
+     |
+1304 | impl ProgramOverride {
+     | -------------------- method in this implementation
+1305 |     fn encode(&self, w: &mut BinWriter, version: u8) {
+     |        ^^^^^^
+
+warning: method `encode` is never used
+    --> crates/k8dnz-cli/src/bin/../cmd/apextrace/apex_law_program/bincodec.rs:1347:8
+     |
+1346 | impl ProgramBridgeSegment {
+     | ------------------------- method in this implementation
+1347 |     fn encode(&self, w: &mut BinWriter, version: u8) {
+     |        ^^^^^^
+
+warning: function `select_best_materialized_index` is never used
+    --> crates/k8dnz-cli/src/bin/../cmd/apextrace/apex_law_program/build.rs:1108:4
+     |
+1108 | fn select_best_materialized_index(
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `select_finalist_indexes_with_top_k` is never used
+    --> crates/k8dnz-cli/src/bin/../cmd/apextrace/apex_law_program/build.rs:1217:4
+     |
+1217 | fn select_finalist_indexes_with_top_k(
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `validate_production_artifact_for_decoder` is never used
+  --> crates/k8dnz-cli/src/bin/../cmd/apextrace/apex_law_program/replay.rs:69:15
+   |
+69 | pub(crate) fn validate_production_artifact_for_decoder(
+   |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `validate_production_artifact_for_reconstructive_decoder` is never used
+  --> crates/k8dnz-cli/src/bin/../cmd/apextrace/apex_law_program/replay.rs:75:15
+   |
+75 | pub(crate) fn validate_production_artifact_for_reconstructive_decoder(
+   |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: associated items `try_from_truth_artifact`, `from_truth_artifact`, `from_truth_artifact_compact`, `from_truth_artifact_retained`, and `selected_window_materialization_map` are never used
+   --> crates/k8dnz-cli/src/bin/../cmd/apextrace/apex_law_program/types.rs:294:19
+    |
+293 | impl ProductionReplayArtifact {
+    | ----------------------------- associated items in this implementation
+294 |     pub(crate) fn try_from_truth_artifact(artifact: &LawProgramArtifact) -> Result<Self> {
+    |                   ^^^^^^^^^^^^^^^^^^^^^^^
+...
+403 |     pub(crate) fn from_truth_artifact(artifact: &LawProgramArtifact) -> Self {
+    |                   ^^^^^^^^^^^^^^^^^^^
+...
+407 |     pub(crate) fn from_truth_artifact_compact(artifact: &LawProgramArtifact) -> Self {
+    |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+560 |     pub(crate) fn from_truth_artifact_retained(artifact: &LawProgramArtifact) -> Self {
+    |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+597 |     pub(crate) fn selected_window_materialization_map(
+    |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: `k8dnz-cli` (bin "apex_law_program_audit" test) generated 1 warning
+warning: `k8dnz-cli` (bin "apex_law_program_audit") generated 1 warning (1 duplicate)
+warning: `k8dnz-cli` (bin "ark1") generated 62 warnings (50 duplicates)
+warning: associated items `try_from_truth_artifact`, `from_truth_artifact`, `from_truth_artifact_compact`, `from_truth_artifact_retained`, `selected_window_materialization_map`, and `has_selected_window_materialization` are never used
+   --> crates/k8dnz-cli/src/bin/../cmd/apextrace/apex_law_program/types.rs:294:19
+    |
+293 | impl ProductionReplayArtifact {
+    | ----------------------------- associated items in this implementation
+294 |     pub(crate) fn try_from_truth_artifact(artifact: &LawProgramArtifact) -> Result<Self> {
+    |                   ^^^^^^^^^^^^^^^^^^^^^^^
+...
+403 |     pub(crate) fn from_truth_artifact(artifact: &LawProgramArtifact) -> Self {
+    |                   ^^^^^^^^^^^^^^^^^^^
+...
+407 |     pub(crate) fn from_truth_artifact_compact(artifact: &LawProgramArtifact) -> Self {
+    |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+560 |     pub(crate) fn from_truth_artifact_retained(artifact: &LawProgramArtifact) -> Self {
+    |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+597 |     pub(crate) fn selected_window_materialization_map(
+    |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+645 |     pub(crate) fn has_selected_window_materialization(&self) -> bool {
+    |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: `k8dnz-cli` (bin "apex_law_program") generated 21 warnings (20 duplicates)
+warning: `k8dnz-cli` (bin "k8dnz-cli") generated 48 warnings (48 duplicates)
+warning: unused variable: `base`
+   --> crates/k8dnz-apextrace/tests/apex_map.rs:159:9
+    |
+159 |     let base = vec![0u8, 0, 1, 1, 1, 1, 2, 2];
+    |         ^^^^ help: if this is intentional, prefix it with an underscore: `_base`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: `k8dnz-apextrace` (test "apex_map") generated 1 warning (run `cargo fix --test "apex_map" -p k8dnz-apextrace` to apply 1 suggestion)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.68s
+     Running unittests src/lib.rs (target/debug/deps/k8dnz_apextrace-e33f146a3d75d6e3)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/apex_map.rs (target/debug/deps/apex_map-be6d895634e7609f)
+
+running 9 tests
+test apex_map_evaluate_override_reports_mask_block_reason ... ok
+test apex_map_boundary_pair_tracks_left_and_right_modes ... ok
+test apex_map_class_specific_margin_can_block_newline_flip ... ok
+test apex_map_evaluate_override_reports_margin_reason ... ok
+test apex_map_newline_budget_caps_applied_overrides ... ok
+test apex_map_newline_mask_can_block_flip_from_other ... ok
+test apex_map_is_deterministic ... ok
+test apex_map_refine_boundaries_can_flip_toward_pair ... ok
+test apex_map_space_to_newline_transition_margin_can_block_flip ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/determinism.rs (target/debug/deps/determinism-a23e35ef554692ad)
+
+running 1 test
+test same_key_same_quats_and_bytes ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/fit.rs (target/debug/deps/fit-332eb0fdaae5ae84)
+
+running 1 test
+test diagnostics_are_exact_for_self_generated_bytes ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/key_roundtrip.rs (target/debug/deps/key_roundtrip-997568edf64a55a3)
+
+running 2 tests
+test dibit_roundtrip ... ok
+test apex_key_roundtrips ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/render.rs (target/debug/deps/render-ae8de0ca272a96f6)
+
+running 3 tests
+test point_coordinates_match_90_degree_lattice ... ok
+test lattice_and_paths_are_consistent_for_small_key ... ok
+test subtree_stats_root_is_perfect_for_self_generated_target ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/k8dnz_cli-70750a12f8da4f81)
+
+running 34 tests
+test cmd::apextrace::apex_lane_law_local_mix_freeze::tests::override_path_bytes_is_deterministic ... ok
+test cmd::apextrace::apex_lane_law_bridge_freeze::tests::parse_knob_signature_extracts_search_tuple ... ok
+test cmd::apextrace::apex_lane_law_freeze::tests::parse_knob_signature_extracts_search_tuple ... ok
+test cmd::apextrace::apex_lane_law_local_mix_freeze::tests::exact_subset_skips_small_gain_when_path_cost_eats_it ... ok
+test cmd::apextrace::apex_lane_law_local_profile::tests::candidate_summary_projects_total ... ok
+test cmd::apextrace::apex_lane_law_local_profile::tests::knob_signature_parses ... ok
+test cmd::apextrace::apex_lane_law_local_profile::tests::select_best_eval_prefers_payload_then_match ... ok
+test cmd::apextrace::apex_lane_law_local_profile::tests::manifest_window_row_parses_payload_fields ... ok
+test cmd::apextrace::apex_lane_law_bridge_freeze::tests::parse_manifest_extracts_window_positions ... ok
+test cmd::apextrace::apex_lane_law_split_freeze::tests::parse_knob_signature_extracts_search_tuple ... ok
+test cmd::apextrace::apex_lane_law_freeze::tests::parse_manifest_extracts_window_positions ... ok
+test cmd::apextrace::apex_lane_manifest::tests::coverage_bytes_handles_overlap ... ok
+test cmd::apextrace::apex_lane_manifest::tests::law_dictionary_collapses_same_replay_law ... ok
+test cmd::apextrace::apex_lane_manifest::tests::segment_path_is_smaller_than_window_path_for_repeated_laws ... ok
+test cmd::apextrace::apex_lane_manifest::tests::window_accounting_detects_overlap ... ok
+test cmd::apextrace::apex_lane_law_freeze::tests::build_freeze_config_defaults_to_dominant_profile ... ok
+test cmd::apextrace::apex_lane_manifest::tests::window_accounting_reports_non_overlap_as_honest ... ok
+test cmd::apextrace::apex_lane_law_profile::tests::parse_manifest_extracts_windows ... ok
+test cmd::apextrace::apex_lane_manifest_compare::tests::shared_dictionary_is_smaller_than_two_identical_dicts ... ok
+test cmd::apextrace::apex_lane_table::tests::parse_line_pairs_handles_multi_key_lines ... ok
+test cmd::apextrace::apex_lane_law_split_freeze::tests::parse_manifest_extracts_window_positions ... ok
+test cmd::apextrace::apex_lane_law_bridge_freeze::tests::build_freeze_config_defaults_to_dominant_profile ... ok
+test cmd::apextrace::apex_lane_law_profile::tests::build_profiles_marks_dominant_knob ... ok
+test cmd::apextrace::apex_lane_table::tests::parse_multi_section_output_splits_runs_and_stability ... ok
+test cmd::apextrace::apex_lane_manifest_compare::tests::parse_manifest_extracts_summary_and_laws ... ok
+test cmd::apextrace::apex_map_lane::tests::capped_newline_demotion_keeps_floor ... ok
+test cmd::apextrace::apex_map_lane::tests::selector_rejects_newline_extinction_fake_win ... ok
+test cmd::apextrace::class_metrics::tests::noncollapsed_predictor_can_have_lower_raw_but_much_better_balance ... ok
+test cmd::apextrace::compact_manifest::tests::compact_manifest_roundtrips ... ok
+test cmd::tune::tests::clamp_shift_respects_width ... ok
+test cmd::tune::tests::keystream_dead_thresholds_work ... ok
+test cmd::apextrace::class_metrics::tests::genesis_style_all_other_predictor_is_exact_majority_mirage ... ok
+test cmd::apextrace::apex_lane_manifest_compare::tests::shared_law_ids_are_stable_by_tuple_order ... ok
+test cmd::apextrace::apex_lane_law_split_freeze::tests::build_freeze_config_defaults_to_dominant_profile ... ok
+
+test result: ok. 34 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/apex_law_program.rs (target/debug/deps/apex_law_program-d27e6cb21def1473)
+
+running 55 tests
+test apex_law_program::bincodec::tests::override_path_mode_from_str_accepts_bridge_and_mixed_modes ... ok
+test apex_law_program::build::tests::closure_total_prefers_lower_closure_total_without_surface_frontier ... ok
+test apex_law_program::build::tests::closure_total_main_selection_can_choose_overlay_candidate_from_finalists ... ok
+test apex_law_program::build::tests::bridge_first_body_selection_matches_overlay_bridge_comparator ... ok
+test apex_law_program::build::tests::closure_total_prefers_sparse_body_over_dense_body ... ok
+test apex_law_program::build::tests::closure_total_prefers_surface_frontier_only_after_closure_and_codec_totals_agree ... ok
+test apex_law_program::build::tests::closure_total_uses_surface_frontier_as_tiebreak_after_closure_and_artifact_totals_tie ... ok
+test apex_law_program::bincodec::tests::decode_old_summary_backfills_bridge_object_metadata ... ok
+test apex_law_program::build::tests::select_body_candidates_uses_tuned_sweep ... ok
+test apex_law_program::bincodec::tests::encode_decode_preserves_explicit_bridge_segments_even_with_overrides ... ok
+test apex_law_program::build::tests::overlay_acceptance_ignores_surface_frontier_when_closure_total_is_worse ... ok
+test apex_law_program::build::tests::select_finalist_indexes_honors_top_k_env ... ok
+test apex_law_program::build::tests::select_finalist_indexes_defaults_to_single_best_candidate ... ok
+test apex_law_program::build::tests::selected_target_breaks_ties_toward_better_default_body ... ok
+test apex_law_program::parse::tests::csv_line_roundtrip_quotes ... ok
+test apex_law_program::parse::tests::summary_row_map_requires_exactly_one_row ... ok
+test apex_law_program::build::tests::selected_total_keeps_artifact_total_priority_even_with_surface_frontier ... ok
+test apex_law_program::build::tests::selected_total_breaks_ties_toward_better_default_body ... ok
+test apex_law_program::parse::tests::txt_summary_stops_at_sections ... ok
+test apex_law_program::plan::tests::choose_best_override_path_plan_prefers_runs_for_dense_sequence_without_bridge_mode ... ok
+test apex_law_program::plan::tests::analyze_override_frontier_bridge_allows_zero_gain_candidates_when_enabled ... ok
+test apex_law_program::bincodec::tests::production_artifact_validate_rejects_non_default_chunk_without_override_entry ... ok
+test apex_law_program::bincodec::tests::production_artifact_decode_plan_orders_manifest_for_decoder_seed_surface ... ok
+test apex_law_program::plan::tests::analyze_override_frontier_distinguishes_closure_from_bridge_first ... ok
+test apex_law_program::plan::tests::closure_bridge_first_promotes_near_miss_bridge_singleton ... ok
+test apex_law_program::plan::tests::closure_total_rejects_dense_low_gain_run ... ok
+test apex_law_program::plan::tests::closure_bridge_first_can_use_zero_gain_filler_to_merge_bridge_segments ... ok
+test apex_law_program::plan::tests::exact_subset_count_caps_large_candidate_sets ... ok
+test apex_law_program::plan::tests::select_override_plan_skips_unprofitable_singleton_codec_total ... ok
+test apex_law_program::plan::tests::selected_target_takes_all_positive_gain_candidates ... ok
+test apex_law_program::replay::tests::apply_replay_rows_keeps_explicit_bridge_segments_even_when_overrides_exist ... ok
+test apex_law_program::replay::tests::apply_replay_rows_keeps_explicit_bridge_segments_when_overrides_are_empty ... ok
+test apex_law_program::plan::tests::closure_bridge_first_prefers_sparse_bridge_run_over_none ... ok
+test apex_law_program::replay::tests::derive_bridge_segments_for_replay_prefers_selected_windows_for_zero_gain_fillers ... ok
+test apex_law_program::replay::tests::apply_replay_rows_to_artifact_updates_canonical_selected_totals ... ok
+test apex_law_program::replay::tests::production_decode_plan_uses_manifest_as_decoder_seed_surface ... ok
+test apex_law_program::replay::tests::production_decode_plan_rejects_non_default_chunk_without_override_entry ... ok
+test apex_law_program::replay::tests::production_decode_plan_rejects_bridge_segments_that_do_not_match_manifest_span ... ok
+test apex_law_program::replay::tests::production_replay_direct_reconstructs_exact_bytes ... ok
+test apex_law_program::replay::tests::production_replay_direct_reconstructs_exact_bytes_with_internal_gap_fill ... ok
+test apex_law_program::replay::tests::production_replay_helpers_report_ready_when_materialization_is_present ... ok
+test apex_law_program::bincodec::tests::production_artifact_v2_roundtrip_carries_window_manifest ... ok
+test apex_law_program::replay::tests::production_compact_artifact_inlines_recipe_and_keeps_compact_shape ... ok
+test apex_law_program::replay::tests::production_replay_compact_reconstructs_exact_bytes_even_after_source_file_is_removed ... ok
+test apex_law_program::replay::tests::production_replay_helpers_report_compact_blob_ready_when_present ... ok
+test apex_law_program::replay::tests::production_replay_compact_reconstructs_exact_bytes_from_reconstructive_blob ... ok
+test apex_law_program::tests::production_compact_artifact_encode_decode_roundtrip_reconstructs_exact_bytes ... ok
+test apex_law_program::tests::production_replay_direct_reconstructs_materialized_bytes ... ok
+test apex_law_program::tests::production_replay_direct_reconstructs_exact_bytes_even_after_source_file_is_removed ... ok
+test apex_law_program::tests::production_compact_artifact_inlines_recipe_and_keeps_compact_shape ... ok
+test apex_law_program::tests::production_replay_compact_reconstructs_exact_bytes_even_after_source_file_is_removed ... ok
+test apex_law_program::tests::production_replay_helper_statuses_are_truthful ... ok
+test apex_law_program::tests::production_replay_compact_reconstructs_exact_bytes_from_reconstructive_blob ... ok
+test apex_law_program::plan::tests::analyze_override_frontier_uses_exact_search_at_sixteen_bridge_candidates ... ok
+test apex_law_program::plan::tests::bridge_exact_floor_keeps_sixteen_candidate_bridge_search_exact_even_when_limit_is_lower ... ok
+
+test result: ok. 55 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.49s
+
+     Running unittests src/bin/apex_law_program_audit.rs (target/debug/deps/apex_law_program_audit-c4845df22486d06f)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/ark1.rs (target/debug/deps/ark1-0efefdacb724189b)
+
+running 55 tests
+test apex_law_program::bincodec::tests::override_path_mode_from_str_accepts_bridge_and_mixed_modes ... ok
+test apex_law_program::bincodec::tests::decode_old_summary_backfills_bridge_object_metadata ... ok
+test apex_law_program::bincodec::tests::encode_decode_preserves_explicit_bridge_segments_even_with_overrides ... ok
+test apex_law_program::build::tests::closure_total_main_selection_can_choose_overlay_candidate_from_finalists ... ok
+test apex_law_program::build::tests::bridge_first_body_selection_matches_overlay_bridge_comparator ... ok
+test apex_law_program::build::tests::closure_total_prefers_lower_closure_total_without_surface_frontier ... ok
+test apex_law_program::bincodec::tests::production_artifact_decode_plan_orders_manifest_for_decoder_seed_surface ... ok
+test apex_law_program::bincodec::tests::production_artifact_validate_rejects_non_default_chunk_without_override_entry ... ok
+test apex_law_program::build::tests::select_body_candidates_uses_tuned_sweep ... ok
+test apex_law_program::build::tests::closure_total_uses_surface_frontier_as_tiebreak_after_closure_and_artifact_totals_tie ... ok
+test apex_law_program::build::tests::closure_total_prefers_sparse_body_over_dense_body ... ok
+test apex_law_program::build::tests::overlay_acceptance_ignores_surface_frontier_when_closure_total_is_worse ... ok
+test apex_law_program::build::tests::closure_total_prefers_surface_frontier_only_after_closure_and_codec_totals_agree ... ok
+test apex_law_program::build::tests::select_finalist_indexes_defaults_to_single_best_candidate ... ok
+test apex_law_program::parse::tests::csv_line_roundtrip_quotes ... ok
+test apex_law_program::parse::tests::summary_row_map_requires_exactly_one_row ... ok
+test apex_law_program::build::tests::select_finalist_indexes_honors_top_k_env ... ok
+test apex_law_program::build::tests::selected_target_breaks_ties_toward_better_default_body ... ok
+test apex_law_program::parse::tests::txt_summary_stops_at_sections ... ok
+test apex_law_program::build::tests::selected_total_keeps_artifact_total_priority_even_with_surface_frontier ... ok
+test apex_law_program::plan::tests::choose_best_override_path_plan_prefers_runs_for_dense_sequence_without_bridge_mode ... ok
+test apex_law_program::plan::tests::analyze_override_frontier_bridge_allows_zero_gain_candidates_when_enabled ... ok
+test apex_law_program::build::tests::selected_total_breaks_ties_toward_better_default_body ... ok
+test apex_law_program::plan::tests::closure_bridge_first_can_use_zero_gain_filler_to_merge_bridge_segments ... ok
+test apex_law_program::plan::tests::analyze_override_frontier_distinguishes_closure_from_bridge_first ... ok
+test apex_law_program::plan::tests::exact_subset_count_caps_large_candidate_sets ... ok
+test apex_law_program::plan::tests::closure_bridge_first_promotes_near_miss_bridge_singleton ... ok
+test apex_law_program::plan::tests::closure_total_rejects_dense_low_gain_run ... ok
+test apex_law_program::plan::tests::select_override_plan_skips_unprofitable_singleton_codec_total ... ok
+test apex_law_program::plan::tests::selected_target_takes_all_positive_gain_candidates ... ok
+test apex_law_program::replay::tests::apply_replay_rows_to_artifact_updates_canonical_selected_totals ... ok
+test apex_law_program::replay::tests::apply_replay_rows_keeps_explicit_bridge_segments_even_when_overrides_exist ... ok
+test apex_law_program::replay::tests::apply_replay_rows_keeps_explicit_bridge_segments_when_overrides_are_empty ... ok
+test apex_law_program::replay::tests::derive_bridge_segments_for_replay_prefers_selected_windows_for_zero_gain_fillers ... ok
+test apex_law_program::plan::tests::closure_bridge_first_prefers_sparse_bridge_run_over_none ... ok
+test apex_law_program::replay::tests::production_decode_plan_rejects_non_default_chunk_without_override_entry ... ok
+test apex_law_program::replay::tests::production_decode_plan_rejects_bridge_segments_that_do_not_match_manifest_span ... ok
+test apex_law_program::replay::tests::production_decode_plan_uses_manifest_as_decoder_seed_surface ... ok
+test apex_law_program::replay::tests::production_replay_direct_reconstructs_exact_bytes ... ok
+test apex_law_program::replay::tests::production_replay_direct_reconstructs_exact_bytes_with_internal_gap_fill ... ok
+test apex_law_program::replay::tests::production_replay_helpers_report_ready_when_materialization_is_present ... ok
+test apex_law_program::bincodec::tests::production_artifact_v2_roundtrip_carries_window_manifest ... ok
+test apex_law_program::replay::tests::production_compact_artifact_inlines_recipe_and_keeps_compact_shape ... ok
+test apex_law_program::replay::tests::production_replay_compact_reconstructs_exact_bytes_even_after_source_file_is_removed ... ok
+test apex_law_program::replay::tests::production_replay_helpers_report_compact_blob_ready_when_present ... ok
+test apex_law_program::replay::tests::production_replay_compact_reconstructs_exact_bytes_from_reconstructive_blob ... ok
+test apex_law_program::tests::production_compact_artifact_encode_decode_roundtrip_reconstructs_exact_bytes ... ok
+test apex_law_program::tests::production_replay_direct_reconstructs_exact_bytes_even_after_source_file_is_removed ... ok
+test apex_law_program::tests::production_replay_direct_reconstructs_materialized_bytes ... ok
+test apex_law_program::tests::production_replay_compact_reconstructs_exact_bytes_from_reconstructive_blob ... ok
+test apex_law_program::tests::production_compact_artifact_inlines_recipe_and_keeps_compact_shape ... ok
+test apex_law_program::tests::production_replay_compact_reconstructs_exact_bytes_even_after_source_file_is_removed ... ok
+test apex_law_program::tests::production_replay_helper_statuses_are_truthful ... ok
+test apex_law_program::plan::tests::analyze_override_frontier_uses_exact_search_at_sixteen_bridge_candidates ... ok
+test apex_law_program::plan::tests::bridge_exact_floor_keeps_sixteen_candidate_bridge_search_exact_even_when_limit_is_lower ... ok
+
+test result: ok. 55 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.70s
+
+     Running unittests src/bin/arkc.rs (target/debug/deps/arkc-a9708e20521c6c12)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/arku.rs (target/debug/deps/arku-cbe49d35db2886b0)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/debug/deps/k8dnz_cli-34e9a48a50d6c2b6)
+
+running 34 tests
+test cmd::apextrace::apex_lane_law_bridge_freeze::tests::parse_knob_signature_extracts_search_tuple ... ok
+test cmd::apextrace::apex_lane_law_local_mix_freeze::tests::exact_subset_skips_small_gain_when_path_cost_eats_it ... ok
+test cmd::apextrace::apex_lane_law_local_mix_freeze::tests::override_path_bytes_is_deterministic ... ok
+test cmd::apextrace::apex_lane_law_freeze::tests::parse_knob_signature_extracts_search_tuple ... ok
+test cmd::apextrace::apex_lane_law_local_profile::tests::candidate_summary_projects_total ... ok
+test cmd::apextrace::apex_lane_law_local_profile::tests::knob_signature_parses ... ok
+test cmd::apextrace::apex_lane_law_local_profile::tests::select_best_eval_prefers_payload_then_match ... ok
+test cmd::apextrace::apex_lane_law_local_profile::tests::manifest_window_row_parses_payload_fields ... ok
+test cmd::apextrace::apex_lane_law_freeze::tests::parse_manifest_extracts_window_positions ... ok
+test cmd::apextrace::apex_lane_law_split_freeze::tests::parse_knob_signature_extracts_search_tuple ... ok
+test cmd::apextrace::apex_lane_law_bridge_freeze::tests::parse_manifest_extracts_window_positions ... ok
+test cmd::apextrace::apex_lane_manifest::tests::coverage_bytes_handles_overlap ... ok
+test cmd::apextrace::apex_lane_manifest::tests::law_dictionary_collapses_same_replay_law ... ok
+test cmd::apextrace::apex_lane_manifest::tests::window_accounting_detects_overlap ... ok
+test cmd::apextrace::apex_lane_manifest::tests::segment_path_is_smaller_than_window_path_for_repeated_laws ... ok
+test cmd::apextrace::apex_lane_manifest::tests::window_accounting_reports_non_overlap_as_honest ... ok
+test cmd::apextrace::apex_lane_manifest_compare::tests::shared_dictionary_is_smaller_than_two_identical_dicts ... ok
+test cmd::apextrace::apex_lane_law_profile::tests::parse_manifest_extracts_windows ... ok
+test cmd::apextrace::apex_lane_law_freeze::tests::build_freeze_config_defaults_to_dominant_profile ... ok
+test cmd::apextrace::apex_lane_table::tests::parse_line_pairs_handles_multi_key_lines ... ok
+test cmd::apextrace::apex_lane_law_split_freeze::tests::parse_manifest_extracts_window_positions ... ok
+test cmd::apextrace::apex_lane_manifest_compare::tests::parse_manifest_extracts_summary_and_laws ... ok
+test cmd::apextrace::apex_lane_table::tests::parse_multi_section_output_splits_runs_and_stability ... ok
+test cmd::apextrace::apex_lane_law_bridge_freeze::tests::build_freeze_config_defaults_to_dominant_profile ... ok
+test cmd::apextrace::apex_map_lane::tests::capped_newline_demotion_keeps_floor ... ok
+test cmd::apextrace::apex_map_lane::tests::selector_rejects_newline_extinction_fake_win ... ok
+test cmd::apextrace::apex_lane_law_split_freeze::tests::build_freeze_config_defaults_to_dominant_profile ... ok
+test cmd::apextrace::class_metrics::tests::noncollapsed_predictor_can_have_lower_raw_but_much_better_balance ... ok
+test cmd::apextrace::compact_manifest::tests::compact_manifest_roundtrips ... ok
+test cmd::tune::tests::clamp_shift_respects_width ... ok
+test cmd::apextrace::apex_lane_law_profile::tests::build_profiles_marks_dominant_knob ... ok
+test cmd::tune::tests::keystream_dead_thresholds_work ... ok
+test cmd::apextrace::class_metrics::tests::genesis_style_all_other_predictor_is_exact_majority_mirage ... ok
+test cmd::apextrace::apex_lane_manifest_compare::tests::shared_law_ids_are_stable_by_tuple_order ... ok
+
+test result: ok. 34 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/vision.rs (target/debug/deps/vision-87e98a50cf151f9c)
+
+running 2 tests
+test tests::write_failure_is_propagated ... ok
+test tests::flush_failure_is_propagated ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/vision_repr.rs (target/debug/deps/vision_repr-154a9cfd4e642673)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/encode_decode_genesis.rs (target/debug/deps/encode_decode_genesis-68cfd3f1ea0b7eb4)
+
+running 2 tests
+test genesis1_roundtrip_encode_decode_matches_bytes ... ok
+test genesis1_encode_is_deterministic_for_same_recipe_and_args ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.91s
+
+     Running tests/encode_decode_mix.rs (target/debug/deps/encode_decode_mix-a56dc9ab0602e44b)
+
+running 1 test
+test encode_decode_roundtrip_with_splitmix64_is_lossless_and_deterministic ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.33s
+
+     Running tests/merkle_arkm_roundtrip.rs (target/debug/deps/merkle_arkm_roundtrip-06944a5ab0f1d1dc)
+
+running 2 tests
+test arkm_roundtrip_small ... ok
+test arkm_determinism_same_inputs_same_root ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 11.36s
+
+     Running tests/sim_rgb_backends.rs (target/debug/deps/sim_rgb_backends-79b4d3475464a505)
+
+running 2 tests
+test rgb_backend_diverges_and_resonates ... ok
+test rgb_backend_repeatability ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+
+     Running tests/timeexp_smoke.rs (target/debug/deps/timeexp_smoke-1b37cfe4cae1c2b9)
+
+running 1 test
+test timeexp_cli_fit_then_replay_roundtrips_bytes ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/tune_fit_genesis.rs (target/debug/deps/tune_fit_genesis-148893e3ff0c7f7c)
+
+running 1 test
+test tune_fit_is_deterministic_and_decodes_losslessly_for_genesis1 ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 31.15s
+
+     Running tests/vision_cli.rs (target/debug/deps/vision_cli-9c53e84c1a962c99)
+
+running 9 tests
+test exact_tick_budget_succeeds ... ok
+test default_run_emits_one_pair ... ok
+test short_tick_budget_produces_no_pair ... ok
+test help_describes_available_arguments ... ok
+test raw_stream_matches_all_reference_bytes ... ok
+test incomplete_multi_pair_run_preserves_prior_emission ... ok
+test seed_changes_colors_without_changing_timing ... ok
+test invalid_arguments_are_rejected_without_output ... ok
+test trace_is_complete_and_does_not_change_raw_bytes ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.58s
+
+     Running unittests src/lib.rs (target/debug/deps/k8dnz_core-77c2a26f1f8f9624)
+
+running 98 tests
+test signal::rgb_emit::tests::backends_differ_on_some_emission ... ok
+test vision::dynamics::tests::vision_lower_window_wraps_and_checks_both_points ... ok
+test vision::dynamics::tests::vision_clock_overflow_preserves_state ... ok
+test vision::dynamics::tests::vision_invalid_recipes_are_rejected ... ok
+test vision::dynamics::tests::vision_accepts_both_upper_diameter_orientations ... ok
+test vision::dynamics::tests::vision_off_axis_rim_miss_is_terminal ... ok
+test vision::dynamics::tests::vision_reset_preserves_landing_record_and_clock ... ok
+test vision::emission::tests::vision_emission_does_not_invent_invalid_colors ... ok
+test vision::dynamics::tests::vision_shift_both_starts_moves_emission_one_tick_earlier ... ok
+test vision::dynamics::tests::vision_shift_only_a_misses_entire_free_period ... ok
+test vision::emission::tests::vision_emission_preserves_dot_identity ... ok
+test vision::emission::tests::vision_emission_reference_first_pair ... ok
+test vision::field::tests::vision_field_height_and_brightness ... ok
+test vision::field::tests::vision_field_handles_maximum_integer_inputs ... ok
+test vision::field::tests::vision_field_rejects_invalid_height ... ok
+test vision::field::tests::vision_field_six_sector_boundaries ... ok
+test vision::field::tests::vision_field_opposite_colors_are_complementary ... ok
+test vision::field::tests::vision_field_time_period_is_exact ... ok
+test vision::field::tests::vision_field_wraps_without_discontinuity_in_phase ... ok
+test vision::math::alignment::tests::vision_alignment_incompatible_contacts ... ok
+test vision::math::alignment::tests::vision_alignment_initial_contact_uses_positive_tick ... ok
+test vision::math::alignment::tests::vision_alignment_near_maximum_period ... ok
+test vision::math::alignment::tests::vision_alignment_reference_recipe ... ok
+test vision::math::alignment::tests::vision_alignment_rejects_invalid_recipe ... ok
+test vision::math::alignment::tests::vision_alignment_stationary_cases ... ok
+test vision::math::alignment::tests::vision_alignment_unreachable_individual_contact ... ok
+test vision::math::capacity::tests::vision_capacity_duplicate_and_period_constraints ... ok
+test vision::math::capacity::tests::vision_capacity_impossible_constraints ... ok
+test vision::math::capacity::tests::vision_capacity_empty_constraints ... ok
+test vision::math::capacity::tests::vision_capacity_non_emitting_and_invalid_recipes ... ok
+test vision::math::capacity::tests::vision_capacity_large_valid_index ... ok
+test vision::math::capacity::tests::vision_capacity_overflow_after_impossible_target ... ok
+test vision::math::capacity::tests::vision_capacity_prefix_counts ... ok
+test vision::math::capacity::tests::vision_capacity_selection_bits ... ok
+test vision::math::capacity::tests::vision_capacity_selected_counts ... ok
+test vision::math::capacity::tests::vision_capacity_reference_seed_42 ... ok
+test vision::math::capacity::tests::vision_capacity_shifted_recipe ... ok
+test vision::math::capacity::tests::vision_capacity_wrapping_interval ... ok
+test vision::math::closed_form::tests::vision_closed_form_billionth_emission ... ok
+test vision::math::closed_form::tests::vision_closed_form_clock_boundary ... ok
+test vision::math::closed_form::tests::vision_closed_form_long_orbit ... ok
+test vision::math::closed_form::tests::vision_closed_form_impossible_alignment ... ok
+test vision::math::closed_form::tests::vision_closed_form_rejects_invalid_recipe ... ok
+test vision::math::closed_form::tests::vision_closed_form_shifted_contact ... ok
+test vision::math::closed_form::tests::vision_closed_form_swapped_landing ... ok
+test vision::math::closed_form::tests::vision_closed_form_terminal_rim_miss ... ok
+test vision::math::descriptor::tests::vision_descriptor_empty_and_wrap ... ok
+test vision::math::closed_form::tests::vision_closed_form_reference_trajectory ... ok
+test vision::math::descriptor::tests::vision_descriptor_malformed_sequence ... ok
+test vision::math::descriptor::tests::vision_descriptor_fixed_sequence ... ok
+test vision::math::descriptor::tests::vision_descriptor_malformed_timing ... ok
+test vision::math::descriptor::tests::vision_descriptor_output_limits ... ok
+test vision::math::alignment::tests::vision_alignment_matches_motion_engine ... ok
+test vision::math::descriptor::tests::vision_descriptor_unreachable_sequence ... ok
+test vision::math::descriptor::tests::vision_descriptor_timing_ledger ... ok
+test vision::math::inverse::tests::vision_inverse_clock_boundary ... ok
+test vision::math::inverse::tests::vision_inverse_all_rank_boundaries ... ok
+test vision::math::inverse::tests::vision_inverse_invalid_pairs ... ok
+test vision::math::inverse::tests::vision_inverse_reference_recipe ... ok
+test vision::math::capacity::tests::vision_capacity_shifted_boundary_count ... ok
+test vision::math::inverse::tests::vision_inverse_shifted_recipe ... ok
+test vision::math::inverse::tests::vision_inverse_unreachable_and_non_emitting ... ok
+test vision::dynamics::tests::vision_grid16_matches_independent_modular_equations ... ok
+test vision::math::inverse::tests::vision_inverse_wrapping_seed_interval ... ok
+test vision::math::period::tests::vision_period_collision_is_not_repetition ... ok
+test vision::math::descriptor::tests::vision_descriptor_shifted_sequence ... ok
+test vision::math::period::tests::vision_period_equivalent_cycle_durations ... ok
+test vision::math::period::tests::vision_period_integer_boundaries ... ok
+test vision::math::period::tests::vision_period_non_emitting_recipes ... ok
+test vision::math::period::tests::vision_period_reference_recipe ... ok
+test vision::math::period::tests::vision_period_seed_and_landing_symmetry ... ok
+test vision::math::period::tests::vision_period_shifted_recipe_full_alphabet ... ok
+test vision::math::representation::tests::vision_representation_all_byte_pairs ... ok
+test vision::math::period::tests::vision_period_repeats_beyond_first_period ... ok
+test vision::math::representation::tests::vision_representation_exact_size_accounting ... ok
+test vision::math::representation::tests::vision_representation_exact_timing_addresses ... ok
+test vision::math::representation::tests::vision_representation_malformed_descriptors ... ok
+test vision::math::representation::tests::vision_representation_single_byte_shared_seed ... ok
+test vision::math::inverse::tests::vision_inverse_seed_boundaries ... ok
+test vision::math::representation::tests::vision_representation_structured_fixtures ... ok
+test vision::math::alignment::tests::vision_alignment_exhaustive_grid16 ... ok
+test vision::math::period::tests::vision_period_all_power_of_two_periods ... ok
+test vision::math::sequence::tests::vision_sequence_empty_prefix ... ok
+test vision::math::sequence::tests::vision_sequence_large_prefix_direct_access ... ok
+test vision::math::sequence::tests::vision_sequence_non_emitting_and_overflow ... ok
+test vision::math::sequence::tests::vision_sequence_prefix_saturation ... ok
+test vision::math::sequence::tests::vision_sequence_rejects_unreachable_targets ... ok
+test vision::math::sequence::tests::vision_sequence_all_sampled_periods ... ok
+test vision::math::sequence::tests::vision_sequence_wrapping_class ... ok
+test vision::wave_field_tests::vision_m7c_golden_pairs_and_orientation ... ok
+test vision::wave_field_tests::vision_m7c_rejects_missed_and_invalid_landings ... ok
+test vision::math::closed_form::tests::vision_closed_form_generalized_grid ... ok
+test vision::math::capacity::tests::vision_capacity_reference_boundary_oracle ... ok
+test vision::math::representation::tests::vision_representation_all_two_byte_messages ... ok
+test vision::math::inverse::tests::vision_inverse_exhaustive_periods ... ok
+test vision::math::representation::tests::vision_representation_two_byte_shared_seed_limits ... ok
+test vision::math::sequence::tests::vision_sequence_all_reference_selectors ... ok
+test vision::math::sequence::tests::vision_sequence_shifted_boundary_oracle ... ok
+
+test result: ok. 98 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.13s
+
+     Running tests/ark_key_roundtrip.rs (target/debug/deps/ark_key_roundtrip-aa1034edb8c130ae)
+
+running 1 test
+test ark1s_roundtrip_matches_recipe_bytes_semantics ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/bitpack_roundtrip.rs (target/debug/deps/bitpack_roundtrip-089eff0b3613867b)
+
+running 3 tests
+test bitpack_rejects_bad_bitwidth ... ok
+test bitpack_rejects_out_of_range_symbols ... ok
+test bitpack_roundtrip_all_widths ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/cadence_genesis1_stable.rs (target/debug/deps/cadence_genesis1_stable-bb6861d5e6db280b)
+
+running 1 test
+test cadence_ticks_for_genesis1_is_stable_default_tuned ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.06s
+
+     Running tests/cadence_ticks_stable.rs (target/debug/deps/cadence_ticks_stable-b7d19fc79b26b3df)
+
+running 1 test
+test cadence_ticks_for_256_emissions_is_stable_default_tuned ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+
+     Running tests/case_lanes_roundtrip.rs (target/debug/deps/case_lanes_roundtrip-2ea8f52b59c1d4a5)
+
+running 3 tests
+test case_lane_labels_are_stable ... ok
+test case_lane_split_reconstruct_roundtrips_letter_stream ... ok
+test case_lane_from_letter_bytes_roundtrips ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/determinism.rs (target/debug/deps/determinism-792a7421fe60b308)
+
+running 1 test
+test deterministic_stream ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
+
+     Running tests/genesis1_roundtrip.rs (target/debug/deps/genesis1_roundtrip-5b8e21608bf35b30)
+
+running 1 test
+test genesis1_keystream_xor_roundtrip_is_lossless ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.12s
+
+     Running tests/golden_stream.rs (target/debug/deps/golden_stream-dcbb28c4699f7e76)
+
+running 2 tests
+test golden_first_32_tokens_stable_default_tuned ... ok
+test golden_first_32_tokens_stable_baseline_shift0 ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/invariants.rs (target/debug/deps/invariants-5f2b6176b2c15e42)
+
+running 3 tests
+test free_orbit_speeds_differ ... ok
+test lockstep_delta_is_half_by_default ... ok
+test emits_some_tokens ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/lane_ws_roundtrip.rs (target/debug/deps/lane_ws_roundtrip-254d241f99278c2d)
+
+running 3 tests
+test ws_lane_split_reconstruct_roundtrips ... ok
+test k8l1_is_deterministic ... ok
+test k8l1_encode_decode_roundtrips_normalized ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running tests/orbexp_closed_form.rs (target/debug/deps/orbexp_closed_form-eecf366e81645f48)
+
+running 1 test
+test orbexp_closed_form_matches_simulation_small ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/punct_kind_lanes_roundtrip.rs (target/debug/deps/punct_kind_lanes_roundtrip-ae49e97f237872c5)
+
+running 3 tests
+test punct_kind_split_reconstruct_roundtrips ... ok
+test punct_kind_direct_split_matches_nested_punct_lane ... ok
+test punct_kind_classes_are_stable ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/punct_lanes_roundtrip.rs (target/debug/deps/punct_lanes_roundtrip-e973049dd71ae585)
+
+running 3 tests
+test punct_kind_classes_are_stable ... ok
+test punct_kind_split_reconstruct_roundtrips ... ok
+test punct_kind_direct_split_matches_nested_punct_lane ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/recipe_id_stable.rs (target/debug/deps/recipe_id_stable-e312c2eb4067683b)
+
+running 2 tests
+test recipe_id_is_stable_for_same_recipe ... ok
+test recipe_id_changes_when_qshift_changes ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/timeexp_determinism.rs (target/debug/deps/timeexp_determinism-6e0aea4f3a266070)
+
+running 1 test
+test identical_recipe_seed_and_mode_are_deterministic ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/timeexp_plurality_roundtrip.rs (target/debug/deps/timeexp_plurality_roundtrip-2c68b69e65670792)
+
+running 1 test
+test plurality_byte_symbol_byte_roundtrips ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/timeexp_srtm_roundtrip.rs (target/debug/deps/timeexp_srtm_roundtrip-c79c180aee867f53)
+
+running 1 test
+test srtm_first_future_hit_roundtrip_replays_exactly ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/timing_map_roundtrip.rs (target/debug/deps/timing_map_roundtrip-73f7fb6449f444f1)
+
+running 1 test
+test tm1_roundtrip_is_lossless_and_canonicalizes ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/tuned_recipe_persistence.rs (target/debug/deps/tuned_recipe_persistence-1601a897a2980904)
+
+running 1 test
+test tuned_k8r_loads_and_produces_tuned_stream ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/vision_bench.rs (target/debug/deps/vision_bench-d937fc51ab26e37f)
+
+running 1 test
+test vision_m6_benchmark ... ignored, explicit release-mode benchmark
+
+test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/vision_cycle.rs (target/debug/deps/vision_cycle-3a8e3095468e4391)
+
+running 8 tests
+test geometry_preserves_exact_fractional_sections ... ok
+test equal_local_phases_at_tick_96_do_not_release ... ok
+test equal_local_phases_at_tick_32_do_not_release ... ok
+test half_turn_seed_swaps_colors_without_changing_timing ... ok
+test reference_cycle_matches_every_free_and_climb_position ... ok
+test replay_is_exact_and_seed_does_not_change_motion ... ok
+test emission_colors_match_independent_surface_samples ... ok
+test seventeen_cycles_preserve_motion_and_field_period ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/vision_field_characterization.rs (target/debug/deps/vision_field_characterization-c2c43f9f7399bf15)
+
+running 6 tests
+test vision_field_reference_climb_brightness ... ok
+test vision_field_height_alias ... ok
+test vision_field_antipodal_temporal_symmetry ... ok
+test vision_field_phase_time_seed_equivalence ... ok
+test vision_field_exact_temporal_coverage ... ok
+test vision_field_exact_surface_alphabet ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.62s
+
+     Running tests/vision_field_wave_math.rs (target/debug/deps/vision_field_wave_math-fcaf9c40e4a1f681)
+
+running 7 tests
+test vision_m7b_reference_and_negative_controls ... ok
+test vision_m7b_reduced_lattice_kernel ... ok
+test vision_m7b_integer_decomposition ... ok
+test vision_m7b_triangle_symmetry ... ok
+test vision_m7b_authorized_timing_and_periods ... ok
+test vision_m7b_exact_sequence_capacity ... ok
+test vision_m7b_full_rank_pair_witnesses ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.54s
+
+     Running tests/vision_wave_alphabet.rs (target/debug/deps/vision_wave_alphabet-50b78916d0cad7b6)
+
+running 4 tests
+test vision_m7d_actual_emissions_match_temporal_prediction ... ok
+test vision_m7d_complete_shifted_temporal_distribution ... ok
+test vision_m7d_exact_pointwise_seed_multiplicity ... ok
+test vision_m7d_exact_surface_alphabet ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.02s
+
+     Running tests/vision_wave_field.rs (target/debug/deps/vision_wave_field-c2db5bf594fa8c2b)
+
+running 5 tests
+test vision_m7c_kernel_and_temporal_period ... ok
+test vision_m7c_zero_differential_matches_reference ... ok
+test vision_m7c_sequential_and_direct_agree ... ok
+test vision_m7c_independent_surface_oracle ... ok
+test vision_m7c_full_alphabet_through_public_api ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.51s
+
+     Running tests/wrap_math.rs (target/debug/deps/wrap_math-8159bb4b5b1fc957)
+
+running 1 test
+test dist_wrap_works ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests k8dnz_apextrace
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests k8dnz_cli
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests k8dnz_core
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

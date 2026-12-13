@@ -1,0 +1,964 @@
+warning: unused imports: `same_free`, `same_lock`, and `same_quant`
+ --> crates/k8dnz-core/src/recipe/format.rs:7:83
+  |
+7 |     default_recipe, recipe_matches_default_profile, same_field, same_field_clamp, same_free,
+  |                                                                                   ^^^^^^^^^
+8 |     same_lock, same_quant, same_rgb, DEFAULT_PROFILE_ID_TUNED_V4,
+  |     ^^^^^^^^^  ^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `gen_pred_stream_with_omega` is never used
+   --> crates/k8dnz-core/src/lane/mod.rs:635:4
+    |
+635 | fn gen_pred_stream_with_omega(eng: &mut Engine, symbols: u64, max_ticks: u64, omega: LaneOmega) -> Result<Vec<u8>> {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `k8dnz-core` (lib) generated 2 warnings (run `cargo fix --lib -p k8dnz-core` to apply 1 suggestion)
+   Compiling k8dnz-core v0.1.0 (/Users/mymac/Desktop/K8DNZ/crates/k8dnz-core)
+    Finished `release` profile [optimized] target(s) in 1.83s
+     Running tests/vision_wave_alphabet.rs (target/release/deps/vision_wave_alphabet-8873b915c8a8e593)
+
+running 4 tests
+test vision_m7d_actual_emissions_match_temporal_prediction ... M7D_ACTUAL cycle=256 seed=00000000 distinct=16 predicted=16
+M7D_ACTUAL cycle=256 seed=00000001 distinct=16 predicted=16
+M7D_ACTUAL cycle=256 seed=00004000 distinct=16 predicted=16
+M7D_ACTUAL cycle=256 seed=00008000 distinct=16 predicted=16
+M7D_ACTUAL cycle=256 seed=12345678 distinct=16 predicted=16
+M7D_ACTUAL cycle=256 seed=80008000 distinct=16 predicted=16
+M7D_ACTUAL cycle=256 seed=ffffffff distinct=16 predicted=16
+M7D_ACTUAL cycle=256 seed=7afb9e4d distinct=16 predicted=16
+M7D_ACTUAL cycle=256 seed=31cdab48 distinct=16 predicted=16
+M7D_ACTUAL cycle=256 seed=70275607 distinct=16 predicted=16
+M7D_ACTUAL cycle=256 seed=01641bba distinct=16 predicted=16
+M7D_ACTUAL cycle=256 seed=e6ba77d1 distinct=16 predicted=16
+M7D_ACTUAL cycle=256 seed=f30d4efc distinct=16 predicted=16
+M7D_ACTUAL cycle=256 seed=98305e2b distinct=16 predicted=16
+M7D_ACTUAL cycle=256 seed=6e9bdd8e distinct=16 predicted=16
+M7D_ACTUAL cycle=256 seed=977dc795 distinct=16 predicted=16
+M7D_ACTUAL cycle=256 seed=88e473f0 distinct=16 predicted=16
+M7D_ACTUAL cycle=256 seed=88aa768f distinct=16 predicted=16
+M7D_ACTUAL cycle=256 seed=ac4af2a2 distinct=16 predicted=16
+M7D_ACTUAL cycle=256 seed=8abbd199 distinct=16 predicted=16
+M7D_ACTUAL cycle=256 seed=956c8e24 distinct=16 predicted=16
+M7D_ACTUAL cycle=256 seed=f5188333 distinct=16 predicted=16
+M7D_ACTUAL cycle=256 seed=42eeeef6 distinct=16 predicted=16
+M7D_ACTUAL cycle=256 seed=2bcd19dd distinct=16 predicted=16
+M7D_ACTUAL cycle=256 seed=b4bc5198 distinct=16 predicted=16
+M7D_ACTUAL cycle=256 seed=6a59a817 distinct=16 predicted=16
+M7D_ACTUAL cycle=256 seed=c634a68a distinct=16 predicted=16
+M7D_ACTUAL cycle=256 seed=8af06461 distinct=16 predicted=16
+M7D_ACTUAL cycle=256 seed=e01bb24c distinct=16 predicted=16
+M7D_ACTUAL cycle=256 seed=104d493b distinct=16 predicted=16
+M7D_ACTUAL cycle=256 seed=024c2d5e distinct=16 predicted=16
+M7D_ACTUAL cycle=256 seed=228eb525 distinct=16 predicted=16
+M7D_ACTUAL cycle=256 seed=8a77e440 distinct=16 predicted=16
+M7D_ACTUAL cycle=256 seed=53b70a9f distinct=16 predicted=16
+M7D_ACTUAL cycle=256 seed=747cd772 distinct=16 predicted=16
+M7D_ACTUAL cycle=256 seed=eebf5029 distinct=16 predicted=16
+M7D_ACTUAL cycle=256 seed=6a175b74 distinct=16 predicted=16
+M7D_ACTUAL cycle=256 seed=dc62d043 distinct=16 predicted=16
+M7D_ACTUAL cycle=256 seed=22f938c6 distinct=16 predicted=16
+M7D_ACTUAL cycle=256 seed=db0bb96d distinct=16 predicted=16
+M7D_ACTUAL cycle=256 seed=238dcbe8 distinct=16 predicted=16
+M7D_ACTUAL cycle=256 seed=7388be27 distinct=16 predicted=16
+M7D_ACTUAL cycle=256 seed=27f3255a distinct=16 predicted=16
+M7D_ACTUAL cycle=256 seed=ca73b4f1 distinct=16 predicted=16
+M7D_ACTUAL cycle=256 seed=49f0299c distinct=16 predicted=16
+M7D_ACTUAL cycle=256 seed=be71384b distinct=16 predicted=16
+M7D_ACTUAL cycle=256 seed=83efb12e distinct=16 predicted=16
+M7D_ACTUAL cycle=256 seed=bdb146b5 distinct=16 predicted=16
+M7D_ACTUAL cycle=256 seed=6848a890 distinct=16 predicted=16
+M7D_ACTUAL cycle=256 seed=f158e2af distinct=16 predicted=16
+M7D_ACTUAL cycle=256 seed=0b5b3042 distinct=16 predicted=16
+M7D_ACTUAL cycle=256 seed=dbbcb2b9 distinct=16 predicted=16
+M7D_ACTUAL cycle=256 seed=084abcc4 distinct=16 predicted=16
+M7D_ACTUAL cycle=256 seed=de94a153 distinct=16 predicted=16
+M7D_ACTUAL cycle=256 seed=835d3696 distinct=16 predicted=16
+M7D_ACTUAL cycle=256 seed=60907cfd distinct=16 predicted=16
+M7D_ACTUAL cycle=256 seed=ea471a38 distinct=16 predicted=16
+M7D_ACTUAL cycle=256 seed=05f59837 distinct=16 predicted=16
+M7D_ACTUAL cycle=256 seed=41ec982a distinct=16 predicted=16
+M7D_ACTUAL cycle=256 seed=b62d6981 distinct=16 predicted=16
+M7D_ACTUAL cycle=256 seed=e25fb4ec distinct=16 predicted=16
+M7D_ACTUAL cycle=256 seed=886d2b5b distinct=16 predicted=16
+M7D_ACTUAL cycle=256 seed=e52368fe distinct=16 predicted=16
+M7D_ACTUAL cycle=256 seed=3bde7c45 distinct=16 predicted=16
+M7D_ACTUAL cycle=256 seed=0efbc0e0 distinct=16 predicted=16
+M7D_ACTUAL cycle=256 seed=23f0febf distinct=16 predicted=16
+M7D_ACTUAL cycle=256 seed=f5d2fd12 distinct=16 predicted=16
+M7D_ACTUAL cycle=256 seed=7fbcf949 distinct=16 predicted=16
+M7D_ACTUAL cycle=256 seed=5c7bb214 distinct=16 predicted=16
+M7D_ACTUAL cycle=256 seed=9b9ef663 distinct=16 predicted=16
+M7D_ACTUAL cycle=256 seed=8957e866 distinct=16 predicted=16
+M7D_ACTUAL cycle=255 seed=00000000 distinct=1530 predicted=1530
+M7D_ACTUAL cycle=255 seed=00000001 distinct=1720 predicted=1720
+M7D_ACTUAL cycle=255 seed=00004000 distinct=1530 predicted=1530
+M7D_ACTUAL cycle=255 seed=00008000 distinct=1530 predicted=1530
+M7D_ACTUAL cycle=255 seed=12345678 distinct=3060 predicted=3060
+M7D_ACTUAL cycle=255 seed=80008000 distinct=1530 predicted=1530
+M7D_ACTUAL cycle=255 seed=ffffffff distinct=1722 predicted=1722
+M7D_ACTUAL cycle=255 seed=7afb9e4d distinct=2304 predicted=2304
+M7D_ACTUAL cycle=255 seed=31cdab48 distinct=2948 predicted=2948
+M7D_ACTUAL cycle=255 seed=70275607 distinct=2740 predicted=2740
+M7D_ACTUAL cycle=255 seed=01641bba distinct=3060 predicted=3060
+M7D_ACTUAL cycle=255 seed=e6ba77d1 distinct=2268 predicted=2268
+M7D_ACTUAL cycle=255 seed=f30d4efc distinct=1982 predicted=1982
+M7D_ACTUAL cycle=255 seed=98305e2b distinct=3060 predicted=3060
+M7D_ACTUAL cycle=255 seed=6e9bdd8e distinct=2640 predicted=2640
+M7D_ACTUAL cycle=255 seed=977dc795 distinct=3050 predicted=3050
+M7D_ACTUAL cycle=255 seed=88e473f0 distinct=2286 predicted=2286
+M7D_ACTUAL cycle=255 seed=88aa768f distinct=2128 predicted=2128
+M7D_ACTUAL cycle=255 seed=ac4af2a2 distinct=2432 predicted=2432
+M7D_ACTUAL cycle=255 seed=8abbd199 distinct=2952 predicted=2952
+M7D_ACTUAL cycle=255 seed=956c8e24 distinct=1632 predicted=1632
+M7D_ACTUAL cycle=255 seed=f5188333 distinct=2514 predicted=2514
+M7D_ACTUAL cycle=255 seed=42eeeef6 distinct=2882 predicted=2882
+M7D_ACTUAL cycle=255 seed=2bcd19dd distinct=2132 predicted=2132
+M7D_ACTUAL cycle=255 seed=b4bc5198 distinct=2760 predicted=2760
+M7D_ACTUAL cycle=255 seed=6a59a817 distinct=2346 predicted=2346
+M7D_ACTUAL cycle=255 seed=c634a68a distinct=2914 predicted=2914
+M7D_ACTUAL cycle=255 seed=8af06461 distinct=2180 predicted=2180
+M7D_ACTUAL cycle=255 seed=e01bb24c distinct=2368 predicted=2368
+M7D_ACTUAL cycle=255 seed=104d493b distinct=2894 predicted=2894
+M7D_ACTUAL cycle=255 seed=024c2d5e distinct=2676 predicted=2676
+M7D_ACTUAL cycle=255 seed=228eb525 distinct=2526 predicted=2526
+M7D_ACTUAL cycle=255 seed=8a77e440 distinct=2762 predicted=2762
+M7D_ACTUAL cycle=255 seed=53b70a9f distinct=1714 predicted=1714
+M7D_ACTUAL cycle=255 seed=747cd772 distinct=2532 predicted=2532
+M7D_ACTUAL cycle=255 seed=eebf5029 distinct=2204 predicted=2204
+M7D_ACTUAL cycle=255 seed=6a175b74 distinct=2146 predicted=2146
+M7D_ACTUAL cycle=255 seed=dc62d043 distinct=3060 predicted=3060
+M7D_ACTUAL cycle=255 seed=22f938c6 distinct=3060 predicted=3060
+M7D_ACTUAL cycle=255 seed=db0bb96d distinct=3060 predicted=3060
+M7D_ACTUAL cycle=255 seed=238dcbe8 distinct=2828 predicted=2828
+M7D_ACTUAL cycle=255 seed=7388be27 distinct=1878 predicted=1878
+M7D_ACTUAL cycle=255 seed=27f3255a distinct=3060 predicted=3060
+M7D_ACTUAL cycle=255 seed=ca73b4f1 distinct=2286 predicted=2286
+M7D_ACTUAL cycle=255 seed=49f0299c distinct=3012 predicted=3012
+M7D_ACTUAL cycle=255 seed=be71384b distinct=2034 predicted=2034
+M7D_ACTUAL cycle=255 seed=83efb12e distinct=2140 predicted=2140
+M7D_ACTUAL cycle=255 seed=bdb146b5 distinct=2226 predicted=2226
+M7D_ACTUAL cycle=255 seed=6848a890 distinct=2150 predicted=2150
+M7D_ACTUAL cycle=255 seed=f158e2af distinct=3060 predicted=3060
+M7D_ACTUAL cycle=255 seed=0b5b3042 distinct=2220 predicted=2220
+M7D_ACTUAL cycle=255 seed=dbbcb2b9 distinct=2736 predicted=2736
+M7D_ACTUAL cycle=255 seed=084abcc4 distinct=2920 predicted=2920
+M7D_ACTUAL cycle=255 seed=de94a153 distinct=2876 predicted=2876
+M7D_ACTUAL cycle=255 seed=835d3696 distinct=3060 predicted=3060
+M7D_ACTUAL cycle=255 seed=60907cfd distinct=1532 predicted=1532
+M7D_ACTUAL cycle=255 seed=ea471a38 distinct=3060 predicted=3060
+M7D_ACTUAL cycle=255 seed=05f59837 distinct=3060 predicted=3060
+M7D_ACTUAL cycle=255 seed=41ec982a distinct=2202 predicted=2202
+M7D_ACTUAL cycle=255 seed=b62d6981 distinct=1946 predicted=1946
+M7D_ACTUAL cycle=255 seed=e25fb4ec distinct=3060 predicted=3060
+M7D_ACTUAL cycle=255 seed=886d2b5b distinct=2486 predicted=2486
+M7D_ACTUAL cycle=255 seed=e52368fe distinct=1594 predicted=1594
+M7D_ACTUAL cycle=255 seed=3bde7c45 distinct=3060 predicted=3060
+M7D_ACTUAL cycle=255 seed=0efbc0e0 distinct=3060 predicted=3060
+M7D_ACTUAL cycle=255 seed=23f0febf distinct=1580 predicted=1580
+M7D_ACTUAL cycle=255 seed=f5d2fd12 distinct=1608 predicted=1608
+M7D_ACTUAL cycle=255 seed=7fbcf949 distinct=2608 predicted=2608
+M7D_ACTUAL cycle=255 seed=5c7bb214 distinct=3060 predicted=3060
+M7D_ACTUAL cycle=255 seed=9b9ef663 distinct=1904 predicted=1904
+M7D_ACTUAL cycle=255 seed=8957e866 distinct=1990 predicted=1990
+M7D_TEST_SEEDS=71
+M7D_DIRECT_EMISSION_CHECKS=291952
+ok
+test vision_m7d_complete_shifted_temporal_distribution ... M7D_SHIFTED_ORBIT_CLASSES=524288
+M7D_SHIFTED_DIVERSITY_BINS=766
+M7D_SHIFTED_DIVERSITY_SUM=1304686080
+M7D_SHIFTED_SEEDS_PER_CLASS=8192
+M7D_SHIFTED_TOTAL_SEEDS=4294967296
+M7D_TEMPORAL_HIST distinct=1530 classes=256 seeds=2097152
+M7D_TEMPORAL_HIST distinct=1532 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1534 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1536 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1538 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1540 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1542 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1544 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1546 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1548 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1550 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1552 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1554 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1556 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1558 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1560 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1562 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1564 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1566 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1568 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1570 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1572 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1574 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1576 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1578 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1580 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1582 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1584 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1586 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1588 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1590 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1592 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1594 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1596 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1598 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1600 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1602 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1604 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1606 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1608 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1610 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1612 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1614 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1616 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1618 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1620 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1622 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1624 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1626 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1628 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1630 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1632 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1634 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1636 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1638 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1640 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1642 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1644 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1646 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1648 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1650 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1652 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1654 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1656 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1658 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1660 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1662 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1664 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1666 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1668 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1670 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1672 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1674 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1676 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1678 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1680 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1682 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1684 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1686 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1688 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1690 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1692 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1694 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1696 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1698 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1700 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1702 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1704 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1706 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1708 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1710 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1712 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1714 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1716 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1718 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1720 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1722 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1724 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1726 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1728 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1730 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1732 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1734 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1736 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1738 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1740 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1742 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1744 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1746 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1748 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1750 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1752 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1754 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1756 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1758 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1760 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1762 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1764 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1766 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1768 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1770 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1772 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1774 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1776 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1778 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1780 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1782 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1784 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1786 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1788 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1790 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1792 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1794 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1796 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1798 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1800 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1802 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1804 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1806 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1808 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1810 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1812 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1814 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1816 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1818 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1820 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1822 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1824 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1826 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1828 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1830 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1832 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1834 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1836 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1838 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1840 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1842 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1844 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1846 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1848 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1850 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1852 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1854 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1856 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1858 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1860 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1862 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1864 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1866 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1868 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1870 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1872 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1874 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1876 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1878 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1880 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1882 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1884 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1886 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1888 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1890 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1892 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1894 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1896 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1898 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1900 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1902 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1904 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1906 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1908 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1910 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1912 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1914 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1916 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1918 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1920 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1922 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1924 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1926 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1928 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1930 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1932 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1934 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1936 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1938 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1940 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1942 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1944 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1946 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1948 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1950 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1952 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1954 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1956 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1958 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1960 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1962 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1964 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1966 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1968 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1970 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1972 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1974 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1976 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1978 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1980 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1982 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1984 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1986 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1988 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1990 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1992 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1994 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1996 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=1998 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2000 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2002 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2004 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2006 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2008 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2010 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2012 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2014 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2016 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2018 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2020 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2022 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2024 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2026 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2028 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2030 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2032 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2034 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2036 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2038 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2040 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2042 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2044 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2046 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2048 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2050 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2052 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2054 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2056 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2058 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2060 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2062 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2064 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2066 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2068 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2070 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2072 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2074 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2076 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2078 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2080 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2082 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2084 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2086 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2088 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2090 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2092 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2094 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2096 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2098 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2100 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2102 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2104 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2106 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2108 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2110 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2112 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2114 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2116 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2118 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2120 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2122 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2124 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2126 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2128 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2130 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2132 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2134 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2136 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2138 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2140 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2142 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2144 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2146 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2148 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2150 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2152 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2154 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2156 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2158 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2160 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2162 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2164 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2166 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2168 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2170 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2172 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2174 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2176 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2178 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2180 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2182 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2184 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2186 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2188 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2190 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2192 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2194 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2196 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2198 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2200 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2202 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2204 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2206 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2208 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2210 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2212 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2214 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2216 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2218 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2220 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2222 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2224 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2226 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2228 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2230 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2232 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2234 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2236 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2238 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2240 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2242 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2244 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2246 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2248 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2250 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2252 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2254 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2256 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2258 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2260 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2262 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2264 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2266 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2268 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2270 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2272 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2274 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2276 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2278 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2280 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2282 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2284 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2286 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2288 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2290 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2292 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2294 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2296 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2298 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2300 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2302 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2304 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2306 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2308 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2310 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2312 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2314 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2316 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2318 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2320 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2322 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2324 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2326 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2328 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2330 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2332 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2334 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2336 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2338 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2340 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2342 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2344 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2346 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2348 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2350 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2352 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2354 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2356 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2358 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2360 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2362 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2364 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2366 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2368 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2370 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2372 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2374 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2376 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2378 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2380 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2382 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2384 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2386 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2388 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2390 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2392 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2394 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2396 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2398 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2400 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2402 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2404 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2406 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2408 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2410 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2412 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2414 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2416 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2418 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2420 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2422 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2424 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2426 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2428 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2430 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2432 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2434 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2436 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2438 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2440 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2442 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2444 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2446 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2448 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2450 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2452 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2454 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2456 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2458 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2460 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2462 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2464 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2466 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2468 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2470 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2472 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2474 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2476 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2478 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2480 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2482 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2484 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2486 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2488 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2490 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2492 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2494 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2496 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2498 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2500 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2502 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2504 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2506 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2508 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2510 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2512 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2514 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2516 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2518 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2520 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2522 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2524 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2526 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2528 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2530 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2532 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2534 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2536 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2538 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2540 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2542 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2544 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2546 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2548 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2550 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2552 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2554 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2556 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2558 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2560 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2562 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2564 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2566 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2568 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2570 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2572 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2574 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2576 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2578 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2580 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2582 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2584 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2586 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2588 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2590 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2592 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2594 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2596 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2598 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2600 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2602 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2604 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2606 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2608 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2610 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2612 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2614 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2616 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2618 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2620 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2622 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2624 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2626 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2628 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2630 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2632 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2634 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2636 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2638 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2640 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2642 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2644 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2646 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2648 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2650 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2652 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2654 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2656 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2658 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2660 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2662 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2664 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2666 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2668 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2670 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2672 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2674 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2676 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2678 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2680 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2682 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2684 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2686 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2688 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2690 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2692 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2694 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2696 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2698 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2700 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2702 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2704 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2706 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2708 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2710 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2712 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2714 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2716 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2718 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2720 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2722 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2724 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2726 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2728 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2730 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2732 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2734 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2736 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2738 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2740 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2742 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2744 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2746 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2748 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2750 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2752 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2754 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2756 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2758 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2760 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2762 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2764 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2766 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2768 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2770 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2772 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2774 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2776 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2778 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2780 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2782 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2784 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2786 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2788 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2790 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2792 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2794 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2796 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2798 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2800 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2802 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2804 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2806 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2808 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2810 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2812 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2814 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2816 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2818 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2820 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2822 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2824 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2826 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2828 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2830 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2832 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2834 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2836 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2838 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2840 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2842 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2844 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2846 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2848 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2850 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2852 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2854 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2856 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2858 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2860 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2862 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2864 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2866 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2868 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2870 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2872 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2874 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2876 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2878 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2880 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2882 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2884 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2886 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2888 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2890 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2892 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2894 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2896 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2898 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2900 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2902 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2904 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2906 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2908 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2910 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2912 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2914 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2916 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2918 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2920 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2922 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2924 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2926 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2928 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2930 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2932 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2934 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2936 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2938 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2940 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2942 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2944 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2946 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2948 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2950 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2952 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2954 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2956 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2958 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2960 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2962 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2964 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2966 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2968 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2970 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2972 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2974 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2976 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2978 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2980 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2982 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2984 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2986 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2988 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2990 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2992 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2994 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2996 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=2998 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=3000 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=3002 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=3004 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=3006 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=3008 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=3010 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=3012 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=3014 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=3016 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=3018 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=3020 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=3022 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=3024 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=3026 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=3028 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=3030 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=3032 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=3034 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=3036 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=3038 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=3040 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=3042 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=3044 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=3046 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=3048 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=3050 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=3052 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=3054 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=3056 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=3058 classes=512 seeds=4194304
+M7D_TEMPORAL_HIST distinct=3060 classes=132864 seeds=1088421888
+ok
+test vision_m7d_exact_pointwise_seed_multiplicity ... M7D_POINTWISE tick=255 pairs=2340900 seeds=4294967296
+M7D_MULTIPLICITY tick=255 seeds_per_pair=1764 pairs=64516
+M7D_MULTIPLICITY tick=255 seeds_per_pair=1806 pairs=648208
+M7D_MULTIPLICITY tick=255 seeds_per_pair=1848 pairs=814088
+M7D_MULTIPLICITY tick=255 seeds_per_pair=1850 pairs=814088
+M7D_POINTWISE tick=256 pairs=2340900 seeds=4294967296
+M7D_MULTIPLICITY tick=256 seeds_per_pair=1764 pairs=64516
+M7D_MULTIPLICITY tick=256 seeds_per_pair=1806 pairs=648208
+M7D_MULTIPLICITY tick=256 seeds_per_pair=1848 pairs=814088
+M7D_MULTIPLICITY tick=256 seeds_per_pair=1850 pairs=814088
+M7D_POINTWISE tick=18446744073709551615 pairs=2340900 seeds=4294967296
+M7D_MULTIPLICITY tick=18446744073709551615 seeds_per_pair=1764 pairs=64516
+M7D_MULTIPLICITY tick=18446744073709551615 seeds_per_pair=1806 pairs=648208
+M7D_MULTIPLICITY tick=18446744073709551615 seeds_per_pair=1848 pairs=814088
+M7D_MULTIPLICITY tick=18446744073709551615 seeds_per_pair=1850 pairs=814088
+ok
+test vision_m7d_exact_surface_alphabet ... M7D_SURFACE_CHECKS=8454144
+M7D_BRIGHTNESS_LEVELS=128
+M7D_SURFACE_COLORS=147072
+ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.57s
+
