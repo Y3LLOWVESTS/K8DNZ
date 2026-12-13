@@ -1,0 +1,29 @@
+//! Exact mathematical analysis of the Cadence mechanism.
+
+mod alignment;
+mod capacity;
+mod closed_form;
+mod inverse;
+mod period;
+mod sequence;
+
+pub mod descriptor;
+pub mod representation;
+
+pub use alignment::{alignment_for_recipe, solve_alignment, Alignment};
+
+pub use capacity::{
+    joint_seed_intervals, prefix_sequence_count, selected_sequence_count, selection_bits,
+    JointSeedReport, SeedConstraint, SeedSpan,
+};
+
+pub use closed_form::ClosedForm;
+
+pub use inverse::{
+    inverse_emissions, pair_for_rank, rank_for_pair, seed_interval, EmissionMatches, SeedInterval,
+    UPPER_PAIR_ALPHABET,
+};
+
+pub use period::{analyze_period, sampled_hue_period, PeriodReport, FIELD_PERIOD_TICKS};
+
+pub use sequence::{SequenceError, SequenceIndex};

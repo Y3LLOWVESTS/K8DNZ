@@ -1,0 +1,5 @@
+rustc 1.96.1 (31fca3adb 2026-06-26)
+cargo 1.96.1 (356927216 2026-06-26)
+Darwin x86_64
+Intel(R) Core(TM) i5-8257U CPU @ 1.40GHz
+8589934592

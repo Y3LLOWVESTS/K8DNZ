@@ -1,0 +1,75 @@
+
+running 1 test
+test vision_m6_benchmark ... M6_BENCHMARK_BEGIN
+seed=305419896
+repeats=5
+arch=x86_64
+os=macos
+GENERATION recipe=fixed emissions=10000 ticks=2560000
+BENCH name=fixed_state_machine operations=10000 repeats=5 median_ns=41255897 min_ns=41225805 max_ns=41572645 ns_per_op=4125
+BENCH name=fixed_closed_form operations=10000 repeats=5 median_ns=581701 min_ns=580198 max_ns=679838 ns_per_op=58
+COMPARE name=fixed_generation baseline_ns=41255897 mathematical_ns=581701 speedup_x1000=70922
+BENCH name=fixed_distant_emissions operations=4096 repeats=5 median_ns=249784 min_ns=249711 max_ns=259660 ns_per_op=60
+VERIFY generation=fixed exact=true distant_indices=4096
+GENERATION recipe=shifted emissions=10000 ticks=2550000
+BENCH name=shifted_state_machine operations=10000 repeats=5 median_ns=41187333 min_ns=41136007 max_ns=41365957 ns_per_op=4118
+BENCH name=shifted_closed_form operations=10000 repeats=5 median_ns=583334 min_ns=583042 max_ns=593561 ns_per_op=58
+COMPARE name=shifted_generation baseline_ns=41187333 mathematical_ns=583334 speedup_x1000=70606
+BENCH name=shifted_distant_emissions operations=4096 repeats=5 median_ns=246310 min_ns=245965 max_ns=261301 ns_per_op=60
+VERIFY generation=shifted exact=true distant_indices=4096
+BENCH name=fixed_inverse_scan operations=128 repeats=5 median_ns=117620 min_ns=114799 max_ns=179715 ns_per_op=918
+BENCH name=fixed_inverse_modular operations=128 repeats=5 median_ns=12350 min_ns=12082 max_ns=15251 ns_per_op=96
+COMPARE name=fixed_inverse baseline_ns=117620 mathematical_ns=12350 speedup_x1000=9523
+VERIFY inverse=fixed exact=true period=16 queries=128 scanned_candidates=2048 reachable_targets=1 matching_indices=1
+BENCH name=shifted_inverse_scan operations=128 repeats=5 median_ns=28891418 min_ns=28850170 max_ns=29409450 ns_per_op=225714
+BENCH name=shifted_inverse_modular operations=128 repeats=5 median_ns=28627 min_ns=27750 max_ns=33073 ns_per_op=223
+COMPARE name=shifted_inverse baseline_ns=28891418 mathematical_ns=28627 speedup_x1000=1009236
+VERIFY inverse=shifted exact=true period=4096 queries=128 scanned_candidates=524288 reachable_targets=128 matching_indices=342
+BENCH name=fixed_joint_grid_scan operations=4100 repeats=5 median_ns=383069 min_ns=382870 max_ns=383305 ns_per_op=93
+BENCH name=fixed_joint_intersection_grid operations=4100 repeats=5 median_ns=18006 min_ns=17871 max_ns=18270 ns_per_op=4
+COMPARE name=fixed_joint_grid baseline_ns=383069 mathematical_ns=18006 speedup_x1000=21274
+VERIFY joint=fixed exact_on_grid=true constraints=8 grid_candidates=4100 matching_grid_seeds=3 exact_domain_seed_count=350896 spans=1
+BENCH name=shifted_joint_grid_scan operations=4100 repeats=5 median_ns=388786 min_ns=386464 max_ns=460112 ns_per_op=94
+BENCH name=shifted_joint_intersection_grid operations=4100 repeats=5 median_ns=26622 min_ns=24309 max_ns=30563 ns_per_op=6
+COMPARE name=shifted_joint_grid baseline_ns=388786 mathematical_ns=26622 speedup_x1000=14603
+VERIFY joint=shifted exact_on_grid=true constraints=16 grid_candidates=4100 matching_grid_seeds=3 exact_domain_seed_count=475628 spans=1
+BENCH name=fixed_sequence_index_build operations=1 repeats=5 median_ns=1354 min_ns=1296 max_ns=1454 ns_per_op=1354
+BENCH name=fixed_sequence_unrank operations=4096 repeats=5 median_ns=2841298 min_ns=2454139 max_ns=3006245 ns_per_op=693
+BENCH name=fixed_sequence_rank operations=4096 repeats=5 median_ns=276789 min_ns=206449 max_ns=428222 ns_per_op=67
+VERIFY sequence=fixed exact=true length=8 selectors=12240 selector_bits=14 queries=4096 boundary_classes=8 logical_base_bytes=32 inline_index_bytes=96
+BENCH name=shifted_sequence_index_build operations=1 repeats=5 median_ns=277470 min_ns=243240 max_ns=300745 ns_per_op=277470
+BENCH name=shifted_sequence_unrank operations=256 repeats=5 median_ns=52834979 min_ns=37193460 max_ns=99109149 ns_per_op=206386
+BENCH name=shifted_sequence_rank operations=256 repeats=5 median_ns=1618001 min_ns=1607569 max_ns=1756888 ns_per_op=6320
+VERIFY sequence=shifted exact=true length=2048 selectors=3133440 selector_bits=22 queries=256 boundary_classes=2048 logical_base_bytes=8192 inline_index_bytes=96
+BENCH name=fixed_descriptor_encode operations=4096 repeats=5 median_ns=1635920 min_ns=1529108 max_ns=2015601 ns_per_op=399
+BENCH name=fixed_descriptor_decode operations=4096 repeats=5 median_ns=227181 min_ns=224828 max_ns=266568 ns_per_op=55
+VERIFY descriptor=fixed exact=true source_bytes=24576 descriptor_bytes=15 accounted_bits=120
+BENCH name=shifted_descriptor_encode operations=4096 repeats=5 median_ns=1789431 min_ns=1724177 max_ns=1879600 ns_per_op=436
+BENCH name=shifted_descriptor_decode operations=4096 repeats=5 median_ns=604233 min_ns=592478 max_ns=745551 ns_per_op=147
+VERIFY descriptor=shifted exact=true source_bytes=24576 descriptor_bytes=16 accounted_bits=128
+BENCH name=timing_descriptor_encode operations=4096 repeats=5 median_ns=60840 min_ns=60552 max_ns=64859 ns_per_op=14
+BENCH name=timing_descriptor_decode operations=4096 repeats=5 median_ns=312290 min_ns=309752 max_ns=453030 ns_per_op=76
+VERIFY descriptor=timing exact=true source_bytes=4096 descriptor_bytes=6156 accounted_bits=49248
+M6_BENCHMARK_COMPLETE
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.08s
+
+        1.50 real         1.01 user         0.00 sys
+             2244608  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+                 828  page reclaims
+                   0  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   0  voluntary context switches
+                 596  involuntary context switches
+          6330301461  instructions retired
+          2640297492  cycles elapsed
+             1622016  peak memory footprint
