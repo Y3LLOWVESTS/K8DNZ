@@ -31,3 +31,11 @@ pub use sequence::{SequenceError, SequenceIndex};
 mod wave_sequence;
 
 pub use wave_sequence::{WaveSequenceError, WaveSequenceIndex};
+
+mod wave_inverse;
+
+pub use wave_inverse::{
+    inverse_wave_emissions, wave_seed_constraints,
+    WaveInverseError, WaveObservation, WaveSeedSet,
+    WaveTimingMatches,
+};

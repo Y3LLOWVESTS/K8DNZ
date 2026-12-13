@@ -18912,3 +18912,247 @@ No additional code changes were made during preparation of these notes.
 
 
 ### END NOTES - DECEMBER 13 2026 - 15:05 CST
+
+### BEGIN NOTES - DECEMBER 13 2026 - 15:30 CST
+
+This is one of the more interesting mathematical properties we have uncovered in K8DNZ so far. It reveals a **hidden symmetry within our experimental color-field mechanism**, specifically in the relationship between the seed and the emitted color pairs.
+
+The equation
+
+\\[ \boxed{s'=s\oplus\texttt{0x80008000}} \\]
+
+means that for every 32-bit seed \\(s\\), there exists exactly one other seed \\(s'\\) that produces identical underlying hue coordinates at every authorized landing under our two verified `wave-a-v1` recipes.
+
+The symbol \\(\oplus\\) represents the bitwise XOR operation.
+
+## **1. What is special about&#x20;**`0x80008000`**?**
+
+Our 32-bit seed is divided into two 16-bit components:
+
+- **Common component (**\\(u\\)**):** Influences both colors in the same direction.
+- **Differential component (**\\(v\\)**):** Influences the two colors in opposite directions.
+
+The mask flips exactly two bits: bit 31 and bit 15. This is equivalent to adding half a turn to each component modulo 65,536.
+
+The mask itself has a decimal value of 2,147,516,416, but its significance is not its numerical magnitude. Its significance is the position of those two bits.
+
+## **2. Try it yourself**
+
+The following interactive calculator demonstrates the seed symmetry.
+
+### **Cadence seed symmetry explorer**
+
+Original seed (hexadecimal)
+
+000000000000000112345678FFFFFFFF
+
+Original seed
+
+# **0x12345678**
+
+Decimal: 305,419,896
+
+Equivalent seed
+
+# **0x9234D678**
+
+Decimal: 2,452,936,312
+
+Original binary representation
+
+Alias binary representation
+
+First emission — fixed-v1
+
+Original seed
+
+A: #FF002CCoord. 63660
+
+C: #C500FFCoord. 52156
+
+Equivalent seed
+
+A: #FF002CCoord. 63660
+
+C: #C500FFCoord. 52156
+
+Identical landing coordinates and colors
+
+Copy equivalent seed
+
+Notice that even though the two seeds can have substantially different numerical values, their emitted colors are identical.
+
+## **3. Why the symmetry exists**
+
+Our experimental field uses the following reduced landing equations:
+
+\\[ x=(\alpha+u+v)\bmod L \\]
+
+\\[ y=(\alpha+u-v+L/2)\bmod L \\]
+
+Where:
+
+| Variable     | Meaning                        |
+| ------------ | ------------------------------ |
+| \\(L\\)      | 65,536 coordinate positions    |
+| \\(u\\)      | Common seed component          |
+| \\(v\\)      | Differential seed component    |
+| \\(\alpha\\) | Shared field offset at landing |
+| \\(x\\)      | Dot A's hue coordinate         |
+| \\(y\\)      | Dot C's hue coordinate         |
+
+Now suppose we add half a turn to both seed components.
+
+\\[ u'=u+\frac L2 \\]
+
+\\[ v'=v+\frac L2 \\]
+
+All component arithmetic is modulo \\(L\\).
+
+### **Dot A**
+
+Substitute the modified components into its equation:
+
+\\[ x'=\alpha+ \left(u+\frac L2\right)+ \left(v+\frac L2\right) \\]
+
+Simplify:
+
+\\[ x'=\alpha+u+v+L \\]
+
+The two half turns combine into one complete revolution. Under modular arithmetic, a complete revolution returns us to the original coordinate.
+
+\\[ \boxed{x'=x\pmod L} \\]
+
+### **Dot C**
+
+Perform the same substitution:
+
+\\[ y'=\alpha+ \left(u+\frac L2\right)- \left(v+\frac L2\right)+\frac L2 \\]
+
+The additional half turns cancel each other.
+
+\\[ y'=\alpha+u-v+\frac L2 \\]
+
+Therefore:
+
+\\[ \boxed{y'=y\pmod L} \\]
+
+**Dot A — Reinforcement**
+
+The two shifts combine into a complete turn.
+
+**Dot C — Cancellation**
+
+The two shifts cancel in opposite directions.
+
+Both sides independently return to their original hue coordinates through two different mathematical operations.
+
+## **4. This is what mathematics calls a kernel**
+
+We can express the relationship between the seed components and landing coordinates as a matrix transformation, ignoring the fixed offsets temporarily:
+
+\\[ \begin{pmatrix} x\\\y \end{pmatrix} = \begin{pmatrix} 1&1\\\ 1&-1 \end{pmatrix} \begin{pmatrix} u\\\v \end{pmatrix} \pmod {65536} \\]
+
+The determinant of this matrix is:
+
+\\[ (1)(-1)-(1)(1)=-2 \\]
+
+Because 2 and 65,536 share a common divisor, the matrix is not uniquely invertible over this modular system.
+
+Its kernel consists of exactly two elements:
+
+\\[ \ker(M)= \left\\{ \begin{pmatrix}0\\\0\end{pmatrix}, \begin{pmatrix}32768\\\32768\end{pmatrix} \right\\} \\]
+
+The second element is precisely our hexadecimal mask:
+
+\\[ \texttt{0x80008000} \\]
+
+A kernel describes input changes that produce no change in the transformed output.
+
+This is not a random collision caused by RGB rounding. **The symmetry exists before any color quantization occurs.** It is an exact algebraic property.
+
+## **5. What this means for information capacity**
+
+Raw 32-bit seed domain
+
+# **4,294,967,296**
+
+Group seeds into equivalent pairs
+
+Distinct underlying landing-coordinate states
+
+# **2,147,483,648**
+
+Original seed width
+
+# **32 bits**
+
+Effective coordinate information
+
+# **31 bits**
+
+We have discovered that one bit of our original seed is redundant when describing authorized landing-coordinate sequences.
+
+The shifted-v1 recipe reaches this theoretical maximum of \\(2^{31}\\) distinguishable sequences after 66 emissions.
+
+The fixed-v1 recipe has additional observational equivalences caused by its shorter temporal period and color quantization.
+
+This means that for shifted-v1, a 31-bit canonical selector is sufficient to identify any complete emission sequence within that recipe.
+
+It does not mean we have compressed arbitrary information by one bit. We have eliminated redundancy in our own generator's parameter space.
+
+## **6. Another interesting property — it is perfectly reversible**
+
+Apply the mask once, and you obtain the equivalent seed.
+
+Apply it again, and you recover the original seed.
+
+\\[ s''=(s\oplus m)\oplus m=s \\]
+
+For example:
+
+## **0x12345678**
+
+Original seed
+
+XOR 0x80008000
+
+## **0x9234D678**
+
+Equivalent seed
+
+XOR 0x80008000
+
+## **0x12345678**
+
+Original seed restored
+
+Mathematically, this is called an **involution**: a transformation that is its own inverse.
+
+## **7. Could this lead to something deeper?**
+
+I think there are several worthwhile research implications.
+
+- **Symmetry-based representation:** We may be able to represent more complicated field states through smaller canonical mathematical descriptions.
+- **Generalized kernels:** Alternative field equations could possess larger or smaller equivalence classes.
+- **Independent information channels:** We could investigate field transformations that remove this redundancy and utilize all 32 seed bits.
+- **Higher-dimensional fields:** Additional interacting wave components might produce other useful algebraic relationships.
+- **Equivalence-class arithmetic:** Rather than manipulating individual seeds, we could investigate mathematical operations on entire families of observationally equivalent seeds.
+
+One particularly interesting question for M7g is whether we can deliberately design a field whose transformation matrix has an odd determinant. Such a matrix would be invertible modulo a power of two and could eliminate this particular algebraic redundancy.
+
+That alone would not guarantee that the quantized emission sequences distinguish every seed, but it would remove the underlying coordinate-level obstruction.
+
+## **8. An important distinction regarding your original vision**
+
+This symmetry is a property of our provisional color-field mathematics, not necessarily an inherent property of the frustum itself.
+
+Also, the two equivalent seeds need not produce identical colors everywhere on the frustum during the climb. Their equivalence is established at the authorized landing positions.
+
+That raises a fascinating possibility: two different evolving surface-color fields can produce exactly the same sequence of emitted color pairs.
+
+**Different internal field states. Identical observable output. Exact mathematical equivalence.**
+
+I would consider investigating these symmetries a valuable part of M7g before we settle on a final mathematical formulation of the Cadence Algorithm.
+
+### END NOTES - DECEMBER 13 2026 - 15:30 CST
