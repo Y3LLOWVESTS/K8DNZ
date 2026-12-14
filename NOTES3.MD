@@ -27559,3 +27559,1625 @@ We have reached a clean, reproducible stopping point. No further code changes ar
 **K8DNZ — M8.2 COMPLETE.**
 
 ### END NOTES - DECEMBER 13 2026 - 22:45 CST
+
+### BEGIN NOTES - DECEMBER 13 2026 - 23:40 CST
+
+
+# K8DNZ — M8.3 Joint Seed-Time Addressability
+## Comprehensive Session Carryover, Mathematical Findings and Continuation Instructions
+
+---
+
+# 1. Executive summary
+
+During this session, we successfully completed and formally accepted **M8.3a — Exact Bounded Joint Seed-Time Addressability**.
+
+This milestone extended the previously accepted M8.2 mathematical representation system from fixed-seed temporal selection to joint seed-time selection.
+
+We discovered substantial redundancy between different seed domains, despite observing no within-seed schedule collisions in the tested production matrix.
+
+The most significant new findings were:
+
+- 446 passing workspace tests.
+- Zero failed tests.
+- One ignored test.
+- 1,593 exhaustive reduced mathematical domains verified.
+- 9,021 exhaustive target checks.
+- 72 production matrix rows verified.
+- 59.694989% aggregate cross-seed representation redundancy across nonempty production domains.
+- Exact mathematical patterns in the observed joint capacities.
+- Nine tested seeds produced only three to six distinct complete eight-emission streams, depending on the recipe and field.
+- The original Cadence mechanical reference stream remained unchanged.
+- Previously accepted source and evidence integrity checks passed.
+
+M8.3b was designed and a proposed implementation was provided, but **it was not successfully installed, compiled or tested**.
+
+The installation failed because the repository was still on `main`, while the installer required `vision/fixed-frustum-v1`.
+
+We subsequently created and switched to the correct branch, and successfully reverified all M8.3a source and evidence hashes.
+
+The project is currently at a verified M8.3a checkpoint, ready for a fresh and carefully reviewed implementation of M8.3b.
+
+---
+
+# 2. Instructions for the next ChatGPT session
+
+Read these notes alongside the latest available `UPDATED_BUILDPLAN.MD`, `NOTES3.MD`, `codebundle.md`, and terminal evidence.
+
+The latest codebundle may predate M8.3a. Do not assume that the latest bundle contains every locally installed file.
+
+The immediate objective is to continue from the accepted M8.3a foundation and implement the next mathematical milestone.
+
+Do not restart the original Cadence reconstruction. Do not return to the legacy compression architecture.
+
+Before providing another implementation:
+
+1. Review the accepted M8.3a mathematical oracle and its results.
+2. Review the proposed M8.3b mathematical architecture described below.
+3. Independently assess whether the proposed automaton is the most practical and mathematically rigorous next step.
+4. Identify implementation errors, unnecessary complexity, mathematical weaknesses and scalability risks before writing code.
+5. Produce a complete, coherent implementation with a reliable verification pipeline.
+6. Preserve every previously accepted source file and evidence directory.
+7. Prefer a single complete paste-ready Bash installer followed by a verification command.
+8. Do not require the user to retrieve enormous code blocks from earlier conversations.
+9. Do not repeat branch setup unnecessarily.
+10. Clearly distinguish verified results from theoretical predictions.
+
+The user expects substantial independent reasoning, implementation progress, and rigorous mathematical analysis rather than repetitive status summaries or unnecessary intermediate diagnostic commands.
+
+Use Rust for implementation and Bash for scripting.
+
+Do not use Python.
+
+Do not include comments inside Bash code blocks.
+
+---
+
+# 3. Project identity and original vision
+
+K8DNZ is an experimental deterministic codec and mathematical representation system written in Rust, inspired by the user's original Cadence vision.
+
+The original mechanism consists of:
+
+- Three circles A, B and C with identical circumferences.
+- Circle B forming the narrow bottom rim of a fixed truncated cone.
+- Two independent dots initially orbiting A and C in opposite directions at unequal steady speeds.
+- Simultaneous alignment along an inferred horizontal centerline.
+- Transfer onto opposite sides of the frustum.
+- Perfect tandem upward spiral movement.
+- Constant half-turn angular separation.
+- A continuously changing deterministic color field on the stationary frustum.
+- Simultaneous arrival at the upper centerline.
+- Acquisition of the local colors at the two arrival positions.
+- Emission of an ordered color pair.
+- Timing changes that can alter the emitted pair or prevent emission entirely.
+
+The black background and steady high-pitched hum also belong to the original account.
+
+The mathematical significance of the hum remains unknown.
+
+The reconstructed mechanical engine is now an established research foundation and should remain protected.
+
+The implemented color laws, timing conventions, geometry dimensions and reset behavior remain mathematical interpretations of the original account. They should not be presented as conclusively establishing the precise mechanism originally envisioned.
+
+---
+
+# 4. Non-negotiable engineering doctrine
+
+The following principles remain in force:
+
+- Deterministic fixed-point integer turns.
+- Exact modular arithmetic.
+- Deterministic integer ticks.
+- No floating-point mathematics in core logic.
+- No dependence on irrational pi or tau in core logic.
+- No hidden randomness.
+- No target-specific dictionaries.
+- No baked-in corpus.
+- No hidden retained source data.
+- No artificial emissions outside authorized mechanical events.
+- No modification of the accepted mechanical engine to manufacture favorable research results.
+- Exact reconstruction before compression claims.
+- Complete accounting of decoder-essential information.
+- Independent mathematical verification wherever practical.
+- Explicitly bounded experiments.
+- Checked arithmetic and explicit error handling.
+- Reproducible research evidence.
+
+ARK, ARK1, ARK2, ApexTrace, Merkle packaging, previous timemap experiments and historical compression optimization remain suspended.
+
+The current work is investigating the mathematical representation capacity of the reconstructed Cadence mechanism.
+
+---
+
+# 5. Current accepted milestone progression
+
+| Milestone | Description | Status |
+|---|---|---|
+| M7j | Accepted mathematical and observation-schedule foundation | PASS |
+| M8.0 | Representation research contract | PASS |
+| M8.1 | Exact temporal addressability | PASS |
+| M8.2a | Combinatorial temporal indexing | PASS |
+| M8.2b | Generalized distinct-output indexing | PASS |
+| M8.2c | Canonical binary selector representation | PASS |
+| M8.3a | Bounded exhaustive joint seed-time oracle | PASS |
+| M8.3b | Scalable exact joint-domain mathematics | NOT INSTALLED |
+| M8.3c | Seed symmetry and equivalence mathematics | PENDING |
+| M8.3d | Canonical joint binary representation | PENDING |
+
+The subdivision of M8.3 into checkpoints a–d was introduced during this session as an engineering proposal.
+
+Subsequent sessions may refine that subdivision when mathematically justified.
+
+Do not treat the number of completed milestones as a reliable percentage of the overall research project.
+
+---
+
+# 6. Previous accepted foundation — M8.2c
+
+Before beginning this session, M8.2c had formally passed.
+
+The workspace contained:
+
+- 441 passing tests.
+- Zero failed tests.
+- One ignored test.
+
+M8.2c demonstrated exact reconstruction of a reachable 96-byte RGB sequence using an actual nine-byte binary selector.
+
+The two verified selectors were:
+
+**Colexicographic schedule selector**
+
+    04 A9 FC C6 04 46 D0 E7 70
+
+**Lexicographic distinct-output selector**
+
+    02 EA 1A 2C A1 05 9D 63 10
+
+The shared deterministic context was:
+
+| Parameter | Value |
+|---|---|
+| Recipe | fixed-v1 |
+| Field | wave-b-v1-beta2 |
+| Seed | 0 |
+| Available emissions | 128 |
+| Selected emissions | 16 |
+| Schedule capacity | 93,343,021,201,262,177,400 |
+| Necessary selector bits | 67 |
+| Stored selector bits | 72 |
+| Selector payload | 9 bytes |
+| Reconstructed output | 96 bytes |
+
+This represents a 90.625% selector payload reduction, excluding shared context.
+
+Independent encoder and decoder processes reconstructed the exact output.
+
+The milestone also established functional zero-byte selectors for singleton output domains.
+
+These results remain valid and should be preserved.
+
+They do not establish general-purpose compression of independent arbitrary data.
+
+---
+
+# 7. M8.3 mathematical objective
+
+Previously, the representation system selected authorized emissions from a deterministic stream generated under a fixed seed.
+
+Let:
+
+    G_s(n)
+
+represent the ordered RGB pair emitted at authorized emission index n under seed s.
+
+Let H be the available emission horizon and m the number of selected emissions.
+
+A valid schedule satisfies:
+
+    1 ≤ n₁ < n₂ < ... < nₘ ≤ H
+
+The number of possible increasing schedules is:
+
+    S(H,m) = C(H,m)
+
+where C denotes the binomial coefficient.
+
+The number of distinct reachable outputs under a particular seed is:
+
+    D_s(H,m) ≤ C(H,m)
+
+Equality holds when every symbol within that source prefix is distinct.
+
+M8.3 introduces a finite seed set K.
+
+The joint representation becomes:
+
+    F(s,n₁,n₂,...,nₘ)
+
+The exact joint capacity is the cardinality of the union of all reachable seed-specific output domains:
+
+    D_joint(H,m,K) = |Union of O_s(H,m), for s in K|
+
+The fundamental bounds are:
+
+    max(D_s) ≤ D_joint ≤ sum(D_s) ≤ |K| × C(H,m)
+
+It is mathematically incorrect to assume that every seed contributes an independent set of outputs.
+
+Different seeds may generate:
+
+- Identical streams.
+- Partially overlapping streams.
+- Different streams containing common ordered subsequences.
+- Equivalent reachable output domains.
+- Disjoint reachable output domains.
+
+M8.3 exists to establish the real joint capacity rather than merely its nominal upper bound.
+
+---
+
+# 8. M8.3a — Accepted implementation
+
+The first joint-domain implementation was deliberately exhaustive and bounded.
+
+It enumerates increasing schedules for each supplied seed, reconstructs their outputs, and consolidates identical outputs into one exact joint domain.
+
+## Established canonical convention
+
+- Outputs are ordered lexicographically.
+- The zero-based output position is its joint rank.
+- The canonical seed is the smallest unsigned seed capable of producing the output.
+- The canonical schedule is that seed's lexicographically earliest valid one-based schedule.
+- All supporting seeds and their earliest schedules are retained in the research oracle.
+
+The oracle also uses the accepted M8.2c selector representation to verify canonical binary rank encoding.
+
+## Established research bounds
+
+| Parameter | Limit |
+|---|---:|
+| Maximum seeds | 16 |
+| Maximum source horizon | 16 |
+| Maximum tagged schedules | 205,920 |
+| Capacity arithmetic | u128 |
+
+These are deliberately small oracle limits, not inherent limitations of the Cadence mechanism.
+
+## Files successfully installed
+
+    docs/vision-m8.3a.md
+
+    docs/vision-evidence-m8/m8.3a/joint_union.rs
+
+    crates/k8dnz-core/tests/vision_m8_joint_union.rs
+
+    scripts/verify_m8_joint_union.sh
+
+The accepted specification identifier is:
+
+    vision-m8-joint-union-oracle-v1
+
+All four files passed their recorded source hash checks.
+
+---
+
+# 9. M8.3a — Formal acceptance evidence
+
+The accepted evidence directory is:
+
+    artifacts/logs/m8.3a/run.B4L19M
+
+The acceptance file is:
+
+    artifacts/logs/m8.3a/run.B4L19M/acceptance.txt
+
+The complete final acceptance output included:
+
+    MILESTONE=M8.3a
+    SPECIFICATION=vision-m8-joint-union-oracle-v1
+    M83_BOUNDARY_CONTROLS=PASS
+    M83_CANONICAL_ALIASES=PASS
+    M83_HIGHER_ORDER_OVERLAP=PASS
+    M83_PRODUCTION_CONFIGURATIONS=8
+    M83_PRODUCTION_MATRIX=PASS
+    M83_PRODUCTION_ROWS=72
+    M83_REDUCED_DOMAINS=1593
+    M83_REDUCED_ORACLE=PASS
+    M83_REDUCED_TARGETS=9021
+    M83_MATRIX_ROWS=72
+    M83_MATRIX_INVALID_ROWS=0
+    M83_CROSS_SEED_COLLISION_ROWS=72
+    M83_WITHIN_SEED_COLLISION_ROWS=0
+    M83_SEED_EQUIVALENCE_ROWS=72
+    M83_JOINT_BIT_SAVINGS_ROWS=68
+    M83_WORKSPACE_PASSED=446
+    M83_WORKSPACE_FAILED=0
+    M83_WORKSPACE_IGNORED=1
+    M83_MATRIX_REPRODUCTION=PASS
+    M83_REFERENCE_STREAM_SHA256=e912e64067b89d53f0bd11e9c32eede2f426aae692a0d4e096401544dcec5aa6
+    M83_REFERENCE_STREAM=PASS
+    M83_PARENT_SOURCE_INTEGRITY=PASS
+    M83_PROTECTED_SOURCE_INTEGRITY=PASS
+    M83_WORKSPACE_EXECUTION=SERIAL
+    M83_WORKSPACE_REGRESSION=PASS
+    M83_FULL_SEED_SPACE=NOT_ESTABLISHED
+    M83_INDEPENDENT_DATA_ADVANTAGE=NOT_ESTABLISHED
+    M83A_ACCEPTANCE=PASS
+
+The entire workspace regression completed successfully.
+
+All protected source and parent evidence integrity checks passed.
+
+M8.3a is formally accepted and should not be reopened merely because M8.3b encountered an installation problem.
+
+---
+
+# 10. Most significant discovery — Cross-seed redundancy
+
+A subsequent read-only analysis of the accepted production matrix produced:
+
+    nonempty_rows=64
+    tagged_schedules=18360
+    tagged_distinct=18360
+    joint_distinct=7400
+    shared_outputs=4336
+    cross_seed_redundancy=10960
+    equivalent_seed_pairs_total=624
+    all_nine_seeds_equivalent_rows=0
+    tagged_selector_bits=496
+    joint_selector_bits=410
+    total_selector_bits_saved=86
+    selector_savings_rows=60
+    aggregate_redundancy_percent=59.694989
+
+These results exclude the eight trivial empty-selection domains.
+
+## Interpretation
+
+| Measurement | Value |
+|---|---:|
+| Seed-tagged representations | 18,360 |
+| Actual distinct joint outputs | 7,400 |
+| Redundant representations | 10,960 |
+| Aggregate redundancy | 59.694989% |
+| Distinct-output proportion | 40.305011% |
+| Shared outputs | 4,336 |
+| Within-seed schedule redundancy | 0 |
+
+The nominal seed-tagged capacity considerably exceeds the true joint capacity.
+
+However, this does not establish that approximately 60% of the complete 32-bit seed space is redundant.
+
+The experiment covers nine specifically selected seeds, eight configurations, and an eight-emission horizon.
+
+The tested seed values were:
+
+    0x00000000
+    0x00000001
+    0x0000FFFF
+    0x00010000
+    0x12345678
+    0x7FFFFFFF
+    0x80000000
+    0x80008000
+    0xFFFFFFFF
+
+These values were intentionally selected boundary and representative probes, not a statistically representative random sample.
+
+No extrapolation to the complete seed space is justified yet.
+
+---
+
+# 11. Selector-size implications
+
+Across the 64 nonempty production domains:
+
+| Measurement | Seed-tagged | Joint distinct |
+|---|---:|---:|
+| Aggregate fixed-width selector bits | 496 | 410 |
+| Aggregate byte-aligned selector bytes | 88 | 68 |
+
+Calculated reduction:
+
+- 86 selector bits saved.
+- Approximately 17.34% aggregate bit-width reduction.
+- 20 byte-aligned selector bytes saved.
+- Approximately 22.73% aggregate byte-aligned payload reduction.
+
+The byte totals were derived from the supplied matrix by applying the canonical fixed-width byte representation to one selector per domain.
+
+They are calculated storage totals, not measurements of a newly serialized joint artifact.
+
+These measurements exclude the cost of describing the shared context, seed set and artifact metadata.
+
+They are not standalone file compression results.
+
+Another important distinction is that eliminating duplicate representations makes the selector more efficient but does not create new distinct outputs.
+
+---
+
+# 12. Effective seed diversity
+
+When selecting all eight available emissions, each seed contributes exactly one complete ordered stream.
+
+The experiment established the following:
+
+| Recipe | Field family | Tested seeds | Distinct streams | Equivalent seed pairs |
+|---|---|---:|---:|---:|
+| fixed-v1 | Wave-B Beta2 | 9 | 4 | 11 |
+| fixed-v1 | Wave-B Beta7 | 9 | 3 | 16 |
+| fixed-v1 | Wave-B2 Beta2 | 9 | 4 | 11 |
+| fixed-v1 | Wave-B2 Beta7 | 9 | 3 | 16 |
+| shifted-v1 | Wave-B Beta2 | 9 | 4 | 8 |
+| shifted-v1 | Wave-B Beta7 | 9 | 6 | 4 |
+| shifted-v1 | Wave-B2 Beta2 | 9 | 4 | 8 |
+| shifted-v1 | Wave-B2 Beta7 | 9 | 6 | 4 |
+
+The shifted Beta7 configurations demonstrated the greatest full-prefix diversity among these particular tests.
+
+The fixed Beta7 configurations demonstrated the least.
+
+Wave-B and Wave-B2 produced identical reported capacity statistics for corresponding recipe and beta settings.
+
+This equality of capacity statistics does not establish equality of actual emitted RGB sequences.
+
+Future work should investigate whether the equality arises from a mathematical transformation, field symmetry, common quantization behavior or another cause.
+
+---
+
+# 13. Equivalent seed-pair distribution
+
+Across the 64 nonempty matrix rows:
+
+    equivalent_pairs=4 rows=16
+    equivalent_pairs=8 rows=16
+    equivalent_pairs=11 rows=16
+    equivalent_pairs=16 rows=16
+
+The counts remained constant across nonempty selection lengths within each particular recipe/field configuration.
+
+Because the full-length selection row has exactly one output per seed, equivalence at that row proves equality of the corresponding complete eight-emission prefixes.
+
+Byte-identical prefixes necessarily define identical reachable subsequence domains at every selection length within that horizon.
+
+The identities of the equivalent seed pairs were not exported during this session.
+
+Their exact equivalence classes, mathematical causes, longer-horizon persistence and complete seed-space implications remain open research questions.
+
+A useful future measurement is the partition of actual seed identifiers into equivalent-prefix classes.
+
+Do not infer class membership from aggregate pair counts alone.
+
+---
+
+# 14. Joint selector savings distribution
+
+For the 64 nonempty domains:
+
+    bits_saved=0 rows=4
+    bits_saved=1 rows=34
+    bits_saved=2 rows=26
+
+Therefore:
+
+- 60 of 64 nonempty domains demonstrated selector bit savings.
+- 93.75% of nonempty domains benefited from joint distinct-output indexing.
+- Four domains had reduced output capacity without crossing a fixed-width selector bit boundary.
+
+Including empty selections, 68 of 72 rows demonstrated bit savings.
+
+The empty selection is a trivial singleton domain and should generally be reported separately.
+
+---
+
+# 15. Mathematical patterns discovered in the production matrix
+
+The measured joint capacities exactly matched simple binomial expressions for every tested nonempty selection length.
+
+For H = 8 and 1 ≤ m ≤ 8:
+
+| Configuration | Observed exact capacity expression |
+|---|---|
+| Fixed Beta2 | 4C(8,m) − C(7,m) |
+| Fixed Beta7 | 3C(8,m) |
+| Shifted Beta2 | 4C(8,m) − C(7,m) |
+| Shifted Beta7 | 6C(8,m) − 3C(7,m) |
+
+These expressions also match the corresponding Wave-B2 configurations.
+
+Use the convention C(n,m) = 0 when m exceeds n.
+
+The expressions do not apply to the empty selection. Its joint capacity is always exactly one.
+
+## Complete capacity matrix by configuration family
+
+| Selected m | Nine-seed upper bound | Fixed/Shifted Beta2 | Fixed Beta7 | Shifted Beta7 |
+|---:|---:|---:|---:|---:|
+| 0 | 1 | 1 | 1 | 1 |
+| 1 | 72 | 25 | 24 | 27 |
+| 2 | 252 | 91 | 84 | 105 |
+| 3 | 504 | 189 | 168 | 231 |
+| 4 | 630 | 245 | 210 | 315 |
+| 5 | 504 | 203 | 168 | 273 |
+| 6 | 252 | 105 | 84 | 147 |
+| 7 | 72 | 31 | 24 | 45 |
+| 8 | 9 | 4 | 3 | 6 |
+
+## Potential mathematical significance
+
+The subtraction terms involving C(7,m) suggest that some distinct complete streams may share long ordered subsequences.
+
+For example, two collision-free streams sharing seven common symbols in the same relative order can produce an intersection containing C(7,m) distinct outputs.
+
+This is a plausible explanation of the observed pattern, not a proven characterization of the actual seed overlaps.
+
+Different higher-order intersection structures could produce identical aggregate capacities.
+
+The next research stage should investigate the actual source sequences and determine whether these expressions arise naturally from field and timing symmetries.
+
+Do not automatically generalize these equations to arbitrary horizons.
+
+---
+
+# 16. Higher-order intersection result
+
+M8.3a formally verified that pairwise intersections alone cannot determine the cardinality of a union involving three or more seed domains.
+
+Example:
+
+Family A:
+
+    {0,1}
+    {1,2}
+    {0,2}
+
+Family B:
+
+    {0,1}
+    {0,2}
+    {0,3}
+
+Both families have:
+
+- Three sets.
+- Two elements per set.
+- One element in every pairwise intersection.
+
+But:
+
+- Family A has a union cardinality of three.
+- Family B has a union cardinality of four.
+
+The difference comes from the triple intersection.
+
+Consequently, future joint capacity algorithms must correctly account for higher-order overlaps.
+
+Subtracting pairwise intersections without handling higher-order effects is insufficient.
+
+---
+
+# 17. Why M8.3b is necessary
+
+The accepted M8.3a oracle enumerates all possible increasing schedules.
+
+Its computational cost grows combinatorially with the horizon and selected length.
+
+For nine seeds:
+
+| Horizon H | Selected m | Nominal tagged schedules |
+|---:|---:|---:|
+| 8 | 4 | 630 |
+| 16 | 8 | 115,830 |
+| 32 | 16 | 5,409,723,510 |
+| 64 | 32 | 16,493,617,268,483,314,806 |
+| 128 | 64 | Approximately 2.16 × 10³⁸ |
+
+These are theoretical schedule counts, not distinct-output measurements.
+
+Explicit enumeration is impractical at the larger horizons.
+
+We need a mathematically exact representation that can count, rank and unrank outputs without materializing every possible output sequence.
+
+---
+
+# 18. Proposed M8.3b — Multi-seed subsequence automaton
+
+The previous session proposed a deterministic multi-seed subsequence automaton using earliest-occurrence transitions and memoized continuation counting.
+
+This appears mathematically promising, but it has not yet been compiled or experimentally verified in K8DNZ.
+
+The next session should independently review the approach before implementing it.
+
+## Core state
+
+Let:
+
+    P = (p₁,p₂,...,pₖ)
+
+Each pᵢ represents the earliest cursor position after an already-selected output prefix within seed stream i.
+
+A source becomes inactive if it cannot produce that prefix with sufficient remaining symbols.
+
+Let r denote the number of output symbols still required.
+
+The memoization key consists of:
+
+    (P,r)
+
+The initial state has every source cursor at zero.
+
+## Earliest-occurrence principle
+
+For any prefix that can be matched as a subsequence of a source stream, greedy earliest-occurrence matching ends no later than any other valid matching schedule.
+
+Therefore, the earliest cursor retains every possible continuation that could follow a later matching cursor.
+
+This principle applies separately to every compatible seed.
+
+## Transition
+
+For a candidate next symbol x:
+
+1. Find its earliest qualifying occurrence at or after each active source cursor.
+2. Advance that source cursor to the position immediately following the occurrence.
+3. Deactivate sources that cannot produce x with sufficient remaining positions.
+4. Preserve every source that can continue generating the requested prefix.
+
+The resulting cursor vector is:
+
+    T_x(P)
+
+## Exact recurrence
+
+For a reachable terminal state:
+
+    C(P,0) = 1
+
+For a nonterminal state:
+
+    C(P,r) = sum over valid x of C(T_x(P),r−1)
+
+Different next symbols lead to disjoint sets of output continuations.
+
+This allows exact union counting without double-counting outputs that occur under multiple seeds.
+
+## Lexicographic ranking
+
+Order possible next symbols lexicographically.
+
+For each target symbol:
+
+- Sum the capacities of all preceding branches.
+- Enter the branch corresponding to the target symbol.
+- Continue until the complete target is consumed.
+
+The accumulated count is the target's zero-based lexicographic rank.
+
+Unreachable targets must be rejected.
+
+## Lexicographic unranking
+
+For each possible next symbol:
+
+- Determine its exact continuation capacity.
+- If the requested rank is outside that branch, subtract its capacity.
+- Otherwise enter the branch.
+- Continue until the requested output has been reconstructed.
+
+Out-of-range ranks must be rejected.
+
+## Canonical witness recovery
+
+After reconstructing an output:
+
+- Greedily match it independently against every original seed stream.
+- Retain the earliest schedule for each successful seed.
+- Select the smallest supporting seed as the canonical seed.
+
+This should agree exactly with the accepted M8.3a witness convention.
+
+## Complexity warning
+
+The automaton can still have a rapidly growing state space when many seed streams interact.
+
+Memoization does not guarantee polynomial computational complexity for arbitrary domains.
+
+The implementation must measure actual state counts, memory-related limits and transition work rather than assume scalability.
+
+---
+
+# 19. Safe equivalence optimization
+
+The proposed M8.3b implementation consolidates byte-identical source prefixes before constructing the automaton.
+
+This is mathematically safe because identical source prefixes possess identical subsequence languages.
+
+If two seed prefixes are identical, their combined output domain is the same as either individual domain.
+
+The original seed identifiers must nevertheless remain available for witness recovery.
+
+Important restrictions:
+
+- Consolidation is valid only for the supplied horizon.
+- Equality at H = 8 does not establish equality at H = 128.
+- Similar capacity statistics do not establish stream equality.
+- Seed-specific output-domain equivalence at one selected length does not automatically establish equivalence at every selected length.
+- Do not delete potentially useful seed distinctions from the original generator.
+
+The optimization should operate exclusively on the representation-layer research context.
+
+---
+
+# 20. Proposed independent large-domain oracle
+
+The prior M8.3b design introduced an additional independent counting method.
+
+This method is applicable when every individual source prefix contains distinct symbols.
+
+For a nonempty subset of source streams, common reachable outputs correspond to ordered sequences of common symbols that preserve their relative order in every selected source.
+
+Represent every common symbol by a vector of occurrence positions across those sources.
+
+A symbol can precede another symbol if its position is strictly smaller in every source.
+
+The intersection cardinality for a given selection length can then be calculated by counting fixed-length chains in this partial order.
+
+Use checked integer dynamic programming.
+
+When all common symbols share the same relative order, the intersection count simplifies to:
+
+    C(number_of_common_symbols,m)
+
+Union cardinality can then be obtained through exact intersection mathematics.
+
+The previous proposal used a recursive partition according to the first supporting source, rather than direct signed inclusion-exclusion, to avoid unnecessary intermediate overflow.
+
+This is an independent verification approach, not the primary generalized automaton.
+
+Limitations:
+
+- The proposed intersection oracle requires distinct symbols within each individual source.
+- Its subset complexity grows exponentially with the number of distinct streams.
+- It must have explicit resource constraints if used beyond small verification domains.
+- It must not silently calculate incorrect counts when a source contains repeated symbols.
+- All arithmetic should be checked, including intermediate sums.
+
+The next session should verify this oracle mathematically before relying on it.
+
+---
+
+# 21. Proposed M8.3b scope and resource bounds
+
+The previous implementation proposal used:
+
+| Parameter | Proposed limit |
+|---|---:|
+| Maximum seeds | 16 |
+| Maximum source horizon | 128 |
+| Capacity integer | u128 |
+| Maximum counted nonterminal states | 250,000 |
+| Maximum scanned symbol positions per operation | 30,000,000 |
+
+These are provisional engineering limits.
+
+They were selected without measured performance evidence from the user's MacBook and may need refinement.
+
+The implementation should explicitly reject:
+
+- Empty seed sets.
+- Duplicate seed identifiers.
+- Unequal source horizons.
+- Excessive seed counts.
+- Excessive horizons.
+- Invalid selection lengths.
+- Unreachable targets.
+- Out-of-range ranks.
+- Capacity overflow.
+- State-budget exhaustion.
+- Work-budget exhaustion.
+
+No limit failure should be converted into an approximate capacity and subsequently reported as an exact result.
+
+Consider whether a resource-limit failure should be recorded as a legitimate bounded experimental outcome rather than causing an entire broad research matrix to lose all useful partial results.
+
+The mathematical acceptance contract and the exploratory scale target should be distinguished.
+
+---
+
+# 22. Proposed M8.3b verification matrix
+
+The previous design proposed five new Rust integration tests:
+
+1. Exhaustive reduced-domain automaton comparison.
+2. Independent intersection-counting controls.
+3. Boundary and resource-limit controls.
+4. Small production matrix verification.
+5. Extended production matrix verification.
+
+Proposed acceptance targets:
+
+| Measurement | Target |
+|---|---:|
+| New passing tests | 5 |
+| Exhaustive reduced domains | 3,850 |
+| Exhaustive binary target checks | 17,174 |
+| Independent intersection controls | 2,048 |
+| Original production matrix comparisons | 72 |
+| Extended production matrix rows | 192 |
+| Combined production matrix rows | 264 |
+| Horizon-128 rows | 48 |
+| Horizon-128 midpoint rows | 8 |
+| Expected workspace passing tests | 451 |
+| Failed tests | 0 |
+| Ignored tests | 1 |
+
+The production horizons were proposed as:
+
+    8,16,32,64,128
+
+At H = 8, test every selection length from zero through eight.
+
+At larger horizons, test:
+
+    0,1,2,H/2,H−1,H
+
+Use both accepted recipes, all four Wave-B field variants and the same nine seed values as M8.3a.
+
+For each production domain, compare exact capacities against an independent oracle when applicable.
+
+Verify rank and unrank using:
+
+- First rank.
+- Middle rank.
+- Last rank.
+- Known reachable source subsequences.
+- Canonical witness recovery.
+- M8.2c binary selector round trips.
+- Out-of-range rank rejection.
+
+These targets are proposed, not achieved.
+
+The next session may improve the experimental design without misrepresenting changes as previously accepted decisions.
+
+---
+
+# 23. M8.3b proposed file structure
+
+The previous assistant supplied an installer intended to create:
+
+    docs/vision-m8.3b.md
+
+    docs/vision-evidence-m8/m8.3b/joint_automaton.rs
+
+    crates/k8dnz-core/tests/vision_m8_joint_automaton.rs
+
+    scripts/verify_m8_joint_automaton.sh
+
+Proposed specification identifier:
+
+    vision-m8-joint-automaton-v1
+
+These files were intended to be additive.
+
+No modifications to existing mechanical, field or legacy source files were required.
+
+**These files were not successfully installed during this session.**
+
+The next assistant should provide a fresh complete installer after reviewing the approach.
+
+Do not assume that the previously supplied code is available in the next conversation.
+
+---
+
+# 24. Installation problem and actual repository status
+
+The repository was initially on:
+
+    main
+
+The M8.3b installer included a strict branch safeguard requiring:
+
+    vision/fixed-frustum-v1
+
+It terminated with:
+
+    Unexpected branch: main
+
+This occurred before creating the proposed M8.3b files.
+
+Consequently, running the verification command produced:
+
+    bash: scripts/verify_m8_joint_automaton.sh: No such file or directory
+
+A subsequent branch setup command successfully created and switched to:
+
+    vision/fixed-frustum-v1
+
+The terminal confirmed:
+
+    Switched to a new branch 'vision/fixed-frustum-v1'
+
+    CURRENT_BRANCH=vision/fixed-frustum-v1
+    M83A_SOURCE_INTEGRITY=PASS
+    M83B_BRANCH_PREFLIGHT=PASS
+
+All four M8.3a source files and the accepted evidence files passed hash verification after the branch switch.
+
+The branch issue is resolved.
+
+The M8.3b verification script remains missing because the installer was not rerun.
+
+This is not evidence of a Rust compilation failure or mathematical failure.
+
+It was an installation workflow problem introduced by the assistant.
+
+---
+
+# 25. Git and working-tree precautions
+
+At the time of switching branches, Git reported the following untracked M8.3a files:
+
+    ?? crates/k8dnz-core/tests/vision_m8_joint_union.rs
+    ?? docs/vision-evidence-m8/m8.3a/
+    ?? docs/vision-m8.3a.md
+    ?? scripts/verify_m8_joint_union.sh
+
+They remained present and passed their integrity checks after the branch switch.
+
+No subsequent commit or push was reported.
+
+The new branch was created from the existing local main HEAD.
+
+The actual current commit hash was not supplied in the terminal output.
+
+The next session should verify the branch and working-tree state but should not automatically:
+
+- Force checkout.
+- Reset Git.
+- Delete untracked files.
+- Run git clean.
+- Rewrite accepted source files.
+- Modify Git history.
+- Push the branch.
+- Merge the branch into main.
+
+The user can explicitly authorize Git commits and publication when appropriate.
+
+Do not create another branch unnecessarily.
+
+---
+
+# 26. Current local environment
+
+Repository path:
+
+    /Users/mymac/Desktop/K8DNZ
+
+Expected current branch:
+
+    vision/fixed-frustum-v1
+
+User hardware:
+
+    2019 Intel MacBook Pro
+
+The user executes Bash commands through the VS Code terminal on macOS.
+
+The interactive shell is zsh.
+
+Installer and verification scripts are explicitly executed using Bash.
+
+Use macOS-compatible scripting.
+
+Avoid relying on GNU-specific AWK, sed, date, or filesystem commands unless verified.
+
+Previous milestones encountered macOS BSD AWK incompatibility, which required corrective scripting.
+
+Serial Rust workspace execution has been used because of an intermittent historical legacy regression observed during parallel execution.
+
+The suspected cause of that regression remains unconfirmed.
+
+The accepted verification convention is:
+
+    cargo test --frozen --workspace -- --test-threads=1
+
+The user executed `cargo clean` once during this session, removing approximately 1.8 GiB of build artifacts.
+
+The subsequent M8.3a verification rebuilt successfully.
+
+There is no reason to run `cargo clean` again for ordinary additive development.
+
+Reuse the existing build cache.
+
+---
+
+# 27. Accepted evidence directories
+
+Preserve all of the following:
+
+| Milestone | Evidence directory |
+|---|---|
+| M8.1 | artifacts/logs/m8.1/run.1DE9uh |
+| M8.2a | artifacts/logs/m8.2a/run.NsXV8w |
+| M8.2b | artifacts/logs/m8.2b/run.d7TED6 |
+| M8.2c | artifacts/logs/m8.2c/run.o53jwn |
+| M8.3a | artifacts/logs/m8.3a/run.B4L19M |
+
+Important M8.3a evidence files:
+
+    acceptance.txt
+    joint-matrix.csv
+    joint-matrix-reproduced.csv
+    joint-tests.txt
+    test-summary.txt
+    matrix-summary.txt
+    reference-first16.bin
+    workspace-summary.txt
+    preflight.txt
+    postflight.txt
+    rust-version.txt
+    cargo-version.txt
+    m83a-source-sha256.txt
+    evidence-sha256.txt
+
+The original mechanical reference stream remains 96 bytes.
+
+Its accepted SHA-256 is:
+
+    e912e64067b89d53f0bd11e9c32eede2f426aae692a0d4e096401544dcec5aa6
+
+Never update the reference hash merely to accommodate an unintended implementation change.
+
+---
+
+# 28. Recommended immediate next-session preflight
+
+Execute a short read-only preflight, or incorporate it directly into the next installer.
+
+    git status --short --branch
+    git rev-parse HEAD
+    rustc --version
+    cargo --version
+
+Verify the accepted checkpoint:
+
+    grep -Fx 'M83A_ACCEPTANCE=PASS' artifacts/logs/m8.3a/run.B4L19M/acceptance.txt
+
+    shasum -a 256 -c artifacts/logs/m8.3a/run.B4L19M/m83a-source-sha256.txt
+
+    (
+        cd artifacts/logs/m8.3a/run.B4L19M
+        shasum -a 256 -c evidence-sha256.txt
+    )
+
+If the current branch and integrity checks are valid, continue directly with implementation.
+
+Check whether the proposed M8.3b files exist before attempting installation.
+
+Do not unnecessarily require a separate conversation turn merely to confirm information already established by the user's terminal output.
+
+---
+
+# 29. Recommended improvements to the next implementation workflow
+
+The previous session encountered unnecessary friction from a very large installer, an unexpected branch restriction and instructions to retrieve the same installer repeatedly.
+
+The next session should improve this workflow.
+
+## Implementation requirements
+
+- Review source interfaces before generating code.
+- Prefer compact, modular implementations over unnecessarily extensive scaffolding.
+- Use accepted M8.3a types and evidence conventions where appropriate.
+- Avoid duplicating entire mathematical subsystems.
+- Keep accepted files unchanged.
+- Use straightforward, reliable installation safeguards.
+- Provide complete files or one complete installer.
+- Make partial installation failures diagnosable.
+- Preserve useful logs even when verification fails.
+- Do not claim compilation or testing that has not occurred.
+- Do not require repeated full workspace regressions for trivial corrective changes unless necessary.
+
+## Suggested verification sequence
+
+1. Validate accepted parent evidence.
+2. Install additive files.
+3. Check compilation.
+4. Execute focused mathematical tests.
+5. Compare against the accepted M8.3a oracle.
+6. Execute independently checked large-domain experiments.
+7. Reproduce the deterministic research matrix.
+8. Verify the original mechanical reference stream.
+9. Run the serial full workspace regression.
+10. Verify protected source integrity.
+11. Record source and evidence hashes.
+12. Write formal acceptance only after all required gates pass.
+
+The next assistant should independently determine whether this sequence can be simplified further without weakening scientific rigor.
+
+---
+
+# 30. M8.3c — Future seed symmetry investigation
+
+Following an accepted scalable joint-domain foundation, investigate the mathematical structure responsible for observed seed aliases and overlapping domains.
+
+This may ultimately be more important than increasing the size of the brute-force experimental matrix.
+
+Research objectives:
+
+- Identify actual equivalent seed groups.
+- Characterize equality of complete source prefixes.
+- Characterize ordered subsequence intersections.
+- Determine whether seed equivalence persists at longer horizons.
+- Distinguish temporary quantization aliases from permanent field symmetries.
+- Investigate the mathematical relationship between Wave-B and Wave-B2.
+- Examine Beta2 versus Beta7 behavior.
+- Investigate seed phase transformations.
+- Investigate modular periods and seed-time interactions.
+- Determine whether seed transformations correspond to temporal offsets.
+- Determine whether equivalent outputs can be represented through smaller canonical seed classes.
+- Derive exact seed-domain capacity where mathematically feasible.
+- Avoid blindly sweeping all 2³² seeds.
+
+A particularly interesting research question is whether seed variation and temporal variation are partially redundant because they act on overlapping mathematical degrees of freedom in the field law.
+
+This is a hypothesis requiring direct examination of the accepted field equations.
+
+Do not assume it is true.
+
+The broader objective is to derive closed-form relationships wherever possible, rather than simply using increasingly large enumeration or search procedures.
+
+---
+
+# 31. M8.3d — Future joint binary representation
+
+After exact joint indexing and appropriate seed-domain analysis, establish a canonical joint binary representation.
+
+The intended representation is:
+
+    Shared context + joint rank
+
+The joint rank should identify one unique reachable ordered output across the complete declared finite seed set.
+
+Investigate:
+
+- Canonical seed-set definition.
+- Deterministic seed-set generation.
+- Context identity.
+- Canonical joint rank.
+- Fixed-width binary packing.
+- Invalid rank rejection.
+- Zero-byte singleton representation.
+- Independent-process encoding.
+- Independent-process decoding.
+- Canonical witness recovery.
+- Complete decoder-essential byte accounting.
+
+The decoder must regenerate authorized emissions and reconstruct the selected output without access to the original target file.
+
+Shared context must be declared and its storage cost accounted for when evaluating standalone artifact efficiency.
+
+Do not confuse a nine-byte selector with a complete nine-byte compressed file unless every decoder-essential input is genuinely included or explicitly established as shared infrastructure.
+
+---
+
+# 32. Broader project direction
+
+The long-term scientific objective remains to determine whether the reconstructed Cadence mechanism possesses mathematically useful structure that can support a novel and efficient data representation system.
+
+The project should progress through:
+
+1. Faithful deterministic mechanics.
+2. Exact mathematical characterization.
+3. Authorized emission laws.
+4. Inverse mathematics.
+5. Periodicity and capacity.
+6. Temporal addressability.
+7. Distinct-output representation.
+8. Binary selectors.
+9. Joint seed-time representation.
+10. Seed symmetry and effective degrees of freedom.
+11. Independent-data reachability.
+12. Complete artifact accounting.
+13. Conventional baseline comparison.
+14. Scientific novelty assessment.
+15. Further compression research only when justified.
+
+Do not prioritize arbitrary-data compression before understanding the real reachable representation space.
+
+The project has already demonstrated compact representations of data belonging to its own reachable domains.
+
+The next major scientific challenge is determining whether independently supplied structured data belongs to these domains sufficiently often, or can be reversibly mapped into them efficiently enough, to provide a real compression advantage.
+
+Any transformation, residual, selector, seed, context or supplementary metadata required for reconstruction must be counted.
+
+Information-theoretic limitations remain applicable.
+
+The mechanism should be evaluated as a mathematical hypothesis through reproducible evidence, not through assumptions that its unusual origin guarantees compression performance.
+
+---
+
+# 33. What has been established versus what remains unknown
+
+## Established
+
+- Deterministic fixed-frustum mechanics.
+- Correct simultaneous alignment and authorized emission events.
+- Fixed-point mathematical reconstruction.
+- Deterministic ordered RGB emission streams.
+- Closed-form and inverse mathematical research.
+- Exact finite temporal addressability.
+- Combinatorial schedule ranking and unranking.
+- Distinct-output ranking and unranking.
+- Canonical binary selectors.
+- Independent-process exact reconstruction.
+- Exact bounded joint seed-time domain enumeration.
+- Cross-seed collision measurement.
+- Canonical seed and schedule recovery.
+- Higher-order overlap handling.
+- Significant measured seed-domain redundancy.
+- Reproducible eight-emission capacity patterns.
+- Preservation of the accepted mechanical reference stream.
+- 446 passing workspace tests.
+
+## Not established
+
+- Scalable generalized joint-domain indexing.
+- M8.3b implementation correctness.
+- Capacity at larger joint horizons.
+- Complete seed-space equivalence.
+- Exact effective seed-space cardinality.
+- Permanent seed symmetries.
+- Complete independent-data reachability.
+- General-purpose compression advantage.
+- Competitive advantage over conventional codecs.
+- Standalone joint artifact efficiency.
+- Scientific novelty relative to existing mathematical techniques.
+- The precise original color law.
+- The mathematical significance of the hum.
+- The ultimate compression ceiling of K8DNZ.
+
+---
+
+# 34. Problems, limitations and assistant decisions
+
+The session encountered the following issues:
+
+## Branch restriction
+
+The assistant introduced a strict branch restriction into the M8.3b installer without first establishing the actual branch.
+
+This prevented installation.
+
+The problem has been resolved by creating and switching to `vision/fixed-frustum-v1`.
+
+## Missing verification script
+
+The M8.3b verification script did not exist because the installer terminated before creating it.
+
+This remains an installation state issue, not a failed mathematical test.
+
+## Excessive workflow repetition
+
+The assistant repeatedly instructed the user to retrieve and rerun a large previously supplied installer.
+
+The next session should provide a fresh, complete, independently reviewed implementation rather than continuing this repetitive workflow.
+
+## Unverified implementation
+
+The proposed M8.3b automaton and independent oracle were not compiled in the assistant's environment and were never installed successfully on the user's machine.
+
+Their correctness and scalability remain unverified.
+
+## Provisional engineering decisions
+
+The following decisions were made during this session without explicit user specification:
+
+- M8.3 subdivision into four checkpoints.
+- M8.3b automaton architecture.
+- Independent intersection-counting oracle.
+- Identical-prefix consolidation.
+- Maximum horizon of 128.
+- Maximum seed count of 16.
+- Capacity arithmetic restricted to u128.
+- State limit of 250,000.
+- Work limit of 30 million symbol scans.
+- Proposed five-test acceptance structure.
+
+These decisions may be retained, improved or replaced after independent review.
+
+## Numerical precision
+
+Two initially reported large schedule counts required correction.
+
+Use the corrected counts recorded in Section 17.
+
+These illustrative errors did not affect the accepted M8.3a tests or evidence.
+
+---
+
+# 35. Next-session opening instruction
+
+The following instruction can be pasted directly into a new ChatGPT session:
+
+> We are continuing the K8DNZ / Cadence Algorithm Rust research project. Review the attached updated codebundle, build plan and comprehensive carryover notes, prioritizing the latest December 13, 2026 entry.
+>
+> M8.3a is formally accepted with 446 passing tests, zero failures and one ignored test. The accepted evidence directory is artifacts/logs/m8.3a/run.B4L19M. We discovered 59.694989% aggregate cross-seed representation redundancy across 64 nonempty production domains, along with exact binomial patterns in the measured joint capacities.
+>
+> We attempted to begin M8.3b, but its installer stopped because we were on main. That issue has now been resolved. We are on vision/fixed-frustum-v1, and all M8.3a source and evidence integrity checks passed after switching branches. M8.3b was never installed or tested.
+>
+> Independently review the proposed multi-seed subsequence automaton, exact continuation-count recurrence, identical-prefix consolidation and independent intersection oracle. Determine whether this is the strongest mathematical and engineering approach or whether it should be improved before implementation.
+>
+> Then continue implementation directly. Provide a complete, reliable, paste-ready Rust/Bash installation and verification workflow rather than referring me to code in previous conversations. Preserve all accepted mechanics, fields, source files and evidence. Keep earlier compression machinery suspended.
+>
+> Utilize profound levels of mathematical reasoning, actively attempt to identify weaknesses in our assumptions, and prioritize closed-form understanding over brute-force search. Do not use Python. Do not include comments inside Bash code blocks. Do not unnecessarily repeat diagnostic steps or branch setup. Clearly report all verified results, unverified assumptions, implementation limitations and decisions.
+
+---
+
+# 36. Final project checkpoint
+
+**Project:** K8DNZ
+
+**Branch:** vision/fixed-frustum-v1
+
+**Last accepted milestone:** M8.3a
+
+**Specification:** vision-m8-joint-union-oracle-v1
+
+**Passing workspace tests:** 446
+
+**Failed workspace tests:** 0
+
+**Ignored workspace tests:** 1
+
+**Protected source integrity:** PASS
+
+**Original mechanical reference integrity:** PASS
+
+**Parent evidence integrity:** PASS
+
+**Accepted evidence directory:** artifacts/logs/m8.3a/run.B4L19M
+
+**Next proposed milestone:** M8.3b — Scalable Exact Joint-Domain Mathematics
+
+**M8.3b installation status:** Not installed
+
+**M8.3b mathematical verification status:** Not executed
+
+**Branch blocker:** Resolved
+
+**Project state:** Verified and ready to resume
+
+The next session should begin from the accepted M8.3a foundation, reassess the proposed M8.3b design and proceed directly with meaningful mathematical and implementation work.
+
+**K8DNZ — M8.3a COMPLETE.**
+
+
+
+### END NOTES - DECEMBER 13 2026 - 23:40 CST
+
+### BEGIN NOTES - DECEMBER 14 2026 - 00:05 CST
+
+>I ASKED FOR A REVIEW USING GPT 6.3 ASTRA IN A WORK SESSION
+
+>HERE ARE THE INSTRUCTIONS ON HOW TO PROCEED:
+
+# K8DNZ | Next session instructions for M8.3b
+
+**Recommended next milestone · December 13, 2026 · Central time**  
+Protect M8.3a first. Then build an exact joint index for a declared, finite set of seeds. Make the existing 96-byte example the first end-to-end regression. Keep the accepted mechanism fixed. Stop after verifying M8.3b.
+
+## Paste this into the next implementation session
+
+> Continue K8DNZ on the existing `vision/fixed-frustum-v1` branch at `/Users/mymac/Desktop/K8DNZ`. Treat M8.3a as the accepted parent. Read the current checkout, the December 13 23:40 CST carryover, the build plan and this review. The last installer stopped before installation. Check for later files before writing. Preserve the untracked M8.3a files, modified notes and ignored evidence in a verified external snapshot. Do not switch branches, clean, reset, overwrite, stage, commit, merge or publish.
+>
+> Implement only M8.3b, an additive, research-only Rust index that counts distinct ordered RGB-pair subsequences across the declared finite seed set, ranks a reachable target, inverts a rank, and recovers every supporting seed and its earliest one-based schedule. Choose the smallest supporting unsigned seed as canonical. Keep one seed for the entire output. Use the accepted landing generator and selector layout. Keep the old exhaustive index unchanged as the small-domain oracle. Never read expected results in the algorithm or decoder.
+>
+> Build and verify the small cases first. Then check the 72 accepted rows, the proposed 192 extended rows and eight additional H = 128, m = 16 rows. Test the half-stream rotation, the original 96-byte payload, and the emission-129 field boundary separately. Use checked Rust integers, deterministic traversal, explicit resource errors, and a second counting method. Compare the known outputs, ranks, witnesses and bytes as well as counts. Run the frozen serial workspace suite and recheck protected files before accepting anything.
+>
+> Deliver complete additive files with paths and one macOS Bash installation and verification workflow. No Python or comments inside Bash blocks. Do not change mechanics, fields, old evidence, legacy code, Cargo dependencies or goldens. Do not resume optimization, ARK, ApexTrace, timemap, corpus fitting or visual work. Report observed results, failures, resource limits and hypotheses separately. Proceed through verification where possible. Never lower an expected result to make a run pass.
+
+## 1. What is protected
+
+| Item | Reviewed state |
+|---|---|
+| Git | `vision/fixed-frustum-v1` at `0eb5da4c83029f358fa82467315ba88d5dd61149` |
+| Working tree | Modified `NOTES3.MD` and four untracked M8.3a files. The run logs live under ignored `artifacts/logs/`. A fresh checkout of HEAD alone would omit this work. |
+| Last accepted run | `artifacts/logs/m8.3a/run.B4L19M`, specification `vision-m8-joint-union-oracle-v1` |
+| Reproduced workspace | 446 passed, zero failed, one ignored. The ignored test is `vision_m6_benchmark`, an explicit release benchmark. Existing compiler warnings remain. |
+| Reproduced matrices | All 2,088 M8.2c rows and 72 M8.3a rows matched the saved CSV files byte for byte. |
+| M8.3b | No installed implementation or accepted run at review time. The review kit checks counts and one rank. It does not implement a general joint decoder. |
+
+**What I checked.** I reviewed the supplied build plan, running notes, pasted carryover and relevant Rust and Bash sections of the 306-file codebundle. The pasted carryover repeats the latest notes. The local bundle includes the M8.3a oracle, tests and verifier. I matched all 306 sections of that local bundle to the source files, checked the M7 and M8 manifests and reran the tests in a disposable copy with the local fixtures. The original checkout and evidence stayed unchanged.
+
+### First action before any new code
+
+Run the optional snapshot command from the extracted review kit, or perform the same checks and verified copy in the installer. A current, verified equivalent backup is sufficient.
+
+```bash
+bash protect_checkpoint.sh /Users/mymac/Desktop/K8DNZ "$HOME/Documents/K8DNZ-checkpoints"
+```
+
+The script checks the branch, prints the actual HEAD and status, verifies parent evidence, and copies the listed M8 sources, five run directories, notes and plan to a new directory outside the repository. Keep the printed snapshot path and the original Git history. The test of this script used a temporary destination. No permanent backup of the checkout was made during the review.
+
+Preserve these four untracked paths verbatim.
+
+- `docs/vision-m8.3a.md`
+- `docs/vision-evidence-m8/m8.3a/joint_union.rs`
+- `crates/k8dnz-core/tests/vision_m8_joint_union.rs`
+- `scripts/verify_m8_joint_union.sh`
+
+The five accepted directories under `artifacts/logs/` are `m8.1/run.1DE9uh`, `m8.2a/run.NsXV8w`, `m8.2b/run.d7TED6`, `m8.2c/run.o53jwn` and `m8.3a/run.B4L19M`. Retain all older evidence too. Never pick a run solely by modification time. Check acceptance and hashes.
+
+If a hash changes, identify the exact file and compare it with the verified snapshot. Preserve both versions before investigating. Do not recreate the manifest from a changed tree. If M8.3b paths already exist, compare and reconcile them. Never run an installer over unknown files.
+
+## 2. What the compression result establishes
+
+The earlier demonstration is reproducible. The encoder sampled the 16 authorized emissions `8,16,…,128` from `fixed-v1`, `wave-b-v1-beta2`, seed zero. It generated a native 96-byte target. I regenerated the target and both selectors, copied the selectors to a separate decoder directory, decoded in fresh processes and compared the results byte for byte.
+
+| Method | Meaningful bits | Stored bytes | Exact selector in hex |
+|---|---:|---:|---|
+| M8.2c colex, known seed | 67 | 9 | `04 A9 FC C6 04 46 D0 E7 70` |
+| M8.2c lex, known seed | 67 | 9 | `02 EA 1A 2C A1 05 9D 63 10` |
+| Proposed joint lex, nine seeds | 69 | 9 | `0F 8F 47 A2 27 2A 1B A8 F6` |
+
+The first two rows are real encoder and decoder results. The third is an independently calculated expected rank encoding for the next implementation. Joint decoding is still pending.
+
+**The 90.625% reduction applies to selector payload under shared context.** Both processes already know the model, recipe, field, seed, horizon, selected length and ranking convention. A known seed with 128 distinct emissions has exactly `C(128,16) = 93,343,021,201,262,177,400` possible schedules. Any ordered list of 128 distinct symbols has that same schedule count. Compact indexing alone cannot isolate a benefit unique to the color law.
+
+**A wrong-context test caught a silent mismatch.** I decoded the old lex selector with seed 1 instead of 0. The decoder succeeded and returned 96 bytes. Exactly two bytes differed, at one-based offsets 24 and 72. Encoding the original target under seed 1 correctly returned `UnreachableTarget`. A bare selector has no way to authenticate the supplied context. Preserve that negative control. Later, bind the context to the artifact and count the required metadata and integrity checks.
+
+Keep the two 96-byte fingerprints separate.
+
+| Data | SHA-256 |
+|---|---|
+| Original fixed-frustum reference, first 16 emissions | `e912e64067b89d53f0bd11e9c32eede2f426aae692a0d4e096401544dcec5aa6` |
+| Wave-B β2 selected demo, every eighth emission | `dca06a67a65564b9846329b53a4dbf200727b7a746977144b896918a88edc1cb` |
+
+## 3. New review results to turn into regression tests
+
+Use the original nine unsigned seeds in hexadecimal. The letter labels below only shorten the tables.
+
+| A | B | C | D | E | F | G | H | I |
+|---|---|---|---|---|---|---|---|---|
+| `00000000` | `00000001` | `0000FFFF` | `00010000` | `12345678` | `7FFFFFFF` | `80000000` | `80008000` | `FFFFFFFF` |
+
+### The eight-emission patterns have a concrete explanation
+
+Across the 64 nonempty M8.3a rows, 18,360 seed-tagged schedules yielded 7,400 distinct outputs summed within their own domains. The 10,960 duplicates are **59.694989%** of the tagged count. There were 4,336 outputs with two or more supporting seeds. These measures answer different questions. Sixty rows saved bits and 20 saved a whole byte. Counting one selector per row gives 496 to 410 bits or 88 to 68 byte-aligned bytes. These are calculated widths. Neither percentage measures compression of an external file.
+
+I compared the emitted bytes directly. Each group in the table contains identical complete eight-emission prefixes. Both B and B2 give the same groups at this horizon.
+
+| Recipe and β | Prefix groups | Exact joint count for 1 ≤ m ≤ 8 |
+|---|---|---|
+| Fixed, 2 | ACDHI · B · E · FG | `4 C(8,m) − C(7,m)` |
+| Fixed, 7 | ABCDHI · E · FG | `3 C(8,m)` |
+| Shifted, 2 | ACHI · BD · E · FG | `4 C(8,m) − C(7,m)` |
+| Shifted, 7 | ADH · B · CI · E · F · G | `6 C(8,m) − 3 C(7,m)` |
+
+For either β2 case, only the first two groups overlap, and they differ at position 3. Fixed β7 has disjoint alphabets after grouping. In shifted β7, ADH and B share seven positions, ADH and CI share seven, and F and G share seven. B and CI share six, exactly the same six shared by the triple ADH, B and CI. The extra pairwise subtraction cancels the triple addition. This explains the coefficients and supplies a real higher-order test. For m = 0 there is always one output.
+
+### Same colors in a different order break a tempting shortcut
+
+For fixed β2 at horizon 128, seeds A and G produce 128 distinct pairs each. One stream is an exact 64-place rotation of the other. If one is `XY`, the other is `YX`, with disjoint 64-pair halves. During the first 128 emissions the two hue offsets advance by `82 × 256` and `78 × 256` per emission in 65,536 units. Multiplying either by 64 gives 32,768 modulo 65,536. Flipping the high seed bit adds exactly that common half-turn before the pulse is active.
+
+For m > 0 a common subsequence must stay wholly in X or wholly in Y. The intersection is `2 C(64,m)`. At m = 2 it is **4,032**, although both alphabets contain the same 128 symbols. At m = 64 it is two. At m = 65 it is zero. Test all three. Collapsing equal alphabets, subtracting pairwise overlaps alone or counting common colors without checking order will fail.
+
+### The field boundary is already known
+
+The B2 pulse uses `r = tick mod 65,536` and `J = max(0, min(r − 32,768, 65,536 − r))`, multiplied by the seed's high bit. For fixed and shifted recipes, emission 128 lands at ticks 32,768 and 32,640. Both pulses are zero. At emission 129 the respective ticks are 33,024 and 32,895, giving pulses 256 and 127. B and B2 therefore agree byte for byte through 128 at each matching β. I checked all 72 streams against the sequential engine through 129 and the accepted context generator through 128.
+
+At 128 the nine probes yield eight distinct complete prefixes in every configuration. A and H still coincide. At 129 the plain fields retain eight and B2 gives nine. This agrees with the earlier M7 prefix results. The full-seed, fixed-schedule prefix question is separate from the joint selectable-schedule union. Test 129 with `VisionMachine`, `WaveBField::sample_landing` and `WaveBSequenceIndex`. Leave the existing M8.2c context cap of 128 untouched.
+
+## 4. Build the smallest exact joint index
+
+**Use the proposed earliest-occurrence automaton.** Keep the exhaustive M8.3a implementation as an independent reference. Use a separate subset calculation for large collision-free streams in tests. Avoid extending the exhaustive oracle to a larger horizon by changing a constant.
+
+### Additive file plan
+
+| New path | Responsibility |
+|---|---|
+| `docs/vision-m8.3b.md` | Declare `vision-m8-joint-automaton-v1`, bounds, order, invariants, proofs, budgets and errors. |
+| `docs/vision-evidence-m8/m8.3b/joint_automaton.rs` | Generic checked counting, rank, unrank and witness recovery. No file access, field equations or corpus. |
+| `crates/k8dnz-core/tests/vision_m8_joint_automaton.rs` | Import the new module and existing oracles by path. Keep independent checks and matrix generation on the test side. |
+| `scripts/verify_m8_joint_automaton.sh` | Check baseline integrity, run tests, compare matrices, preserve logs, verify the reference stream and issue a scoped verdict. |
+
+Start with these four paths. Split out a test-only oracle if necessary. Preserve `Cargo.toml`, `Cargo.lock`, production modules and every parent verifier. Generate files in a staging directory. Validate path conflicts and Bash syntax before installation. Identical existing files are safe to reuse. Report conflicting files without replacing them.
+
+### Semantics and proof obligations
+
+1. **Validate the domain.** Use one through 16 distinct unsigned seed IDs and equal-length streams, with `0 ≤ m ≤ H ≤ 128`. Reject duplicate IDs and malformed lengths. Repeated streams and repeated symbols are valid. Keep each ordered A-then-C six-byte pair as one symbol. Sort using ordinary unsigned byte-array order.
+2. **Keep one seed throughout.** A candidate output must be an increasing subsequence of at least one whole stream. For streams `[a,b]` and `[c,d]`, reject `[a,d]`. A seed which stops supporting a prefix can never return. Cross-seed splicing would implement a different model.
+3. **Represent the residual problem.** Key the memo table by the vector of next unread zero-based positions and remaining length r. Use an explicit inactive value distinct from H. All cursors start at 0. An optional optimization can group only byte-identical complete prefixes at the current H. Retain every original ID for witness recovery. First verify the ungrouped version.
+4. **Branch once per symbol.** At each live cursor find the earliest position j for the next symbol x satisfying `cursor ≤ j ≤ H − r`. Advance that seed to `j + 1`. Otherwise mark it inactive. Take the sorted union of feasible next symbols across all live seeds. Reject an all-inactive successor, including on the last symbol.
+5. **Count exactly.** A live state with zero symbols remaining contributes one. A dead state contributes zero. For positive r, sum the child counts once per distinct x. Greedy matching ends no later than any alternative embedding of that prefix in each stream. It therefore retains every continuation. Different x values partition the outputs by first symbol. Distinct symbols that lead to the same successor must each contribute their branch count. Cache suffix counts, never whole output sets.
+6. **Rank and invert.** Add the counts of smaller feasible symbols before following the desired one. Reject an absent branch or an input of the wrong length. To unrank, reject `rank ≥ D`, subtract complete branches in lexicographic order, and select the first branch whose count exceeds the remainder. Require a zero final remainder. Count and branch order must agree in both directions.
+7. **Recover witnesses independently.** Greedily rescan every original stream for the reconstructed output. Return all supporting IDs and their earliest one-based schedules. Choose the smallest unsigned supporting seed. Regenerate from actual authorized events via `Context::replay` and compare every byte. A sequence-index representative need not be the minimum supplied seed.
+8. **Reuse M8.2c.** Pass exact D to `SelectorLayout`. For D = 1 only rank zero and an empty payload are valid. For D > 1 use the bit width of D − 1, big-endian bytes and zero high padding. Test truncated, extended, nonzero-padding and out-of-range inputs. Do not change the meanings of the existing colex and lex modes.
+
+**Separate arithmetic limits from reachability.** Use checked `u128` for counts and ranks, checked counters for work, and checked Pascal addition for binomials. The small M8.3a multiply-before-divide helper is safe at its own limits. Copying it to larger horizons risks intermediate overflow. For H = 128 and m = 64, 14 streams with disjoint alphabets and no repeated symbols fit in `u128`. Fifteen overflow. Sixteen copies of one stream with 128 distinct symbols still have only `C(128,64)` joint outputs even though the tagged product overflows. Keep an unavailable diagnostic product separate from an exact union. Never substitute zero, a saturated value or an estimate. Never evaluate `1u128 << 128`.
+
+**Bound cost without weakening the result.** Start with the proposed 250,000 nonterminal states and 30 million inspected source positions per declared operation as provisional limits. Define what is charged, including preprocessing and witness scans. Report states, cache hits, candidate positions, branches, peak live storage and maximum depth. Keep timing and memory diagnostics separate from deterministic CSVs. The review's forward pass visited 70,609–83,799 nonterminal states for the H = 128 midpoint cases. A memoized implementation can use different amounts of memory. Avoid retaining millions of edges unless measurements justify it. Use typed failures and keep partial logs. A resource limit does not mean an output is unreachable.
+
+## 5. Verify in this order
+
+### A. Exhaustive controls before scale
+
+- Compare against `JointIndex` from M8.3a for every ordered pair of binary streams at H = 0…4 and every ordered triple at H = 0…3. Use distinct, unsorted seed IDs, every m from zero through H, and every binary target of length m. This yields exactly **3,850 domains and 17,174 target checks**, including unreachable targets. Check every rank, output, witness map, canonical schedule, selector and inverse. Reverse seed order and verify invariance.
+- For the independent intersection method, take every ordered triple with replacement from `abc, bcd, cda, dab, cba, dcb, adc, bad` and m = 0…3. This gives `8³ × 4 = 2,048` comparisons. Reject repeated symbols within a stream in this specialized checker. The general algorithm must handle them.
+- Add explicit tests for empty seed sets, H = 0, singleton domains, repeated IDs, duplicate streams, unequal lengths, m > H, all-equal symbols, reversed order, three-way overlap, forbidden splicing, boundary ranks, budget exhaustion, invalid selector bytes and the overflow cases above. Verify a failed computation cannot leave a partial count in the cache.
+- For each production context with one seed, check the M8.2b `OutputIndex`. For small joint domains, match M8.3a entry by entry. Exercise the half-stream rotation and pulse boundary from section 3.
+
+### B. The historical target is the first large end-to-end test
+
+Use fixed β2, H = 128, m = 16 and the nine declared seeds. The two review methods independently counted the outputs smaller than the historical target. Require the new joint index to recover the following values without reading this table.
+
+| Quantity | Expected value |
+|---|---|
+| Seed-tagged schedules | `840087190811359596600` |
+| Distinct joint outputs D | `484140640736051727985` |
+| Zero-based joint lex rank | `287025560065507305718` |
+| Big-endian nine-byte selector | `0F8F47A2272A1BA8F6` |
+| Exact supporting IDs | `00000000`, `00010000`, `80008000` |
+| Canonical seed and schedule | `00000000` and `8,16,24,32,40,48,56,64,72,80,88,96,104,112,120,128` |
+| Replayed output | 96 bytes, with the selected demo digest in section 2 |
+
+The current single-seed CLI independently accepted exactly those three seeds for this target. Each of the other six returned `UnreachableTarget`. Require the new index to pass `target → rank → bytes → rank → output → witness → replay`. Check rank order against the independent result. A rank and inverse with the same ordering bug can still round-trip.
+
+### C. Reproduce the count matrix and test inversion
+
+Run both recipes and all four fields with the nine probes. H counts authorized emissions, never ticks.
+
+| Horizon | Selection lengths | Rows |
+|---|---|---:|
+| 8 | All from 0 through 8 | 72 |
+| 16, 32, 64, 128 | `0, 1, 2, H/2, H−1, H` | 192 |
+| 128 | `16`, added in this review to cover the original demo | 8 |
+| **Total** | **264 proposed rows plus 8 regression rows** | **272** |
+
+Use `joint_counts.csv` from the review kit as a test fixture outside the decoder. Parse large decimal counts in Rust. AWK, JavaScript Number and spreadsheets can silently round these integers. Compare by the full row key and reject duplicates or omissions. Check complete prefixes, capacity, bit widths and byte widths. Cross-check the shared-output column using seed support counts. Reproduce the original 72 rows with their original schema separately. Compare two independent executions of the new deterministic matrix byte for byte.
+
+For every large row check ranks 0, floor(D/2), D−1 and the invalid rank D. Use known subsequences from each seed, verify all witnesses, try a missing symbol, and verify strict ordering of neighboring decoded ranks. Use exhaustive checks wherever feasible. Reconstruct with freshly initialized state. Do not treat a valid selector in a different context as proof that contexts match.
+
+**How to reproduce the independent numbers.** From the extracted kit run `bash verify_review.sh`. The Rust program regenerates the landing samples from the integer equations. Its forward pass counts distinct prefixes by accumulated multiplicity. Its second method counts common ordered chains in every nonempty subset of the nine streams, then removes strict supersets one seed bit at a time. If I(S) counts the outputs shared by all seeds in S, initialize E(S) = I(S). For each seed bit b and every nonempty S missing b, subtract E(S ∪ {b}) from E(S). The result counts outputs with exactly that support. Sum once for the union, or over supports of size at least two for shared outputs. This avoids large alternating intermediate sums. It needs distinct symbols within each stream for the position-chain step. All 72 production streams met that condition through H = 128.
+
+Both methods agreed on every joint capacity. The 200 rows beyond M8.3a are review expectations. A passing review script cannot promote M8.3b. The actual project implementation must reproduce the results, invert ranks and pass the regression suite.
+
+### D. Acceptance and rollback
+
+Use a new `artifacts/logs/m8.3b/run.XXXXXX` for every attempt. Keep absolute run paths and timings out of deterministic data. Unset `UPDATE_GOLDENS`. After adding the test target, run from the repository root.
+
+```bash
+(
+set -euo pipefail
+unset UPDATE_GOLDENS
+cargo test --frozen -p k8dnz-core --test vision_m8_joint_automaton --no-run
+cargo test --frozen -p k8dnz-core --test vision_m8_joint_automaton -- --nocapture --test-threads=1
+cargo test --frozen --workspace -- --test-threads=1
+)
+```
+
+Run the full suite once after focused checks and matrix reproduction. The new verifier should automate the sequence. **Do not run the historical M8.3a verifier as the final workspace gate.** It requires exactly 446 passes and will reject a healthy workspace after tests are added. Keep that script unchanged. Compare the actual baseline test inventory and ignored benchmark with the new run. Five new tests would imply 451 passes. The names and behaviors preserved matter more than that illustrative count.
+
+Require both reference hashes, direct byte comparisons, unchanged protected source and evidence, deterministic reproduction, zero failed tests and no newly skipped checks. Store the exact branch, commit, worktree status, toolchain, bounds, test names, logs, source hashes and evidence manifest. Include the new verifier, acceptance record and full workspace log in the sealed evidence. Write the final pass marker only when checks have succeeded. A failed or limited mandatory row blocks full acceptance. Keep all completed rows and diagnostics, isolate the first failing case and leave M8.3a authoritative. Never overwrite the parent or silently relax the experiment.
+
+## 6. What to do after acceptance
+
+**M8.3c** should distinguish persistent seed aliases, finite quantization coincidences and order changes. Reuse M7's established complete-prefix results. Focus on the extra question of which subsequences remain common when observation times can vary.
+
+**M8.3d** should test a versioned joint selector in independent processes, including wrong-context controls. Keep context identification and integrity costs visible. **M8.4** can then freeze native positives, independent structured targets, held-out text, shuffled, pseudorandom and already-compressed controls before tuning. Report reachability, rejections and any fallback for every input. **M8.5** should measure total decoder-essential bytes against raw storage, a simple schedule index and conventional baselines on the same inputs. Count headers, transforms, residuals, seed-set descriptions and any shared setup explicitly.
+
+The nine-seed example gives roughly 5.19 times as many distinct outputs as the one-seed example in the same nine-byte storage width. That is the strongest practical reason to continue. A 69-bit selector still covers fewer than `2^69` of the `2^768` possible 96-byte strings in this context. Demonstrating useful coverage of independently chosen data remains a separate experiment.
+
+## Review trail
+
+- `UPDATED_BUILDPLAN(9).MD`, sections 4–8 and 12–15, supplies the mechanical invariants, reference bytes and the boundary on compression claims. The tangent contacts, speeds, discrete reset and wave law remain model assumptions. The role of the hum is unresolved.
+- `NOTES3(6).MD`, lines 24,545–24,618, 26,070–26,320 and 27,563–28,959, records the earlier seed results, research sequence and latest checkpoint. `Pasted markdown.md` repeats the final handoff. The later acceptance records supersede older pending-status text.
+- `codebundle(20261214-054129).md` contains the selector example near line 67,413, dynamics at 74,322, Wave-B sequence and field logic at 80,091 and 81,484, joint tests at 85,939, M8.2b/c and M8.3a research sources at 99,506–100,219 and the two verifiers at 103,627 and 104,304.
+- The local `docs/vision-m8-research-plan.md`, `docs/vision-m8.3a.md`, M7j.6 manifest and five accepted M8 runs supplied the verification baseline. The companion kit contains new review calculations only. The project's accepted source and run logs stay in the original checkout.
+
+
+
+### END NOTES - DECEMBER 14 2026 - 00:05 CST
