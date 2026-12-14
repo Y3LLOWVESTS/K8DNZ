@@ -1,5 +1,9 @@
 # K8DNZ / The Cadence Project (Rust)
 
+<p align="center">
+  <img src="assets/K8DNZ_ANIMATION.gif" alt="K8DNZ Cadence Algorithm Animation" width="500">
+</p>
+
 **Active development · Experimental deterministic codec research**
 
 K8DNZ investigates whether compact mathematical descriptions of timing, geometry and color can reconstruct structured binary data exactly. The current research returns to the original Cadence mechanism: two counter-rotating dots, a fixed frustum, synchronized motion and deterministic color-pair emissions.
