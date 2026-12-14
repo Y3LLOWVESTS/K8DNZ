@@ -48412,3 +48412,3484 @@ Independent integer calculations checked the old timing counts and the proposed 
 
 
 ### END NOTES - DECEMBER 14 2026 - 16:55 CST
+
+
+### BEGIN NOTES - DECEMBER 14 2026 - 17:25 CST
+
+>I OPENED UP A WORK SESSION AND USED GPT 6.3 ASTRA AND ASKED FOR DEEP ANALYSIS AND INSTRUCTIONS ON HOW TO IMPROVE THIS WAS THE OUTPUT:
+
+# K8DNZ | K8R2 compression results and next experiments
+
+**Research handoff for Stevan White · December 14, 2026 · K8R2 scratch prototype**
+
+## Start here
+
+The strongest measured result is **1,539,648 → 44,339 bytes**.
+That is a **97.1202% reduction** across three complete one-bit pages.
+It is **13,613 bytes smaller than KB12**, a 23.49% cut in stored size.
+Every reported winning packet recovered the original bytes exactly.
+
+The most valuable change was surprisingly small.
+KB12 repeatedly forgot how predictable a completely empty neighborhood was.
+Giving that one neighborhood a longer memory saved **8,512 bytes**.
+That accounts for 62.53% of the improvement along the path tested here.
+It required no wider stencil, extra header field, or content-specific dictionary.
+
+The second result is more relevant to ordinary files.
+The first stage can turn a byte into a reversible rank and tell the second stage how much evidence supported the prediction.
+The decoder can reconstruct that evidence from its own prior output.
+A short matching phrase can change which byte occupies rank zero.
+These changes produced a **1,216-byte Genesis1 packet** from 4,201 bytes.
+The old best K8Q1 result was 1,414.
+The saved zstd −19 result is 1,212.
+That last four-byte gap is real under the formats measured.
+
+The third result concerns the original vision.
+I verified a closed form against **all 256 authorized Triangle2 emissions** in one period.
+I also used an actual feature of the two landing colors in the rank model.
+It lost to a simple magnitude grouping on this development panel.
+The best packets use causal prediction and arithmetic coding.
+No claim of a unique frustum compression advantage follows from these measurements.
+
+### Copy this into the next session
+
+> Continue K8DNZ from this K8R2 research handoff.
+> The scratch Rust source below already produced 44,339 bytes across PTT5, CCITT1 and CCITT2.
+> The selected development packets for Alice, Fields, the PTT5 prefix and Kennedy total 35,021 bytes.
+> Genesis1 is separate at 1,216 bytes.
+> Preserve those packets and the prior KB12 source as controls.
+> Verify the frozen source digest before running a new experiment.
+> Work outside the repository and leave Git, README, the accepted motion and all legacy experiments alone.
+> Keep any later authorized integration on vision/fixed-frustum-v1 in an isolated checkout.
+> Use Rust and comment-free Bash, deterministic integer math, brief output and a few targeted checks.
+> First try the predeclared CCITT3 and CCITT4 confirmation if the inputs are available.
+> The original attempt stopped at DNS resolution before obtaining either page.
+> Record both hashes before scoring and do not change the frozen policy after looking.
+> If acquisition remains blocked, continue the independent byte-model work on development inputs.
+> First separate the effect of six-byte match promotion from the effect of using a separate confidence bank. Then test one causal reliability adjustment.
+> Keep the numeric model and an equal-budget shuffled control for any physical pair feature.
+> Report full packet sizes, exact independent replay, per-file regressions and the source digest.
+> Keep the four local validation files out of tuning.
+> Do not run PAQ, CMIX, large parameter searches or performance work.
+> Stop after one useful comparison and interpret it before adding another model.
+
+### Where to look
+
+| Question | Section |
+|---|---|
+| What can we claim today? | 1 |
+| Did the saved source match the handoff? | 2 |
+| What did M5 through M8 establish? | 3 |
+| Which part of KB12 was spending the bytes? | 4 |
+| How does the new raster predictor work? | 5 |
+| Which gains survived serialized replay? | 6 |
+| What should the first stage emit for ordinary data? | 7 |
+| How did each ordinary-data experiment perform? | 8 |
+| How do the physical colors and timing enter the mathematics? | 9 |
+| Which transformations are redundant? | 10 |
+| How do we know decoding is independent? | 11 |
+| What should we implement next? | 12 |
+| How will we recognize a genuine improvement? | 13 |
+| How do we recover and reproduce the work? | 14 |
+| Where are the full files? | Appendices A through G |
+
+## 1. Results and boundaries
+
+### 1.1 Which comparisons improved
+
+| Test | Source bytes | Reference bytes | K8R2 bytes | Main finding |
+|---|---:|---:|---:|---|
+| Three complete development rasters | 1,539,648 | 57,952 KB12 | 44,339 | All three smaller |
+| Four historical mixed development samples | 207,758 | 45,861 best K8Q1 per file | 35,021 | All four smaller |
+| Three non-raster members of that panel | 142,222 | 42,025 best K8Q1 | 33,514 | Gain persists without fax |
+| Separate Genesis1 target | 4,201 | 1,414 K8Q1 | 1,216 | Saves 198 bytes |
+| Four additional local files | 183,681 | 46,583 best K8Q1 | 39,847 | All four smaller |
+
+Do not add these rows.
+The non-raster row is a subset of the mixed panel.
+The 65,536-byte PTT5 prefix is also part of the complete PTT5 raster.
+Genesis has a separate history and was never an unseen test.
+The local files are a small additional check of transfer to other content.
+
+### 1.2 Which numbers are directly comparable
+
+For each row, compare the same original bytes.
+Count everything written to the packet.
+Charge separate headers and tags for separate packets.
+Keep external archive directories out of both sides unless an archive is actually built.
+Treat a fixed decoder and the shared format definition as installed software.
+Reject a decoder that needs a sample-specific table outside the packet.
+Include every per-file choice the decoder needs.
+Use a fixed policy for tie-breaking.
+Record the complete raw fallback cost.
+
+A source-level detail matters here.
+The trial encoder accepts a mode number on its command line.
+The encoder writes the selected coded mode into byte four.
+The decoder never receives that mode as an argument.
+The cost of selection is already in the nine-byte header.
+
+### 1.3 Evidence labels
+
+| Term | Meaning here |
+|---|---|
+| Measured | A file length, state count or comparison obtained during this analysis |
+| Preserved | A value from project records or previously saved benchmark output |
+| Derived | An integer identity, mathematical consequence or calculation from measurements |
+| Screen | Arithmetic length computed without emitting a complete independently decodable packet |
+| Proposed | An experiment that still needs to be performed |
+| Open | A question that this evidence cannot answer |
+
+The totals 44,339, 35,021, 1,216 and 39,847 are measured packet sizes.
+The duplicate-row result in section 4 is a screen.
+The historical PBM competitor sizes are preserved comparison data.
+The new codec has no measured speed or peak-memory claim here.
+
+### 1.4 What changed during this review
+
+I used the saved Rust source and fixed inputs on the original Mac.
+I checked the archived manifests before using the evidence.
+I developed the new codec in a temporary working directory.
+I built it with the installed Rust compiler and existing BLAKE3 library.
+I used the existing compiled K8DNZ core to check the physical pair equations.
+I compared restored files against the originals outside the codec.
+Clean working directories and source inspection support decoder independence.
+No operating-system file-access trace or isolated machine was used.
+I preserved the frozen research source and the reproduction scripts in the companion kit.
+
+I made no change to the checkout, branch, README, historical packets or accepted simulator.
+The checkout was on `main` with pre-existing changes when inspected.
+The scratch files belong outside that checkout.
+A later integration decision must respect the separate vision branch.
+There is no reason to rebuild the entire workspace to repeat the experiments here.
+
+### 1.5 Limits of the result
+
+Three pages cannot represent all fax, scan, document or bitmap workloads.
+Two of the three pages come from the same test-image collection.
+The same pages informed multiple design decisions.
+The candidate has seen their aggregate outcomes during development.
+The local validation files were chosen after freezing the policy.
+They are a small convenience sample from one operating system.
+A separate public mixed confirmation remains desirable.
+No new independent full-size page was acquired.
+The original machine is still the authoritative source of the archived benchmark files.
+The code in this document is research software with explicit size bounds.
+
+## 2. Source and evidence audit
+
+### 2.1 Attachments used
+
+| Attached item | Role in this review |
+|---|---|
+| `Pasted text(20261214-230149).txt` | Latest M8-SR narrative, data identities, candidate priorities and proposed gates |
+| `NOTES3(20261214-230507).MD` | Earlier design decisions, negative results, comparison tables and repeated handoffs |
+| `UPDATED_BUILDPLAN(20261214-230158).MD` | Fixed geometry, legal state transitions, provisional conventions and reference field |
+| `codebundle(20261214-230514).md` | Rust snapshot for motion, generated palettes, rank construction, masks, arithmetic and native representation |
+
+The pasted handoff reappears in NOTES3 beginning near line 43,050.
+Its historical appendices include earlier plans and source.
+Those repetitions do not constitute independent replications.
+The bundle describes 320 files and points to the repository as its source of truth.
+The final KB12 implementation lives in saved evidence outside that bundle.
+
+### 2.2 Locations that matter
+
+The following paths are relative to the owner's home directory.
+
+| Path | Contents |
+|---|---|
+| `Desktop/K8DNZ` | Existing checkout |
+| `Desktop/K8DNZ/target/release/deps` | Compatible cached Rust dependencies on this machine |
+| `K8DNZ-evidence/m8-sr4g.NKFWzY3x` | Saved source, exact inputs and reference packets |
+| `K8DNZ-evidence/m8-sr4h.DCDovujy` | Main timing and memory study |
+| `K8DNZ-evidence/m8-sr4h-r1.sPdZE5fM` | Specialized comparison and results table |
+| `K8DNZ-evidence/m8-resource-final.kcYrRoB1` | Resource report |
+
+The four listed evidence directories passed their own SHA256SUMS checks.
+This detects discrepancies against the stored manifests.
+It does not establish an external chain of custody.
+
+### 2.3 Source locations in the attachments
+
+| Source | Starting line or section | What to inspect |
+|---|---:|---|
+| Build plan | §§04–08 | Contact geometry, tick sequence, landing field |
+| Build plan | §§12–15 | Negative controls and limits on inference |
+| NOTES3 | 25,680 | Owner concluded the visual review |
+| NOTES3 | 34,845 | Native selector and packet accounting |
+| NOTES3 | 39,552 | K8Q0 real-byte proof and numeric control |
+| NOTES3 | 40,997 | Mixed panel, original comparator sizes |
+| NOTES3 | 42,525 | Two-stage representation proposal |
+| NOTES3 | 43,050 | Later M8-SR handoff |
+| Codebundle | 67,442 | `vision_m8_conditional.rs` |
+| Codebundle | 67,562 | Cardinality-based mask writer |
+| Codebundle | 67,612 | Palette and inverse mapping |
+| Codebundle | 67,645 | Causal history and order |
+| Codebundle | 67,704 | Mask and positive tail construction |
+| Codebundle | 78,964 | Vision state machine |
+| Codebundle | 79,572 | Original field |
+| Codebundle | 80,746 | Closed-form motion |
+| Codebundle | 85,984 | Recipe |
+| Codebundle | 86,126 | WaveB field and authorized landing checks |
+| Pasted handoff | §§13–17 | KB10, KB12 and competitor evidence |
+| Pasted handoff | §§21–30 | Saved paths and next research questions |
+
+Line numbers refer to the supplied snapshots.
+Prefer the named Rust function if a future bundle shifts the lines.
+
+### 2.4 Source identities
+
+```text
+binary.rs
+05ed1b0abce900f133cf1a11ea0aa22fed01c66ccca0215c26d1674c20390a08
+full10.rs
+24a6fa186a6a15a93acdbc789e9abfbb94293eb11aed23cdb95ad47541555157
+full12.rs
+4e413fd31d5c5b50eaf80f19d4f1a1968c2a938101f1916599b3aa1216a1f71d
+vision_m8_conditional.rs in the checkout
+9d5ef40b0a7bfff91905a5fb05356ba6908240671f9ff1a4c2eff875c07c60e4
+K8R2 codec.rs
+98672a66cf316487a70baeb6bdc4166ff2417481ff539a351edb6e1700b83807
+```
+
+The compressed body produced by the initial mode 1 implementation matched the archived KB12 body on all three pages.
+K8R2 has its own magic and integrity domain.
+Consequently a complete mode 1 packet need not have the same hash as a KB12 packet.
+That distinction avoids calling a format change a reproduction failure.
+
+### 2.5 A transcription error worth fixing
+
+The pasted handoff's SHA-256 for `fields.c` in its sample table is short.
+The current raw file and the historical sample manifest agree on the following complete value.
+
+```text
+85d73e354cc50cec76cb5a50537cf8dc035f8cbb8480f9e1cbe2f7d6c23393c7
+```
+
+Use that identity for the 11,150-byte file.
+The incorrect string cannot validate a file.
+This correction changes no byte count.
+
+### 2.6 The archived codec contract
+
+| Property | Saved KB12 implementation |
+|---|---|
+| Decoded input bound | 1 through 524,288 bytes |
+| Width | 1,728 bits |
+| Row stride for these pages | 216 bytes |
+| Bit order | Most significant bit first |
+| Neighborhood beyond valid boundaries | Zero |
+| Observations | Count the actual next bit after coding it |
+| Initial counts | One for zero and one for one |
+| Rescale | After increment, at total at least 256, halve each count rounding up |
+| Arithmetic interval | Inclusive endpoints, 32 significant bits |
+| Tail read | At most 32 virtual zero bits past body |
+| Stored header | Magic, one mode byte, four-byte big-endian source length |
+| Stored tag | First 16 bytes of domain-separated BLAKE3 |
+| Raw fallback | Coded body must be strictly shorter |
+| Canonical coded form | Re-encode and compare after digest verification |
+
+A file whose size is not a multiple of 216 can still be coded.
+It ends on a partial row of the fixed virtual raster.
+The original byte length controls termination.
+This property matters for the 65,536-byte prefix.
+A complete-page claim separately requires the declared dimensions.
+
+## 3. What earlier work proved
+
+### 3.1 Preserve the physical achievement
+
+The fixed-frustum work made an informal mechanism executable.
+The positions have a precise coordinate convention.
+Release and landing are separate authorization decisions.
+Both dots use the same climb height.
+Only an authorized terminal event can emit a pair.
+The field can be sampled independently at both positions.
+The physical simulator and closed-form analysis can check each other.
+
+Those properties are valuable even if an unrelated predictor compresses a particular page more efficiently.
+A codec can build on a known sequence without making that sequence responsible for every byte saved.
+
+### 3.2 Native data and external data occupy different spaces
+
+The native fixture selected ordered events from a restricted machine.
+For the 5,160-byte case, the source consisted of ten blocks of 86 six-byte pairs.
+Each block had 516 bytes.
+The original packet ledger was as follows.
+
+| Item | Per block | Ten blocks |
+|---|---:|---:|
+| Four-byte identifier | 4 | 40 |
+| Five context fields | 5 | 50 |
+| Nine explicit 32-bit seeds | 36 | 360 |
+| Selector | 15 | 150 |
+| Integrity tag | 16 | 160 |
+| Outer length | 1 | 10 |
+| Stored size | 77 | 770 |
+
+The 117 useful selector bits fit in 15 stored bytes per block.
+A claim based on 150 bytes alone would omit 620 bytes.
+The earlier shared-context estimate of 215 bytes is an engineering opportunity on the native fixture.
+It changes framing and integrity granularity.
+It offers no automatic way to encode an arbitrary 5,160-byte text file.
+
+The recorded exact joint output count was
+
+```text
+D = 90329032070790438934785099419636400
+2^116 < D < 2^117
+```
+
+There are 2^4128 possible raw 516-byte strings.
+A uniform random one belongs to that particular native set with probability less than 2^-4011.
+A ranking method can be perfect on a restricted language while leaving essentially all raw strings unrepresented.
+An external codec must admit every byte sequence in its advertised length range.
+
+### 3.3 The route from K8Q0 to K8Q1
+
+K8Q0 made ordinary data recoverable using a causal byte ranking.
+Its Genesis packet was 1,596 bytes.
+Separating rank zero from exceptions reduced the conditional pair and numeric packets to 1,495 bytes.
+The gamma tail reduced the result again to 1,414.
+These are complete packet sizes.
+
+For Genesis the recorded indicator consumed 4,126 bits.
+The positive gamma tail consumed 6,983 bits.
+The total was 11,109 meaningful bits.
+Rounding up gives 1,389 body bytes.
+Adding 25 bytes gives the observed 1,414.
+
+A 1,216-byte K8R2 packet has 1,191 body bytes.
+Both formats charge the same envelope length here.
+The 198-byte gain comes entirely from the body.
+It cannot be attributed to skipping the tag.
+
+### 3.4 What the earlier transformations taught us
+
+| Trial | Evidence | Interpretation |
+|---|---|---|
+| Kennedy bitplane transpose | 9,885 inner bytes | Real structure, profile still needed by the inverse |
+| Kennedy with estimated wrapper | 9,906 | Includes a proposed 21-byte cost |
+| Kennedy split rank 227 | 9,933 actual | Strong concentration in original rank space |
+| Split after transpose | 84,255 body bits | Worse than transpose alone |
+| PTT5 prefix vertical XOR | 3,772 inner bytes | Conditional benefit from a row stride |
+| Full PTT5 vertical XOR | 69,950 inner, 70,118 estimated wrapped | All eight chunks helped |
+| PTT5 causal byte model | 53,305 | Preserving original history helped much more |
+| PTT5 binary direct model | 29,622 | The next bit is a better event for this page |
+| Full PTT5 KB12 | 28,267 | Continuity and two additional neighbors helped |
+| Full PTT5 K8R2 mode 5 | 23,171 | Better calibration and context sharing helped again |
+
+A frequent large exception can be expensive under gamma.
+A special switch may remove much of that particular cost.
+Transposing planes can already destroy or relocate the same concentration.
+The two standalone savings therefore cannot be added.
+The new rank tree learns the probability of every branch without a special-case byte value.
+
+### 3.5 The continuous-packet change
+
+| Three-page stage | Bytes | Saving from previous |
+|---|---:|---:|
+| K8CP | 104,312 | — |
+| Chunked K8BP | 60,962 | 43,350 |
+| Row-aligned K8BP | 60,910 | 52 |
+| Continuous KB10 | 58,804 | 2,106 |
+| Continuous KB12 | 57,952 | 852 |
+
+Eight packets per page became one.
+Seven omitted envelopes per page save 7 × 25 × 3 = 525 bytes.
+The remaining 1,581 bytes combine statistical continuity, spatial continuity and stream termination effects.
+The final two additional neighbors saved about 1.45% against KB10.
+That change missed the earlier 2% expansion target.
+It was still a useful baseline for studying probabilities.
+
+### 3.6 A better first-stage question
+
+For every position ask which categories of outcomes have different probabilities given the reconstructible past.
+In a blank region the useful question is whether a mark can begin.
+Near a line the useful question is how its edge continues.
+In text the useful question is which observed suffix predicts the next byte.
+In a structured binary stream the useful question may be whether a formerly unusual rank has become common.
+An invertible representation is useful when the next model can learn those distinctions cheaply.
+
+## 4. Where KB12 spent the bytes
+
+### 4.1 A precise diagnostic
+
+Let c be the 12-bit context before the next pixel.
+Define V(c) as the number of visits.
+Define O(c) as the number of actual ones.
+Define R(c) as the number of rescalings.
+Define S(c) as the number of arithmetic renormalization shifts on visits to c.
+
+A shift includes the deferred middle-half case.
+Each such shift eventually accounts for one emitted bit.
+The archived finish rule adds two bits across the whole stream.
+Therefore the meaningful length equals the sum of S(c) plus two.
+Rounding this length up to bytes and adding 25 gives a coded packet length.
+If the coded body is no shorter than the source, the raw fallback supersedes it.
+
+S(c) is an exact accounting convention for this stream.
+Its attribution near interval boundaries can move between adjacent symbols.
+It is not the individual ideal negative log likelihood.
+Use full packet differences to assess an intervention.
+
+### 4.2 What the state tables revealed
+
+| Quantity | PTT5 | CCITT1 | CCITT2 |
+|---|---:|---:|---:|
+| Pixel events | 4,105,728 | 4,105,728 | 4,105,728 |
+| Distinct contexts visited | 1,311 | 1,100 | 642 |
+| Visited exactly once | 262 | 232 | 147 |
+| Visited one through nine times | 693 | 594 | 376 |
+| Observed only one outcome | 774 | 682 | 466 |
+| All rescalings | 31,763 | 31,936 | 32,107 |
+| Context-zero visits | 3,568,642 | 3,828,118 | 3,848,946 |
+| Context-zero share | 86.92% | 93.24% | 93.75% |
+| Ones after context zero | 2,756 | 1,698 | 726 |
+| Ones per million zero-context visits | 772 | 444 | 189 |
+| Rescalings at zero | 28,088 | 30,136 | 30,301 |
+| Shifts at zero | 47,522 | 41,902 | 35,966 |
+| Shifts at 4095 | 14,860 | 7,995 | 6,322 |
+| Meaningful KB12 body bits | 225,934 | 144,339 | 92,729 |
+
+In aggregate 11,245,706 of 12,317,184 decisions used context zero.
+Only 5,180 of those decisions yielded one.
+The aggregate frequency is approximately one exception per 2,171 visits.
+The baseline rescaled that one state 88,525 times.
+It performed only 7,281 other rescalings.
+This justified spending the first experiment on one counter pair.
+
+### 4.3 Why the original estimator overpaid
+
+Before observing the next bit, both counts are positive.
+Once the counts reach 256 the update immediately halves them.
+Hence the total at prediction time cannot exceed 255.
+For either outcome the minimum modeled probability is at least 1/255.
+That is about 3,922 events per million.
+The measured zero-context values were only 772, 444 and 189 per million.
+
+Even in a perfectly white stretch the model cannot assign a probability above 254/255 to white.
+The interval is repeatedly shortened when nearly all of it could be kept.
+On a long sequence of zeros the minority count keeps rounding back to one.
+The majority count grows, halves and grows again.
+This creates a continuing cost throughout a region whose appearance has barely changed.
+
+A useful analysis-only expression is
+
+```text
+cost(p) = -n1 log2(p) - n0 log2(1-p)
+```
+
+No logarithm enters the Rust codec.
+For CCITT2, treating the zero context as a single stationary source gives the following illustrations.
+
+| Assumption | Approximate ideal bytes for that context |
+|---|---:|
+| Post-hoc empirical rate 726 / 3,848,946 | 1,254 |
+| Constant rate 1 / 255 | 3,452 |
+| Archived attributed shifts divided by eight | 4,496 |
+
+These rows serve different purposes.
+The empirical fit knows the full outcome count.
+The constant probability is a hypothetical fixed predictor.
+The shift count is an observation from an adaptive stream.
+None of these quantities is a complete alternate packet.
+The actual chronological order may allow an adaptive estimator to beat a fixed empirical rate.
+An empirical zero-order cost is not a lower bound on every causal model.
+
+### 4.4 The smallest intervention
+
+Keep the KB12 context definition.
+Keep initial counts (1, 1).
+Increment the observed count by one.
+For c = 0, rescale at 16,384.
+For every other c, rescale at 256.
+Round each halved count upward.
+
+The new minimum probability at the long threshold is 1/16,383.
+That is about 61 events per million.
+The observed rare-event rates can now lie well inside the representable range.
+The threshold was a design choice for a bounded trial.
+There is no proof that it maximizes compression.
+
+### 4.5 A compact screen with a negative result
+
+| Estimator | PTT5 | CCITT1 | CCITT2 | Total |
+|---|---:|---:|---:|---:|
+| KB12 reference | 28,267 | 18,068 | 11,617 | 57,952 |
+| Increment two, cap 512 | 26,616 | 16,219 | 9,761 | 52,596 |
+| Increment one, cap 4,096 everywhere | 26,341 | 15,228 | 8,499 | 50,068 |
+| Cap 16,384 at zero only | 25,979 | 15,136 | 8,325 | 49,440 |
+| Same with duplicate flags and skipped symbols | 25,993 | 15,134 | 8,343 | 49,470 |
+
+The first, fourth and later finalized models were checked as real packets.
+The other rows in this table came from the exact length meter.
+Incrementing by two starts with the behavior of half-count smoothing.
+After rescaling it is a particular adaptive estimator.
+It is no longer the unrescaled half-count rule.
+
+The fourth row changes only the zero-context threshold relative to KB12.
+The comparison to a global cap of 4,096 changes both threshold and scope.
+It cannot establish that a global cap of 16,384 would lose.
+The isolated gain against KB12 is already sufficient to justify the small patch.
+
+### 4.6 Why row copying lost
+
+| Row measurement | PTT5 | CCITT1 | CCITT2 |
+|---|---:|---:|---:|
+| All-zero rows | 407 | 1,411 | 428 |
+| Same as preceding row | 435 | 1,389 | 491 |
+| Repeated all-zero rows | 402 | 1,378 | 420 |
+| Repeated nonblank rows | 33 | 11 | 71 |
+| Baseline shifts during repeated rows | 5,990 | 18,866 | 6,903 |
+| Of those, zero-context shifts | 5,881 | 18,775 | 6,625 |
+| Long-zero model plus copy minus long-zero model, bytes | +14 | −2 | +18 |
+
+The experiment coded a repeat flag for each row after the first.
+It predicted flags using the previous flag as context.
+Repeated rows contributed no explicit pixel symbols.
+Both sides still trained the pixel model on all reconstructed repeated pixels.
+This was a single well-defined choice about state updates.
+
+Of 2,315 repeated rows, 2,200 were blank.
+A better white-region estimator already removes most of their coding cost.
+The total increased by 30 bytes when adding this copy rule.
+Park that exact rule.
+This test does not rule out shifted line matches or predicting structured nonblank spans.
+
+### 4.7 The next most expensive contexts
+
+The table reports measured KB12 normalization shifts.
+The decimal identifier follows the saved bit order.
+
+| Context | PTT5 | CCITT1 | CCITT2 |
+|---:|---:|---:|---:|
+| 0 | 47,522 | 41,902 | 35,966 |
+| 4095 | 14,860 | 7,995 | 6,322 |
+| 924 | 11,838 | 6,377 | 3,418 |
+| 3 | 10,414 | 6,805 | 3,612 |
+| 3699 | 9,770 | 5,122 | 3,527 |
+| 3171 | 9,766 | 5,578 | 3,188 |
+| 396 | 8,602 | 4,948 | 3,528 |
+| 4092 | 7,560 | 5,505 | 3,329 |
+
+Several identifiers form complement pairs.
+The pairs include 3 and 4092, 396 and 3699, 924 and 3171.
+Merging complementary counts would impose a polarity symmetry.
+That symmetry is false for the dominant white and black regions on these pages.
+For example, PTT5 starts a mark after context zero only 2,756 times in 3,568,642 visits.
+It ends a mark after context 4095 on 2,426 of 82,638 visits.
+Do not pool those cases blindly.
+Use an asymmetric prior or prove that sharing helps the specific edge class.
+
+## 5. How K8R2 predicts a page
+
+### 5.1 Coordinates and the twelve-bit context
+
+Use the same row-major order as KB12.
+At index i set row = floor(i / 1728) and col = i mod 1728.
+An offset (dy, dx) reads row − dy and col + dx.
+A location outside the top, left or right boundary contributes zero.
+The previous two full rows may be read on either side of the current column.
+The current row may be read only to the left.
+
+The first five bits come from dy = 2 and dx = −2 through +2.
+The next five bits come from dy = 1 and the same horizontal offsets.
+The last two come from dy = 0 and dx = −2, −1.
+Append each bit by left shift and addition.
+The all-zero identifier is exactly zero.
+The all-one identifier is 4095.
+
+### 5.2 Distinguish an empty margin from a gap inside a line
+
+A twelve-bit empty neighborhood can have several meanings.
+It may be a margin hundreds of pixels from the next mark.
+It may be the interior gap between two characters.
+It may sit below the top of a vertical stroke.
+It may be immediately before a diagonal edge.
+
+Mode 3 separates these cases using twelve counters for zero-context events.
+It maintains a run count for consecutive zeros to the left.
+At the beginning of a row, initialize the run count to 32.
+After a one, reset it to zero.
+After a zero, increment it.
+
+Compute the following before observing the next bit.
+
+```text
+side = 0 if run < 8
+side = 1 if 8 <= run < 32
+side = 2 if run >= 32
+right = any one in the preceding row at dx = 3 through 16
+above = any one at the current column in rows 3 through 8 above
+u = 4*side + 2*right + above
+```
+
+The apparent look to the right is entirely in a completed row.
+No future pixel of the current row is read.
+All twelve subcontexts retain the longer 16,384 threshold.
+Every nonzero context still uses the original estimator in mode 3.
+The additional split saved 825 bytes over mode 2.
+
+### 5.3 Borrow evidence before trusting a detailed context
+
+A direct 16-bit table would make many contexts extremely sparse.
+The handoff proposed combining coarse and fine contexts.
+The most useful place to test this after fixing zero was on nonzero edges.
+Mode 4 therefore extends 12 bits to 16.
+It leaves the twelve specialized blank counters alone.
+
+Append these four bits in order.
+
+| Position | dy | dx | Intuition |
+|---:|---:|---:|---|
+| 1 | 0 | −3 | Continue a horizontal run |
+| 2 | 1 | −3 | Observe a wider preceding edge |
+| 3 | 1 | +3 | Observe the opposite side of that edge |
+| 4 | 3 | 0 | Detect vertical continuity |
+
+Let the parent weights be a and b.
+The child maintains positive counts z and o, initialized at one.
+Remove those two initial units when measuring child evidence.
+Give the parent the weight of eight observations.
+
+```text
+S = a + b
+Z = (z - 1)*S + 8*a
+O = (o - 1)*S + 8*b
+P(1) = O / (Z + O)
+```
+
+No fixed-point probability conversion is needed.
+The arithmetic coder accepts the integer weights directly.
+A new child has Z = 8a and O = 8b.
+Its first split is exactly the parent's split.
+A child with eight effective observations gives equal mass to its empirical frequency and the parent.
+A child with 72 gives 90% weight to its own frequency.
+Rescaled counts represent retained evidence, not lifetime visit totals.
+
+Suppose the parent contains (90, 10).
+A new child uses weights (720, 80).
+After child evidence of five zeros and three ones, hold the parent fixed for illustration.
+The stored child counts are (6, 4).
+The refined weights become (1,220, 380).
+The implied probability of a one is 380/1,600 = 23.75%.
+That lies exactly halfway between 10% and 37.5%.
+During real coding the parent also updates after every event.
+
+### 5.4 A bounded extension to 24 bits
+
+Mode 5 takes the result of mode 4 as a prior.
+It appends eight more bits in this exact order.
+
+| Added bit | dy | dx |
+|---:|---:|---:|
+| 1 | 0 | −4 |
+| 2 | 1 | −4 |
+| 3 | 1 | +4 |
+| 4 | 2 | −3 |
+| 5 | 2 | +3 |
+| 6 | 3 | −1 |
+| 7 | 3 | +1 |
+| 8 | 4 | 0 |
+
+A dense array with 2^24 entries would consume 64 MiB at four bytes per entry.
+Instead the prototype uses 65,536 slots.
+Each holds a 32-bit context identifier and two 16-bit counts.
+The total slot storage is 524,288 bytes.
+The slot index uses the top 16 bits of a wrapping 32-bit product.
+
+```text
+slot = ((id * 0x9E3779B1) mod 2^32) >> 16
+```
+
+An exact identifier match reuses the stored counts.
+A mismatch replaces the old entry with the new identifier and initial counts.
+Distinct histories never silently share a detailed counter because of a hash collision.
+Eviction loses some statistical memory.
+It cannot cause encoder and decoder disagreement when visited in the same order.
+The cache starts empty for every packet.
+No cache contents are transmitted separately.
+
+### 5.5 How the model handles unfamiliar neighborhoods
+
+The coarse prediction always exists.
+A rare detailed configuration initially obeys that prediction.
+Repeated continuation of a curve or vertical line earns its own statistics.
+A collision returns the detailed predictor to the parent estimate.
+The parent retains knowledge across those collisions.
+All of this applies to nonzero contexts only.
+The blank-region model is deliberately kept separate.
+
+This is an explanation of the design and its observed development gain.
+Generalization to other pages remains an empirical question.
+A more detailed model can still learn misleading coincidences.
+
+### 5.6 Counter storage
+
+| Object | Entry count | Entry bytes | Total bytes |
+|---|---:|---:|---:|
+| Base counters | 4,096 | 4 | 16,384 |
+| Blank counters | 12 | 4 | 48 |
+| First extension | 65,536 | 4 | 262,144 |
+| Tagged extension | 65,536 | 8 | 524,288 |
+| Mode 5 counter payload | — | — | 802,864 |
+
+The original KB12 base table used two 32-bit counts per entry.
+K8R2 stores each raw count in 16 bits and widens arithmetic as needed.
+The new total is a table-size calculation.
+It excludes vector headers, stack, body buffers, the input clone and allocator overhead.
+The prototype is not a measurement of total process memory.
+
+## 6. Raster results and attribution
+
+### 6.1 The full sequence of actual packets
+
+| Model | PTT5 | CCITT1 | CCITT2 | Total | Saved in step |
+|---|---:|---:|---:|---:|---:|
+| KB12 and K8R2 mode 1 | 28,267 | 18,068 | 11,617 | 57,952 | — |
+| Mode 2, long zero counter | 25,979 | 15,136 | 8,325 | 49,440 | 8,512 |
+| Mode 3, twelve blank classes | 25,593 | 14,812 | 8,210 | 48,615 | 825 |
+| Mode 4, borrow from 12 bits | 24,562 | 14,284 | 7,856 | 46,702 | 1,913 |
+| Mode 5, borrow from 16 bits | 23,171 | 13,640 | 7,528 | 44,339 | 2,363 |
+
+Each line uses three full packets.
+Each successive line reduced all three sizes.
+The first four profiles passed twelve exact comparisons in the initial build.
+The final profile passed three exact comparisons and then a separate reproduction from the assembled kit.
+The final PTT5 packet was also encoded twice and compared byte for byte.
+Truncating that packet by one byte caused a failed decode with no restored file.
+
+### 6.2 Why the gap moved
+
+KB12 started 9,174 bytes above the saved JBIG2 total.
+The longer counter alone recovered 8,512 bytes.
+This is 92.78% of the measured gap.
+Mode 2 was 662 bytes above the saved total.
+Mode 3 crossed it by 163 bytes.
+Mode 4 moved 2,076 bytes below it.
+Mode 5 moved 4,439 bytes below it.
+
+This is an attribution along one sequence of changes.
+It does not identify the internals responsible for another implementation's performance.
+It also does not imply the same savings in a different order.
+The row experiment shows why overlapping gains must be measured.
+
+### 6.3 Comparison to preserved competitor runs
+
+| Codec or configuration | PTT5 | CCITT1 | CCITT2 | Total |
+|---|---:|---:|---:|---:|
+| gzip −9 whole input | 52,233 | 29,786 | 24,952 | 106,971 |
+| zstd −19 whole input | 43,644 | 24,223 | 18,723 | 86,590 |
+| zstd −22 whole input | 43,541 | 24,227 | 18,657 | 86,425 |
+| LZMA2 saved run | 39,860 | 23,264 | 16,840 | 79,964 |
+| KB12 | 28,267 | 18,068 | 11,617 | 57,952 |
+| JBIG1 saved run | 25,917 | 14,761 | 8,591 | 49,269 |
+| JBIG2 saved run | 25,414 | 14,910 | 8,454 | 48,778 |
+| K8R2 mode 5 | 23,171 | 13,640 | 7,528 | 44,339 |
+
+JBIG comparisons refer to the exact archival configurations in the project.
+The historical pipeline normalized inputs to PBM and compared reconstructed raster bytes.
+K8R2 reconstructs the packed raster.
+Its fixed width is a profile convention.
+It does not preserve an arbitrary PBM header or comments.
+General-purpose compressors were given the raw bytes in the whole-input comparison.
+The formats impose different metadata and integrity obligations.
+
+The new packets are 9.10% smaller than the recorded JBIG2 total.
+All three individual differences favor K8R2 here.
+Calling that proof of superiority over a standard, other implementations or unseen pages would be premature.
+
+The archived PAQ8PX level-8 PBM sum is 33,206 bytes.
+It remains a historical result with its own input convention.
+The numerical distance from 44,339 is 11,133 bytes.
+No PAQ or CMIX experiments were run in this review.
+Neither is part of the proposed next step.
+
+### 6.4 Thresholds for future page claims
+
+| Desired aggregate reduction | Maximum total bytes | More bytes to save from 44,339 |
+|---|---:|---:|
+| 97% | 46,189 | Already 1,850 below |
+| 97.25% | 42,340 | 1,999 |
+| 97.5% | 38,491 | 5,848 |
+| 97.75% | 34,642 | 9,697 |
+| 98% | 30,792 | 13,547 |
+| 99% | 15,396 | 28,943 |
+
+The formula is floor(N × retained fraction).
+A move from 97.1202% to 98% sounds small.
+It requires roughly 30.55% of the remaining packet bytes to disappear.
+A shorter tag cannot plausibly provide that gain.
+All three current envelopes together occupy only 75 bytes.
+The next useful reduction has to come from predicting events better.
+
+### 6.5 What a practical first patch would be
+
+For a minimal new experimental profile, use mode 2.
+Its size is 49,440 and its behavioral change is localized.
+For the highest measured compression, retain mode 5 as the candidate.
+Mode 3 is an intermediate option where table storage matters.
+Do not make the old KB12 decoder interpret a new estimator under the old magic.
+A change in probability can change every subsequent bit of arithmetic decoding.
+Keep existing test vectors readable indefinitely.
+
+## 7. The first stage for ordinary files
+
+### 7.1 Separate prediction from representation
+
+A useful first stage answers two questions before compression.
+
+1. In what order should the decoder try possible next bytes?
+2. How reliable is the evidence behind the first few choices?
+
+The first answer is a permutation of the 256 symbols.
+The second is a small context number known at both ends.
+Only the actual rank needs to travel through the entropy coder.
+The probability model receives the context as an input it can regenerate.
+
+Let h be the exact bytes reconstructed so far.
+Let L(h) be an ordered list of all 256 byte values, with each value appearing once.
+For the next source byte x, emit the rank r satisfying L(h)[r] = x.
+The decoder constructs the same list and uses the recovered r as an index.
+After reconstructing x both sides update h.
+By induction the process is invertible for every permitted file.
+
+### 7.2 Preserve the successful K8Q1 ordering
+
+Keep one follower list for the empty suffix.
+Keep further lists for observed suffixes of lengths one, two and three.
+A key contains both length and packed suffix value.
+This prevents a leading zero from erasing a difference in length.
+Move an observed follower to the front of its list.
+Never insert the unknown next byte before predicting it.
+
+Enumerate the available suffixes longest first.
+Visit each list in most-recent-first order.
+Skip any symbol already emitted into the ordering.
+Append unseen symbols numerically.
+The complete list always contains exactly 256 entries.
+
+This is a reversible change of coordinates.
+No history table accompanies the packet.
+The decoder learns the same lists as it recovers the stream.
+K8R2 uses a Rust HashMap only for key lookup.
+Randomized internal bucket order cannot affect the output because the program never uses map iteration to construct the list.
+
+### 7.3 A hand example
+
+Use ASCII input `ABABA`.
+A is byte 65 and B is byte 66.
+
+| Position | Prefix | Key observation | Actual byte | Rank |
+|---:|---|---|---|---:|
+| 0 | empty | Numeric order | A | 65 |
+| 1 | A | A leads, B remains at index 66 | B | 66 |
+| 2 | AB | Global order B, A | A | 1 |
+| 3 | ABA | Earlier A was followed by B | B | 0 |
+| 4 | ABAB | Earlier AB was followed by A | A | 0 |
+
+These five ranks can be inverted without sending the letters as a dictionary.
+An isolated five-byte example will generally choose raw storage.
+Its purpose is to verify ordering, not demonstrate compression.
+
+### 7.4 Give the second stage a measure of evidence
+
+Let d be the length of the longest suffix with a nonempty follower list.
+Let t be one if that list contains exactly one distinct follower, and zero otherwise.
+Use strength = 2d + t.
+When history has no matching list, use strength zero.
+
+| Strength | Interpretation |
+|---:|---|
+| 0 | Cold start or a diverse empty-suffix history |
+| 1 | One distinct byte in the global history |
+| 2 | A one-byte suffix with multiple followers |
+| 3 | A one-byte suffix with a single follower |
+| 4 | A two-byte suffix with multiple followers |
+| 5 | A two-byte suffix with a single follower |
+| 6 | A three-byte suffix with multiple followers |
+| 7 | A three-byte suffix with a single follower |
+
+One unique follower observed once can still be weak evidence.
+This is a deliberate limitation of the present feature.
+The next experiment should distinguish evidence depth from certainty.
+
+### 7.5 Encode a rank as eight conditional questions
+
+The fixed binary representation of a rank uses eight bits.
+The code does not pay one stored bit for each question.
+The arithmetic interval pays according to the predicted outcome.
+
+Create a binary tree with root index 1.
+For shifts seven down through zero, ask for the next most significant rank bit.
+At node j choose the local and parent weights.
+Code the bit b.
+Update both counter pairs.
+Descend to node 2j + b.
+After eight steps subtract 256 from the node index to recover the exact rank.
+
+For rank zero the path is eight consecutive left decisions.
+If zero is common, the model learns probabilities close to one for these branches.
+For rank 227 the path is 1, 1, 1, 0, 0, 0, 1, 1.
+If that byte-rank pattern recurs, all eight questions can collectively cost little.
+A gamma code for positive 227 always consumes 15 bits before any separate indicator cost.
+The adaptive tree can discover the concentration without paying to name 227 in a header.
+
+### 7.6 Probability sharing in the byte model
+
+Every internal node has global counts.
+Every local context has a parallel set of counts for those nodes.
+The parent threshold is 4,096.
+The local threshold is 1,024.
+Both use the same integer refinement formula as the raster predictor.
+The parent contributes the equivalent of eight observations.
+
+This preserves the probability of rare prefixes before local data is available.
+It avoids independent uniform restarts for every strength and previous-rank combination.
+The control using previous byte and direct symbol bits also uses this structure.
+That makes it possible to see what the ranking stage contributes.
+
+### 7.7 Give previous rank a small role
+
+A run of easy predictions often continues.
+An unexpected byte may mark a transition to a different kind of region.
+For a numeric grouping, use the capped bit length of the previous rank.
+
+| Group | Previous rank |
+|---:|---|
+| 0 | 0 |
+| 1 | 1 |
+| 2 | 2–3 |
+| 3 | 4–7 |
+| 4 | 8–15 |
+| 5 | 16–31 |
+| 6 | 32–63 |
+| 7 | 64–255 |
+
+Initialize previous rank to zero.
+Set key = 8 × group + strength.
+The main rank tree now has at most 64 local banks.
+The group is known before decoding the first question of the current rank.
+There is no hidden group stream.
+
+Mode 10 uses strength alone.
+Mode 11 uses this magnitude grouping.
+Mode 12 substitutes the previous rank modulo eight.
+Mode 13 substitutes quantized color contrast.
+Mode 17 permutes the palette assignment before measuring the same contrast.
+
+### 7.8 A six-byte match changes the first stage
+
+Mode 18 keeps the learned suffix lists.
+It adds one candidate from an exact six-byte history match.
+The match table has 65,536 entries holding 32-bit positions.
+Its payload is 262,144 bytes.
+
+For i at least six, form the already known prefix x[i−6 .. i].
+Begin the hash at zero.
+For every byte v in order, replace h by 257h + v modulo 2^32.
+Use the same wrapped multiplicative index as the detailed raster table.
+Read the previous occurrence position j and replace the slot with i.
+
+Require j at least six.
+Require the earlier six bytes to match all six current prefix bytes.
+Then the candidate is x[j].
+The stored position came from a previous step, so j is strictly below i.
+Any overlap of the two suffixes is harmless.
+The byte x[j] is already known.
+
+Move this candidate to the front of the ordering.
+Perform a stable rotation of the prefix through its old position.
+Preserve all other relative orderings.
+Use a separate context 64 + previous magnitude group.
+When there is no verified match, use the original mode 11 key.
+
+This is an economical way to exploit recurring phrases.
+A single bad match costs a less favorable rank.
+It cannot force an incorrect byte because every rank remains expressible.
+No offset or match length has to be transmitted.
+Both sides independently know the same candidate and whether the match passed.
+
+### 7.9 Why this is preferable to forcing an image
+
+A text file has no guaranteed row stride.
+An arbitrary width may put unrelated bytes directly above one another.
+A six-byte exact match instead identifies a repeated context from actual content.
+A spreadsheet may contain useful high-byte structure even when the previous word is unhelpful.
+This is why the final policy retains a no-long-match alternative.
+
+The ordinary model never constructs a PNG, PBM or RGB file.
+The raster model can still treat arbitrary bytes as bits if it wins.
+The fixed mode byte tells the decoder which interpretation was used.
+
+## 8. Ordinary-data results
+
+### 8.1 Comparable mode screen
+
+All entries in this table are serialized packet lengths.
+The five inputs were externally checked after decoding the listed streams.
+The PTT5 entry is a prefix and ends on a partial row.
+
+| Mode | Meaning | Genesis | Alice | Fields | PTT5 prefix | Kennedy | Four-file sum excluding Genesis |
+|---:|---|---:|---:|---:|---:|---:|---:|
+| 9 | Direct current byte conditioned on previous byte | 1,764 | 28,872 | 4,994 | 2,882 | 21,389 | 58,137 |
+| 10 | Rank and suffix strength | 1,235 | 23,843 | 3,149 | 3,344 | 7,909 | 38,245 |
+| 11 | Strength and previous magnitude | 1,235 | 23,731 | 3,148 | 3,297 | 7,453 | 37,629 |
+| 12 | Strength and previous residue | 1,245 | 23,830 | 3,156 | 3,343 | 7,547 | 37,876 |
+| 13 | Strength and Triangle2 red contrast | 1,243 | 23,812 | 3,159 | 3,386 | 7,595 | 37,952 |
+| 17 | Same contrast with permuted assignment | 1,240 | 23,803 | 3,155 | 3,328 | 7,753 | 38,039 |
+| 15 | Bitplane transpose before mode 11 | 3,227 | 50,405 | 8,835 | 4,920 | 8,831 | 72,991 |
+| 18 | Mode 11 with exact six-byte candidate | 1,216 | 22,972 | 3,089 | 3,184 | 7,625 | 36,870 |
+
+Mode 9 did best among these particular byte models on the fax prefix.
+Mode 5 achieved a much smaller 1,507 bytes there.
+That is direct evidence for keeping a raster option.
+The bitplane transform hurt every file relative to mode 11 in this trial.
+The old gain on Kennedy was conditional on the old backend.
+
+### 8.2 The marginal value of the six-byte match
+
+| File | Mode 11 | Mode 18 | Bytes saved |
+|---|---:|---:|---:|
+| Genesis | 1,235 | 1,216 | 19 |
+| Alice | 23,731 | 22,972 | 759 |
+| Fields | 3,148 | 3,089 | 59 |
+| PTT5 prefix | 3,297 | 3,184 | 113 |
+| Kennedy | 7,453 | 7,625 | −172 |
+
+Longer exact context helped four cases.
+Kennedy regressed by 172 bytes.
+The experiment changed both ordering and local conditioning on match.
+The result does not yet tell us how much each contributes.
+That distinction motivates the next two narrowly defined controls.
+
+### 8.3 A frozen file-level selector
+
+For inputs from one through 65,536 bytes, encode modes 5, 11 and 18.
+Each candidate independently applies its raw fallback.
+Keep the shortest complete packet.
+Resolve ties by the listed order.
+Persist only the winning packet.
+The decoder reads the stored mode.
+It does not need the trial packets or an estimate of file type.
+
+For a page larger than 65,536 bytes and within 524,288, the frozen page profile uses mode 5 alone.
+Do not call the three-mode selector on a full page.
+The byte modes have a smaller bound.
+Larger arbitrary inputs require a future framing decision.
+
+The policy was chosen using the development outcomes.
+Its development advantage includes selection.
+The four local files were processed after freezing this choice.
+
+### 8.4 The original mixed panel
+
+| File | Source | Better K8Q1 | zstd −19 saved | New mode | K8R2 | Saved vs K8Q1 |
+|---|---:|---:|---:|---:|---:|---:|
+| Alice prefix | 65,536 | 25,766 | 23,217 | 18 | 22,972 | 2,794 |
+| Fields | 11,150 | 3,586 | 3,019 | 18 | 3,089 | 497 |
+| PTT5 prefix | 65,536 | 3,836 | 2,579 | 5 | 1,507 | 2,329 |
+| Kennedy prefix | 65,536 | 12,673 | 7,780 | 11 | 7,453 | 5,220 |
+| Total | 207,758 | 45,861 | 36,595 | — | 35,021 | 10,840 |
+
+The reduction from raw is 83.1434%.
+The reduction from the best K8Q1 packets is 23.6366%.
+The difference from the preserved zstd −19 total is 1,574 bytes in favor of K8R2.
+The Fields result still trails zstd by 70 bytes.
+The comparison uses per-file packet sums with no outer archive.
+
+### 8.5 Remove the fax and look again
+
+Dropping the 65,536-byte PTT5 prefix leaves 142,222 bytes.
+The best K8Q1 packets total 42,025.
+Historical zstd −19 totals 34,016.
+K8R2 totals 33,514.
+The advantage over zstd −19 shrinks to 502 bytes.
+That distinction is essential when interpreting transfer to non-raster data.
+
+Across the original four without selection, mode 18 totals 36,870.
+It is 275 bytes larger than the saved zstd −19 result.
+Mode selection recovers 1,849 bytes against that fixed model.
+Of those, 1,677 come from using the raster model on PTT5.
+The remaining 172 come from avoiding the six-byte adjustment on Kennedy.
+
+### 8.6 Correct a possible ambiguity about the four files
+
+The project contains two reasonable groups of four.
+The historical mixed panel includes the fax prefix and excludes Genesis.
+The proposed ordinary group includes Genesis and excludes the fax prefix.
+They answer different questions.
+Here is the latter group explicitly.
+
+| Non-raster sample | K8Q1 | K8R2 |
+|---|---:|---:|
+| Genesis | 1,414 | 1,216 |
+| Alice | 25,766 | 22,972 |
+| Fields | 3,586 | 3,089 |
+| Kennedy | 12,673 | 7,453 |
+| Total | 43,439 | 34,730 |
+
+These four development wins clear the proposed three-of-four and 2% threshold.
+No claim of a new blind four-file result should use these files.
+
+### 8.7 Additional local validation after freezing the codec
+
+Public CCITT3 acquisition stopped with a hostname resolution error.
+No score was observed for CCITT3 or CCITT4.
+The fixed-width confirmation was left open.
+A separate local evaluation used four system files that were not part of the supplied development results.
+This extra check uses the already frozen three-mode selector.
+It does not replace either proposed public confirmation.
+
+| File | Bytes | Gamma | Numeric | zstd −19 | Selected mode | K8R2 |
+|---|---:|---:|---:|---:|---:|---:|
+| bash.1 prefix | 65,536 | 21,133 | 22,873 | 18,257 | 18 | 18,421 |
+| c.vim | 33,800 | 8,985 | 9,444 | 7,470 | 18 | 7,488 |
+| magic.mgc prefix | 65,536 | 7,076 | 7,800 | 4,582 | 18 | 5,711 |
+| zone.tab | 18,809 | 9,593 | 9,389 | 8,870 | 18 | 8,227 |
+| Total | 183,681 | 46,787 | 49,506 | 39,179 | — | 39,847 |
+
+The comparison takes the smaller K8Q1 variant independently on each file.
+That reference is 46,583 bytes.
+The new policy saves 6,736 bytes or 14.46%.
+It wins all four against K8Q1.
+The zstd −19 trial used the installed 1.5.7 CLI.
+All four new, eight K8Q1 and four zstd decodes matched their respective source bytes.
+
+Against zstd, K8R2 loses 164 bytes on bash.1.
+It loses 18 on c.vim.
+It loses 1,129 on magic.mgc.
+It gains 643 on zone.tab.
+The net result is 668 bytes larger.
+The largest single shortfall is a structured binary file.
+Use that fact to motivate a family of hypotheses.
+Do not tune against this exact validation prefix and then call it fresh again.
+
+### 8.8 The Genesis target in honest units
+
+| Goal | Maximum packet | Additional bytes to save |
+|---|---:|---:|
+| Tie the saved zstd −19 result | 1,212 | 4 |
+| Beat that result | 1,211 | 5 |
+| 72% reduction | 1,176 | 40 |
+| 75% reduction | 1,050 | 166 |
+| 80% reduction | 840 | 376 |
+| 85% reduction | 630 | 586 |
+
+The current body occupies 1,191 bytes.
+A 630-byte packet with the same envelope would have 605 body bytes.
+That requires dropping about 49.2% of the current body.
+A change to byte order, seed choice or padding alone is unlikely to deliver that.
+A substantial improvement has to predict much more of the text from prior content.
+
+## 9. Preserve the original physical vision
+
+### 9.1 Keep observation separate from calibration
+
+| Feature | Status |
+|---|---|
+| Equal circumferences for A, B and C | Original mechanism |
+| B is the small lower rim of a stationary frustum | Original mechanism |
+| Opposing directions at unequal steady speeds | Original mechanism |
+| Simultaneous horizontal alignment | Original mechanism |
+| Tandem spiral at opposite positions | Original mechanism |
+| Each dot takes its own local color at the authorized upper landing | Original mechanism |
+| Tangent rings and precise inward contact targets | Mathematical convention |
+| Radius 128, upper radius 256, height 640 | Reference calibration |
+| Free increments 5U and 7U, climb 3U | Reference calibration |
+| Reset phases after emission while keeping absolute time | Reference convention |
+| Six-sector saturated wheel and Triangle2 | Specified mathematical field choices |
+| Assigning ranks to palette entries | Codec experiment |
+
+The visual review was concluded by the owner.
+It did not designate a single field equation as the only faithful realization.
+There is no justification for revising the geometry to make a benchmark easier.
+
+### 9.2 Free motion and the exact transfer
+
+Use Q = 2^32, H = Q/2 and U = Q/256.
+A turn is represented by a wrapped unsigned 32-bit integer.
+Products and the full-turn constant use sufficiently wide intermediates.
+At the initial free phase of the reference cycle,
+
+```text
+A(t) = H + 5Ut mod Q
+C(t) =   − 7Ut mod Q
+```
+
+The inward targets for A and C are respectively 0 and H.
+In units of U, simultaneous contact requires
+
+```text
+5t = 128 mod 256
+7t = 128 mod 256
+```
+
+Both multipliers are odd.
+Both therefore have multiplicative inverses modulo 256.
+Multiplying 128 by any odd integer gives 128 modulo 256.
+The first positive simultaneous solution is 128.
+At ticks 32 and 96 the local phases agree away from the required contacts.
+Those are false releases.
+Tick zero is an outward configuration.
+
+At transfer the coordinate origin changes from the outside circles to B.
+World positions stay at −128 and +128 along the horizontal axis.
+The local phases become H and 0.
+Do not spend a climb step during the transfer tick.
+
+### 9.3 Climb and landing
+
+For integer j from zero through 128 use
+
+```text
+L(j) = H + 3Uj mod Q
+A_on_B = L(j)
+C_on_B = L(j) + H mod Q
+radius = 128 + j
+height = 5j
+```
+
+At j = 128 the A phase is 512U modulo Q, hence zero.
+C is exactly H.
+The first authorized upper landing is tick 256.
+For this fixed reset convention the nth authorized emission occurs at absolute tick 256n.
+
+Perturb the climb increment by one raw unit.
+At the last step the A phase is now 128 raw units beyond the intended target.
+A strict upper-centerline test fails.
+The correct result is a missed landing with no pair.
+Do not snap, wait, rotate in place or substitute the prior pair.
+
+The counter used for coding a rank is not a physical tick.
+Selecting a palette entry is a lookup into previously defined legal events.
+It does not assert that arbitrary successive ranks form a legal sequence of consecutive physical emissions.
+
+### 9.4 The reference field and Triangle2
+
+The original reference field uses phase, height, absolute time and seed.
+At the upper rim the height term contributes a quarter turn.
+The time term advances 5/16 turn per reference emission.
+In units of 1/128 turn those contributions are 32 and 40n.
+The opposite endpoint adds another 64 units.
+
+At seed zero the reference field's first pair is
+
+```text
+00 A0 FF | FF 5F 00
+```
+
+The WaveB Triangle2 version adds opposite signed displacements.
+At the nth reference landing set r = n mod 256.
+Define f = min(r, 256−r).
+Then
+
+```text
+a(n) = (32 + 40r + f) mod 128
+c(n) = (96 + 40r − f) mod 128
+```
+
+The factor two in the temporal triangle converts the 256-tick landing spacing into one grid step of opposite displacement.
+The two endpoint phase signs come from the triangular spatial function.
+The common 40r term and differential f term play different roles.
+
+Map k to the wheel coordinate floor(1530k/128).
+The six sectors each contain 255 unit steps.
+Increasing by one grid point increases wheel position by at least 11 units.
+All 128 grid colors are distinct.
+The first Triangle2 pair is
+
+```text
+00 94 FF | FF 53 00
+```
+
+The scratch `landing` function is a closed form for these specific authorized events.
+It does not simulate misses or validate a user-supplied recipe.
+The separate `check_pair.rs` program used the real VisionMachine tick transition and WaveB landing function.
+It required no sample at every intervening tick.
+It required a sample exactly every 256th tick.
+It compared all six bytes at each of 256 landings.
+All comparisons passed.
+
+### 9.5 Why there are 224 distinct ordered pairs
+
+For n = 1 through 128 the coordinates reduce to
+
+```text
+a = 32 + 41n mod 128
+c = 96 + 39n mod 128
+```
+
+The second half reverses the slopes modulo 128.
+Both 41 and 39 are odd, so each half has 128 distinct ordered pairs.
+An overlap between a first-half index i and a second-half residue j requires
+
+```text
+41i = 39j mod 128
+39i = 41j mod 128
+```
+
+Eliminate j to get (41² − 39²)i = 160i = 0 mod 128.
+This is equivalent to i divisible by four.
+There are 32 such residues.
+Each determines exactly one j because 39 is invertible.
+Hence 128 + 128 − 32 = 224.
+The actual emitted bytes confirmed 224 distinct pairs and 32 repeated labels.
+Examples of coinciding one-based emission indices are (20,172), (48,208) and (76,244).
+
+A 256-step period does not mean 256 unique symbols.
+The minimal period must divide 256 because the sequence repeats at that distance.
+A proper divisor is at most 128.
+The observed 224 distinct labels rule that out.
+
+### 9.6 The seed symmetry that still matters
+
+For the unmodulated fixed landing, let u be the high seed half and v the signed low half.
+In units of 1/65,536 turn the shifts are u + v and u − v.
+Add 32,768 modulo 65,536 to both halves.
+The common sum changes by a full turn and the difference is unchanged modulo a turn.
+Thus seed zero and 0x80008000 have an exact alias under this law.
+The matrix has determinant −2.
+Division by two is not uniquely invertible modulo a power of two.
+
+Quantization can introduce further ambiguity.
+The modulated family adds a high-bit-dependent term on the second half of its time cycle.
+Do not transfer the alias claim to all fields or all observation schedules.
+The earlier M7 result separating certain seeds at emission 129 is compatible with first-half equality.
+Changing a seed to identify more labels may increase selector cost.
+A larger alphabet in isolation is not a compression result.
+
+### 9.7 A verified pair representation for every possible rank
+
+Here is a direct connection between the two dots and the ordinary first stage.
+It preserves arbitrary ranks while using a fixed legal palette.
+It also exposes exactly where the apparent extra capacity disappears.
+
+For rank x in 0 through 255 define
+
+```text
+bank = x >> 7
+n = 1 + (x mod 128)
+pair = Triangle2 landing at tick 256n, fixed-v1, seed zero
+```
+
+Let a and c be the grid coordinates recovered from the two RGB triples.
+An inverse can use a 128-entry palette generated by the fixed formula.
+A non-grid color must be rejected if the interface accepts externally supplied colors.
+Compute
+
+```text
+e = (a − c + 64) mod 128
+d = e / 2
+```
+
+On the first half e is even because e = 2n mod 128.
+Therefore d = n mod 64.
+The ordered hue difference tells us six bits.
+It cannot distinguish n and n + 64 on this grid.
+
+Now compute
+
+```text
+a0 = (32 + 41d) mod 128
+branch = (a XOR a0) >> 6
+m = d + 64*branch
+index = (m + 127) mod 128
+x = 128*bank + index
+```
+
+Adding 64 to n adds 64 to a modulo 128 because 41 is odd.
+That toggles precisely the high grid bit.
+The expression for branch recovers the missing choice.
+The wrap at n = 128 correctly becomes m = 0 and index = 127.
+
+The included `coordinates.rs` checked all 256 possible ranks.
+Every rank recovered exactly.
+Every difference d had four compatible ranks before the two extra bits.
+One bit selects the first-half grid branch.
+One bit selects the external bank.
+The full fixed-width accounting is six plus one plus one, exactly eight bits.
+
+This proof provides a real interface for the original paired colors.
+It supplies no standalone size gain.
+Its value is that a future encoder can predict the three components separately without ever losing the ability to recover arbitrary bytes.
+
+### 9.8 Worked boundary examples
+
+| Rank x | Bank | n | d | Branch | Decoded index |
+|---:|---:|---:|---:|---:|---:|
+| 0 | 0 | 1 | 1 | 0 | 0 |
+| 62 | 0 | 63 | 63 | 0 | 62 |
+| 63 | 0 | 64 | 0 | 1 | 63 |
+| 64 | 0 | 65 | 1 | 1 | 64 |
+| 126 | 0 | 127 | 63 | 1 | 126 |
+| 127 | 0 | 128 | 0 | 0 | 127 |
+| 128 | 1 | 1 | 1 | 0 | 0 |
+| 191 | 1 | 64 | 0 | 1 | 63 |
+| 192 | 1 | 65 | 1 | 1 | 64 |
+| 255 | 1 | 128 | 0 | 0 | 127 |
+
+For rank 63, n is 64 and d is zero.
+Taking d alone would confuse it with rank 127.
+The bank separates 63 from 191.
+These are the exact boundaries most likely to reveal an off-by-one mistake in a future implementation.
+
+### 9.9 What happened when actual color contrast predicted a rank
+
+Mode 13 forms a pair from the previous rank modulo 128.
+It measures the absolute red-channel difference.
+It divides the result by 32, yielding a number from zero through seven.
+This affects parameter sharing before the next rank is decoded.
+It is a causal use of the two colors.
+It is not a lossless replacement for the rank itself.
+
+The first 128 palette entries have group sizes
+
+```text
+44  4  8  12  8  8  8  36
+```
+
+Mode 17 permutes the assigned palette index with (29v + 53) mod 128.
+Because 29 is odd, it preserves the set of palette entries and group sizes.
+It changes which ranks are pooled.
+Mode 12 uses equal-sized residue groups.
+Mode 11 uses nonuniform magnitude groups.
+All three alternatives keep the same number of local counter banks as mode 13.
+
+| Question | Difference on the historical mixed panel |
+|---|---:|
+| Contrast versus strength alone | 293 bytes smaller |
+| Contrast versus permuted contrast | 87 bytes smaller |
+| Contrast versus residue | 76 bytes larger |
+| Contrast versus magnitude | 323 bytes larger |
+
+The 87-byte advantage over the permuted control came from Kennedy.
+Contrast lost the other three mixed comparisons to that control.
+Magnitude beat contrast individually on all four and on Genesis.
+Do not promote this particular field feature.
+It remains a useful negative control for future proposals.
+
+## 10. What the mathematics rules out
+
+### 10.1 Reordering an exchangeable mask
+
+The earlier K8Q1 mask writer chooses a form from length n and count m.
+A permutation of positions preserves both values.
+All-zero and all-one masks have a two-bit tag.
+A raw mixed mask costs n plus the tag.
+A sparse mixed mask codes polarity, minority count and a combination index.
+The combination width depends on n and min(m,n−m).
+
+A palette permutation changes which subset rank is written.
+Every subset of that cardinality occupies the same number of bits.
+Consequently the total length is invariant.
+This explains the exact equality of pair and numeric sizes under that grammar.
+Trying another hue ordering cannot change that result without changing the probability model or grammar.
+
+### 10.2 Renaming contexts
+
+Let phi be a bijection of context identifiers.
+Initialize an identical fresh estimator at every identifier.
+Use the same update rule after each event.
+If the new model only calls the counter phi(c) whenever the old model calls c, each counter receives the identical subsequence.
+All conditional probabilities agree at every position.
+The arithmetic body is identical.
+
+Useful field-based work needs a change in sharing, factorization, prior or causal evidence.
+A renamed counter table is an exact null experiment.
+
+### 10.3 Reversible transforms and entropy
+
+For a fixed bijection T and a distribution on X, T simply reassigns probabilities.
+The entropy of T(X) equals that of X.
+A finite model may assign a much better probability to one representation.
+That is the opening for useful transforms.
+A transform chosen after inspecting X requires a signaled choice unless the decoder can independently derive it.
+
+In idealized coding language,
+
+```text
+expected cost under model q = source entropy + model mismatch
+```
+
+Model mismatch here is the expected excess log loss.
+Changing representation can reduce that excess for a restricted model.
+A lossless bijection alone cannot remove uncertainty.
+
+### 10.4 XOR residuals with all original evidence available
+
+Let p be a bit predicted from already reconstructed data.
+Let e = x XOR p.
+If the probability for e is precisely the original probability for x with labels flipped when p = 1, the information cost is unchanged.
+Finite integer interval ordering may change the last few bits.
+A systematic gain requires different pooling, new conditioning, different adaptation or different representation cost.
+The earlier row-XOR experiment helped a particular byte model.
+It does not establish a second independent gain after changing to the raster model.
+
+### 10.5 Why color pairs can still matter
+
+A pair can encode two complementary questions.
+For the first-half coordinates one question is the relative hue class d.
+The second is which of two opposite angular branches produced it.
+For a source linked to coupled or periodic events, the two questions could recur with distinct causal patterns.
+A small learner might find those patterns more easily than an unstructured model.
+
+For arbitrary ranked bytes the same coordinate transformation reduces to elementary integer arithmetic.
+An exactly equivalent numeric control must tie.
+An observed gain over a less structured predictor could establish the value of the factorization.
+A gain over the exact equivalent would indicate an implementation discrepancy.
+There is no honest experiment in which two provably identical probability sequences should have different ideal lengths.
+
+### 10.6 A counting argument against universal shrinkage
+
+There are 2^(8n) strings of length n bytes.
+The number of shorter binary strings, even allowing every bit length below 8n, is 2^(8n) − 1.
+An injective codec cannot map all n-byte files to shorter strings.
+A raw fallback is therefore ordinary necessary engineering for arbitrary inputs.
+In this packet format an incompressible n-byte input may cost n + 25 bytes.
+An external skip policy would need to preserve which files were stored outside the format.
+
+### 10.7 How to use native emission schedules honestly
+
+If the application already generates its input from a known recipe, encode the recipe and the legal choices.
+If an external file is mapped onto the emission palette, count the representation of that mapping.
+If a time gap conveys a symbol, count the encoded gap or specify the causal rule deriving it.
+A skipped emission is a choice when its location depends on the unknown data.
+If a starting seed depends on the file, count it.
+If a model learns an exception table from the full source, serialize that table or learn it online from the reconstructed prefix.
+If a residual is needed for reconstruction, include it inside the packet.
+The reproducibility of the generator does not supply any unknown external choices.
+
+## 11. Packet grammar and independent replay
+
+### 11.1 Wire format
+
+| Offset | Length | Field |
+|---:|---:|---|
+| 0 | 4 | ASCII K8R2 |
+| 4 | 1 | Mode |
+| 5 | 4 | Unsigned big-endian original length |
+| 9 | Variable | Raw or arithmetic body |
+| End minus 16 | 16 | First 16 bytes of BLAKE3 over domain, preceding packet bytes and original |
+
+The domain is the literal ASCII sequence `K8DNZ-REVIEW-K8R2`.
+The enclosing file length determines the body length.
+There is no implicit trailing file, dictionary, seed file or uncounted bitmap.
+There is no external selection flag.
+No file name is used to predict any symbol.
+The digest depends on the reconstructed original.
+It checks the result after decoding.
+It supplies no data to the predictor.
+
+### 11.2 Mode map
+
+| Mode | Decoder behavior | Research status |
+|---:|---|---|
+| 0 | Return raw bytes after validating length and tag | Fallback |
+| 1 | Twelve-neighbor archived model in new framing | Body reproduction |
+| 2 | Long memory at zero | Smallest effective change |
+| 3 | Twelve specialized zero contexts | Compact alternative |
+| 4 | Sixteen-bit hierarchical edge model | Measured intermediate |
+| 5 | Twenty-four-bit cached edge model | Frozen page candidate |
+| 6–8 | Reject | Unassigned |
+| 9 | Direct bytes with previous-byte context | Control |
+| 10 | Rank tree and suffix strength | Control |
+| 11 | Rank tree, strength and previous magnitude | Selected candidate |
+| 12 | Previous rank residue | Control |
+| 13 | Previous rank mapped to Triangle2 red contrast | Tested physical feature |
+| 14 | Plane transpose and suffix strength | Present in code, unscored |
+| 15 | Plane transpose and previous magnitude | Tested, rejected for selector |
+| 16 | Plane transpose and color contrast | Present in code, unscored |
+| 17 | Permuted Triangle2 contrast | Control |
+| 18 | Six-byte predictor and magnitude | Selected candidate |
+| Others | Reject | Unassigned |
+
+Mode zero is produced internally on fallback.
+The encode CLI expects an actual research profile.
+Do not request mode zero as a standalone encoder profile.
+The decoder validates the original length before allocating the output.
+Byte modes additionally enforce the 65,536-byte limit.
+Arithmetic bodies must be nonempty and strictly shorter than the decoded source.
+
+### 11.3 Arithmetic split
+
+The interval starts at lo = 0, hi = 2^32 − 1.
+Both limits are inclusive.
+Let z and o be positive weights for zero and one.
+
+```text
+range = hi − lo + 1
+mid = lo + floor(range * z / (z + o)) − 1
+zero interval = [lo, mid]
+one interval  = [mid + 1, hi]
+```
+
+The encoder selects the interval for the actual bit.
+The decoder selects zero if code is at most mid.
+Otherwise it selects one.
+Both then normalize the interval in the same order.
+
+If hi lies below the half boundary, emit zero and settle pending complements.
+If lo lies in the upper half, emit one, settle pending complements and subtract the half boundary.
+If the interval lies inside the middle half, increment pending and subtract the first quarter.
+After one of these actions shift both endpoints left and restore a one in the low bit of hi.
+If none applies, stop normalization.
+On decode subtract the same offset from code and consume one more bit.
+The final decision emits one bit plus the deferred complements with one additional pending unit.
+
+### 11.4 Integer bounds
+
+Before a split the normalized interval straddles the half boundary.
+It also extends outside the middle half.
+Its width is therefore greater than 2^30.
+The initial interval has width 2^32.
+
+The model's raw counts always remain positive.
+The largest blank count total used at prediction is 16,383.
+For an ordinary edge parent, the largest total is 255.
+A child with stored total at most 255 has at most 253 observations after subtracting initialization.
+The eight prior units give a multiplier of at most 261.
+The first refined total is at most 255 × 261 = 66,555.
+The second refined total is at most 66,555 × 261 = 17,370,855.
+
+For byte coding, the parent total is at most 4,095.
+The local total is at most 1,023.
+The largest combined total is 4,095 × 1,029 = 4,213,755.
+Every denominator is well below the smallest normalized range.
+Each legal outcome receives a nonempty subinterval.
+The weight sums fit in 32 bits.
+The product of interval width and a weight fits in 64 bits.
+The hash operations deliberately use wrapping multiplication.
+The histogram sums are not wrapping arithmetic.
+
+If someone adds a third refinement layer, repeat this argument before coding.
+Multiplying the current upper bound by another 261 exceeds both the 32-bit weight limit and the minimum interval width.
+Normalize or redesign the weights before adding another layer.
+This is a concrete reason to avoid an unexamined deeper stack.
+
+### 11.5 Why the encoder can see the input without leaking it
+
+The Rust raster encoder stores the source in the same buffer used by the decoding walk.
+That can look suspicious in a source audit.
+Inspect each read.
+
+The current target bit is used to choose the interval only when encoding.
+Decoding ignores that supplied placeholder and uses the arithmetic code.
+The stencil references earlier rows and negative horizontal positions on the current row.
+The blank classifier references a causal run and completed rows.
+The extended stencil obeys the same rule.
+A partial final row has no effect on the availability of previous complete rows.
+The byte ordering reads x[..i].
+The six-byte predictor reads a previous stored position strictly before i.
+Plane decoding first reconstructs the entire transformed stream and only then inverts it.
+
+The decoder initializes the output to zeros.
+It never opens the original source.
+Its local state is a deterministic function of previous decoded symbols and the mode.
+An induction on symbol number proves that encoder and decoder select the same probability weights.
+
+### 11.6 Canonical packets and malformed input
+
+The file reader caps bytes and detects oversized input.
+The decoder rejects unrecognized magic and impossible lengths.
+A coded stream receives at most 32 virtual zero bits when the physical body ends.
+This is part of arithmetic termination.
+The digest and coded-body re-encoding comparison then reject invalid representations.
+Output is opened only after a successful decode.
+The output writer uses create-new semantics.
+
+One nuance matters for future canonicalization.
+The decoder accepts a well-formed raw packet even when a coded version would be shorter.
+It validates canonical coding within the signaled coded mode.
+It does not prove that the encoder chose the globally shortest profile.
+That is a property of the selection policy.
+A future canonical archive would need to define whether such a global check is worth the extra decoder work.
+
+The unkeyed digest detects accidental differences under normal use.
+It supplies no proof of authorship.
+The experiment did not conduct a security review.
+Keep the codec labeled research software.
+
+### 11.7 Minimal regression evidence
+
+Retain one exact full-page packet hash.
+Retain one exact small input where rank ordering matters.
+Check the one-byte truncation failure before promoting a new format.
+Check one raw fallback when changing packet code.
+Check the 256-rank inverse when altering palette coordinates.
+Skip motion tests for a pure probability change if the motion code has not changed.
+Re-run the physical period comparison when changing the formula or core dependency.
+There is no reason for a large test matrix on every edit.
+
+## 12. What to implement next
+
+### 12.1 Priority order
+
+| Priority | Work | Deciding evidence |
+|---:|---|---|
+| 1 | Confirm the frozen page model on two new full pages | Both exact, both smaller and at least 2% aggregate versus KB12 |
+| 2 | Separate six-byte ranking from confidence | Identify the source of Kennedy's 172-byte regression |
+| 3 | Add one causal reliability adjustment | Lower whole packets beyond the frozen selector |
+| 4 | Test pair-coordinate factorization under equal budgets | Beat the best generic factorization, reproduce the numeric equivalent |
+| 5 | Pursue one residual raster weakness | Improve the current 44,339, with explicit memory cost |
+| 6 | Confirm a frozen mixed policy on the proposed public samples | Three of four strict wins and aggregate improvement |
+
+The first two items are independent.
+An unavailable page source should not hold up causal-model work.
+The later steps are conditional.
+Stop a weak idea once the deciding evidence is available.
+
+### 12.2 First new edit for general data
+
+Create a fresh scratch directory.
+Copy the frozen source to a new file and preserve the original hash.
+Use a new trial magic such as `K8R3` and a corresponding unique integrity domain.
+Do not alter the meaning of mode 18 in the frozen codec.
+Use the same length field and tag cost in the new candidate.
+
+There are two changes inside mode 18.
+One promotes the earlier match continuation.
+The other selects a new confidence bank.
+The measured effect includes both.
+Separate them with exactly two diagnostic variants.
+
+| Variant | Promote matching byte | Use matched context bank |
+|---|---|---|
+| Existing 11 | No | No |
+| Proposed 19 | Yes | No |
+| Proposed 20 | No | Yes |
+| Existing 18 | Yes | Yes |
+
+All variants must use the same six-byte matching criterion whenever they need a match.
+The candidate lookup must happen before the current target.
+The promotion must preserve every other relative order.
+The confidence bank must be determined before the current rank.
+The prior-rank feature always refers to the actual previous rank under that variant.
+The changes can affect subsequent events, so interpret the result as a stream-level comparison.
+
+For each development input write the four final byte counts.
+Let C11, C19, C20 and C18 denote those lengths.
+Use the following signed differences.
+
+```text
+ordering gain at baseline confidence = C11 − C19
+confidence gain at baseline order = C11 − C20
+ordering gain with matched confidence = C20 − C18
+confidence gain with promoted order = C19 − C18
+interaction = C19 + C20 − C11 − C18
+```
+
+A positive interaction means the joint gain exceeds the sum of the two isolated gains.
+A negative one means the effects overlap or interfere.
+If C20 wins while C19 loses, the presence of a match predicts reliability better than the last continuation predicts the symbol.
+If C19 wins and C20 loses, the extra banks may be fragmenting history.
+If C18 already wins decisively, retain the pair of operations.
+
+### 12.3 The next reliability feature
+
+Current mode 18 treats every exact six-byte prefix match as a single class of evidence.
+One occurrence of a phrase may have several common continuations.
+Move-to-front ordering is strongest when the exact continuation tends to repeat.
+The smallest useful question is whether a difficult disagreement should overrule the existing rank-zero choice.
+
+Before promotion let f be the first candidate in the ordinary suffix list.
+Let m be the matched continuation.
+When f and m agree, rotating the list has no effect.
+Agreement still provides confidence evidence.
+When they disagree, one can measure which candidate has historically done better.
+
+Use a small reliability table indexed only by strength.
+Initialize a pair of positive counters (M,F) = (1,1) in each of the eight banks.
+Update only on disagreement and only after the byte is decoded.
+If x equals m, increment M.
+If x equals f, increment F.
+If it equals neither, leave both unchanged in the first version.
+Rescale at a sum of 256 with upward rounding.
+
+For the proposed variant use these rules.
+
+```text
+no verified six-byte hit  -> normal rank order
+verified hit and f = m    -> keep current order
+verified hit and M >= F   -> move m to the front
+verified hit and M < F    -> keep current order
+```
+
+The tie preserves mode 18's promotion behavior on a cold bank.
+Keep the matched context indicator unchanged in this variant.
+That isolates the reliability decision.
+The only added state is eight pairs of counters.
+No per-file thresholds, token dictionaries or future match lengths are transmitted.
+
+Track three disagreement outcomes per file for analysis only.
+
+| Outcome | Meaning |
+|---|---|
+| m correct | Promoting the six-byte candidate can place the true byte first |
+| f correct | Promotion moves the correct front byte backward |
+| Neither | A possibly large displacement may still change the rank-tree cost |
+
+Winning more first guesses is insufficient.
+A gain at rank zero can be canceled by expensive rare misses.
+The decision criterion remains complete packet length.
+
+### 12.4 A specifically paired first stage
+
+The inverse in section 9 supports a different experiment from the failed red-contrast grouping.
+Apply it to the current rank rather than using an arbitrary color summary of the previous one.
+Keep the candidate list, match rule, update order and length bounds fixed.
+
+Generate the two grid indices from the first 128 authorized ordered pairs once.
+Verify the pair-coordinate inverse over all 256 possible ranks before coding anything else.
+Compute the labels with no dependence on future symbols.
+Select a binary question order.
+One suggested trial is bank, branch, then the six bits of d from most to least significant.
+
+The eight answers form an ordinary byte y.
+
+```text
+y = (bank << 7) OR (branch << 6) OR d
+```
+
+Since branch and d together equal n modulo 128, this is exactly
+
+```text
+y = (x AND 128) OR ((x + 1) AND 127)
+```
+
+Here x denotes the rank, not the original source byte.
+This reduction is important.
+It proves that testing this question order by itself tests a cyclic shift within each half of the rank range.
+Skip an expensive physical sweep for this order.
+Use the equality as a positive check on a future implementation.
+
+A genuinely different restriction would be to share low-coordinate statistics across banks and angular branches.
+For example, predict the six bits of d from the same subtree regardless of bank and branch.
+Predict bank and branch separately using suffix strength.
+Now rank classes that were disjoint can influence one another.
+This creates a new learning bias with a plausible failure mode.
+
+### 12.5 Equal-budget controls for that experiment
+
+Preserve the same byte history and the same final arithmetic coder.
+Use three model families with the same number of counter pairs and the same thresholds.
+
+| Arm | Six-bit coordinate | Two remaining questions |
+|---|---|---|
+| Numeric | x mod 64 | Bits seven and six of x |
+| Physical | Relative hue index d | Bank and angular branch |
+| Permuted | Low six bits of a fixed invertible permutation of x | Remaining two permutation bits |
+
+A concrete permutation for the third arm is y = (29x + 53) mod 256.
+Its inverse multiplier is 53 because 29 × 53 = 1,537 = 6 × 256 + 1.
+Recover x as 53(y−53) modulo 256.
+Give every arm the same causal contexts and the same allocation.
+Keep a fourth implementation check that computes the physical coordinate by its exact numeric reduction.
+That check must match symbol probabilities and body bytes.
+
+For d alone the physical mapping is merely (x + 1) mod 64.
+This is a permutation of the residue classes.
+If every d gets an independent unrestricted categorical counter and nothing depends on its bits, the mapping only relabels those classes.
+The binary subtree or branch-sharing constraint is where any difference must arise.
+This pretest prevents another permutation-only experiment.
+
+For a more genuinely joint feature, a later trial could compare the current pair with the previous decoded pair.
+The next rank is unknown, so do not condition on its actual pair directly.
+Score all possible ranks from past data and normalize the corresponding weights.
+Alternatively, ask a binary question about the current candidate and code the answer.
+The decoder must be able to assign the same probabilities before learning that answer.
+
+### 12.6 A future joint question with an exact inverse
+
+Let p be the previous decoded rank.
+Use the first-half palette for p and for each candidate v.
+Write A(v) and C(v) for their grid coordinates.
+Define circular distance by the smaller forward or backward distance modulo 128.
+Form an ordered distance score
+
+```text
+s(v,p) = dist(A(v),A(p)) + dist(C(v),C(p))
+```
+
+One can partition candidates by a threshold on this score.
+A transmitted yes/no answer identifies the selected subset.
+Then code the rank of the actual candidate inside that subset.
+Both sides enumerate candidates in ascending original-rank order.
+The partition must include bank ambiguity explicitly.
+No candidate may disappear from both subsets.
+
+Before implementing this idea, reduce its algebra.
+For the first half, coordinate differences are 41(v−p) and 39(v−p) modulo 128.
+The proposed distance therefore depends only on a modular rank difference.
+An inexpensive numeric lookup can duplicate the physical calculation exactly.
+A comparison to plain modular distance tests whether this particular distance weighting is useful.
+It cannot prove that rendered colors carry additional information.
+
+The design is scientifically useful only if the chosen weighting improves real unseen packets.
+Do not implement this before the simpler match-reliability work.
+The ranking cost of enumerating 256 candidates is substantial on the owner's hardware.
+
+### 12.7 Next raster experiment after independent confirmation
+
+Start with one compact diagnostic for mode 5.
+Do not use the earlier KB12 cost distribution as if it remained current.
+Accumulate total normalization shifts in four mutually exclusive groups.
+
+1. Zero stencil with no visible nearby marks.
+2. Zero stencil with nearby marks or a short horizontal gap.
+3. Nonzero stencil where the 24-bit tag is missing.
+4. Nonzero stencil where the 24-bit tag matches.
+
+For the first group require side = 2, right = 0 and above = 0.
+Everything else with c = 0 falls into the second group.
+For the two detailed groups, inspect the slot before replacement.
+Accumulate visits, ones and shifts only.
+Do not log individual pixels.
+
+If most remaining cost is in group three, split cold starts from evictions.
+Use an unused tag of zero as the empty sentinel because the detailed path has c nonzero.
+Count occupied mismatches separately.
+A high collision cost suggests a bounded two-way cache with equal total slots.
+A high first-visit cost suggests a better parent predictor.
+Increasing capacity is unlikely to fix truly novel contexts.
+
+If group four dominates, measure whether one additional learned continuation is consistent in repeated detailed contexts.
+Aged and recent counts could disagree.
+Test one backoff rule against mode 5 before changing the table size.
+If group two dominates, test one alternative gap boundary or a single nearby-row feature.
+Keep the number of blank contexts fixed for the comparison.
+If group one dominates, inspect local mark arrival rates by row phase without using future rows.
+
+Do not immediately add all four ideas.
+The first diagnostic should determine exactly one follow-up.
+
+### 12.8 Where a first-stage transform might still win on binary data
+
+The local file with the largest shortfall contains structured binary content.
+A repeating record with several byte roles can have predictable columns but poor whole-byte suffix recurrence.
+A reversible trial can group bytes by lane while retaining within-lane order.
+
+Choose one fixed stride for a development experiment, for example four.
+Write x[0], x[4], x[8] and so on.
+Then write x[1], x[5], x[9] and continue through the last lane.
+Include every byte even when the final record is incomplete.
+For n = 4q + r, lane j contains q + 1 bytes when j < r and q otherwise.
+The decoder knows every lane boundary from n and the fixed stride.
+The inverse copies each lane back into its original positions.
+A distinct mode value pays for the choice.
+
+Compare the transform against mode 11 on the same development bytes.
+Do not first combine it with the long match and a new probability tree.
+If no improvement appears on Kennedy or a newly chosen binary development file, stop.
+Do not exploit the previously scored magic.mgc prefix to tune lane width.
+A positive result would justify exactly one fresh binary comparison.
+
+## 13. Gates and future evidence
+
+### 13.1 A conservative interpretation of gates
+
+The thresholds below are engineering recommendations.
+They are not mathematical laws or evidence of statistical significance.
+A result that misses a gate can still be a useful negative finding.
+
+| Comparison | Criterion | Status |
+|---|---|---|
+| KB12 to mode 5 development | At least 2% fewer bytes and two of three wins | Passed, 23.49% and three wins |
+| Frozen page confirmation | Both complete pages smaller, ≥2% aggregate, exact | Pending |
+| Best K8Q1 to mixed selector | ≥2% aggregate and three of four wins | Passed on development |
+| Extra local files versus K8Q1 | Same practical threshold | Passed, four wins |
+| Extra local files versus zstd −19 | Report without assuming victory | Lost overall, one win |
+| Physical contrast versus strongest matched numeric | Smaller total and consistent wins | Failed |
+| Projected duplicate-row copy over long-zero model | Positive net gain | Failed |
+
+For the current 44,339-byte raster total, a further 2% gate means at most 43,452 bytes.
+For the current 35,021-byte development mixed total, it means at most 34,320.
+For the current 34,730-byte non-raster group including Genesis, it means at most 34,035.
+Use integer comparisons such as 100 × candidate ≤ 98 × reference.
+Do not round rates before making decisions.
+
+### 13.2 Confirmation procedure for pages
+
+Freeze the current K8R2 file and the archived full12 source.
+Select CCITT3 and CCITT4 in numerical order from the previously used FUNET collection.
+The kit contains a proposed network-dependent script for this exact trial.
+No availability or compatibility was established for those two URLs in this session.
+The first attempt could not resolve the host.
+The second download depended on the first and was never reached.
+
+Require P4 data, width 1,728 and height 2,376 in this frozen experiment.
+Decode container headers separately and retain the exact raster bytes.
+Do not strip arbitrary whitespace after the header, because a binary pixel byte can itself be whitespace.
+Record both raw hashes before encoding either page.
+Reject duplicates of each other or any of the three development pages.
+Compare complete mode 5 and KB12 packets.
+Decode both in separate operations and compare every byte.
+Report both per-page differences and the aggregate.
+If one page fails the declared dimensions, report the trial as incomplete.
+Predeclare a different trial before considering substitutes.
+
+These are same-family tests of transfer to other pages.
+A broader claim would also need different acquisition sources and image types.
+The fixed-width rule is a real restriction on that claim.
+
+### 13.3 Public mixed confirmation
+
+The supplied handoff proposed different source families.
+Retain the following planned set unless a documented availability issue requires a new declaration.
+
+| Item | Normalization |
+|---|---|
+| Project Gutenberg ebook 35, The Time Machine | Fixed edition and URL, first 65,536 raw bytes |
+| zlib 1.3.1 deflate.c | Release bytes, first at most 65,536 |
+| Canterbury sum | First at most 65,536 bytes |
+| Grayscale camera | Rows 192 through 319 inclusive, all 512 columns, raw ordered 8-bit samples |
+
+Identify the exact source release and hash before scoring.
+Check that the chosen files have not already informed an earlier model.
+Freeze both encoder source and selector order.
+Compare the smaller K8Q1 gamma or numeric packet with the frozen selector.
+Also compare the same zstd −19 configuration on the identical bytes.
+Report raw fallback cases.
+Do not relabel grayscale as a one-bit page.
+Do not merge the local four files into this missing public test.
+
+### 13.4 How to record one result
+
+Use one TSV row per file per candidate.
+Keep the following fields in the compact evidence record.
+
+| Field | Purpose |
+|---|---|
+| panel | Development, local check or frozen public confirmation |
+| source_name | Human-readable identifier |
+| source_sha256 | Exact raw identity after any declared preprocessing |
+| source_bytes | Input denominator |
+| codec_sha256 | Source snapshot of the tested implementation |
+| requested_mode | Trial profile |
+| stored_mode | Header value, including fallback |
+| packet_bytes | Complete size |
+| packet_sha256 | Reproducibility evidence |
+| replay | Result of the independent byte comparison |
+| reference_bytes | Size of the directly matched control |
+| saved_bytes | Reference minus new |
+
+The trial does not require a per-symbol log.
+A few diagnostic counters can accompany the summary.
+Do not silently remove a losing file or a raw fallback.
+Keep old results attached to the old source identity.
+
+### 13.5 When to stop
+
+Stop if exact replay fails.
+Identify whether the first discrepancy appears in framing, ordering, prediction or arithmetic state.
+Stop the particular feature if its contribution is algebraically equivalent to a simpler control.
+Keep a new mode only after counting its full packet.
+Stop selecting new thresholds after a confirmation set has been viewed.
+Move that data into the development category before further tuning.
+Preserve the last verified version even when a more ambitious experiment looks promising.
+
+## 14. Reproduce this work without touching the checkout
+
+### 14.1 Preferred path
+
+Use the companion `K8R2` directory in a fresh writable location.
+It contains the frozen source, earlier KB12 reference, scripts, checksums and compact results.
+It also contains the eight winning development packets so that a decoder can recover their bytes even if an older scratch directory disappears.
+It excludes compiled binaries, uncompressed corpora, packets from the local system-file check, dependency directories and large logs.
+You can also reconstruct the trial source from the appendices.
+Each file has its own path heading.
+Save the contents of its fenced block with a final newline.
+All relative paths below start at the extracted K8R2 directory.
+
+The environment used here had Rust 1.96.1 with the 2021 edition flag.
+The build script locates a compatible cached BLAKE3 library in the original project's release dependencies.
+The physical audit also needs a compatible compiled k8dnz_core.
+The ordinary codec itself has no runtime dependency on the motion engine or any source document.
+The benchmark assets are read only by the surrounding test scripts and encoder.
+The decoder accepts only its compressed packet and a new output path.
+
+### 14.2 The shortest useful check
+
+From the extracted directory, verify the kit contents and decode all eight included development packets.
+This is the shortest way to check that no original files are required.
+The script verifies SHA-256 before and after decoding and reports where it left the recovered files.
+I ran this packet-only check successfully.
+
+```bash
+shasum -a 256 -c SHA256SUMS >/dev/null
+bash packet-check.sh
+```
+
+To reproduce encoding from the original page evidence use `bash replay.sh`.
+If the original small-sample directory still exists, the following command also includes the smaller inputs.
+
+```bash
+bash replay.sh mixed
+```
+
+That single command recreates the page and selected smaller packets.
+It compares all recovered bytes and checks the stored packet identities.
+I ran this combined path successfully from the assembled kit.
+It prints a temporary working directory and a short summary.
+No separate regression suite is needed.
+
+The historical small-sample path is temporary.
+If it disappears, the full-page replay remains independent of it.
+Recover only the missing exact samples and compare their hashes against `input.sha256`.
+The original Kennedy sample is the first 65,536 bytes.
+Fields is the full 11,150-byte source.
+The mode 5 prefix is permissibly incomplete as a row.
+The full pages are never cropped to make their results look better.
+
+### 14.3 Manual encoder and decoder
+
+Run in a fresh kit copy with an unused output name.
+The following example uses the complete PTT5 original.
+
+```bash
+bash build.sh codec
+base="$HOME/K8DNZ-evidence/m8-sr4g.NKFWzY3x"
+work=$(mktemp -d /tmp/k8r2-manual.XXXXXXXX)
+./codec encode 5 "$base/inputs/ptt5.bin" "$work/page.k8r2"
+./codec decode "$work/page.k8r2" "$work/page.raw"
+cmp "$base/inputs/ptt5.bin" "$work/page.raw"
+wc -c "$work/page.k8r2"
+```
+
+Expected stored size is 23,171 bytes.
+A successful cmp produces no output.
+The program refuses to overwrite a previous output.
+
+For an input of at most 65,536 bytes use the selector.
+
+```bash
+bash build.sh codec
+src="$HOME/K8DNZ-evidence/m8-sr4g.NKFWzY3x/reference/k8dnz-sr1.wwczQBgX/Genesis1.txt"
+work=$(mktemp -d /tmp/k8r2-small.XXXXXXXX)
+bash select.sh "$src" "$work/text.k8r2"
+./codec decode "$work/text.k8r2" "$work/recovered.txt"
+cmp "$src" "$work/recovered.txt"
+wc -c "$work/text.k8r2"
+```
+
+The expected winner is 18 at 1,216 bytes.
+The script's printed mode is the requested trial that won.
+If a future input falls back to raw, the actual stored mode is zero.
+Read byte four to distinguish that case.
+
+### 14.4 Targeted audits
+
+Run the following only when changing representation or verifying the physical connection.
+
+```bash
+bash palette.sh
+bash build.sh coordinates
+./coordinates
+```
+
+Expect 256 authorized emissions, 224 distinct ordered labels and 32 duplicates.
+Expect exact recovery of all 256 ranks with four candidates per difference before resolving branch and bank.
+
+For the original counter diagnostic, the companion kit contains the archived `full12.rs`.
+When using only this document, copy the preserved full12 source identified in section 2 beside `screen.rs`.
+Use a new working directory because the diagnostic writes three small count tables.
+
+```bash
+bash build.sh screen
+base="$HOME/K8DNZ-evidence/m8-sr4g.NKFWzY3x"
+./screen "$base/inputs/ptt5.bin" "$base/inputs/ccitt1.bin" "$base/inputs/ccitt2.bin"
+```
+
+The formatted diagnostic reproduced the recorded screen exactly.
+The raw fallback was also checked with a one-byte input.
+The resulting 26-byte packet carried mode zero and recovered the byte exactly.
+
+### 14.5 Optional local confirmation replay
+
+Use a newly extracted kit if repeating the local comparison.
+The source-copy script derives local inputs from public system files on this Mac.
+It writes a new checksum manifest for those copies.
+Preserve the original recorded manifest before running it.
+Fail if the newly copied bytes differ.
+Different operating-system versions may legitimately contain different files.
+
+```bash
+set -e
+cp local.sha256 recorded.sha256
+bash local-input.sh
+cmp recorded.sha256 local.sha256
+bash build.sh codec
+bash local-test.sh
+grep '  held/' packets.sha256 | shasum -a 256 -c -
+```
+
+The earlier K8Q1 executable must be present for this optional comparison.
+The comparison also needs the installed zstd command.
+The core K8R2 encoder does not invoke either program.
+Do not use any local comparison file as an external dictionary.
+
+### 14.6 Future page confirmation
+
+The companion kit includes the saved P4 reader and a separate proposed confirmation script.
+The P4 reader compiled locally.
+The script passed Bash syntax checking.
+The network-dependent end-to-end trial has not run successfully.
+Only use it when access to the named public files is available.
+
+```bash
+bash holdout.sh
+```
+
+If the trial cannot obtain the two pages or validate their shape, preserve the frozen model and report the blocker.
+No automatic alternate selection is permitted under this specific experimental design.
+That restriction applies only to calling this trial confirmed.
+It does not block other research.
+
+### 14.7 Keep the implementation modular
+
+The trial is one source file to minimize setup.
+A future authorized research example can be separated by existing function boundaries.
+
+| Suggested file | Responsibility |
+|---|---|
+| `arithmetic.rs` | Stream, termination and bounded tail reads |
+| `model.rs` | Counts, threshold updates and exact backoff weights |
+| `raster.rs` | Stencil, blank features, extended context and tagged slots |
+| `history.rs` | Suffix keys, recency lists and candidate ordering |
+| `rank.rs` | Tree traversal, group features and optional match promotion |
+| `palette.rs` | Verified legal landing lookup and coordinate inverse |
+| `packet.rs` | Length checks, modes, digest and raw fallback |
+| `main.rs` | Bounded input and create-new output |
+
+Leave the production motion, field, recipe and emission modules unchanged.
+A model using a cached palette must verify that palette against the authorized engine at development time.
+Never silently reinterpret a changed field under a frozen packet version.
+If the example is later integrated, preserve the scratch packet hashes before and after the refactor.
+
+### 14.8 A short decision for the next implementer
+
+Keep mode 5 as the best current page candidate.
+Keep mode 2 as the minimal explanation of most of the improvement.
+Keep modes 11 and 18 as complementary byte predictors.
+Use an exact six-byte match to test confidence independently of rank promotion.
+Keep the checked two-dot representation as the bridge to future Cadence experiments.
+Retire red contrast from the winning path.
+Keep the timing and geometry unchanged.
+The next defensible improvement is a smaller exact packet under an already declared comparison.
+
+## Appendix A. Frozen codec
+
+### K8R2/codec.rs
+
+This complete source is the measured candidate.
+The byte-order and probability rules below are part of its format.
+Use the source digest in section 2 before comparing a local result.
+
+```rust
+use std::fs::OpenOptions;
+use std::io::{Read, Write};
+
+const MAX: usize = 524288;
+const WIDTH: usize = 1728;
+const TAG: usize = 16;
+const HEADER: usize = 9;
+const MAGIC: &[u8; 4] = b"K8R2";
+const DOMAIN: &[u8] = b"K8DNZ-REVIEW-K8R2";
+const TOP: u64 = 0xffff_ffff;
+const HALF: u64 = 1 << 31;
+const Q1: u64 = HALF / 2;
+const Q3: u64 = Q1 * 3;
+type R<T> = Result<T, String>;
+
+struct Stream<'a> {
+    read: Option<&'a [u8]>,
+    data: Vec<u8>,
+    pos: usize,
+    pending: usize,
+    lo: u64,
+    hi: u64,
+    code: u64,
+}
+
+impl<'a> Stream<'a> {
+    fn new(read: Option<&'a [u8]>) -> R<Self> {
+        let mut s = Self {
+            read,
+            data: Vec::new(),
+            pos: 0,
+            pending: 0,
+            lo: 0,
+            hi: TOP,
+            code: 0,
+        };
+        if read.is_some() {
+            for _ in 0..32 {
+                s.code = (s.code << 1) | s.take()?;
+            }
+        }
+        Ok(s)
+    }
+    fn take(&mut self) -> R<u64> {
+        let x = self.read.ok_or("missing body")?;
+        let p = self.pos;
+        if p >= x.len() * 8 + 32 {
+            return Err("exhausted".into());
+        }
+        self.pos += 1;
+        Ok(if p < x.len() * 8 { bit(x, p) as u64 } else { 0 })
+    }
+    fn put(&mut self, b: u8) {
+        if self.pos % 8 == 0 {
+            self.data.push(0)
+        }
+        self.data[self.pos / 8] |= b << (7 - self.pos % 8);
+        self.pos += 1;
+    }
+    fn emit(&mut self, b: u8) {
+        self.put(b);
+        while self.pending > 0 {
+            self.put(1 - b);
+            self.pending -= 1;
+        }
+    }
+    fn symbol(&mut self, z: u32, o: u32, want: u8) -> R<u8> {
+        let mid = self.lo + (self.hi - self.lo + 1) * u64::from(z) / u64::from(z + o) - 1;
+        let decoding = self.read.is_some();
+        let b = if decoding {
+            u8::from(self.code > mid)
+        } else {
+            want
+        };
+        if b == 0 {
+            self.hi = mid
+        } else {
+            self.lo = mid + 1
+        }
+        loop {
+            let off = if self.hi < HALF {
+                if !decoding {
+                    self.emit(0)
+                }
+                0
+            } else if self.lo >= HALF {
+                if !decoding {
+                    self.emit(1)
+                }
+                HALF
+            } else if self.lo >= Q1 && self.hi < Q3 {
+                if !decoding {
+                    self.pending += 1
+                }
+                Q1
+            } else {
+                break;
+            };
+            self.lo = (self.lo - off) << 1;
+            self.hi = ((self.hi - off) << 1) | 1;
+            if decoding {
+                self.code = ((self.code - off) << 1) | self.take()?
+            }
+        }
+        Ok(b)
+    }
+    fn finish(mut self) -> Vec<u8> {
+        self.pending += 1;
+        self.emit(u8::from(self.lo >= Q1));
+        self.data
+    }
+}
+
+fn bit(x: &[u8], i: usize) -> u8 {
+    (x[i / 8] >> (7 - i % 8)) & 1
+}
+
+#[derive(Clone, Copy)]
+struct Counts([u16; 2]);
+impl Counts {
+    const NEW: Self = Self([1, 1]);
+    fn update(&mut self, b: u8, cap: u16) {
+        self.0[b as usize] += 1;
+        if self.0[0] + self.0[1] >= cap {
+            for v in &mut self.0 {
+                *v = (*v + 1) / 2
+            }
+        }
+    }
+    fn pair(self) -> (u32, u32) {
+        (self.0[0] as u32, self.0[1] as u32)
+    }
+    fn refine(self, prior: (u32, u32)) -> (u32, u32) {
+        let (z, o) = self.pair();
+        let (a, b) = prior;
+        ((z - 1) * (a + b) + 8 * a, (o - 1) * (a + b) + 8 * b)
+    }
+}
+
+fn pixel(x: &[u8], i: usize, dy: usize, dx: isize) -> usize {
+    let c = (i % WIDTH) as isize + dx;
+    if i / WIDTH < dy || c < 0 || c >= WIDTH as isize {
+        return 0;
+    }
+    bit(x, i - dy * WIDTH - i % WIDTH + c as usize) as usize
+}
+
+fn stencil(x: &[u8], i: usize) -> usize {
+    let mut c = 0;
+    for row in [2, 1] {
+        for dx in -2..=2 {
+            c = 2 * c + pixel(x, i, row, dx)
+        }
+    }
+    for dx in -2..=-1 {
+        c = 2 * c + pixel(x, i, 0, dx)
+    }
+    c
+}
+
+fn neighborhood(x: &[u8], i: usize, run: usize) -> usize {
+    let side = if run < 8 {
+        0
+    } else if run < 32 {
+        1
+    } else {
+        2
+    };
+    let right = (3..=16).any(|d| pixel(x, i, 1, d) != 0) as usize;
+    let above = (3..=8).any(|d| pixel(x, i, d, 0) != 0) as usize;
+    4 * side + 2 * right + above
+}
+
+fn raster(s: &mut Stream<'_>, x: &mut [u8], mode: u8) -> R<()> {
+    let mut base = vec![Counts::NEW; 4096];
+    let mut blank = [Counts::NEW; 12];
+    let mut child = if mode >= 4 {
+        vec![Counts::NEW; 65536]
+    } else {
+        Vec::new()
+    };
+    let mut ring = if mode == 5 {
+        vec![(0u32, Counts::NEW); 65536]
+    } else {
+        Vec::new()
+    };
+    let mut run = 32;
+    for i in 0..x.len() * 8 {
+        if i % WIDTH == 0 {
+            run = 32
+        }
+        let c = stencil(x, i);
+        let want = bit(x, i);
+        let b = if c == 0 && mode >= 3 {
+            let u = neighborhood(x, i, run);
+            let (z, o) = blank[u].pair();
+            let b = s.symbol(z, o, want)?;
+            blank[u].update(b, 16384);
+            b
+        } else if c != 0 && mode >= 4 {
+            let mut k = c;
+            for (r, d) in [(0, -3), (1, -3), (1, 3), (3, 0)] {
+                k = 2 * k + pixel(x, i, r, d)
+            }
+            let prior = child[k].refine(base[c].pair());
+            let b = if mode == 5 {
+                let mut id = k as u32;
+                for (r, d) in [
+                    (0, -4),
+                    (1, -4),
+                    (1, 4),
+                    (2, -3),
+                    (2, 3),
+                    (3, -1),
+                    (3, 1),
+                    (4, 0),
+                ] {
+                    id = 2 * id + pixel(x, i, r, d) as u32;
+                }
+                let index = (id.wrapping_mul(0x9E3779B1) >> 16) as usize;
+                let slot = &mut ring[index];
+                if slot.0 != id {
+                    *slot = (id, Counts::NEW)
+                }
+                let (z, o) = slot.1.refine(prior);
+                let b = s.symbol(z, o, want)?;
+                slot.1.update(b, 256);
+                b
+            } else {
+                s.symbol(prior.0, prior.1, want)?
+            };
+            child[k].update(b, 256);
+            base[c].update(b, 256);
+            b
+        } else {
+            let (z, o) = base[c].pair();
+            let b = s.symbol(z, o, want)?;
+            base[c].update(b, if c == 0 && mode >= 2 { 16384 } else { 256 });
+            b
+        };
+        x[i / 8] |= b << (7 - i % 8);
+        run = if b == 1 { 0 } else { run + 1 };
+    }
+    Ok(())
+}
+
+fn process(s: &mut Stream<'_>, x: &mut [u8], mode: u8) -> R<()> {
+    match mode {
+        1..=5 => raster(s, x, mode),
+        9..=18 => bytes(s, x, mode),
+        _ => Err("bad profile".into()),
+    }
+}
+
+fn encode(x: &[u8], mode: u8) -> R<Vec<u8>> {
+    if x.is_empty() || x.len() > MAX {
+        return Err("bad size".into());
+    }
+    let mut s = Stream::new(None)?;
+    process(&mut s, &mut x.to_vec(), mode)?;
+    let body = s.finish();
+    let raw = body.len() >= x.len();
+    let mut out = MAGIC.to_vec();
+    out.push(if raw { 0 } else { mode });
+    out.extend((x.len() as u32).to_be_bytes());
+    out.extend_from_slice(if raw { x } else { &body });
+    out.extend(digest(&out, x));
+    Ok(out)
+}
+
+fn digest(packet: &[u8], x: &[u8]) -> [u8; TAG] {
+    let mut h = blake3::Hasher::new();
+    h.update(DOMAIN);
+    h.update(packet);
+    h.update(x);
+    h.finalize().as_bytes()[..TAG].try_into().unwrap()
+}
+
+fn decode(packet: &[u8]) -> R<Vec<u8>> {
+    if !(HEADER + TAG + 1..=MAX + HEADER + TAG).contains(&packet.len()) || &packet[..4] != MAGIC {
+        return Err("bad packet".into());
+    }
+    let mode = packet[4];
+    let n = u32::from_be_bytes(packet[5..9].try_into().unwrap()) as usize;
+    if n == 0 || n > MAX {
+        return Err("bad decoded length".into());
+    }
+    let end = packet.len() - TAG;
+    let body = &packet[HEADER..end];
+    let x = if mode == 0 && body.len() == n {
+        body.to_vec()
+    } else if mode != 0 && body.len() < n {
+        let mut s = Stream::new(Some(body))?;
+        let mut x = vec![0; n];
+        process(&mut s, &mut x, mode)?;
+        x
+    } else {
+        return Err("bad body".into());
+    };
+    if packet[end..] != digest(&packet[..end], &x) {
+        return Err("bad tag".into());
+    }
+    if mode != 0 && encode(&x, mode)? != packet {
+        return Err("noncanonical".into());
+    }
+    Ok(x)
+}
+
+fn run() -> R<()> {
+    let a: Vec<_> = std::env::args().collect();
+    let (mode, path, out) = match a.len() {
+        5 if a[1] == "encode" => (
+            Some(a[2].parse::<u8>().map_err(|_| "bad mode")?),
+            &a[3],
+            &a[4],
+        ),
+        4 if a[1] == "decode" => (None, &a[2], &a[3]),
+        _ => return Err("encode MODE IN OUT | decode IN OUT".into()),
+    };
+    let mut src = Vec::new();
+    std::fs::File::open(path)
+        .map_err(|e| e.to_string())?
+        .take((MAX + HEADER + TAG + 1) as u64)
+        .read_to_end(&mut src)
+        .map_err(|e| e.to_string())?;
+    let data = match mode {
+        Some(m) => encode(&src, m)?,
+        None => decode(&src)?,
+    };
+    let mut f = OpenOptions::new()
+        .write(true)
+        .create_new(true)
+        .open(out)
+        .map_err(|e| e.to_string())?;
+    f.write_all(&data)
+        .and_then(|_| f.flush())
+        .map_err(|e| e.to_string())
+}
+
+fn main() {
+    if let Err(e) = run() {
+        eprintln!("{e}");
+        std::process::exit(1)
+    }
+}
+use std::collections::HashMap;
+const SMALL: usize = 65536;
+
+#[derive(Default)]
+struct History {
+    followers: HashMap<(u8, u32), Vec<u8>>,
+}
+impl History {
+    fn keys(prefix: &[u8]) -> impl Iterator<Item = (u8, u32)> + '_ {
+        let mut v = 0;
+        (0..=prefix.len().min(3)).map(move |n| {
+            if n > 0 {
+                v |= (prefix[prefix.len() - n] as u32) << (8 * (n - 1))
+            }
+            (n as u8, v)
+        })
+    }
+    fn order(&self, prefix: &[u8]) -> ([u8; 256], usize) {
+        let mut order = [0; 256];
+        let mut seen = [false; 256];
+        let mut count = 0;
+        let mut strength = 0;
+        let keys: Vec<_> = Self::keys(prefix).collect();
+        for key in keys.into_iter().rev() {
+            if let Some(list) = self.followers.get(&key) {
+                if count == 0 {
+                    strength = key.0 as usize * 2 + usize::from(list.len() == 1)
+                }
+                for &v in list {
+                    if !seen[v as usize] {
+                        order[count] = v;
+                        seen[v as usize] = true;
+                        count += 1;
+                    }
+                }
+            }
+        }
+        for v in 0..=255u8 {
+            if !seen[v as usize] {
+                order[count] = v;
+                count += 1
+            }
+        }
+        (order, strength)
+    }
+    fn update(&mut self, prefix: &[u8], b: u8) {
+        for key in Self::keys(prefix) {
+            let list = self.followers.entry(key).or_default();
+            if let Some(j) = list.iter().position(|&v| v == b) {
+                list.remove(j);
+            }
+            list.insert(0, b);
+        }
+    }
+}
+
+fn transpose(x: &[u8], inverse: bool) -> Vec<u8> {
+    let n = x.len();
+    let mut y = vec![0; n];
+    for i in 0..n {
+        for p in 0..8 {
+            let a = 8 * i + p;
+            let b = p * n + i;
+            let (from, to) = if inverse { (b, a) } else { (a, b) };
+            y[to / 8] |= bit(x, from) << (7 - to % 8);
+        }
+    }
+    y
+}
+
+fn wheel(k: usize) -> [u8; 3] {
+    let h = k * 1530 / 128;
+    let up = (h % 255) as u8;
+    let down = 255 - up;
+    match h / 255 {
+        0 => [255, up, 0],
+        1 => [down, 255, 0],
+        2 => [0, 255, up],
+        3 => [0, down, 255],
+        4 => [up, 0, 255],
+        _ => [255, 0, down],
+    }
+}
+
+fn landing(n: usize) -> ([u8; 3], [u8; 3]) {
+    let r = n % 256;
+    let f = r.min(256 - r);
+    (
+        wheel((32 + 40 * r + f) % 128),
+        wheel((224 + 40 * r - f) % 128),
+    )
+}
+
+fn group(mode: u8, prev: u8) -> usize {
+    let v = prev as usize;
+    match mode {
+        10 | 14 => 0,
+        11 | 15 | 18 => (8 - prev.leading_zeros() as usize).min(7),
+        12 => v % 8,
+        13 | 16 | 17 => {
+            let j = if mode == 17 {
+                (29 * v + 53) % 128
+            } else {
+                v % 128
+            };
+            let (a, c) = landing(j + 1);
+            a[0].abs_diff(c[0]) as usize / 32
+        }
+        _ => unreachable!(),
+    }
+}
+
+fn bytes(s: &mut Stream<'_>, x: &mut [u8], mode: u8) -> R<()> {
+    if x.len() > SMALL {
+        return Err("large byte stream".into());
+    }
+    let planes = matches!(mode, 14..=16);
+    if planes && s.read.is_none() {
+        x.copy_from_slice(&transpose(x, false))
+    }
+    let mut h = History::default();
+    let mut last = if mode == 18 {
+        vec![0u32; 65536]
+    } else {
+        Vec::new()
+    };
+    let mut parent = [Counts::NEW; 256];
+    let mut child = vec![
+        Counts::NEW;
+        256 * if mode == 9 {
+            256
+        } else if mode == 18 {
+            72
+        } else if matches!(mode, 10 | 14) {
+            8
+        } else {
+            64
+        }
+    ];
+    let mut prev = 0;
+    for i in 0..x.len() {
+        let (mut order, strength) = if mode == 9 {
+            ([0; 256], 0)
+        } else {
+            h.order(&x[..i])
+        };
+        let mut matched = false;
+        if mode == 18 && i >= 6 {
+            let prefix = &x[i - 6..i];
+            let hash = prefix
+                .iter()
+                .fold(0u32, |a, &b| a.wrapping_mul(257).wrapping_add(b as u32));
+            let pos = (hash.wrapping_mul(0x9E3779B1) >> 16) as usize;
+            let j = last[pos] as usize;
+            last[pos] = i as u32;
+            if j >= 6 && &x[j - 6..j] == prefix {
+                let n = order.iter().position(|&v| v == x[j]).unwrap();
+                order[..=n].rotate_right(1);
+                matched = true;
+            }
+        }
+        let key = if mode == 9 {
+            prev as usize
+        } else {
+            if matched {
+                64 + group(mode, prev)
+            } else {
+                8 * group(mode, prev) + strength
+            }
+        };
+        let target = if s.read.is_some() {
+            0
+        } else if mode == 9 {
+            x[i]
+        } else {
+            order.iter().position(|&v| v == x[i]).unwrap() as u8
+        };
+        let mut node = 1;
+        for shift in (0..8).rev() {
+            let local = &mut child[256 * key + node];
+            let p = &mut parent[node];
+            let (z, o) = local.refine(p.pair());
+            let b = s.symbol(z, o, (target >> shift) & 1)?;
+            p.update(b, 4096);
+            local.update(b, 1024);
+            node = node * 2 + b as usize;
+        }
+        prev = (node - 256) as u8;
+        x[i] = if mode == 9 {
+            prev
+        } else {
+            order[prev as usize]
+        };
+        if mode != 9 {
+            h.update(&x[..i], x[i])
+        }
+    }
+    if planes && s.read.is_some() {
+        x.copy_from_slice(&transpose(x, true))
+    }
+    Ok(())
+}
+```
+
+## Appendix B. Build and file-level selection
+
+Run the scripts with Bash from the K8R2 directory. The selected file contains its own mode.
+
+### K8R2/build.sh
+
+```bash
+set -eu
+deps="$HOME/Desktop/K8DNZ/target/release/deps"
+for lib in "$deps"/libblake3-*.rlib; do
+    if rustc --edition=2021 -O -L "dependency=$deps" --extern "blake3=$lib" "$1.rs" -o "$1"; then exit 0; fi
+done
+exit 1
+```
+
+### K8R2/select.sh
+
+```bash
+set -euo pipefail
+raw=$1
+dest=$2
+test ! -e "$dest"
+stage=$(mktemp -d "${TMPDIR:-/tmp}/k8-selection.XXXXXXXX")
+best=999999
+for mode in 5 11 18; do
+    ./codec encode "$mode" "$raw" "$stage/$mode"
+    size=$(wc -c < "$stage/$mode")
+    if (( size < best )); then
+        best=$size
+        pick=$mode
+    fi
+done
+cp -n "$stage/$pick" "$dest"
+printf '%s %s %d\n' "$raw" "$pick" "$best"
+rm "$stage/5" "$stage/11" "$stage/18"
+rmdir "$stage"
+```
+
+## Appendix C. Verify the physical pair and the exact rank inverse
+
+The machine comparison uses the original Rust core. The independent coordinate check uses only the codec and BLAKE3 at build time.
+
+### K8R2/check_pair.rs
+
+```rust
+#[allow(dead_code)]
+mod trial {
+    include!("codec.rs");
+    use k8dnz_core::vision::{wave_b_field::WaveBField, VisionMachine, VisionRecipe};
+    use std::collections::BTreeMap;
+    pub fn check() {
+        let mut m = VisionMachine::new(VisionRecipe::fixed_v1(), 0).unwrap();
+        let mut pairs = BTreeMap::new();
+        let mut hist = [0; 8];
+        let mut n = 0;
+        for t in 1..=65536 {
+            let record = m.step().unwrap();
+            let sample = WaveBField::Triangle2.sample_landing(&record, 0);
+            assert_eq!(sample.is_some(), t % 256 == 0);
+            if let Some(p) = sample {
+                n += 1;
+                let (a, c) = landing(n);
+                assert_eq!(p.to_bytes(), [a[0], a[1], a[2], c[0], c[1], c[2]]);
+                if n <= 128 {
+                    hist[group(13, (n - 1) as u8)] += 1
+                }
+                pairs.entry(p.to_bytes()).or_insert(Vec::new()).push(n);
+                if n == 128 {
+                    assert_eq!(pairs.len(), 128)
+                }
+            }
+        }
+        let aliases = pairs.values().filter(|v| v.len() > 1).count();
+        assert_eq!((n, pairs.len(), aliases), (256, 224, 32));
+        println!(
+            "landings={n} unique={} repeated={} groups={:?}",
+            pairs.len(),
+            aliases,
+            hist
+        );
+        for v in pairs.values().filter(|v| v.len() > 1).take(3) {
+            println!("{v:?}")
+        }
+    }
+}
+fn main() {
+    trial::check()
+}
+```
+
+### K8R2/palette.sh
+
+```bash
+set -eu
+deps="$HOME/Desktop/K8DNZ/target/release/deps"
+for b in "$deps"/libblake3-*.rlib; do
+    for c in "$deps"/libk8dnz_core-*.rlib; do
+        if rustc --edition=2021 -O -L "dependency=$deps" --extern "blake3=$b" --extern "k8dnz_core=$c" check_pair.rs -o check_pair; then
+            ./check_pair
+            exit 0
+        fi
+    done
+done
+exit 1
+```
+
+### K8R2/coordinates.rs
+
+```rust
+#[allow(dead_code)]
+mod trial {
+    include!("codec.rs");
+
+    fn grid(rgb: [u8; 3]) -> usize {
+        (0..128)
+            .find(|&k| wheel(k) == rgb)
+            .expect("missing grid color")
+    }
+
+    fn recover(bank: u8, pair: ([u8; 3], [u8; 3])) -> u8 {
+        let a = grid(pair.0);
+        let c = grid(pair.1);
+        let e = (a + 192 - c) % 128;
+        assert_eq!(e % 2, 0);
+        let d = e / 2;
+        let low_a = (32 + 41 * d) % 128;
+        let branch = (a ^ low_a) >> 6;
+        let n = d + 64 * branch;
+        let index = (n + 127) % 128;
+        assert_eq!(landing(index + 1), pair);
+        bank * 128 + index as u8
+    }
+
+    pub fn verify() {
+        let mut multiplicity = [0; 64];
+        for x in 0..=255u8 {
+            let bank = x >> 7;
+            let n = (x as usize % 128) + 1;
+            let pair = landing(n);
+            let d = (grid(pair.0) + 192 - grid(pair.1)) % 128 / 2;
+            multiplicity[d] += 1;
+            assert_eq!(recover(bank, pair), x);
+        }
+        assert_eq!(multiplicity, [4; 64]);
+        println!("rank_roundtrip=256/256 candidates_per_difference=4");
+    }
+}
+fn main() {
+    trial::verify()
+}
+```
+
+## Appendix D. Reproduce the original KB12 diagnostic
+
+This source includes the unmodified archived full12.rs. The companion kit carries that reference, whose exact saved location and hash are identified above.
+
+### K8R2/screen.rs
+
+```rust
+mod kb {
+    #![allow(dead_code)]
+    include!("full12.rs");
+
+    const NEW: Count = Count { zero: 1, one: 1 };
+
+    fn learn(c: &mut Count, b: u8, delta: u32, cap: u32) -> usize {
+        if b == 0 {
+            c.zero += delta
+        } else {
+            c.one += delta
+        }
+        if c.zero + c.one < cap {
+            return 0;
+        }
+        c.zero = (c.zero + 1) / 2;
+        c.one = (c.one + 1) / 2;
+        1
+    }
+
+    struct Meter {
+        lo: u64,
+        hi: u64,
+        shifted: usize,
+    }
+
+    impl Meter {
+        fn feed(&mut self, c: Count, bit: u8) -> usize {
+            let mid = midpoint(self.lo, self.hi, c);
+            if bit == 0 {
+                self.hi = mid
+            } else {
+                self.lo = mid + 1
+            }
+            let before = self.shifted;
+            loop {
+                let off = if self.hi < HALF {
+                    0
+                } else if self.lo >= HALF {
+                    HALF
+                } else if self.lo >= Q1 && self.hi < Q3 {
+                    Q1
+                } else {
+                    break;
+                };
+                self.lo = (self.lo - off) << 1;
+                self.hi = ((self.hi - off) << 1) | 1;
+                self.shifted += 1;
+            }
+            self.shifted - before
+        }
+    }
+
+    pub fn measure(name: &str, x: &[u8]) {
+        let mut visits = [0usize; 4096];
+        let mut ones = [0usize; 4096];
+        let mut bits = [0usize; 4096];
+        let mut rescales = [0usize; 4096];
+        let mut repeated = 0;
+        let mut blank = 0;
+        let mut repeat_cost = 0;
+        let mut repeat0_cost = 0;
+        let mut repeat_blank = 0;
+        let mut flags = [NEW; 2];
+        let mut prev = 0;
+        let mut flagmeter = Meter {
+            lo: 0,
+            hi: TOP,
+            shifted: 0,
+        };
+        let mut all = [NEW; 4096];
+        let mut kt = all;
+        let mut long = all;
+        let mut row0 = all;
+        let mut raw = Meter {
+            lo: 0,
+            hi: TOP,
+            shifted: 0,
+        };
+        let mut fast = Meter {
+            lo: 0,
+            hi: TOP,
+            shifted: 0,
+        };
+        let mut slow = Meter {
+            lo: 0,
+            hi: TOP,
+            shifted: 0,
+        };
+        let mut sparse = Meter {
+            lo: 0,
+            hi: TOP,
+            shifted: 0,
+        };
+        let mut dup = false;
+        let mut skip = Meter {
+            lo: 0,
+            hi: TOP,
+            shifted: 0,
+        };
+        for i in 0..x.len() * 8 {
+            if i % WIDTH == 0 {
+                let p = i / 8;
+                let row = &x[p..p + 216];
+                dup = p > 0 && row == &x[p - 216..p];
+                let empty = row.iter().all(|&b| b == 0);
+                blank += empty as usize;
+                repeated += dup as usize;
+                repeat_blank += (empty && dup) as usize;
+                if p > 0 {
+                    let flag = dup as u8;
+                    flagmeter.feed(flags[prev], flag);
+                    skip.feed(flags[prev], flag);
+                    flags[prev].observe(flag);
+                    prev = flag as usize;
+                }
+            }
+            let c = context(x, i);
+            let b = get_bit(x, i);
+            visits[c] += 1;
+            ones[c] += b as usize;
+            let cost = raw.feed(all[c], b);
+            bits[c] += cost;
+            rescales[c] += learn(&mut all[c], b, 1, 256);
+            fast.feed(kt[c], b);
+            learn(&mut kt[c], b, 2, 512);
+            slow.feed(long[c], b);
+            learn(&mut long[c], b, 1, 4096);
+            sparse.feed(row0[c], b);
+            if !dup {
+                skip.feed(row0[c], b);
+            } else {
+                repeat_cost += cost;
+                if c == 0 {
+                    repeat0_cost += cost;
+                }
+            }
+            learn(&mut row0[c], b, 1, if c == 0 { 16384 } else { 256 });
+        }
+        let best = |m: &Meter| 25 + (m.shifted + 2 + 7) / 8;
+        println!("{} kb12 {} half {} long {} zero {} zero_copy {} blank {} repeated {} blank_dup {} dup_shifts {} dup0_shifts {} flag_shifts {} base_bits {} zero_bits {} copy_bits {}",name,best(&raw),best(&fast),best(&slow),best(&sparse),best(&skip),blank,repeated,repeat_blank,repeat_cost,repeat0_cost,flagmeter.shifted,raw.shifted+2,sparse.shifted+2,skip.shifted+2);
+        let mut rows = String::from("context\tvisits\tones\tshifts\trescales\n");
+        for c in 0..4096 {
+            rows.push_str(&format!(
+                "{}\t{}\t{}\t{}\t{}\n",
+                c, visits[c], ones[c], bits[c], rescales[c]
+            ));
+        }
+        std::fs::write(format!("{}.counts", name), rows).unwrap();
+    }
+}
+fn main() {
+    for arg in std::env::args().skip(1) {
+        let path = std::path::Path::new(&arg);
+        let x = std::fs::read(path).unwrap();
+        assert_eq!(x.len(), 513216);
+        kb::measure(path.file_stem().unwrap().to_str().unwrap(), &x);
+    }
+}
+```
+
+### K8R2/screen.txt
+
+```text
+ptt5 kb12 28267 half 26616 long 26341 zero 25979 zero_copy 25993 blank 407 repeated 435 blank_dup 402 dup_shifts 5990 dup0_shifts 5881 flag_shifts 338 base_bits 225934 zero_bits 207626 copy_bits 207739
+ccitt1 kb12 18068 half 16219 long 15228 zero 15136 zero_copy 15134 blank 1411 repeated 1389 blank_dup 1378 dup_shifts 18866 dup0_shifts 18775 flag_shifts 521 base_bits 144339 zero_bits 120883 copy_bits 120870
+ccitt2 kb12 11617 half 9761 long 8499 zero 8325 zero_copy 8343 blank 428 repeated 491 blank_dup 420 dup_shifts 6903 dup0_shifts 6625 flag_shifts 526 base_bits 92729 zero_bits 66399 copy_bits 66543
+```
+
+## Appendix E. Reproduce the measured packet comparisons
+
+For the combined check use replay.sh mixed. The optional local scripts are only needed to reproduce the separate system-file comparison.
+
+### K8R2/packet-check.sh
+
+```bash
+set -euo pipefail
+work=$(mktemp -d "${TMPDIR:-/tmp}/k8r2-packets.XXXXXXXX")
+cp codec.rs build.sh input.sha256 pages.sha256 "$work/"
+cp -R packets "$work/"
+grep -E '  (new|verified)/' packets.sha256 > "$work/check.sha256"
+cd "$work"
+(cd packets && shasum -a 256 -c ../check.sha256 >/dev/null)
+bash build.sh codec
+mkdir input
+for f in ptt5 ccitt1 ccitt2; do
+    ./codec decode "packets/new/$f.5" "$f.bin"
+done
+for f in Genesis1.txt alice29.txt fields.c ptt5 kennedy.xls; do
+    ./codec decode "packets/verified/$f.pick" "input/$f"
+done
+shasum -a 256 -c pages.sha256
+shasum -a 256 -c input.sha256
+printf 'Recovered eight files in %s\n' "$work"
+```
+
+### K8R2/replay.sh
+
+```bash
+set -euo pipefail
+base="$HOME/K8DNZ-evidence/m8-sr4g.NKFWzY3x"
+examples="$base/reference/k8dnz-sr1.wwczQBgX"
+samples="/tmp/k8dnz-q1-holdout.GR813i/samples"
+work=$(mktemp -d "${TMPDIR:-/tmp}/k8r2-check.XXXXXXXX")
+printf 'Run directory %s\n' "$work"
+cp codec.rs build.sh select.sh *.sha256 "$work/"
+cd "$work"
+bash build.sh codec
+mkdir new verified decoder input
+cp codec decoder/
+(cd "$base/inputs" && shasum -a 256 -c "$work/pages.sha256" >/dev/null)
+check_packet() {
+    local ref=$1
+    local packet=$2
+    local label=$3
+    cp "$packet" decoder/current.bin
+    (cd decoder && ./codec decode current.bin current.out)
+    cmp "$ref" decoder/current.out
+    mv decoder/current.out "$label.out"
+    rm decoder/current.bin
+    printf '%s %d exact\n' "$label" "$(wc -c < "$packet")"
+}
+for f in ptt5 ccitt1 ccitt2; do
+    src="$base/inputs/$f.bin"
+    ./codec encode 5 "$src" "new/$f.5"
+    check_packet "$src" "new/$f.5" "full-$f"
+done
+grep '  new/' packets.sha256 | shasum -a 256 -c - >/dev/null
+if [[ ${1:-pages} == mixed ]]; then
+    cp "$examples/Genesis1.txt" input/
+    cp "$examples/alice29.txt" input/
+    cp "$samples/fields.c" "$samples/kennedy.xls" input/
+    head -c 65536 "$base/inputs/ptt5.bin" > input/ptt5
+    shasum -a 256 -c input.sha256 >/dev/null
+    for f in Genesis1.txt alice29.txt fields.c ptt5 kennedy.xls; do
+        bash select.sh "input/$f" "verified/$f.pick" >/dev/null
+        check_packet "input/$f" "verified/$f.pick" "small-$f"
+    done
+    grep '  verified/' packets.sha256 | shasum -a 256 -c - >/dev/null
+fi
+printf 'Verified packet hashes and exact bytes\n'
+```
+
+### K8R2/local-input.sh
+
+```bash
+set -eu
+mkdir local
+head -c 65536 /usr/share/man/man1/bash.1 > local/bash.1
+head -c 65536 /usr/share/vim/vim91/syntax/c.vim > local/c.vim
+head -c 65536 /usr/share/zoneinfo/zone.tab > local/zone.tab
+head -c 65536 /usr/share/file/magic.mgc > local/magic.mgc
+shasum -a 256 local/* > local.sha256
+```
+
+### K8R2/local-test.sh
+
+```bash
+set -euo pipefail
+q="$HOME/Desktop/K8DNZ/target/release/examples/vision_m8_conditional"
+shasum -a 256 -c local.sha256 >/dev/null
+mkdir held
+cp codec held/
+for x in local/*; do
+    f=$(basename "$x")
+    bash select.sh "$x" "held/$f.selected"
+    (cd held && ./codec decode "$f.selected" "$f.out")
+    cmp "$x" "held/$f.out"
+    for kind in gamma numeric; do
+        "$q" encode "$kind" "$x" "held/$f.$kind" >/dev/null 2>&1
+        "$q" decode "held/$f.$kind" "held/$f.$kind.out" >/dev/null 2>&1
+        cmp "$x" "held/$f.$kind.out"
+    done
+    zstd -q -19 -c "$x" > "held/$f.zst"
+    zstd -q -dc "held/$f.zst" | cmp - "$x"
+    wc -c "held/$f.gamma" "held/$f.numeric" "held/$f.zst"
+done
+```
+
+## Appendix F. Frozen confirmation protocol
+
+The page acquisition step remains unverified. The P4 parser comes from the archived project evidence and enforces the original 1,728 by 2,376 dimensions.
+
+### K8R2/freeze.txt
+
+```text
+Fixed raster trial. Freeze K8R2 source 98672a66cf316487a70baeb6bdc4166ff2417481ff539a351edb6e1700b83807, mode 5 against KB12 full12.rs 4e413fd31d5c5b50eaf80f19d4f1a1968c2a938101f1916599b3aa1216a1f71d. Use complete CCITT3 and CCITT4 from the same FUNET collection, in numeric order. P4, 1728 wide, 2376 rows, MSB first, full raw bytes. Both exact, both smaller and aggregate at least 2 percent smaller than KB12. Require both inputs. No alternate page substitution in this trial. Hash before encoding. No tuning.
+Mixed frozen policy. For each 1..65536 byte input compare full packets in order 5, 11, 18 strict shorter only. Mode 0 on internal raw fallback. Three distinct non-raster files plus Genesis1 development. Old mixed panel includes PTT5 prefix. For eventual fresh mixed test use handoff section 27.3, 65536 byte cap per item. No tuning after holdout. Report K8Q1 better gamma/numeric per file and a separate strong external comparison. Require 3/4 wins and 2 percent total over K8Q1. Do not include Genesis in fresh tests.
+```
+
+### K8R2/pbm.rs
+
+```rust
+fn token<'a>(x: &'a [u8], p: &mut usize) -> &'a [u8] {
+    loop {
+        while *p < x.len() && x[*p].is_ascii_whitespace() {
+            *p += 1;
+        }
+
+        if *p < x.len() && x[*p] == b'#' {
+            while *p < x.len() && x[*p] != b'\n' {
+                *p += 1;
+            }
+        } else {
+            break;
+        }
+    }
+
+    let start = *p;
+
+    while *p < x.len()
+        && !x[*p].is_ascii_whitespace()
+        && x[*p] != b'#'
+    {
+        *p += 1;
+    }
+
+    assert!(*p > start);
+
+    &x[start..*p]
+}
+
+fn number(x: &[u8]) -> usize {
+    std::str::from_utf8(x)
+        .unwrap()
+        .parse()
+        .unwrap()
+}
+
+fn main() {
+    let a: Vec<String> = std::env::args().collect();
+
+    assert_eq!(a.len(), 3);
+
+    let x = std::fs::read(&a[1]).unwrap();
+    let mut p = 0;
+
+    assert_eq!(token(&x, &mut p), b"P4");
+
+    let width = number(token(&x, &mut p));
+    let height = number(token(&x, &mut p));
+
+    assert_eq!(width, 1728);
+    assert_eq!(height, 2376);
+
+    let expected = ((width + 7) / 8) * height;
+
+    assert!(p < x.len());
+    assert!(x[p].is_ascii_whitespace());
+
+    if x[p] == b'\r'
+        && x.get(p + 1) == Some(&b'\n')
+        && x.len() - p == expected + 2
+    {
+        p += 2;
+    } else {
+        p += 1;
+    }
+
+    let raster = &x[p..];
+
+    assert_eq!(raster.len(), expected);
+
+    std::fs::write(&a[2], raster).unwrap();
+
+    println!(
+        "width={} height={} raster_B={}",
+        width,
+        height,
+        raster.len()
+    );
+}
+```
+
+### K8R2/holdout.sh
+
+```bash
+set -euo pipefail
+work=$(mktemp -d "${TMPDIR:-/tmp}/k8r2-pages.XXXXXXXX")
+printf 'Trial directory %s\n' "$work"
+cp codec.rs full12.rs build.sh pbm.rs "$work/"
+cd "$work"
+printf '%s  codec.rs\n' 98672a66cf316487a70baeb6bdc4166ff2417481ff539a351edb6e1700b83807 | shasum -a 256 -c -
+printf '%s  full12.rs\n' 4e413fd31d5c5b50eaf80f19d4f1a1968c2a938101f1916599b3aa1216a1f71d | shasum -a 256 -c -
+rustc --edition=2021 -O pbm.rs -o pbm
+for name in ccitt3 ccitt4; do
+    curl -fsSL --connect-timeout 10 --max-time 60 "https://nic.funet.fi/pub/sci/graphics/misc/test-images/$name.pbm.gz" -o "$name.gz"
+    gzip -dc "$name.gz" > "$name.pbm"
+    ./pbm "$name.pbm" "$name.bin"
+done
+shasum -a 256 ccitt*.gz ccitt*.pbm ccitt*.bin > frozen.sha256
+test "$(shasum -a 256 ccitt*.bin | awk '{print $1}' | sort -u | wc -l)" -eq 2
+if grep -Eq '^(0ec3a75089bb5234|b4de070c35e376e8|36bef714ea315e8c)' frozen.sha256; then exit 1; fi
+bash build.sh full12
+bash build.sh codec
+mkdir decode
+cp codec full12 decode/
+for name in ccitt3 ccitt4; do
+    ./full12 encode "$name.bin" "decode/$name.kb12"
+    ./codec encode 5 "$name.bin" "decode/$name.k8r2"
+    (cd decode && ./full12 decode "$name.kb12" "$name.a" && ./codec decode "$name.k8r2" "$name.b")
+    cmp "$name.bin" "decode/$name.a"
+    cmp "$name.bin" "decode/$name.b"
+    printf '%s\t%d\t%d\n' "$name" "$(wc -c < "decode/$name.kb12")" "$(wc -c < "decode/$name.k8r2")" >> trial.tsv
+done
+cat trial.tsv
+awk '{old+=$2;new+=$3;wins+=($3<$2)} END{print old,new,wins; exit !(NR==2 && wins==2 && 100*new<=98*old)}' trial.tsv
+printf 'Fixed-width confirmation gate passed\n'
+```
+
+## Appendix G. Exact identities and compact results
+
+Save these text blocks without changing spaces or tabs when reconstructing the kit. Page names refer to full original rasters. The sample named input/ptt5 is a prefix.
+
+### K8R2/pages.sha256
+
+```text
+0ec3a75089bb52342813496b17e51377bc9eba3cb519a444d67025354841d650  ptt5.bin
+b4de070c35e376e891d9da77a07f9f7e9bd269fd5ed51f79181fdc96b8367051  ccitt1.bin
+36bef714ea315e8ce5fc521c31d3465f219f1c3c204c60ec75a2aefd17e1fd30  ccitt2.bin
+```
+
+### K8R2/input.sha256
+
+```text
+252523533a04e42e77e71d8d384fbcfffa8720f5d9cbd337b8722d3cc569af2a  input/Genesis1.txt
+a3898ddf3d9850b97935a5a6808957f1199ebc5f4031b885e9506ac29df2fa42  input/alice29.txt
+85d73e354cc50cec76cb5a50537cf8dc035f8cbb8480f9e1cbe2f7d6c23393c7  input/fields.c
+6b5c767e53b6a418d631a1f9690c4d615109e4ea240919ad3bcde0f800bd7deb  input/kennedy.xls
+6f92cf1058301e2587b341498626e14f0cb5d5c9f8f9fd5cc5debc6e8846d506  input/ptt5
+```
+
+### K8R2/local.sha256
+
+```text
+8c733e1bff9a2a2408f48ba37ace678558c3a5a6958c8ebbab6390ae9948a15a  local/bash.1
+003b2de3430264700d6573bd2c36d0ab7926a3a8fe014af06c469f6951e680ac  local/c.vim
+dd106a63fb069b7feee691bddd4341094f650fa234286eb9f3c4cbf2d341316f  local/magic.mgc
+e2e8e31c4e10f44576c79345e76060591dbb3eef6ce14e006afc8a373caa9593  local/zone.tab
+```
+
+### K8R2/packets.sha256
+
+```text
+82f677b43fff1f79eb84ecfc0f81173ce0e36a13198e515ea497c291f0765350  new/ptt5.5
+8fb750890812580ba54e97a08c4dc1aa09a1b73d9631f48a11303b6859899685  new/ccitt1.5
+cb15425948cbc3894605a06afb5e3fe25a6d75c06f9ad05e39cea6ae433b82ea  new/ccitt2.5
+becd4bc8e566ae3e844679a00699e315f1501341368e568ed723ee1febfe9263  verified/Genesis1.txt.pick
+ad184a7a12a4a948a7ed8d5ecf497557bdef68b0f4306ac1d265137159102ac1  verified/alice29.txt.pick
+e05833990c6d50d517aed7fb9fd38c22fb47fb3b622f3236da7a81a237af4d1b  verified/fields.c.pick
+69a867c13c1928b2736d30fffb6d0d2bb82764b9324c10ec843aad6adc3e1ff4  verified/kennedy.xls.pick
+19efd2fd087e73cbc3e572618329068bece6d6fbbb07086e2005831159e1d868  verified/ptt5.pick
+eac79fb77e01168526b3f1ad76f5e0d00c9132f622e74f869e4c988a9ab4fd5c  held/bash.1.selected
+d743c65943cbf01d7e63bf834a4351361275af0d7358c2770b601ee7fd3f68a4  held/c.vim.selected
+e8ad505724a74e4efa8a00e92cd26156d690da82b89261832f16f1585c203855  held/magic.mgc.selected
+80c52a1a5eae8c7d1609c24af3ac9d2fc7d839a4a2da7d8a22451207f05f1924  held/zone.tab.selected
+```
+
+### K8R2/scores.tsv
+
+```text
+panel	sample	raw_B	kb12_B	mode2_B	mode3_B	mode4_B	mode5_B	jbig1_B	jbig2_B
+page	ptt5	513216	28267	25979	25593	24562	23171	25917	25414
+page	ccitt1	513216	18068	15136	14812	14284	13640	14761	14910
+page	ccitt2	513216	11617	8325	8210	7856	7528	8591	8454
+```
+
+### K8R2/mixed.tsv
+
+```text
+panel	sample	raw_B	q1_best_B	zstd19_B	m9	m10	m11	m12	m13	m17	m15	m18	winner	stored_B
+target	Genesis1.txt	4201	1414	1212	1764	1235	1235	1245	1243	1240	3227	1216	18	1216
+mixed	alice29.txt	65536	25766	23217	28872	23843	23731	23830	23812	23803	50405	22972	18	22972
+mixed	fields.c	11150	3586	3019	4994	3149	3148	3156	3159	3155	8835	3089	18	3089
+mixed	ptt5	65536	3836	2579	2882	3344	3297	3343	3386	3328	4920	3184	5	1507
+mixed	kennedy.xls	65536	12673	7780	21389	7909	7453	7547	7595	7753	8831	7625	11	7453
+```
+
+### K8R2/local.tsv
+
+```text
+sample	raw_B	q1_gamma	q1_numeric	zstd19	selected_mode	stored_B
+bash.1	65536	21133	22873	18257	18	18421
+c.vim	33800	8985	9444	7470	18	7488
+magic.mgc	65536	7076	7800	4582	18	5711
+zone.tab	18809	9593	9389	8870	18	8227
+```
+
+## End of handoff
+
+The new evidence supports better prediction of both raster bits and byte ranks.
+The physical mechanism remains intact and the palette inverse is verified.
+Independent full-page confirmation and a compression advantage attributable specifically to the paired field are still open.
+
+
+
+### END NOTES - DECEMBER 14 2026 - 17:25 CST
