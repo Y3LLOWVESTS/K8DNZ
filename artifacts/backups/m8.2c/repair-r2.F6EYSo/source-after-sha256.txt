@@ -1,0 +1,2 @@
+0091483abe488f10f92791b4aada32e3ec5ba8ffe46fb324781a545fb46c89f6  docs/vision-evidence-m8/m8.2c/context.rs
+173690eb4ecdd1fa5f05e1ea7d9d3dbc05b4bd71d2e36a57afb7e158727196ed  crates/k8dnz-core/tests/vision_m8_selector.rs

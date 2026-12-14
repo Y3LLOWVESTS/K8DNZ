@@ -26860,3 +26860,702 @@ Create experiments capable of determining whether it exists.
 **END OF CARRYOVER NOTES**
 
 ### END NOTES - DECEMBER 13 2026 - 20:10 CST
+
+### BEGIN NOTES - DECEMBER 13 2026 - 22:45 CST
+
+# **K8DNZ — Session Results & Carryover Summary**
+
+**December 13, 2026 | Fixed Frustum / Cadence Algorithm Research**
+
+This is an excellent point to conclude the session. Your latest terminal output confirms that **M8.2c has formally passed every acceptance gate**, completing the entire M8.2 milestone.
+
+We now have a mathematically verified, reversible binary representation system built upon the reconstructed Cadence mechanism.
+
+# **Session acceptance status**
+
+PASS
+
+Passing tests
+
+# **441**
+
+Failed tests
+
+# **0**
+
+Ignored tests
+
+# **1**
+
+M8.0 — Research contract
+
+M8.1 — Exact temporal addressability
+
+M8.2a — Combinatorial temporal indexing
+
+M8.2b — Generalized distinct-output indexing
+
+M8.2c — Canonical binary selector representation
+
+Original reference stream preservation
+
+Protected source and evidence integrity
+
+Independent process reconstruction
+
+All five new M8.2c tests passed, all 441 workspace tests passed, and all final integrity and acceptance checks succeeded.&#x20;
+
+Pasted text(20261214-044432).txt
+
+
+
+# **1. What we accomplished**
+
+We have successfully progressed from a deterministic geometric mechanism to a functional mathematical representation system without changing the underlying Cadence mechanics.
+
+**Original Cadence vision**
+
+Independent orbitals, simultaneous alignment, fixed frustum, tandem spiral and color emission
+
+**Deterministic mechanical reconstruction**
+
+Exact fixed-point motion and authorized emission events
+
+**Mathematical foundation**
+
+Closed-form dynamics, inverse mathematics, periodicity and field characterization
+
+**M8.1 — Addressability**
+
+Exact measurement of reachable ordered outputs
+
+**M8.2a — Schedule indexing**
+
+Increasing emission schedules ↔ integer ranks
+
+**M8.2b — Distinct-output indexing**
+
+Unique reachable outputs ↔ integer ranks
+
+**M8.2c — Binary representation**
+
+Integer ranks ↔ actual stored binary selectors
+
+## **Exact binary reconstruction**
+
+Successfully demonstrated
+
+This establishes the functional connection between the original vision-inspired mechanism and a reversible data representation.
+
+# **2. The most significant result of this session**
+
+We successfully reconstructed an actual **96-byte RGB sequence from a nine-byte binary selector**, using separate encoder and decoder processes with shared deterministic context.
+
+Both mathematical indexing methods independently accomplished this.
+
+Verified original sequence
+
+# **96 bytes**
+
+Actual stored binary selector
+
+# **9 bytes**
+
+04
+
+A9
+
+FC
+
+C6
+
+04
+
+46
+
+D0
+
+E7
+
+70
+
+Independently reconstructed sequence
+
+# **96 bytes**
+
+Payload size reduction
+
+# **90.625%**
+
+Payload size ratio
+
+# **10.67:1**
+
+Colored cells illustrate byte counts, not the actual RGB values. The selector bytes shown are the actual verified colex payload. Shared context costs are excluded.
+
+### **Actual verified binary selectors**
+
+**Colexicographic schedule selector**
+
+```
+04 A9 FC C6 04 46 D0 E7 70
+```
+
+**Lexicographic distinct-output selector**
+
+```
+02 EA 1A 2C A1 05 9D 63 10
+```
+
+Both selectors reconstructed the same original 96 bytes exactly.&#x20;
+
+Pasted text(20261214-044432).txt
+
+
+
+The shared context was:
+
+| Parameter               | Value                      |
+| ----------------------- | -------------------------- |
+| Recipe                  | `fixed-v1`                 |
+| Field                   | `wave-b-v1-beta2`          |
+| Seed                    | 0                          |
+| Available emissions     | 128                        |
+| Selected emissions      | 16                         |
+| Schedule capacity       | 93,343,021,201,262,177,400 |
+| Necessary selector bits | 67                         |
+| Stored selector bits    | 72                         |
+| Padding bits            | 5                          |
+
+**This is no longer merely a theoretical selector-size calculation. Actual binary files were created, decoded and compared byte for byte.**
+
+However, this remains a representation of reachable data under shared context, not proof of general-purpose compression.
+
+# **3. Mathematical findings**
+
+## **M8.1 — Exact temporal addressability**
+
+We established how many different ordered outputs can be constructed by selecting authorized emissions from a deterministic source stream.
+
+For a horizon of \\(H\\) emissions and a selection of \\(m\\) emissions, the number of possible increasing schedules is:
+
+\\[ S(H,m)=\binom{H}{m} \\]
+
+The number of genuinely distinct reachable outputs satisfies:
+
+\\[ D(H,m)\leq S(H,m) \\]
+
+Equality holds when the source prefix contains no repeated emissions.
+
+This gives us an exact foundation for measuring how much information can be represented through temporal selection.
+
+## **M8.2a — Combinatorial temporal indexing**
+
+We established reversible indexing of strictly increasing schedules using the combinatorial number system:
+
+\\[ R(n_1,\ldots,n_m)= \sum\_{i=1}^{m}\binom{n_i-1}{i} \\]
+
+Rather than storing every emission index individually, the entire schedule can be represented by one integer.
+
+## **M8.2b — Generalized distinct-output indexing**
+
+We successfully extended the representation to handle repeated emissions and collisions.
+
+Different schedules may generate identical output sequences. Our generalized algorithm assigns ranks to distinct reachable outputs rather than counting those redundant schedules separately.
+
+This established exact output ranking, unranking, canonical schedule recovery and rejection of unreachable targets.
+
+## **M8.2c — Canonical binary representation**
+
+We converted the integer ranks into actual binary payloads using:
+
+\\[ b=\lceil\log_2D\rceil \\]
+
+\\[ B=\left\lceil\frac{b}{8}\right\rceil \\]
+
+The representation uses unsigned big-endian integers, exact byte lengths and zero-filled leading padding.
+
+Every valid rank has exactly one canonical binary representation within its domain.
+
+No floating-point arithmetic, π, additional dependencies or randomized searches were required.
+
+# **4. Consolidated verification results**
+
+## **Exhaustive mathematical testing**
+
+| Measurement                           | Verified result |
+| ------------------------------------- | --------------- |
+| Exhaustive synthetic source streams   | 511             |
+| Exact capacity checks                 | 4,608           |
+| Exhaustive target checks              | 349,013         |
+| Reachable targets verified            | 19,171          |
+| Unreachable targets rejected          | 329,842         |
+| Collision-containing domains          | 3,062           |
+| Combinatorial oracle schedule checks  | 131,071         |
+| Synthetic schedule binary round trips | 87,381          |
+| Synthetic output binary round trips   | 19,171          |
+
+## **Binary representation testing**
+
+| Measurement                                          | Verified result |
+| ---------------------------------------------------- | --------------- |
+| Exhaustive encoding domains                          | 256             |
+| Valid encodings verified                             | 32,896          |
+| Invalid encodings rejected                           | 32,385          |
+| Total exhaustive encoding candidates                 | **65,281**      |
+| Integer widths verified                              | 128             |
+| Maximum tested selector width in the schedule domain | 125 bits        |
+| Maximum tested schedule selector payload             | 16 bytes        |
+| Malformed process-level rejections                   | 8               |
+
+## **Production Cadence testing**
+
+| Measurement                                       | Verified result |
+| ------------------------------------------------- | --------------- |
+| Recipe variants                                   | 2               |
+| Color field variants                              | 4               |
+| Seed test values                                  | 9               |
+| Total configurations                              | 72              |
+| Production matrix rows                            | 2,088           |
+| Production prefix rank checks                     | 18,432          |
+| Primary binary round trips                        | 4,176           |
+| Additional binary probes                          | 16,848          |
+| Combined production binary round trips and probes | **21,024**      |
+| Zero-byte selector rows                           | 504             |
+| Invalid payload length rows                       | 0               |
+| Production collision rows                         | 0               |
+
+The latest M8.2c measurements match our planned acceptance targets exactly.&#x20;
+
+Pasted text(20261214-044432).txt
+
+
+
+These counts describe different verification categories and should not all be added together as independent experiments.
+
+# **5. Important scientific observations**
+
+## **Finding A — Temporal addressability is mathematically real**
+
+The deterministic emission stream supports a precisely measurable representation space. We can calculate its capacity, identify reachable sequences and reconstruct them through integer selectors.
+
+This is now experimentally established within the tested domains.
+
+## **Finding B — Collision handling is essential**
+
+### **Exhaustive source/selection domains**
+
+# **66.45%**
+
+contained schedule collisions
+
+Collision-containing domains
+
+**3,062**
+
+Collision-free domains
+
+**1,546**
+
+The generalized output index is therefore a substantive mathematical improvement over treating all schedules as distinguishable outputs.
+
+## **Finding C — Production prefixes demonstrated strong distinctness**
+
+Across the 72 tested configurations, the first 128 authorized emissions were distinct within each configuration.
+
+Consequently, all 2,088 production matrix rows had:
+
+\\[ D(H,m)=S(H,m) \\]
+
+That is encouraging for finite temporal addressability, although it does not establish uniqueness across every possible seed, longer horizons or different configurations.
+
+## **Finding D — The two ranking conventions are genuinely different**
+
+We observed differing example ranks in 1,534 of 2,088 production matrix rows.
+
+### **Ranking convention comparison**
+
+Different ranks
+
+**1,534 (73.47%)**
+
+Identical ranks
+
+**554 (26.53%)**
+
+Despite these differences, both ranking methods required exactly 4,320 payload bytes when summing their example selectors over the complete production matrix.
+
+Neither currently demonstrates a production payload-size advantage over the other.
+
+## **Finding E — Zero-byte selectors are functional**
+
+We also independently reconstructed 48 bytes from a zero-byte selector file.
+
+Selector payload
+
+# **0 bytes**
+
+**Shared deterministic context**
+
+Recipe + field + seed + horizon + selection length + ranking convention
+
+# **48 bytes**
+
+Exactly reconstructed
+
+This worked because selecting all eight available emissions leaves only one possible ordered output. No additional selection information is needed.
+
+It is an important deterministic reconstruction control, not information creation from nothing. The shared context determines the output.&#x20;
+
+Pasted text(20261214-044432).txt
+
+
+
+# **6. The mathematical representation surface**
+
+The following table illustrates what our now-verified binary representation provides for collision-free prefixes with a horizon of 128 emissions.
+
+| Selected emissions | Raw RGB bytes | Selector bits | Stored bytes | Payload reduction |
+| ------------------ | ------------- | ------------- | ------------ | ----------------- |
+| 1                  | 6             | 7             | 1            | 83.33%            |
+| 2                  | 12            | 13            | 2            | 83.33%            |
+| 4                  | 24            | 24            | 3            | 87.50%            |
+| 8                  | 48            | 41            | 6            | 87.50%            |
+| 16                 | 96            | 67            | 9            | 90.63%            |
+| 32                 | 192           | 101           | 13           | 93.23%            |
+| 64                 | 384           | 125           | 16           | 95.83%            |
+| 128                | 768           | 0             | 0            | 100.00%           |
+
+### **Raw RGB versus binary selector size**
+
+128-emission horizon · Shared context excluded
+
+1 emissions
+
+6 B → 1 B
+
+2 emissions
+
+12 B → 2 B
+
+4 emissions
+
+24 B → 3 B
+
+8 emissions
+
+48 B → 6 B
+
+16 emissions
+
+96 B → 9 B
+
+32 emissions
+
+192 B → 13 B
+
+64 emissions
+
+384 B → 16 B
+
+128 emissions
+
+768 B → 0 B
+
+Raw RGB
+
+Selector payload
+
+The 32-, 64- and 128-emission rows are calculated extensions of the verified representation, rather than separate measured process-level payload experiments.
+
+The important qualification is that increasing the selected length also restricts the proportion of arbitrary RGB sequences that can be represented. A small selector is valuable only when the desired output belongs to its reachable domain.
+
+# **7. Repository preservation and engineering integrity**
+
+We successfully completed this session without modifying the accepted mechanical engine, existing color fields or suspended legacy systems.
+
+The original 96-byte mechanical reference stream continues to produce the exact established SHA-256:
+
+```
+e912e64067b89d53f0bd11e9c32eede2f426aae692a0d4e096401544dcec5aa6
+```
+
+The final protected source preflight, postflight, source hashes and evidence hashes all passed.&#x20;
+
+Pasted text(20261214-044432).txt
+
+
+
+### **Workspace regression progression**
+
+416424432440448M7jM8.1M8.2aM8.2bM8.2c
+
+We added 20 passing tests beyond the accepted M7j foundation.
+
+## **Problems encountered and resolved**
+
+| Problem                                  | Resolution                    |
+| ---------------------------------------- | ----------------------------- |
+| Intermittent legacy ApexTrace regression | Serial test execution         |
+| Incorrect Rust `Option` handling         | Corrected context adapter     |
+| Incorrect one-bit boundary expectation   | Corrected test assertion      |
+| macOS BSD AWK incompatibility            | Portable R2 corrective script |
+
+The last three issues originated in my implementation and corrective scripting. All were resolved without weakening acceptance criteria.
+
+The suspected concurrency-related cause of the legacy regression remains unconfirmed, but serial execution successfully passed every workspace test required by our gates.
+
+The two existing core compiler warnings remain intentionally untouched.
+
+# **8. Accepted evidence locations**
+
+These directories are important and should be preserved for subsequent sessions.
+
+| Milestone | Accepted evidence directory       |
+| --------- | --------------------------------- |
+| M8.1      | `artifacts/logs/m8.1/run.1DE9uh`  |
+| M8.2a     | `artifacts/logs/m8.2a/run.NsXV8w` |
+| M8.2b     | `artifacts/logs/m8.2b/run.d7TED6` |
+| M8.2c     | `artifacts/logs/m8.2c/run.o53jwn` |
+
+**Latest corrective patch backup:**
+
+```
+artifacts/backups/m8.2c/repair-r2.F6EYSo
+```
+
+**Latest accepted specification:**
+
+```
+vision-m8-selector-be-v1
+```
+
+**Latest acceptance file:**
+
+```
+artifacts/logs/m8.2c/run.o53jwn/acceptance.txt
+```
+
+The final terminal output also confirms successful regeneration of `codebundle.md`.
+
+## **M8.2c files established**
+
+| File                                               | Responsibility                      |
+| -------------------------------------------------- | ----------------------------------- |
+| `docs/vision-m8.2c.md`                             | Formal representation specification |
+| `docs/vision-evidence-m8/m8.2c/selector.rs`        | Canonical binary packing            |
+| `docs/vision-evidence-m8/m8.2c/context.rs`         | Authorized emission regeneration    |
+| `crates/k8dnz-core/tests/vision_m8_selector.rs`    | Mathematical verification           |
+| `crates/k8dnz-core/examples/vision_m8_selector.rs` | Experimental encoder and decoder    |
+| `scripts/verify_m8_selector.sh`                    | Complete verification pipeline      |
+
+# **9. What has and has not been proven**
+
+It is important that the next session preserves this distinction.
+
+**Established**
+
+Faithful implementation of the agreed fixed-frustum model
+
+Deterministic fixed-point mechanics
+
+Authorized color pair emission
+
+Closed-form mathematical representation
+
+Exact finite temporal addressability
+
+Reversible schedule indexing
+
+Reversible distinct-output indexing
+
+Canonical binary selector representation
+
+Exact reconstruction in separate decoder processes
+
+Preservation of accepted source and reference streams
+
+**Not yet established**
+
+Joint seed-time capacity across the complete seed space
+
+General-purpose independent-data compression advantage
+
+Competitive advantage over conventional codecs
+
+Complete standalone artifact efficiency
+
+Scientific novelty over existing mathematical methods
+
+The ultimate compression ceiling of Cadence
+
+The original vision's precise color law or the function of the hum
+
+We have established a working mathematical representation layer. We have not established that its compression performance exceeds existing techniques.
+
+That is the next scientific challenge.
+
+# **10. Next session — M8.3 Joint Seed-Time Addressability**
+
+This is where I believe the research becomes particularly interesting.
+
+Until now, the seed has remained fixed within each individual addressability experiment. We have investigated how much information can be represented through temporal selection.
+
+The next phase introduces both dimensions simultaneously:
+
+\\[ G(s,n_1,n_2,\ldots,n_m) \\]
+
+Where \\(s\\) is the seed and the \\(n_i\\) are the selected authorized emission indices.
+
+### **Joint seed-time research concept**
+
+Each row represents a deterministic seed-specific stream. Temporal selection chooses increasing emission indices within one stream. Cross-seed overlap must be accounted for.
+
+The critical mathematical question is how many distinct outputs exist across the union of these seed-specific domains:
+
+\\[ D\_{\mathrm{joint}}= \left|\bigcup\_{s\in K}\mathcal{O}\_s(H,m)\right| \\]
+
+We cannot simply multiply the number of seeds by the number of schedules and assume that all outputs are unique.
+
+M8.3 should investigate cross-seed collisions, exact joint capacities, seed equivalence classes, canonical joint indexing, seed-selection costs and the potential advantage of combining seed and temporal freedom.
+
+This research should begin with exhaustive reduced domains before proceeding to larger production experiments.
+
+# **11. Updated master roadmap**
+
+### **Milestone 8 research progress**
+
+**5 / 10**
+
+Milestone count, not estimated development effort.
+
+**M8.0 — Research contract**
+
+Accepted
+
+**M8.1 — Exact temporal addressability**
+
+Accepted
+
+**M8.2a — Combinatorial temporal indexing**
+
+Accepted
+
+**M8.2b — Generalized distinct-output indexing**
+
+Accepted
+
+**M8.2c — Canonical binary selectors**
+
+Accepted
+
+**M8.3 — Joint seed-time addressability**
+
+Next session starting point
+
+**M8.4 — Independent-data experiments**
+
+Test practical usefulness
+
+**M8.5 — Complete artifact accounting**
+
+Measure all decoder-essential bytes
+
+**M8.6 — Scientific novelty assessment**
+
+Prior-art and comparative analysis
+
+**M8.7 — Research consolidation**
+
+Final evidence and conclusions
+
+# **12. Carryover instructions for the next session**
+
+The following can be copied directly into the next K8DNZ session alongside the updated codebundle and project materials.
+
+# K8DNZ — Session Continuation Instructions
+
+**Checkpoint:** December 13, 2026\
+**Last accepted milestone:** M8.2c\
+**Next milestone:** M8.3 — Joint Seed-Time Addressability
+
+We have successfully completed the mathematical foundation, exact temporal addressability, combinatorial schedule indexing, generalized distinct-output indexing and canonical binary selector representation of the fixed-frustum Cadence Algorithm.
+
+The current workspace regression baseline is 441 passed, zero failed and one intentionally ignored. All protected source hashes, parent evidence hashes and original reference stream checks passed.
+
+M8.2c demonstrated exact independent-process reconstruction of 96 RGB bytes using a nine-byte binary selector under shared deterministic context. Both colexicographic schedule ranking and lexicographic distinct-output ranking succeeded. A singleton domain also reconstructed 48 bytes using a zero-byte selector.
+
+These are conditional representation results, not claims of arbitrary-data compression. Complete context and metadata accounting remains deferred to M8.5.
+
+**Accepted evidence directories:**
+
+- M8.1: `artifacts/logs/m8.1/run.1DE9uh`
+- M8.2a: `artifacts/logs/m8.2a/run.NsXV8w`
+- M8.2b: `artifacts/logs/m8.2b/run.d7TED6`
+- M8.2c: `artifacts/logs/m8.2c/run.o53jwn`
+
+The latest accepted specification is `vision-m8-selector-be-v1`.
+
+The original reference stream SHA-256 remains:
+
+`e912e64067b89d53f0bd11e9c32eede2f426aae692a0d4e096401544dcec5aa6`
+
+## Next objective
+
+Begin M8.3 by developing a rigorous mathematical and experimental framework for joint seed-time addressability. Investigate the union of reachable output domains across different seeds and increasing emission schedules. Measure cross-seed collisions, exact distinct capacities, seed equivalence, canonical representations and the information cost of selecting both seed and schedule.
+
+Start with independently verifiable exhaustive reduced domains. Do not assume that seed capacity and temporal schedule capacity multiply without collisions.
+
+Review the latest codebundle, updated build plan and carryover materials before implementation.
+
+## Engineering rules
+
+Preserve all accepted source and evidence. Use additive, isolated research modules and independently verifiable tests. Keep the original fixed-frustum mechanics, timing, color fields and authorized emission conditions unchanged.
+
+Use fixed-point integer arithmetic throughout core mathematics. No floating-point operations or π in core logic. No Python. Provide complete paste-ready Bash installers and Rust files with repository-relative paths. Bash code blocks must contain no comments and must be compatible with macOS Bash and BSD utilities.
+
+Use serial workspace regression execution because an intermittent legacy ApexTrace test failure was observed during parallel execution. The suspected race condition remains unconfirmed. Do not modify suspended legacy systems.
+
+Do not execute or propose Git operations without explicit authorization. Do not resume ARK, ApexTrace, timemap, Genesis fitting or compression optimization.
+
+Require every acceptance gate to pass before advancing between milestones. Clearly distinguish proven results, bounded experimental observations, provisional assumptions and unestablished claims.
+
+Continue from M8.3, not from an earlier milestone.
+
+# **13. Final assessment**
+
+I consider this a particularly productive session because we have moved beyond simply generating a deterministic sequence of colors.
+
+We now have the mathematical machinery to determine which sequences are reachable, count them exactly, assign reversible addresses to them, store those addresses as binary data and independently reconstruct their original bytes.
+
+The most important remaining question is whether the structure of the Cadence mechanism provides a meaningful advantage when representing data that was **not generated by Cadence itself**.
+
+The next milestones are designed to answer precisely that question without compromising mathematical rigor or fidelity to the original vision.
+
+# **Session successfully concluded**
+
+Last accepted milestone
+
+**M8.2c**
+
+Workspace baseline
+
+**441 passed / 0 failed**
+
+Outstanding acceptance blockers
+
+**None**
+
+Next milestone
+
+**M8.3**
+
+Project state
+
+**Verified and ready to resume**
+
+We have reached a clean, reproducible stopping point. No further code changes are necessary tonight.
+
+**K8DNZ — M8.2 COMPLETE.**
+
+### END NOTES - DECEMBER 13 2026 - 22:45 CST
