@@ -1,0 +1,7 @@
+./acceptance.txt: OK
+./evidence-integrity.txt: OK
+./original-evidence-manifest.txt: OK
+./regression-record.txt: OK
+./source-integrity.txt: OK
+./vision-wave-m7i.md: OK
+./vision_wave_b_observation_schedules.rs: OK

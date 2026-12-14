@@ -1,0 +1,5 @@
+crates/k8dnz-core/src/vision/math/mod.rs: OK
+crates/k8dnz-core/src/vision/math/wave_inverse.rs: OK
+crates/k8dnz-core/tests/vision_wave_inverse.rs: OK
+crates/k8dnz-core/src/vision/math/wave_sequence.rs: OK
+crates/k8dnz-core/src/vision/wave_field.rs: OK

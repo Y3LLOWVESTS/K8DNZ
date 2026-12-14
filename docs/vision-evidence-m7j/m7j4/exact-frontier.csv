@@ -1,0 +1,3 @@
+beta,budget,lower_emission,upper_emission,lower_tick,upper_tick,actual_readings,previous_lower,previous_upper,status
+2,58,129,129,32895,32895,58,129,129,EXACT
+7,54,129,129,32895,32895,54,129,129,EXACT

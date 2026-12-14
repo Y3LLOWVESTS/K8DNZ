@@ -17,3 +17,5 @@ pub mod wave_field;
 
 #[cfg(test)]
 mod wave_field_tests;
+
+pub mod wave_b_field;

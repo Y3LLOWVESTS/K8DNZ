@@ -1,0 +1,5 @@
+48d10f9f654e51cb0f91381b4cdf84e74de833e86ca15c3e80c618f8c04a681f  docs/vision-wave-m7h.md
+2151fb03b4fcb50fa0d9fd84fb0d2dc4de73b81321231373324fc35a51d0e243  docs/vision-evidence-m7h/acceptance.txt
+d67a8b1405ce7bf5908c7c722212edbc441d60667388bf4b10bf90ab53302d5d  docs/vision-evidence-m7g/protected-source-hashes.txt
+7fb9a621210de3128ffbafba198b187fc9b9498491a9b252f4f07c370b66d9aa  docs/vision-evidence-m7g/evidence-sha256.txt
+3a37a240bee7f687758fdae107ac02e7b824d231fbc222ee1483b5200d999fe1  docs/vision-evidence-m7d/temporal-distribution.csv

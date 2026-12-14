@@ -1,0 +1,52 @@
+   Compiling k8dnz-core v0.1.0 (/Users/mymac/Desktop/K8DNZ/crates/k8dnz-core)
+warning: unused imports: `same_free`, `same_lock`, and `same_quant`
+ --> crates/k8dnz-core/src/recipe/format.rs:7:83
+  |
+7 |     default_recipe, recipe_matches_default_profile, same_field, same_field_clamp, same_free,
+  |                                                                                   ^^^^^^^^^
+8 |     same_lock, same_quant, same_rgb, DEFAULT_PROFILE_ID_TUNED_V4,
+  |     ^^^^^^^^^  ^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `gen_pred_stream_with_omega` is never used
+   --> crates/k8dnz-core/src/lane/mod.rs:635:4
+    |
+635 | fn gen_pred_stream_with_omega(eng: &mut Engine, symbols: u64, max_ticks: u64, omega: LaneOmega) -> Result<Vec<u8>> {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `k8dnz-core` (lib) generated 2 warnings (run `cargo fix --lib -p k8dnz-core` to apply 1 suggestion)
+    Finished `release` profile [optimized] target(s) in 4.73s
+     Running tests/vision_wave_inverse.rs (target/release/deps/vision_wave_inverse-ffe43e4b88e1faae)
+
+running 8 tests
+test vision_m7f_empty_constraints ... ok
+test vision_m7f_exact_single_pair_multiplicity ... M7F_SINGLE_PAIR recipe=FixedV1 seeds=1850
+M7F_SINGLE_PAIR recipe=ShiftedV1 seeds=1850
+ok
+test vision_m7f_impossible_and_invalid_observations ... ok
+test vision_m7f_independent_coordinate_oracle ... M7F_COORDINATE_ORACLE recipe=FixedV1 seeds=242
+M7F_COORDINATE_ORACLE recipe=ShiftedV1 seeds=176
+ok
+test vision_m7f_saturated_index_agreement ... M7F_SATURATED recipe=FixedV1 seed=00000000 candidates=36
+M7F_SATURATED recipe=FixedV1 seed=00000001 candidates=30
+M7F_SATURATED recipe=FixedV1 seed=12345678 candidates=36
+M7F_SATURATED recipe=FixedV1 seed=abcdef01 candidates=30
+M7F_SATURATED recipe=FixedV1 seed=ffffffff candidates=30
+M7F_SATURATED recipe=ShiftedV1 seed=00000000 candidates=2
+M7F_SATURATED recipe=ShiftedV1 seed=00000001 candidates=2
+M7F_SATURATED recipe=ShiftedV1 seed=12345678 candidates=2
+M7F_SATURATED recipe=ShiftedV1 seed=abcdef01 candidates=2
+M7F_SATURATED recipe=ShiftedV1 seed=ffffffff candidates=2
+ok
+test vision_m7f_sparse_and_duplicate_constraints ... ok
+test vision_m7f_temporal_inverse_oracle ... M7F_TEMPORAL_ORACLE recipe=FixedV1 period=16
+M7F_TEMPORAL_ORACLE recipe=ShiftedV1 period=4096
+ok
+test vision_m7f_wrapped_intervals ... M7F_WRAPPED_RANGES=[0..32, 65525..65536]
+ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+

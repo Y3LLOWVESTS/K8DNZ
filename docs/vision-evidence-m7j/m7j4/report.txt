@@ -1,0 +1,654 @@
+MILESTONE=M7j.4
+MAX_HORIZON=1024
+MAX_NODES_PER_ORIENTATION=6000
+MAX_PROBES_PER_ROW=5
+M7J4_SOLVER_ORACLE_CHECKS=4096
+M7J4_RESOURCE_LIMIT_CONTROL=PASS
+M7J4_PULSE_CONTROLS=PASS
+M7J4_SOLVER_ORACLE=PASS
+M7J4_CLAUSE_REDUCTION_CHECKS=32
+M7J4_CLAUSE_REDUCTION=PASS
+WITNESS_CONTROL beta=2 budget=43 deadline=29650 result=PASS
+WITNESS_CONTROL beta=2 budget=44 deadline=22998 result=PASS
+WITNESS_CONTROL beta=2 budget=45 deadline=2652 result=PASS
+WITNESS_CONTROL beta=2 budget=46 deadline=1412 result=PASS
+WITNESS_CONTROL beta=2 budget=47 deadline=642 result=PASS
+WITNESS_CONTROL beta=2 budget=48 deadline=639 result=PASS
+WITNESS_CONTROL beta=2 budget=49 deadline=639 result=PASS
+WITNESS_CONTROL beta=2 budget=50 deadline=537 result=PASS
+WITNESS_CONTROL beta=2 budget=51 deadline=537 result=PASS
+WITNESS_CONTROL beta=2 budget=52 deadline=536 result=PASS
+WITNESS_CONTROL beta=2 budget=53 deadline=536 result=PASS
+WITNESS_CONTROL beta=2 budget=54 deadline=536 result=PASS
+WITNESS_CONTROL beta=2 budget=55 deadline=341 result=PASS
+WITNESS_CONTROL beta=2 budget=56 deadline=340 result=PASS
+WITNESS_CONTROL beta=2 budget=57 deadline=171 result=PASS
+WITNESS_CONTROL beta=2 budget=58 deadline=129 result=PASS
+WITNESS_CONTROL beta=7 budget=43 deadline=58704 result=PASS
+WITNESS_CONTROL beta=7 budget=44 deadline=10045 result=PASS
+WITNESS_CONTROL beta=7 budget=45 deadline=1607 result=PASS
+WITNESS_CONTROL beta=7 budget=46 deadline=642 result=PASS
+WITNESS_CONTROL beta=7 budget=47 deadline=383 result=PASS
+WITNESS_CONTROL beta=7 budget=48 deadline=374 result=PASS
+WITNESS_CONTROL beta=7 budget=49 deadline=365 result=PASS
+WITNESS_CONTROL beta=7 budget=50 deadline=365 result=PASS
+WITNESS_CONTROL beta=7 budget=51 deadline=359 result=PASS
+WITNESS_CONTROL beta=7 budget=52 deadline=355 result=PASS
+WITNESS_CONTROL beta=7 budget=53 deadline=214 result=PASS
+WITNESS_CONTROL beta=7 budget=54 deadline=129 result=PASS
+ORIENTATION beta=2 budget=45 horizon=879 orientation=0 result=UNRESOLVED pool=804 forced=0 clauses=6339 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=5527 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+ORIENTATION beta=2 budget=45 horizon=879 orientation=1 result=ROOT_EXCLUDED
+ORIENTATION beta=2 budget=45 horizon=879 orientation=2 result=ROOT_EXCLUDED
+ORIENTATION beta=2 budget=45 horizon=879 orientation=3 result=ROOT_EXCLUDED
+PROBE beta=2 budget=45 horizon=879 result=UNRESOLVED excluded=3/4
+ORIENTATION beta=2 budget=45 horizon=1024 orientation=0 result=UNRESOLVED pool=1024 forced=0 clauses=8030 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=5585 gain_cuts=24 pulse_cuts=0 limit_hits=0 weak_leaves=0
+ORIENTATION beta=2 budget=45 horizon=1024 orientation=1 result=UNRESOLVED pool=900 forced=0 clauses=7069 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=5462 gain_cuts=66 pulse_cuts=0 limit_hits=0 weak_leaves=0
+ORIENTATION beta=2 budget=45 horizon=1024 orientation=2 result=UNRESOLVED pool=1024 forced=0 clauses=8026 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=5453 gain_cuts=147 pulse_cuts=0 limit_hits=0 weak_leaves=0
+ORIENTATION beta=2 budget=45 horizon=1024 orientation=3 result=UNRESOLVED pool=900 forced=0 clauses=7074 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=5548 gain_cuts=7 pulse_cuts=0 limit_hits=0 weak_leaves=0
+PROBE beta=2 budget=45 horizon=1024 result=UNRESOLVED excluded=0/4
+ORIENTATION beta=2 budget=45 horizon=951 orientation=0 result=UNRESOLVED pool=951 forced=0 clauses=7465 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=5551 gain_cuts=3 pulse_cuts=0 limit_hits=0 weak_leaves=0
+ORIENTATION beta=2 budget=45 horizon=951 orientation=1 result=ROOT_EXCLUDED
+ORIENTATION beta=2 budget=45 horizon=951 orientation=2 result=UNRESOLVED pool=805 forced=0 clauses=6331 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=4705 gain_cuts=745 pulse_cuts=0 limit_hits=0 weak_leaves=0
+ORIENTATION beta=2 budget=45 horizon=951 orientation=3 result=ROOT_EXCLUDED
+PROBE beta=2 budget=45 horizon=951 result=UNRESOLVED excluded=2/4
+ORIENTATION beta=2 budget=45 horizon=987 orientation=0 result=UNRESOLVED pool=987 forced=0 clauses=7742 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=5590 gain_cuts=15 pulse_cuts=0 limit_hits=0 weak_leaves=0
+ORIENTATION beta=2 budget=45 horizon=987 orientation=1 result=ROOT_EXCLUDED
+ORIENTATION beta=2 budget=45 horizon=987 orientation=2 result=UNRESOLVED pool=987 forced=0 clauses=7739 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=3616 gain_cuts=1970 pulse_cuts=0 limit_hits=0 weak_leaves=0
+ORIENTATION beta=2 budget=45 horizon=987 orientation=3 result=UNRESOLVED pool=865 forced=0 clauses=6797 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=5371 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+PROBE beta=2 budget=45 horizon=987 result=UNRESOLVED excluded=1/4
+ORIENTATION beta=2 budget=45 horizon=915 orientation=0 result=UNRESOLVED pool=915 forced=0 clauses=7190 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=5540 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+ORIENTATION beta=2 budget=45 horizon=915 orientation=1 result=ROOT_EXCLUDED
+ORIENTATION beta=2 budget=45 horizon=915 orientation=2 result=ROOT_EXCLUDED
+ORIENTATION beta=2 budget=45 horizon=915 orientation=3 result=ROOT_EXCLUDED
+PROBE beta=2 budget=45 horizon=915 result=UNRESOLVED excluded=3/4
+ORIENTATION beta=2 budget=46 horizon=657 orientation=0 result=UNRESOLVED pool=573 forced=0 clauses=4538 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=5299 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+ORIENTATION beta=2 budget=46 horizon=657 orientation=1 result=ROOT_EXCLUDED
+ORIENTATION beta=2 budget=46 horizon=657 orientation=2 result=ROOT_EXCLUDED
+ORIENTATION beta=2 budget=46 horizon=657 orientation=3 result=ROOT_EXCLUDED
+PROBE beta=2 budget=46 horizon=657 result=UNRESOLVED excluded=3/4
+ORIENTATION beta=2 budget=46 horizon=1024 orientation=0 result=UNRESOLVED pool=1024 forced=0 clauses=8030 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=5428 gain_cuts=223 pulse_cuts=0 limit_hits=0 weak_leaves=0
+ORIENTATION beta=2 budget=46 horizon=1024 orientation=1 result=UNRESOLVED pool=1024 forced=0 clauses=8025 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=5510 gain_cuts=69 pulse_cuts=0 limit_hits=0 weak_leaves=0
+ORIENTATION beta=2 budget=46 horizon=1024 orientation=2 result=UNRESOLVED pool=1024 forced=0 clauses=8026 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=4707 gain_cuts=929 pulse_cuts=0 limit_hits=0 weak_leaves=0
+ORIENTATION beta=2 budget=46 horizon=1024 orientation=3 result=UNRESOLVED pool=1024 forced=0 clauses=8021 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=5564 gain_cuts=0 pulse_cuts=0 limit_hits=1 weak_leaves=0
+PROBE beta=2 budget=46 horizon=1024 result=UNRESOLVED excluded=0/4
+ORIENTATION beta=2 budget=46 horizon=840 orientation=0 result=UNRESOLVED pool=840 forced=0 clauses=6617 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=5412 gain_cuts=17 pulse_cuts=0 limit_hits=0 weak_leaves=0
+ORIENTATION beta=2 budget=46 horizon=840 orientation=1 result=ROOT_EXCLUDED
+ORIENTATION beta=2 budget=46 horizon=840 orientation=2 result=UNRESOLVED pool=840 forced=0 clauses=6614 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=5485 gain_cuts=7 pulse_cuts=0 limit_hits=0 weak_leaves=0
+ORIENTATION beta=2 budget=46 horizon=840 orientation=3 result=ROOT_EXCLUDED
+PROBE beta=2 budget=46 horizon=840 result=UNRESOLVED excluded=2/4
+ORIENTATION beta=2 budget=46 horizon=932 orientation=0 result=UNRESOLVED pool=932 forced=0 clauses=7320 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=5481 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+ORIENTATION beta=2 budget=46 horizon=932 orientation=1 result=UNRESOLVED pool=932 forced=0 clauses=7317 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=5503 gain_cuts=51 pulse_cuts=0 limit_hits=0 weak_leaves=0
+ORIENTATION beta=2 budget=46 horizon=932 orientation=2 result=UNRESOLVED pool=932 forced=0 clauses=7318 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=5108 gain_cuts=459 pulse_cuts=0 limit_hits=0 weak_leaves=0
+ORIENTATION beta=2 budget=46 horizon=932 orientation=3 result=UNRESOLVED pool=932 forced=0 clauses=7315 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=5536 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+PROBE beta=2 budget=46 horizon=932 result=UNRESOLVED excluded=0/4
+ORIENTATION beta=2 budget=46 horizon=748 orientation=0 result=UNRESOLVED pool=662 forced=0 clauses=5232 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=5429 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+ORIENTATION beta=2 budget=46 horizon=748 orientation=1 result=ROOT_EXCLUDED
+ORIENTATION beta=2 budget=46 horizon=748 orientation=2 result=UNRESOLVED pool=665 forced=0 clauses=5253 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=4236 gain_cuts=1216 pulse_cuts=0 limit_hits=0 weak_leaves=0
+ORIENTATION beta=2 budget=46 horizon=748 orientation=3 result=ROOT_EXCLUDED
+PROBE beta=2 budget=46 horizon=748 result=UNRESOLVED excluded=2/4
+ORIENTATION beta=2 budget=47 horizon=598 orientation=0 result=UNRESOLVED pool=248 forced=6 clauses=1957 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=3868 gain_cuts=0 pulse_cuts=0 limit_hits=1 weak_leaves=0
+ORIENTATION beta=2 budget=47 horizon=598 orientation=1 result=ROOT_EXCLUDED
+ORIENTATION beta=2 budget=47 horizon=598 orientation=2 result=ROOT_EXCLUDED
+ORIENTATION beta=2 budget=47 horizon=598 orientation=3 result=ROOT_EXCLUDED
+PROBE beta=2 budget=47 horizon=598 result=UNRESOLVED excluded=3/4
+ORIENTATION beta=2 budget=47 horizon=641 orientation=0 result=UNRESOLVED pool=641 forced=0 clauses=5073 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=5386 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+ORIENTATION beta=2 budget=47 horizon=641 orientation=1 result=ROOT_EXCLUDED
+ORIENTATION beta=2 budget=47 horizon=641 orientation=2 result=ROOT_EXCLUDED
+ORIENTATION beta=2 budget=47 horizon=641 orientation=3 result=ROOT_EXCLUDED
+PROBE beta=2 budget=47 horizon=641 result=UNRESOLVED excluded=3/4
+ORIENTATION beta=2 budget=47 horizon=619 orientation=0 result=UNRESOLVED pool=619 forced=0 clauses=4905 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=5360 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+ORIENTATION beta=2 budget=47 horizon=619 orientation=1 result=ROOT_EXCLUDED
+ORIENTATION beta=2 budget=47 horizon=619 orientation=2 result=ROOT_EXCLUDED
+ORIENTATION beta=2 budget=47 horizon=619 orientation=3 result=ROOT_EXCLUDED
+PROBE beta=2 budget=47 horizon=619 result=UNRESOLVED excluded=3/4
+ORIENTATION beta=2 budget=47 horizon=630 orientation=0 result=UNRESOLVED pool=630 forced=0 clauses=4989 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=5344 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+ORIENTATION beta=2 budget=47 horizon=630 orientation=1 result=ROOT_EXCLUDED
+ORIENTATION beta=2 budget=47 horizon=630 orientation=2 result=ROOT_EXCLUDED
+ORIENTATION beta=2 budget=47 horizon=630 orientation=3 result=ROOT_EXCLUDED
+PROBE beta=2 budget=47 horizon=630 result=UNRESOLVED excluded=3/4
+ORIENTATION beta=2 budget=47 horizon=608 orientation=0 result=UNRESOLVED pool=501 forced=0 clauses=3972 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=5215 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+ORIENTATION beta=2 budget=47 horizon=608 orientation=1 result=ROOT_EXCLUDED
+ORIENTATION beta=2 budget=47 horizon=608 orientation=2 result=ROOT_EXCLUDED
+ORIENTATION beta=2 budget=47 horizon=608 orientation=3 result=ROOT_EXCLUDED
+PROBE beta=2 budget=47 horizon=608 result=UNRESOLVED excluded=3/4
+ORIENTATION beta=2 budget=48 horizon=537 orientation=0 result=UNRESOLVED pool=333 forced=7 clauses=2644 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=5031 gain_cuts=0 pulse_cuts=0 limit_hits=1 weak_leaves=0
+ORIENTATION beta=2 budget=48 horizon=537 orientation=1 result=ROOT_EXCLUDED
+ORIENTATION beta=2 budget=48 horizon=537 orientation=2 result=ROOT_EXCLUDED
+ORIENTATION beta=2 budget=48 horizon=537 orientation=3 result=ROOT_EXCLUDED
+PROBE beta=2 budget=48 horizon=537 result=UNRESOLVED excluded=3/4
+ORIENTATION beta=2 budget=48 horizon=638 orientation=0 result=UNRESOLVED pool=638 forced=0 clauses=5051 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=5311 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+ORIENTATION beta=2 budget=48 horizon=638 orientation=1 result=UNRESOLVED pool=638 forced=0 clauses=5050 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=5316 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+ORIENTATION beta=2 budget=48 horizon=638 orientation=2 result=ROOT_EXCLUDED
+ORIENTATION beta=2 budget=48 horizon=638 orientation=3 result=ROOT_EXCLUDED
+PROBE beta=2 budget=48 horizon=638 result=UNRESOLVED excluded=2/4
+ORIENTATION beta=2 budget=48 horizon=587 orientation=0 result=UNRESOLVED pool=363 forced=7 clauses=2881 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=5053 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+ORIENTATION beta=2 budget=48 horizon=587 orientation=1 result=ROOT_EXCLUDED
+ORIENTATION beta=2 budget=48 horizon=587 orientation=2 result=ROOT_EXCLUDED
+ORIENTATION beta=2 budget=48 horizon=587 orientation=3 result=ROOT_EXCLUDED
+PROBE beta=2 budget=48 horizon=587 result=UNRESOLVED excluded=3/4
+ORIENTATION beta=2 budget=48 horizon=612 orientation=0 result=UNRESOLVED pool=612 forced=0 clauses=4849 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=5395 gain_cuts=0 pulse_cuts=0 limit_hits=1 weak_leaves=0
+ORIENTATION beta=2 budget=48 horizon=612 orientation=1 result=UNRESOLVED pool=612 forced=0 clauses=4850 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=5207 gain_cuts=0 pulse_cuts=0 limit_hits=1 weak_leaves=0
+ORIENTATION beta=2 budget=48 horizon=612 orientation=2 result=ROOT_EXCLUDED
+ORIENTATION beta=2 budget=48 horizon=612 orientation=3 result=ROOT_EXCLUDED
+PROBE beta=2 budget=48 horizon=612 result=UNRESOLVED excluded=2/4
+ORIENTATION beta=2 budget=48 horizon=562 orientation=0 result=UNRESOLVED pool=350 forced=7 clauses=2777 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=4915 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+ORIENTATION beta=2 budget=48 horizon=562 orientation=1 result=ROOT_EXCLUDED
+ORIENTATION beta=2 budget=48 horizon=562 orientation=2 result=ROOT_EXCLUDED
+ORIENTATION beta=2 budget=48 horizon=562 orientation=3 result=ROOT_EXCLUDED
+PROBE beta=2 budget=48 horizon=562 result=UNRESOLVED excluded=3/4
+ORIENTATION beta=2 budget=49 horizon=529 orientation=0 result=UNRESOLVED pool=348 forced=0 clauses=2770 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=4741 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+ORIENTATION beta=2 budget=49 horizon=529 orientation=1 result=ROOT_EXCLUDED
+ORIENTATION beta=2 budget=49 horizon=529 orientation=2 result=ROOT_EXCLUDED
+ORIENTATION beta=2 budget=49 horizon=529 orientation=3 result=ROOT_EXCLUDED
+PROBE beta=2 budget=49 horizon=529 result=UNRESOLVED excluded=3/4
+ORIENTATION beta=2 budget=49 horizon=638 orientation=0 result=UNRESOLVED pool=638 forced=0 clauses=5051 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=5379 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+ORIENTATION beta=2 budget=49 horizon=638 orientation=1 result=UNRESOLVED pool=638 forced=0 clauses=5050 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=5353 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+ORIENTATION beta=2 budget=49 horizon=638 orientation=2 result=ROOT_EXCLUDED
+ORIENTATION beta=2 budget=49 horizon=638 orientation=3 result=ROOT_EXCLUDED
+PROBE beta=2 budget=49 horizon=638 result=UNRESOLVED excluded=2/4
+ORIENTATION beta=2 budget=49 horizon=583 orientation=0 result=UNRESOLVED pool=583 forced=0 clauses=4625 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=5275 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+ORIENTATION beta=2 budget=49 horizon=583 orientation=1 result=UNRESOLVED pool=583 forced=0 clauses=4626 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=5225 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+ORIENTATION beta=2 budget=49 horizon=583 orientation=2 result=ROOT_EXCLUDED
+ORIENTATION beta=2 budget=49 horizon=583 orientation=3 result=ROOT_EXCLUDED
+PROBE beta=2 budget=49 horizon=583 result=UNRESOLVED excluded=2/4
+ORIENTATION beta=2 budget=49 horizon=610 orientation=0 result=UNRESOLVED pool=610 forced=0 clauses=4833 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=5232 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+ORIENTATION beta=2 budget=49 horizon=610 orientation=1 result=UNRESOLVED pool=610 forced=0 clauses=4834 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=5291 gain_cuts=5 pulse_cuts=0 limit_hits=0 weak_leaves=0
+ORIENTATION beta=2 budget=49 horizon=610 orientation=2 result=ROOT_EXCLUDED
+ORIENTATION beta=2 budget=49 horizon=610 orientation=3 result=ROOT_EXCLUDED
+PROBE beta=2 budget=49 horizon=610 result=UNRESOLVED excluded=2/4
+ORIENTATION beta=2 budget=49 horizon=556 orientation=0 result=UNRESOLVED pool=556 forced=0 clauses=4414 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=5214 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+ORIENTATION beta=2 budget=49 horizon=556 orientation=1 result=UNRESOLVED pool=556 forced=0 clauses=4413 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=5186 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+ORIENTATION beta=2 budget=49 horizon=556 orientation=2 result=ROOT_EXCLUDED
+ORIENTATION beta=2 budget=49 horizon=556 orientation=3 result=ROOT_EXCLUDED
+PROBE beta=2 budget=49 horizon=556 result=UNRESOLVED excluded=2/4
+ORIENTATION beta=2 budget=50 horizon=520 orientation=0 result=UNRESOLVED pool=373 forced=2 clauses=2965 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=5073 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+ORIENTATION beta=2 budget=50 horizon=520 orientation=1 result=ROOT_EXCLUDED
+ORIENTATION beta=2 budget=50 horizon=520 orientation=2 result=ROOT_EXCLUDED
+ORIENTATION beta=2 budget=50 horizon=520 orientation=3 result=ROOT_EXCLUDED
+PROBE beta=2 budget=50 horizon=520 result=UNRESOLVED excluded=3/4
+ORIENTATION beta=2 budget=50 horizon=536 orientation=0 result=UNRESOLVED pool=536 forced=0 clauses=4257 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=5192 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+ORIENTATION beta=2 budget=50 horizon=536 orientation=1 result=UNRESOLVED pool=536 forced=0 clauses=4255 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=5106 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+ORIENTATION beta=2 budget=50 horizon=536 orientation=2 result=UNRESOLVED pool=364 forced=7 clauses=2894 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=4732 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+ORIENTATION beta=2 budget=50 horizon=536 orientation=3 result=ROOT_EXCLUDED
+PROBE beta=2 budget=50 horizon=536 result=UNRESOLVED excluded=1/4
+ORIENTATION beta=2 budget=50 horizon=528 orientation=0 result=UNRESOLVED pool=528 forced=0 clauses=4195 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=5213 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+ORIENTATION beta=2 budget=50 horizon=528 orientation=1 result=UNRESOLVED pool=528 forced=0 clauses=4194 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=5156 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+ORIENTATION beta=2 budget=50 horizon=528 orientation=2 result=ROOT_EXCLUDED
+ORIENTATION beta=2 budget=50 horizon=528 orientation=3 result=ROOT_EXCLUDED
+PROBE beta=2 budget=50 horizon=528 result=UNRESOLVED excluded=2/4
+ORIENTATION beta=2 budget=50 horizon=524 orientation=0 result=UNRESOLVED pool=524 forced=0 clauses=4163 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=5232 gain_cuts=0 pulse_cuts=0 limit_hits=1 weak_leaves=0
+ORIENTATION beta=2 budget=50 horizon=524 orientation=1 result=UNRESOLVED pool=524 forced=0 clauses=4162 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=5113 gain_cuts=0 pulse_cuts=0 limit_hits=1 weak_leaves=0
+ORIENTATION beta=2 budget=50 horizon=524 orientation=2 result=ROOT_EXCLUDED
+ORIENTATION beta=2 budget=50 horizon=524 orientation=3 result=ROOT_EXCLUDED
+PROBE beta=2 budget=50 horizon=524 result=UNRESOLVED excluded=2/4
+ORIENTATION beta=2 budget=50 horizon=532 orientation=0 result=UNRESOLVED pool=532 forced=0 clauses=4227 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=5156 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+ORIENTATION beta=2 budget=50 horizon=532 orientation=1 result=UNRESOLVED pool=532 forced=0 clauses=4226 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=5153 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+ORIENTATION beta=2 budget=50 horizon=532 orientation=2 result=UNRESOLVED pool=361 forced=7 clauses=2872 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=4757 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+ORIENTATION beta=2 budget=50 horizon=532 orientation=3 result=ROOT_EXCLUDED
+PROBE beta=2 budget=50 horizon=532 result=UNRESOLVED excluded=1/4
+ORIENTATION beta=2 budget=51 horizon=430 orientation=0 result=UNRESOLVED pool=245 forced=7 clauses=1953 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=4471 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+ORIENTATION beta=2 budget=51 horizon=430 orientation=1 result=ROOT_EXCLUDED
+ORIENTATION beta=2 budget=51 horizon=430 orientation=2 result=ROOT_EXCLUDED
+ORIENTATION beta=2 budget=51 horizon=430 orientation=3 result=ROOT_EXCLUDED
+PROBE beta=2 budget=51 horizon=430 result=UNRESOLVED excluded=3/4
+ORIENTATION beta=2 budget=51 horizon=536 orientation=0 result=UNRESOLVED pool=536 forced=0 clauses=4257 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=5199 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+ORIENTATION beta=2 budget=51 horizon=536 orientation=1 result=UNRESOLVED pool=536 forced=0 clauses=4255 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=5137 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+ORIENTATION beta=2 budget=51 horizon=536 orientation=2 result=UNRESOLVED pool=536 forced=0 clauses=4258 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=5115 gain_cuts=145 pulse_cuts=0 limit_hits=0 weak_leaves=0
+ORIENTATION beta=2 budget=51 horizon=536 orientation=3 result=UNRESOLVED pool=536 forced=0 clauses=4256 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=5222 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+PROBE beta=2 budget=51 horizon=536 result=UNRESOLVED excluded=0/4
+ORIENTATION beta=2 budget=51 horizon=483 orientation=0 result=UNRESOLVED pool=325 forced=4 clauses=2589 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=4945 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+ORIENTATION beta=2 budget=51 horizon=483 orientation=1 result=ROOT_EXCLUDED
+ORIENTATION beta=2 budget=51 horizon=483 orientation=2 result=ROOT_EXCLUDED
+ORIENTATION beta=2 budget=51 horizon=483 orientation=3 result=ROOT_EXCLUDED
+PROBE beta=2 budget=51 horizon=483 result=UNRESOLVED excluded=3/4
+ORIENTATION beta=2 budget=51 horizon=456 orientation=0 result=UNRESOLVED pool=291 forced=4 clauses=2321 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=4679 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+ORIENTATION beta=2 budget=51 horizon=456 orientation=1 result=ROOT_EXCLUDED
+ORIENTATION beta=2 budget=51 horizon=456 orientation=2 result=ROOT_EXCLUDED
+ORIENTATION beta=2 budget=51 horizon=456 orientation=3 result=ROOT_EXCLUDED
+PROBE beta=2 budget=51 horizon=456 result=UNRESOLVED excluded=3/4
+ORIENTATION beta=2 budget=51 horizon=509 orientation=0 result=UNRESOLVED pool=341 forced=4 clauses=2713 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=4946 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+ORIENTATION beta=2 budget=51 horizon=509 orientation=1 result=ROOT_EXCLUDED
+ORIENTATION beta=2 budget=51 horizon=509 orientation=2 result=UNRESOLVED pool=331 forced=3 clauses=2633 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=4445 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+ORIENTATION beta=2 budget=51 horizon=509 orientation=3 result=ROOT_EXCLUDED
+PROBE beta=2 budget=51 horizon=509 result=UNRESOLVED excluded=2/4
+ORIENTATION beta=2 budget=52 horizon=385 orientation=0 result=UNRESOLVED pool=385 forced=0 clauses=3078 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=4896 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+ORIENTATION beta=2 budget=52 horizon=385 orientation=1 result=UNRESOLVED pool=385 forced=0 clauses=3079 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=4931 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+ORIENTATION beta=2 budget=52 horizon=385 orientation=2 result=ROOT_EXCLUDED
+ORIENTATION beta=2 budget=52 horizon=385 orientation=3 result=ROOT_EXCLUDED
+PROBE beta=2 budget=52 horizon=385 result=UNRESOLVED excluded=2/4
+ORIENTATION beta=2 budget=52 horizon=535 orientation=0 result=UNRESOLVED pool=535 forced=0 clauses=4249 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=5193 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+ORIENTATION beta=2 budget=52 horizon=535 orientation=1 result=UNRESOLVED pool=535 forced=0 clauses=4247 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=5156 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+ORIENTATION beta=2 budget=52 horizon=535 orientation=2 result=UNRESOLVED pool=535 forced=0 clauses=4250 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=5099 gain_cuts=121 pulse_cuts=0 limit_hits=0 weak_leaves=0
+ORIENTATION beta=2 budget=52 horizon=535 orientation=3 result=UNRESOLVED pool=535 forced=0 clauses=4248 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=5185 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+PROBE beta=2 budget=52 horizon=535 result=UNRESOLVED excluded=0/4
+ORIENTATION beta=2 budget=52 horizon=460 orientation=0 result=UNRESOLVED pool=460 forced=0 clauses=3666 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=5170 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+ORIENTATION beta=2 budget=52 horizon=460 orientation=1 result=UNRESOLVED pool=460 forced=0 clauses=3666 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=5070 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+ORIENTATION beta=2 budget=52 horizon=460 orientation=2 result=ROOT_EXCLUDED
+ORIENTATION beta=2 budget=52 horizon=460 orientation=3 result=ROOT_EXCLUDED
+PROBE beta=2 budget=52 horizon=460 result=UNRESOLVED excluded=2/4
+ORIENTATION beta=2 budget=52 horizon=422 orientation=0 result=UNRESOLVED pool=422 forced=0 clauses=3372 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=5034 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+ORIENTATION beta=2 budget=52 horizon=422 orientation=1 result=UNRESOLVED pool=422 forced=0 clauses=3373 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=4893 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+ORIENTATION beta=2 budget=52 horizon=422 orientation=2 result=ROOT_EXCLUDED
+ORIENTATION beta=2 budget=52 horizon=422 orientation=3 result=ROOT_EXCLUDED
+PROBE beta=2 budget=52 horizon=422 result=UNRESOLVED excluded=2/4
+ORIENTATION beta=2 budget=52 horizon=497 orientation=0 result=UNRESOLVED pool=497 forced=0 clauses=3954 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=5246 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+ORIENTATION beta=2 budget=52 horizon=497 orientation=1 result=UNRESOLVED pool=497 forced=0 clauses=3952 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=5179 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+ORIENTATION beta=2 budget=52 horizon=497 orientation=2 result=ROOT_EXCLUDED
+ORIENTATION beta=2 budget=52 horizon=497 orientation=3 result=ROOT_EXCLUDED
+PROBE beta=2 budget=52 horizon=497 result=UNRESOLVED excluded=2/4
+ORIENTATION beta=2 budget=53 horizon=382 orientation=0 result=UNRESOLVED pool=382 forced=0 clauses=3054 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=4909 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+ORIENTATION beta=2 budget=53 horizon=382 orientation=1 result=UNRESOLVED pool=382 forced=0 clauses=3055 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=4853 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+ORIENTATION beta=2 budget=53 horizon=382 orientation=2 result=ROOT_EXCLUDED
+ORIENTATION beta=2 budget=53 horizon=382 orientation=3 result=ROOT_EXCLUDED
+PROBE beta=2 budget=53 horizon=382 result=UNRESOLVED excluded=2/4
+ORIENTATION beta=2 budget=53 horizon=535 orientation=0 result=UNRESOLVED pool=535 forced=0 clauses=4249 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=5177 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+ORIENTATION beta=2 budget=53 horizon=535 orientation=1 result=UNRESOLVED pool=535 forced=0 clauses=4247 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=5164 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+ORIENTATION beta=2 budget=53 horizon=535 orientation=2 result=UNRESOLVED pool=535 forced=0 clauses=4250 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=5249 gain_cuts=12 pulse_cuts=0 limit_hits=0 weak_leaves=0
+ORIENTATION beta=2 budget=53 horizon=535 orientation=3 result=UNRESOLVED pool=535 forced=0 clauses=4248 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=5073 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+PROBE beta=2 budget=53 horizon=535 result=UNRESOLVED excluded=0/4
+ORIENTATION beta=2 budget=53 horizon=458 orientation=0 result=UNRESOLVED pool=458 forced=0 clauses=3653 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=5123 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+ORIENTATION beta=2 budget=53 horizon=458 orientation=1 result=UNRESOLVED pool=458 forced=0 clauses=3652 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=5015 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+ORIENTATION beta=2 budget=53 horizon=458 orientation=2 result=ROOT_EXCLUDED
+ORIENTATION beta=2 budget=53 horizon=458 orientation=3 result=ROOT_EXCLUDED
+PROBE beta=2 budget=53 horizon=458 result=UNRESOLVED excluded=2/4
+ORIENTATION beta=2 budget=53 horizon=496 orientation=0 result=UNRESOLVED pool=496 forced=0 clauses=3946 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=5211 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+ORIENTATION beta=2 budget=53 horizon=496 orientation=1 result=UNRESOLVED pool=496 forced=0 clauses=3944 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=5093 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+ORIENTATION beta=2 budget=53 horizon=496 orientation=2 result=UNRESOLVED pool=496 forced=0 clauses=3946 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=5198 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+ORIENTATION beta=2 budget=53 horizon=496 orientation=3 result=UNRESOLVED pool=496 forced=0 clauses=3944 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=5046 gain_cuts=0 pulse_cuts=0 limit_hits=1 weak_leaves=0
+PROBE beta=2 budget=53 horizon=496 result=UNRESOLVED excluded=0/4
+ORIENTATION beta=2 budget=53 horizon=420 orientation=0 result=UNRESOLVED pool=420 forced=0 clauses=3356 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=5106 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+ORIENTATION beta=2 budget=53 horizon=420 orientation=1 result=UNRESOLVED pool=420 forced=0 clauses=3357 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=4901 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+ORIENTATION beta=2 budget=53 horizon=420 orientation=2 result=ROOT_EXCLUDED
+ORIENTATION beta=2 budget=53 horizon=420 orientation=3 result=ROOT_EXCLUDED
+PROBE beta=2 budget=53 horizon=420 result=UNRESOLVED excluded=2/4
+ORIENTATION beta=2 budget=54 horizon=368 orientation=0 result=UNRESOLVED pool=295 forced=5 clauses=2354 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=4828 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+ORIENTATION beta=2 budget=54 horizon=368 orientation=1 result=UNRESOLVED pool=295 forced=5 clauses=2359 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=4732 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+ORIENTATION beta=2 budget=54 horizon=368 orientation=2 result=ROOT_EXCLUDED
+ORIENTATION beta=2 budget=54 horizon=368 orientation=3 result=ROOT_EXCLUDED
+PROBE beta=2 budget=54 horizon=368 result=UNRESOLVED excluded=2/4
+ORIENTATION beta=2 budget=54 horizon=535 orientation=0 result=UNRESOLVED pool=535 forced=0 clauses=4249 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=5237 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+ORIENTATION beta=2 budget=54 horizon=535 orientation=1 result=UNRESOLVED pool=535 forced=0 clauses=4247 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=5195 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+ORIENTATION beta=2 budget=54 horizon=535 orientation=2 result=UNRESOLVED pool=535 forced=0 clauses=4250 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=4760 gain_cuts=583 pulse_cuts=0 limit_hits=0 weak_leaves=0
+ORIENTATION beta=2 budget=54 horizon=535 orientation=3 result=UNRESOLVED pool=535 forced=0 clauses=4248 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=5173 gain_cuts=0 pulse_cuts=0 limit_hits=1 weak_leaves=0
+PROBE beta=2 budget=54 horizon=535 result=UNRESOLVED excluded=0/4
+ORIENTATION beta=2 budget=54 horizon=451 orientation=0 result=UNRESOLVED pool=451 forced=0 clauses=3597 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=5152 gain_cuts=0 pulse_cuts=0 limit_hits=1 weak_leaves=0
+ORIENTATION beta=2 budget=54 horizon=451 orientation=1 result=UNRESOLVED pool=451 forced=0 clauses=3597 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=5042 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+ORIENTATION beta=2 budget=54 horizon=451 orientation=2 result=ROOT_EXCLUDED
+ORIENTATION beta=2 budget=54 horizon=451 orientation=3 result=ROOT_EXCLUDED
+PROBE beta=2 budget=54 horizon=451 result=UNRESOLVED excluded=2/4
+ORIENTATION beta=2 budget=54 horizon=493 orientation=0 result=UNRESOLVED pool=493 forced=0 clauses=3922 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=5104 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+ORIENTATION beta=2 budget=54 horizon=493 orientation=1 result=UNRESOLVED pool=493 forced=0 clauses=3921 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=5147 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+ORIENTATION beta=2 budget=54 horizon=493 orientation=2 result=UNRESOLVED pool=493 forced=0 clauses=3922 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=5108 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+ORIENTATION beta=2 budget=54 horizon=493 orientation=3 result=UNRESOLVED pool=493 forced=0 clauses=3921 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=4981 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+PROBE beta=2 budget=54 horizon=493 result=UNRESOLVED excluded=0/4
+ORIENTATION beta=2 budget=54 horizon=409 orientation=0 result=UNRESOLVED pool=409 forced=0 clauses=3268 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=4973 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+ORIENTATION beta=2 budget=54 horizon=409 orientation=1 result=UNRESOLVED pool=409 forced=0 clauses=3269 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=4943 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+ORIENTATION beta=2 budget=54 horizon=409 orientation=2 result=ROOT_EXCLUDED
+ORIENTATION beta=2 budget=54 horizon=409 orientation=3 result=ROOT_EXCLUDED
+PROBE beta=2 budget=54 horizon=409 result=UNRESOLVED excluded=2/4
+ORIENTATION beta=2 budget=55 horizon=289 orientation=0 result=ROOT_EXCLUDED
+ORIENTATION beta=2 budget=55 horizon=289 orientation=1 result=ROOT_EXCLUDED
+ORIENTATION beta=2 budget=55 horizon=289 orientation=2 result=UNRESOLVED pool=241 forced=6 clauses=1926 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=4334 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+ORIENTATION beta=2 budget=55 horizon=289 orientation=3 result=ROOT_EXCLUDED
+PROBE beta=2 budget=55 horizon=289 result=UNRESOLVED excluded=3/4
+ORIENTATION beta=2 budget=55 horizon=340 orientation=0 result=ROOT_EXCLUDED
+ORIENTATION beta=2 budget=55 horizon=340 orientation=1 result=ROOT_EXCLUDED
+ORIENTATION beta=2 budget=55 horizon=340 orientation=2 result=UNRESOLVED pool=284 forced=5 clauses=2270 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=4715 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+ORIENTATION beta=2 budget=55 horizon=340 orientation=3 result=ROOT_EXCLUDED
+PROBE beta=2 budget=55 horizon=340 result=UNRESOLVED excluded=3/4
+ORIENTATION beta=2 budget=55 horizon=314 orientation=0 result=ROOT_EXCLUDED
+ORIENTATION beta=2 budget=55 horizon=314 orientation=1 result=ROOT_EXCLUDED
+ORIENTATION beta=2 budget=55 horizon=314 orientation=2 result=UNRESOLVED pool=261 forced=6 clauses=2086 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=4401 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+ORIENTATION beta=2 budget=55 horizon=314 orientation=3 result=ROOT_EXCLUDED
+PROBE beta=2 budget=55 horizon=314 result=UNRESOLVED excluded=3/4
+ORIENTATION beta=2 budget=55 horizon=327 orientation=0 result=ROOT_EXCLUDED
+ORIENTATION beta=2 budget=55 horizon=327 orientation=1 result=ROOT_EXCLUDED
+ORIENTATION beta=2 budget=55 horizon=327 orientation=2 result=UNRESOLVED pool=273 forced=6 clauses=2182 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=4642 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+ORIENTATION beta=2 budget=55 horizon=327 orientation=3 result=ROOT_EXCLUDED
+PROBE beta=2 budget=55 horizon=327 result=UNRESOLVED excluded=3/4
+ORIENTATION beta=2 budget=55 horizon=301 orientation=0 result=ROOT_EXCLUDED
+ORIENTATION beta=2 budget=55 horizon=301 orientation=1 result=ROOT_EXCLUDED
+ORIENTATION beta=2 budget=55 horizon=301 orientation=2 result=UNRESOLVED pool=251 forced=6 clauses=2006 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=4289 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+ORIENTATION beta=2 budget=55 horizon=301 orientation=3 result=ROOT_EXCLUDED
+PROBE beta=2 budget=55 horizon=301 result=UNRESOLVED excluded=3/4
+ORIENTATION beta=2 budget=56 horizon=279 orientation=0 result=ROOT_EXCLUDED
+ORIENTATION beta=2 budget=56 horizon=279 orientation=1 result=ROOT_EXCLUDED
+ORIENTATION beta=2 budget=56 horizon=279 orientation=2 result=UNRESOLVED pool=255 forced=3 clauses=2038 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=4443 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+ORIENTATION beta=2 budget=56 horizon=279 orientation=3 result=ROOT_EXCLUDED
+PROBE beta=2 budget=56 horizon=279 result=UNRESOLVED excluded=3/4
+ORIENTATION beta=2 budget=56 horizon=339 orientation=0 result=UNRESOLVED pool=281 forced=3 clauses=2245 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=4632 gain_cuts=0 pulse_cuts=0 limit_hits=1 weak_leaves=0
+ORIENTATION beta=2 budget=56 horizon=339 orientation=1 result=UNRESOLVED pool=287 forced=2 clauses=2295 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=4323 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+ORIENTATION beta=2 budget=56 horizon=339 orientation=2 result=UNRESOLVED pool=339 forced=0 clauses=2710 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=4782 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+ORIENTATION beta=2 budget=56 horizon=339 orientation=3 result=UNRESOLVED pool=339 forced=0 clauses=2711 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=4754 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+PROBE beta=2 budget=56 horizon=339 result=UNRESOLVED excluded=0/4
+ORIENTATION beta=2 budget=56 horizon=309 orientation=0 result=ROOT_EXCLUDED
+ORIENTATION beta=2 budget=56 horizon=309 orientation=1 result=ROOT_EXCLUDED
+ORIENTATION beta=2 budget=56 horizon=309 orientation=2 result=UNRESOLVED pool=309 forced=0 clauses=2470 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=4722 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+ORIENTATION beta=2 budget=56 horizon=309 orientation=3 result=UNRESOLVED pool=309 forced=0 clauses=2471 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=4727 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+PROBE beta=2 budget=56 horizon=309 result=UNRESOLVED excluded=2/4
+ORIENTATION beta=2 budget=56 horizon=294 orientation=0 result=ROOT_EXCLUDED
+ORIENTATION beta=2 budget=56 horizon=294 orientation=1 result=ROOT_EXCLUDED
+ORIENTATION beta=2 budget=56 horizon=294 orientation=2 result=UNRESOLVED pool=294 forced=0 clauses=2350 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=4708 gain_cuts=0 pulse_cuts=0 limit_hits=1 weak_leaves=0
+ORIENTATION beta=2 budget=56 horizon=294 orientation=3 result=UNRESOLVED pool=294 forced=0 clauses=2351 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=4277 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+PROBE beta=2 budget=56 horizon=294 result=UNRESOLVED excluded=2/4
+ORIENTATION beta=2 budget=56 horizon=324 orientation=0 result=ROOT_EXCLUDED
+ORIENTATION beta=2 budget=56 horizon=324 orientation=1 result=ROOT_EXCLUDED
+ORIENTATION beta=2 budget=56 horizon=324 orientation=2 result=UNRESOLVED pool=324 forced=0 clauses=2590 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=4796 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+ORIENTATION beta=2 budget=56 horizon=324 orientation=3 result=UNRESOLVED pool=324 forced=0 clauses=2591 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=4669 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+PROBE beta=2 budget=56 horizon=324 result=UNRESOLVED excluded=2/4
+ORIENTATION beta=2 budget=57 horizon=130 orientation=0 result=ROOT_EXCLUDED
+ORIENTATION beta=2 budget=57 horizon=130 orientation=1 result=ROOT_EXCLUDED
+ORIENTATION beta=2 budget=57 horizon=130 orientation=2 result=ROOT_EXCLUDED
+ORIENTATION beta=2 budget=57 horizon=130 orientation=3 result=UNRESOLVED pool=129 forced=0 clauses=547 nodes=6000 empty_cuts=0 budget_cuts=720 packing_cuts=0 gain_cuts=0 pulse_cuts=3246 limit_hits=0 weak_leaves=0
+PROBE beta=2 budget=57 horizon=130 result=UNRESOLVED excluded=3/4
+ORIENTATION beta=2 budget=57 horizon=170 orientation=0 result=ROOT_EXCLUDED
+ORIENTATION beta=2 budget=57 horizon=170 orientation=1 result=ROOT_EXCLUDED
+ORIENTATION beta=2 budget=57 horizon=170 orientation=2 result=ROOT_EXCLUDED
+ORIENTATION beta=2 budget=57 horizon=170 orientation=3 result=UNRESOLVED pool=144 forced=0 clauses=999 nodes=6000 empty_cuts=0 budget_cuts=976 packing_cuts=550 gain_cuts=488 pulse_cuts=1952 limit_hits=0 weak_leaves=0
+PROBE beta=2 budget=57 horizon=170 result=UNRESOLVED excluded=3/4
+ORIENTATION beta=2 budget=57 horizon=150 orientation=0 result=ROOT_EXCLUDED
+ORIENTATION beta=2 budget=57 horizon=150 orientation=1 result=ROOT_EXCLUDED
+ORIENTATION beta=2 budget=57 horizon=150 orientation=2 result=ROOT_EXCLUDED
+ORIENTATION beta=2 budget=57 horizon=150 orientation=3 result=UNRESOLVED pool=136 forced=0 clauses=801 nodes=6000 empty_cuts=0 budget_cuts=1322 packing_cuts=0 gain_cuts=0 pulse_cuts=2644 limit_hits=0 weak_leaves=0
+PROBE beta=2 budget=57 horizon=150 result=UNRESOLVED excluded=3/4
+ORIENTATION beta=2 budget=57 horizon=140 orientation=0 result=ROOT_EXCLUDED
+ORIENTATION beta=2 budget=57 horizon=140 orientation=1 result=ROOT_EXCLUDED
+ORIENTATION beta=2 budget=57 horizon=140 orientation=2 result=ROOT_EXCLUDED
+ORIENTATION beta=2 budget=57 horizon=140 orientation=3 result=UNRESOLVED pool=132 forced=0 clauses=665 nodes=6000 empty_cuts=0 budget_cuts=736 packing_cuts=0 gain_cuts=216 pulse_cuts=3012 limit_hits=0 weak_leaves=0
+PROBE beta=2 budget=57 horizon=140 result=UNRESOLVED excluded=3/4
+ORIENTATION beta=2 budget=57 horizon=160 orientation=0 result=ROOT_EXCLUDED
+ORIENTATION beta=2 budget=57 horizon=160 orientation=1 result=ROOT_EXCLUDED
+ORIENTATION beta=2 budget=57 horizon=160 orientation=2 result=ROOT_EXCLUDED
+ORIENTATION beta=2 budget=57 horizon=160 orientation=3 result=UNRESOLVED pool=139 forced=0 clauses=866 nodes=6000 empty_cuts=0 budget_cuts=1057 packing_cuts=177 gain_cuts=615 pulse_cuts=2115 limit_hits=0 weak_leaves=0
+PROBE beta=2 budget=57 horizon=160 result=UNRESOLVED excluded=3/4
+ORIENTATION beta=7 budget=45 horizon=384 orientation=0 result=ROOT_EXCLUDED
+ORIENTATION beta=7 budget=45 horizon=384 orientation=1 result=ROOT_EXCLUDED
+ORIENTATION beta=7 budget=45 horizon=384 orientation=2 result=ROOT_EXCLUDED
+ORIENTATION beta=7 budget=45 horizon=384 orientation=3 result=UNRESOLVED pool=127 forced=0 clauses=787 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=2534 gain_cuts=434 pulse_cuts=0 limit_hits=0 weak_leaves=0
+PROBE beta=7 budget=45 horizon=384 result=UNRESOLVED excluded=3/4
+ORIENTATION beta=7 budget=45 horizon=1024 orientation=0 result=UNRESOLVED pool=982 forced=0 clauses=7724 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=5622 gain_cuts=8 pulse_cuts=0 limit_hits=0 weak_leaves=0
+ORIENTATION beta=7 budget=45 horizon=1024 orientation=1 result=UNRESOLVED pool=1024 forced=0 clauses=8045 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=4910 gain_cuts=711 pulse_cuts=0 limit_hits=0 weak_leaves=0
+ORIENTATION beta=7 budget=45 horizon=1024 orientation=2 result=UNRESOLVED pool=982 forced=0 clauses=7731 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=5583 gain_cuts=6 pulse_cuts=0 limit_hits=0 weak_leaves=0
+ORIENTATION beta=7 budget=45 horizon=1024 orientation=3 result=UNRESOLVED pool=1024 forced=0 clauses=8052 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=5290 gain_cuts=346 pulse_cuts=0 limit_hits=0 weak_leaves=0
+PROBE beta=7 budget=45 horizon=1024 result=UNRESOLVED excluded=0/4
+ORIENTATION beta=7 budget=45 horizon=704 orientation=0 result=ROOT_EXCLUDED
+ORIENTATION beta=7 budget=45 horizon=704 orientation=1 result=ROOT_EXCLUDED
+ORIENTATION beta=7 budget=45 horizon=704 orientation=2 result=ROOT_EXCLUDED
+ORIENTATION beta=7 budget=45 horizon=704 orientation=3 result=UNRESOLVED pool=704 forced=0 clauses=5556 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=5419 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+PROBE beta=7 budget=45 horizon=704 result=UNRESOLVED excluded=3/4
+ORIENTATION beta=7 budget=45 horizon=544 orientation=0 result=ROOT_EXCLUDED
+ORIENTATION beta=7 budget=45 horizon=544 orientation=1 result=ROOT_EXCLUDED
+ORIENTATION beta=7 budget=45 horizon=544 orientation=2 result=ROOT_EXCLUDED
+ORIENTATION beta=7 budget=45 horizon=544 orientation=3 result=UNRESOLVED pool=234 forced=0 clauses=1839 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=4367 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+PROBE beta=7 budget=45 horizon=544 result=UNRESOLVED excluded=3/4
+ORIENTATION beta=7 budget=45 horizon=864 orientation=0 result=ROOT_EXCLUDED
+ORIENTATION beta=7 budget=45 horizon=864 orientation=1 result=UNRESOLVED pool=864 forced=0 clauses=6811 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=5492 gain_cuts=72 pulse_cuts=0 limit_hits=0 weak_leaves=0
+ORIENTATION beta=7 budget=45 horizon=864 orientation=2 result=ROOT_EXCLUDED
+ORIENTATION beta=7 budget=45 horizon=864 orientation=3 result=UNRESOLVED pool=864 forced=0 clauses=6815 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=5578 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+PROBE beta=7 budget=45 horizon=864 result=UNRESOLVED excluded=2/4
+ORIENTATION beta=7 budget=46 horizon=376 orientation=0 result=ROOT_EXCLUDED
+ORIENTATION beta=7 budget=46 horizon=376 orientation=1 result=ROOT_EXCLUDED
+ORIENTATION beta=7 budget=46 horizon=376 orientation=2 result=ROOT_EXCLUDED
+ORIENTATION beta=7 budget=46 horizon=376 orientation=3 result=UNRESOLVED pool=114 forced=16 clauses=726 nodes=6000 empty_cuts=0 budget_cuts=1664 packing_cuts=798 gain_cuts=448 pulse_cuts=1536 limit_hits=1 weak_leaves=0
+PROBE beta=7 budget=46 horizon=376 result=UNRESOLVED excluded=3/4
+ORIENTATION beta=7 budget=46 horizon=641 orientation=0 result=ROOT_EXCLUDED
+ORIENTATION beta=7 budget=46 horizon=641 orientation=1 result=UNRESOLVED pool=641 forced=0 clauses=5073 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=5392 gain_cuts=24 pulse_cuts=0 limit_hits=0 weak_leaves=0
+ORIENTATION beta=7 budget=46 horizon=641 orientation=2 result=ROOT_EXCLUDED
+ORIENTATION beta=7 budget=46 horizon=641 orientation=3 result=UNRESOLVED pool=641 forced=0 clauses=5073 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=5396 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+PROBE beta=7 budget=46 horizon=641 result=UNRESOLVED excluded=2/4
+ORIENTATION beta=7 budget=46 horizon=508 orientation=0 result=ROOT_EXCLUDED
+ORIENTATION beta=7 budget=46 horizon=508 orientation=1 result=UNRESOLVED pool=508 forced=0 clauses=4037 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=5235 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+ORIENTATION beta=7 budget=46 horizon=508 orientation=2 result=ROOT_EXCLUDED
+ORIENTATION beta=7 budget=46 horizon=508 orientation=3 result=UNRESOLVED pool=508 forced=0 clauses=4037 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=5226 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+PROBE beta=7 budget=46 horizon=508 result=UNRESOLVED excluded=2/4
+ORIENTATION beta=7 budget=46 horizon=574 orientation=0 result=ROOT_EXCLUDED
+ORIENTATION beta=7 budget=46 horizon=574 orientation=1 result=UNRESOLVED pool=574 forced=0 clauses=4549 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=5320 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+ORIENTATION beta=7 budget=46 horizon=574 orientation=2 result=ROOT_EXCLUDED
+ORIENTATION beta=7 budget=46 horizon=574 orientation=3 result=UNRESOLVED pool=574 forced=0 clauses=4548 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=5396 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+PROBE beta=7 budget=46 horizon=574 result=UNRESOLVED excluded=2/4
+ORIENTATION beta=7 budget=46 horizon=442 orientation=0 result=ROOT_EXCLUDED
+ORIENTATION beta=7 budget=46 horizon=442 orientation=1 result=ROOT_EXCLUDED
+ORIENTATION beta=7 budget=46 horizon=442 orientation=2 result=ROOT_EXCLUDED
+ORIENTATION beta=7 budget=46 horizon=442 orientation=3 result=UNRESOLVED pool=442 forced=0 clauses=3520 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=5038 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+PROBE beta=7 budget=46 horizon=442 result=UNRESOLVED excluded=3/4
+ORIENTATION beta=7 budget=47 horizon=365 orientation=0 result=ROOT_EXCLUDED
+ORIENTATION beta=7 budget=47 horizon=365 orientation=1 result=ROOT_EXCLUDED
+ORIENTATION beta=7 budget=47 horizon=365 orientation=2 result=ROOT_EXCLUDED
+ORIENTATION beta=7 budget=47 horizon=365 orientation=3 result=UNRESOLVED pool=94 forced=26 clauses=482 nodes=6000 empty_cuts=0 budget_cuts=1376 packing_cuts=343 gain_cuts=624 pulse_cuts=2016 limit_hits=1 weak_leaves=0
+PROBE beta=7 budget=47 horizon=365 result=UNRESOLVED excluded=3/4
+ORIENTATION beta=7 budget=47 horizon=382 orientation=0 result=ROOT_EXCLUDED
+ORIENTATION beta=7 budget=47 horizon=382 orientation=1 result=ROOT_EXCLUDED
+ORIENTATION beta=7 budget=47 horizon=382 orientation=2 result=ROOT_EXCLUDED
+ORIENTATION beta=7 budget=47 horizon=382 orientation=3 result=UNRESOLVED pool=382 forced=0 clauses=3050 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=4987 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+PROBE beta=7 budget=47 horizon=382 result=UNRESOLVED excluded=3/4
+ORIENTATION beta=7 budget=47 horizon=373 orientation=0 result=ROOT_EXCLUDED
+ORIENTATION beta=7 budget=47 horizon=373 orientation=1 result=ROOT_EXCLUDED
+ORIENTATION beta=7 budget=47 horizon=373 orientation=2 result=ROOT_EXCLUDED
+ORIENTATION beta=7 budget=47 horizon=373 orientation=3 result=UNRESOLVED pool=354 forced=0 clauses=2826 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=4881 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+PROBE beta=7 budget=47 horizon=373 result=UNRESOLVED excluded=3/4
+ORIENTATION beta=7 budget=47 horizon=377 orientation=0 result=ROOT_EXCLUDED
+ORIENTATION beta=7 budget=47 horizon=377 orientation=1 result=ROOT_EXCLUDED
+ORIENTATION beta=7 budget=47 horizon=377 orientation=2 result=ROOT_EXCLUDED
+ORIENTATION beta=7 budget=47 horizon=377 orientation=3 result=UNRESOLVED pool=377 forced=0 clauses=3010 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=4933 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+PROBE beta=7 budget=47 horizon=377 result=UNRESOLVED excluded=3/4
+ORIENTATION beta=7 budget=47 horizon=369 orientation=0 result=ROOT_EXCLUDED
+ORIENTATION beta=7 budget=47 horizon=369 orientation=1 result=ROOT_EXCLUDED
+ORIENTATION beta=7 budget=47 horizon=369 orientation=2 result=ROOT_EXCLUDED
+ORIENTATION beta=7 budget=47 horizon=369 orientation=3 result=UNRESOLVED pool=312 forced=0 clauses=2491 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=4647 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+PROBE beta=7 budget=47 horizon=369 result=UNRESOLVED excluded=3/4
+ORIENTATION beta=7 budget=48 horizon=359 orientation=0 result=ROOT_EXCLUDED
+ORIENTATION beta=7 budget=48 horizon=359 orientation=1 result=ROOT_EXCLUDED
+ORIENTATION beta=7 budget=48 horizon=359 orientation=2 result=ROOT_EXCLUDED
+ORIENTATION beta=7 budget=48 horizon=359 orientation=3 result=UNRESOLVED pool=92 forced=30 clauses=509 nodes=6000 empty_cuts=0 budget_cuts=2968 packing_cuts=443 gain_cuts=0 pulse_cuts=990 limit_hits=0 weak_leaves=0
+PROBE beta=7 budget=48 horizon=359 result=UNRESOLVED excluded=3/4
+ORIENTATION beta=7 budget=48 horizon=373 orientation=0 result=ROOT_EXCLUDED
+ORIENTATION beta=7 budget=48 horizon=373 orientation=1 result=ROOT_EXCLUDED
+ORIENTATION beta=7 budget=48 horizon=373 orientation=2 result=ROOT_EXCLUDED
+ORIENTATION beta=7 budget=48 horizon=373 orientation=3 result=UNRESOLVED pool=373 forced=0 clauses=2978 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=5002 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+PROBE beta=7 budget=48 horizon=373 result=UNRESOLVED excluded=3/4
+ORIENTATION beta=7 budget=48 horizon=366 orientation=0 result=ROOT_EXCLUDED
+ORIENTATION beta=7 budget=48 horizon=366 orientation=1 result=ROOT_EXCLUDED
+ORIENTATION beta=7 budget=48 horizon=366 orientation=2 result=ROOT_EXCLUDED
+ORIENTATION beta=7 budget=48 horizon=366 orientation=3 result=UNRESOLVED pool=366 forced=0 clauses=2922 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=5013 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+PROBE beta=7 budget=48 horizon=366 result=UNRESOLVED excluded=3/4
+ORIENTATION beta=7 budget=48 horizon=362 orientation=0 result=ROOT_EXCLUDED
+ORIENTATION beta=7 budget=48 horizon=362 orientation=1 result=ROOT_EXCLUDED
+ORIENTATION beta=7 budget=48 horizon=362 orientation=2 result=ROOT_EXCLUDED
+ORIENTATION beta=7 budget=48 horizon=362 orientation=3 result=UNRESOLVED pool=256 forced=8 clauses=2037 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=4581 gain_cuts=0 pulse_cuts=0 limit_hits=1 weak_leaves=0
+PROBE beta=7 budget=48 horizon=362 result=UNRESOLVED excluded=3/4
+ORIENTATION beta=7 budget=48 horizon=369 orientation=0 result=ROOT_EXCLUDED
+ORIENTATION beta=7 budget=48 horizon=369 orientation=1 result=ROOT_EXCLUDED
+ORIENTATION beta=7 budget=48 horizon=369 orientation=2 result=ROOT_EXCLUDED
+ORIENTATION beta=7 budget=48 horizon=369 orientation=3 result=UNRESOLVED pool=369 forced=0 clauses=2946 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=5024 gain_cuts=0 pulse_cuts=0 limit_hits=1 weak_leaves=0
+PROBE beta=7 budget=48 horizon=369 result=UNRESOLVED excluded=3/4
+ORIENTATION beta=7 budget=49 horizon=358 orientation=0 result=ROOT_EXCLUDED
+ORIENTATION beta=7 budget=49 horizon=358 orientation=1 result=ROOT_EXCLUDED
+ORIENTATION beta=7 budget=49 horizon=358 orientation=2 result=ROOT_EXCLUDED
+ORIENTATION beta=7 budget=49 horizon=358 orientation=3 result=UNRESOLVED pool=185 forced=15 clauses=1439 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=4549 gain_cuts=36 pulse_cuts=0 limit_hits=0 weak_leaves=0
+PROBE beta=7 budget=49 horizon=358 result=UNRESOLVED excluded=3/4
+ORIENTATION beta=7 budget=49 horizon=364 orientation=0 result=ROOT_EXCLUDED
+ORIENTATION beta=7 budget=49 horizon=364 orientation=1 result=ROOT_EXCLUDED
+ORIENTATION beta=7 budget=49 horizon=364 orientation=2 result=ROOT_EXCLUDED
+ORIENTATION beta=7 budget=49 horizon=364 orientation=3 result=UNRESOLVED pool=364 forced=0 clauses=2906 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=4885 gain_cuts=0 pulse_cuts=0 limit_hits=1 weak_leaves=0
+PROBE beta=7 budget=49 horizon=364 result=UNRESOLVED excluded=3/4
+ORIENTATION beta=7 budget=49 horizon=361 orientation=0 result=ROOT_EXCLUDED
+ORIENTATION beta=7 budget=49 horizon=361 orientation=1 result=ROOT_EXCLUDED
+ORIENTATION beta=7 budget=49 horizon=361 orientation=2 result=ROOT_EXCLUDED
+ORIENTATION beta=7 budget=49 horizon=361 orientation=3 result=UNRESOLVED pool=361 forced=0 clauses=2882 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=4894 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+PROBE beta=7 budget=49 horizon=361 result=UNRESOLVED excluded=3/4
+ORIENTATION beta=7 budget=49 horizon=359 orientation=0 result=ROOT_EXCLUDED
+ORIENTATION beta=7 budget=49 horizon=359 orientation=1 result=ROOT_EXCLUDED
+ORIENTATION beta=7 budget=49 horizon=359 orientation=2 result=ROOT_EXCLUDED
+ORIENTATION beta=7 budget=49 horizon=359 orientation=3 result=UNRESOLVED pool=359 forced=0 clauses=2866 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=4857 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+PROBE beta=7 budget=49 horizon=359 result=UNRESOLVED excluded=3/4
+ORIENTATION beta=7 budget=49 horizon=362 orientation=0 result=ROOT_EXCLUDED
+ORIENTATION beta=7 budget=49 horizon=362 orientation=1 result=ROOT_EXCLUDED
+ORIENTATION beta=7 budget=49 horizon=362 orientation=2 result=ROOT_EXCLUDED
+ORIENTATION beta=7 budget=49 horizon=362 orientation=3 result=UNRESOLVED pool=362 forced=0 clauses=2890 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=4845 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+PROBE beta=7 budget=49 horizon=362 result=UNRESOLVED excluded=3/4
+ORIENTATION beta=7 budget=50 horizon=355 orientation=0 result=ROOT_EXCLUDED
+ORIENTATION beta=7 budget=50 horizon=355 orientation=1 result=UNRESOLVED pool=355 forced=0 clauses=2833 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=4837 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+ORIENTATION beta=7 budget=50 horizon=355 orientation=2 result=ROOT_EXCLUDED
+ORIENTATION beta=7 budget=50 horizon=355 orientation=3 result=ROOT_EXCLUDED
+PROBE beta=7 budget=50 horizon=355 result=UNRESOLVED excluded=3/4
+ORIENTATION beta=7 budget=50 horizon=364 orientation=0 result=ROOT_EXCLUDED
+ORIENTATION beta=7 budget=50 horizon=364 orientation=1 result=UNRESOLVED pool=364 forced=0 clauses=2905 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=4832 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+ORIENTATION beta=7 budget=50 horizon=364 orientation=2 result=ROOT_EXCLUDED
+ORIENTATION beta=7 budget=50 horizon=364 orientation=3 result=UNRESOLVED pool=364 forced=0 clauses=2906 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=4967 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+PROBE beta=7 budget=50 horizon=364 result=UNRESOLVED excluded=2/4
+ORIENTATION beta=7 budget=50 horizon=359 orientation=0 result=ROOT_EXCLUDED
+ORIENTATION beta=7 budget=50 horizon=359 orientation=1 result=UNRESOLVED pool=359 forced=0 clauses=2865 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=4900 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+ORIENTATION beta=7 budget=50 horizon=359 orientation=2 result=ROOT_EXCLUDED
+ORIENTATION beta=7 budget=50 horizon=359 orientation=3 result=UNRESOLVED pool=359 forced=0 clauses=2866 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=4788 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+PROBE beta=7 budget=50 horizon=359 result=UNRESOLVED excluded=2/4
+ORIENTATION beta=7 budget=50 horizon=361 orientation=0 result=ROOT_EXCLUDED
+ORIENTATION beta=7 budget=50 horizon=361 orientation=1 result=UNRESOLVED pool=361 forced=0 clauses=2881 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=4854 gain_cuts=0 pulse_cuts=0 limit_hits=1 weak_leaves=0
+ORIENTATION beta=7 budget=50 horizon=361 orientation=2 result=ROOT_EXCLUDED
+ORIENTATION beta=7 budget=50 horizon=361 orientation=3 result=UNRESOLVED pool=361 forced=0 clauses=2882 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=4954 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+PROBE beta=7 budget=50 horizon=361 result=UNRESOLVED excluded=2/4
+ORIENTATION beta=7 budget=50 horizon=357 orientation=0 result=ROOT_EXCLUDED
+ORIENTATION beta=7 budget=50 horizon=357 orientation=1 result=UNRESOLVED pool=357 forced=0 clauses=2849 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=4847 gain_cuts=0 pulse_cuts=0 limit_hits=1 weak_leaves=0
+ORIENTATION beta=7 budget=50 horizon=357 orientation=2 result=ROOT_EXCLUDED
+ORIENTATION beta=7 budget=50 horizon=357 orientation=3 result=UNRESOLVED pool=221 forced=11 clauses=1739 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=4591 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+PROBE beta=7 budget=50 horizon=357 result=UNRESOLVED excluded=2/4
+ORIENTATION beta=7 budget=51 horizon=272 orientation=0 result=ROOT_EXCLUDED
+ORIENTATION beta=7 budget=51 horizon=272 orientation=1 result=UNRESOLVED pool=272 forced=0 clauses=2171 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=4457 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+ORIENTATION beta=7 budget=51 horizon=272 orientation=2 result=ROOT_EXCLUDED
+ORIENTATION beta=7 budget=51 horizon=272 orientation=3 result=ROOT_EXCLUDED
+PROBE beta=7 budget=51 horizon=272 result=UNRESOLVED excluded=3/4
+ORIENTATION beta=7 budget=51 horizon=358 orientation=0 result=ROOT_EXCLUDED
+ORIENTATION beta=7 budget=51 horizon=358 orientation=1 result=UNRESOLVED pool=358 forced=0 clauses=2857 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=4917 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+ORIENTATION beta=7 budget=51 horizon=358 orientation=2 result=ROOT_EXCLUDED
+ORIENTATION beta=7 budget=51 horizon=358 orientation=3 result=UNRESOLVED pool=358 forced=0 clauses=2858 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=4756 gain_cuts=0 pulse_cuts=0 limit_hits=1 weak_leaves=0
+PROBE beta=7 budget=51 horizon=358 result=UNRESOLVED excluded=2/4
+ORIENTATION beta=7 budget=51 horizon=315 orientation=0 result=ROOT_EXCLUDED
+ORIENTATION beta=7 budget=51 horizon=315 orientation=1 result=UNRESOLVED pool=315 forced=0 clauses=2513 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=4707 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+ORIENTATION beta=7 budget=51 horizon=315 orientation=2 result=ROOT_EXCLUDED
+ORIENTATION beta=7 budget=51 horizon=315 orientation=3 result=ROOT_EXCLUDED
+PROBE beta=7 budget=51 horizon=315 result=UNRESOLVED excluded=3/4
+ORIENTATION beta=7 budget=51 horizon=293 orientation=0 result=ROOT_EXCLUDED
+ORIENTATION beta=7 budget=51 horizon=293 orientation=1 result=UNRESOLVED pool=293 forced=0 clauses=2337 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=4659 gain_cuts=0 pulse_cuts=0 limit_hits=1 weak_leaves=0
+ORIENTATION beta=7 budget=51 horizon=293 orientation=2 result=ROOT_EXCLUDED
+ORIENTATION beta=7 budget=51 horizon=293 orientation=3 result=ROOT_EXCLUDED
+PROBE beta=7 budget=51 horizon=293 result=UNRESOLVED excluded=3/4
+ORIENTATION beta=7 budget=51 horizon=336 orientation=0 result=ROOT_EXCLUDED
+ORIENTATION beta=7 budget=51 horizon=336 orientation=1 result=UNRESOLVED pool=336 forced=0 clauses=2681 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=4891 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+ORIENTATION beta=7 budget=51 horizon=336 orientation=2 result=ROOT_EXCLUDED
+ORIENTATION beta=7 budget=51 horizon=336 orientation=3 result=ROOT_EXCLUDED
+PROBE beta=7 budget=51 horizon=336 result=UNRESOLVED excluded=3/4
+ORIENTATION beta=7 budget=52 horizon=261 orientation=0 result=ROOT_EXCLUDED
+ORIENTATION beta=7 budget=52 horizon=261 orientation=1 result=UNRESOLVED pool=230 forced=3 clauses=1834 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=4286 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+ORIENTATION beta=7 budget=52 horizon=261 orientation=2 result=ROOT_EXCLUDED
+ORIENTATION beta=7 budget=52 horizon=261 orientation=3 result=ROOT_EXCLUDED
+PROBE beta=7 budget=52 horizon=261 result=UNRESOLVED excluded=3/4
+ORIENTATION beta=7 budget=52 horizon=354 orientation=0 result=ROOT_EXCLUDED
+ORIENTATION beta=7 budget=52 horizon=354 orientation=1 result=UNRESOLVED pool=354 forced=0 clauses=2825 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=4865 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+ORIENTATION beta=7 budget=52 horizon=354 orientation=2 result=ROOT_EXCLUDED
+ORIENTATION beta=7 budget=52 horizon=354 orientation=3 result=ROOT_EXCLUDED
+PROBE beta=7 budget=52 horizon=354 result=UNRESOLVED excluded=3/4
+ORIENTATION beta=7 budget=52 horizon=307 orientation=0 result=ROOT_EXCLUDED
+ORIENTATION beta=7 budget=52 horizon=307 orientation=1 result=UNRESOLVED pool=307 forced=0 clauses=2449 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=4600 gain_cuts=0 pulse_cuts=0 limit_hits=1 weak_leaves=0
+ORIENTATION beta=7 budget=52 horizon=307 orientation=2 result=ROOT_EXCLUDED
+ORIENTATION beta=7 budget=52 horizon=307 orientation=3 result=ROOT_EXCLUDED
+PROBE beta=7 budget=52 horizon=307 result=UNRESOLVED excluded=3/4
+ORIENTATION beta=7 budget=52 horizon=330 orientation=0 result=ROOT_EXCLUDED
+ORIENTATION beta=7 budget=52 horizon=330 orientation=1 result=UNRESOLVED pool=330 forced=0 clauses=2633 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=4884 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+ORIENTATION beta=7 budget=52 horizon=330 orientation=2 result=ROOT_EXCLUDED
+ORIENTATION beta=7 budget=52 horizon=330 orientation=3 result=ROOT_EXCLUDED
+PROBE beta=7 budget=52 horizon=330 result=UNRESOLVED excluded=3/4
+ORIENTATION beta=7 budget=52 horizon=284 orientation=0 result=ROOT_EXCLUDED
+ORIENTATION beta=7 budget=52 horizon=284 orientation=1 result=UNRESOLVED pool=284 forced=0 clauses=2266 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=4693 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+ORIENTATION beta=7 budget=52 horizon=284 orientation=2 result=ROOT_EXCLUDED
+ORIENTATION beta=7 budget=52 horizon=284 orientation=3 result=ROOT_EXCLUDED
+PROBE beta=7 budget=52 horizon=284 result=UNRESOLVED excluded=3/4
+ORIENTATION beta=7 budget=53 horizon=130 orientation=0 result=ROOT_EXCLUDED
+ORIENTATION beta=7 budget=53 horizon=130 orientation=1 result=ROOT_EXCLUDED
+ORIENTATION beta=7 budget=53 horizon=130 orientation=2 result=ROOT_EXCLUDED
+ORIENTATION beta=7 budget=53 horizon=130 orientation=3 result=UNRESOLVED pool=130 forced=0 clauses=584 nodes=6000 empty_cuts=0 budget_cuts=971 packing_cuts=301 gain_cuts=751 pulse_cuts=1944 limit_hits=0 weak_leaves=0
+PROBE beta=7 budget=53 horizon=130 result=UNRESOLVED excluded=3/4
+ORIENTATION beta=7 budget=53 horizon=213 orientation=0 result=ROOT_EXCLUDED
+ORIENTATION beta=7 budget=53 horizon=213 orientation=1 result=ROOT_EXCLUDED
+ORIENTATION beta=7 budget=53 horizon=213 orientation=2 result=ROOT_EXCLUDED
+ORIENTATION beta=7 budget=53 horizon=213 orientation=3 result=UNRESOLVED pool=199 forced=0 clauses=1587 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=4192 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+PROBE beta=7 budget=53 horizon=213 result=UNRESOLVED excluded=3/4
+ORIENTATION beta=7 budget=53 horizon=171 orientation=0 result=ROOT_EXCLUDED
+ORIENTATION beta=7 budget=53 horizon=171 orientation=1 result=ROOT_EXCLUDED
+ORIENTATION beta=7 budget=53 horizon=171 orientation=2 result=ROOT_EXCLUDED
+ORIENTATION beta=7 budget=53 horizon=171 orientation=3 result=UNRESOLVED pool=161 forced=0 clauses=1242 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=3887 gain_cuts=0 pulse_cuts=0 limit_hits=1 weak_leaves=0
+PROBE beta=7 budget=53 horizon=171 result=UNRESOLVED excluded=3/4
+ORIENTATION beta=7 budget=53 horizon=192 orientation=0 result=ROOT_EXCLUDED
+ORIENTATION beta=7 budget=53 horizon=192 orientation=1 result=ROOT_EXCLUDED
+ORIENTATION beta=7 budget=53 horizon=192 orientation=2 result=ROOT_EXCLUDED
+ORIENTATION beta=7 budget=53 horizon=192 orientation=3 result=UNRESOLVED pool=179 forced=0 clauses=1421 nodes=6000 empty_cuts=0 budget_cuts=0 packing_cuts=4294 gain_cuts=0 pulse_cuts=0 limit_hits=0 weak_leaves=0
+PROBE beta=7 budget=53 horizon=192 result=UNRESOLVED excluded=3/4
+ORIENTATION beta=7 budget=53 horizon=150 orientation=0 result=ROOT_EXCLUDED
+ORIENTATION beta=7 budget=53 horizon=150 orientation=1 result=ROOT_EXCLUDED
+ORIENTATION beta=7 budget=53 horizon=150 orientation=2 result=ROOT_EXCLUDED
+ORIENTATION beta=7 budget=53 horizon=150 orientation=3 result=UNRESOLVED pool=146 forced=0 clauses=1008 nodes=6000 empty_cuts=0 budget_cuts=1419 packing_cuts=421 gain_cuts=454 pulse_cuts=1955 limit_hits=0 weak_leaves=0
+PROBE beta=7 budget=53 horizon=150 result=UNRESOLVED excluded=3/4
+FRONTIER 2,43,3156,29650,804780,7560750,43,3156,29650,BOUNDED
+SCHEDULE 2,43,43,29650,6211,34;586;610;828;1380;1404;1622;2174;2416;3210;3353;4147;4389;4941;5183;5735;5977;6529;6771;7323;7565;8502;9296;10090;10884;11678;12857;13651;14445;15239;16033;16827;18582;19352;20146;20388;21182;23363;24501;24743;25295;28856;29650
+FRONTIER 2,44,1393,22998,355215,5864490,44,1393,22998,BOUNDED
+SCHEDULE 2,44,44,22998,4112,262;289;1056;1850;2644;3438;4232;8208;8489;9259;9283;10029;10053;10077;10799;10823;10847;10871;11569;11593;11617;11641;12339;12363;12387;12411;13109;13133;13157;13181;13879;13903;13927;13951;14673;14697;14721;15467;15491;16261;17055;21410;22204;22998
+FRONTIER 2,45,879,2652,224145,676260,45,879,2652,BOUNDED
+SCHEDULE 2,45,45,2652,11993,4;6;28;30;52;76;268;270;292;294;316;318;558;582;798;800;822;824;846;870;1062;1064;1086;1088;1110;1112;1352;1376;1592;1594;1616;1618;1640;1664;1858;1880;1882;1904;1906;2009;2146;2170;2386;2388;2652
+FRONTIER 2,46,657,1412,167535,360060,46,657,1412,BOUNDED
+SCHEDULE 2,46,46,1412,10837,11;16;19;76;79;81;84;87;89;92;106;171;271;274;279;282;333;336;347;352;355;515;577;580;588;607;610;615;618;870;873;878;881;883;886;1127;1130;1141;1146;1149;1371;1382;1401;1404;1409;1412
+FRONTIER 2,47,598,642,152490,163710,47,598,642,BOUNDED
+SCHEDULE 2,47,47,642,10837,20;23;33;36;46;49;99;105;108;111;112;115;125;128;171;260;263;264;273;277;280;290;303;306;356;359;369;372;382;385;517;520;521;524;534;537;580;596;599;600;603;609;613;616;626;639;642
+FRONTIER 2,48,537,639,136935,162945,48,537,639,BOUNDED
+SCHEDULE 2,48,48,639,10837,2;19;20;23;33;36;46;49;99;102;105;108;111;112;115;125;128;171;260;263;264;267;277;280;290;303;355;356;359;369;372;382;385;517;520;521;524;534;537;580;596;599;600;603;613;616;626;639
+FRONTIER 2,49,529,639,134895,162945,48,529,639,BOUNDED
+SCHEDULE 2,49,48,639,10837,2;19;20;23;33;36;46;49;99;102;105;108;111;112;115;125;128;171;260;263;264;267;277;280;290;303;355;356;359;369;372;382;385;517;520;521;524;534;537;580;596;599;600;603;613;616;626;639
+FRONTIER 2,50,520,537,132600,136935,50,520,537,BOUNDED
+SCHEDULE 2,50,50,537,10837,1;2;3;4;5;18;31;32;33;34;35;36;37;123;124;125;126;127;128;171;293;325;326;327;328;329;330;331;332;333;334;335;336;337;338;339;340;341;367;368;369;370;371;372;532;533;534;535;536;537
+FRONTIER 2,51,430,537,109650,136935,50,430,537,BOUNDED
+SCHEDULE 2,51,50,537,10837,1;2;3;4;5;18;31;32;33;34;35;36;37;123;124;125;126;127;128;171;293;325;326;327;328;329;330;331;332;333;334;335;336;337;338;339;340;341;367;368;369;370;371;372;532;533;534;535;536;537
+FRONTIER 2,52,385,536,98175,136680,52,385,536,BOUNDED
+SCHEDULE 2,52,52,536,10837,1;2;3;4;5;16;17;18;31;32;33;34;35;61;123;124;125;126;127;171;311;317;323;324;325;326;327;328;329;330;331;332;333;334;335;336;337;338;339;340;341;354;367;368;369;370;371;532;533;534;535;536
+FRONTIER 2,53,382,536,97410,136680,52,382,536,BOUNDED
+SCHEDULE 2,53,52,536,10837,1;2;3;4;5;16;17;18;31;32;33;34;35;61;123;124;125;126;127;171;311;317;323;324;325;326;327;328;329;330;331;332;333;334;335;336;337;338;339;340;341;354;367;368;369;370;371;532;533;534;535;536
+FRONTIER 2,54,368,536,93840,136680,52,368,536,BOUNDED
+SCHEDULE 2,54,52,536,10837,1;2;3;4;5;16;17;18;31;32;33;34;35;61;123;124;125;126;127;171;311;317;323;324;325;326;327;328;329;330;331;332;333;334;335;336;337;338;339;340;341;354;367;368;369;370;371;532;533;534;535;536
+FRONTIER 2,55,289,341,73695,86955,55,289,341,BOUNDED
+SCHEDULE 2,55,55,341,10837,1;2;3;4;5;123;124;125;126;127;128;171;293;300;301;302;303;304;305;306;307;308;309;310;311;312;313;314;315;316;317;318;319;320;321;322;323;324;325;326;327;328;329;330;331;332;333;334;335;336;337;338;339;340;341
+FRONTIER 2,56,279,340,71145,86700,56,279,340,BOUNDED
+SCHEDULE 2,56,56,340,10837,1;2;3;4;85;91;97;103;109;115;121;123;124;125;126;127;128;171;293;300;301;302;303;304;305;306;307;308;309;310;311;312;313;314;315;316;318;319;320;321;322;324;325;326;327;328;330;331;332;333;334;336;337;338;339;340
+FRONTIER 2,57,130,171,33150,43605,57,130,171,BOUNDED
+SCHEDULE 2,57,57,171,10837,1;2;3;4;5;6;7;8;9;10;11;12;13;14;15;16;17;18;19;20;21;22;23;24;25;26;27;28;29;30;31;32;33;34;35;36;37;38;39;40;41;42;43;44;45;46;47;48;49;50;51;52;53;54;55;56;171
+FRONTIER 2,58,129,129,32895,32895,58,129,129,EXACT
+SCHEDULE 2,58,58,129,127,1;2;3;4;5;6;7;8;9;10;11;12;13;14;15;16;17;18;19;20;21;22;23;24;25;26;27;28;29;30;31;32;33;34;35;36;37;38;39;40;41;42;43;44;45;46;47;48;49;50;51;52;53;54;55;56;57;129
+FRONTIER 7,43,8671,58704,2211105,14969520,43,8671,58704,BOUNDED
+SCHEDULE 7,43,43,58704,257,513;1038;2612;3089;4663;6237;6714;7811;8288;9862;10339;11436;11913;13487;15538;23408;24982;25459;27033;27510;28607;29084;30181;30658;32232;32709;34283;37908;42153;45778;47352;47829;49403;49880;50977;51454;52551;53028;53505;54602;55079;56653;58704
+FRONTIER 7,44,1338,10045,341190,2561475,44,1338,10045,BOUNDED
+SCHEDULE 7,44,44,10045,9037,83;560;778;887;1037;1146;1364;1623;1841;2100;2168;2318;2427;2577;2645;2904;3122;3381;3449;3708;3926;4019;4185;4403;4662;4989;5248;5466;5725;5943;6270;6529;6747;7006;7224;7483;7551;7810;8028;8287;8505;8764;9786;10045
+FRONTIER 7,45,384,1607,97920,409785,45,384,1607,BOUNDED
+SCHEDULE 7,45,45,1607,11480,12;16;20;57;61;98;102;284;288;292;325;329;333;366;370;374;515;519;523;556;560;564;597;601;605;638;642;787;791;795;828;832;836;869;873;877;1067;1100;1104;1108;1141;1145;1149;1240;1607
+FRONTIER 7,46,376,642,95880,163710,46,376,642,BOUNDED
+SCHEDULE 7,46,46,642,11222,7;10;13;16;26;29;48;51;54;57;67;70;89;92;95;98;108;111;285;288;301;304;307;310;320;323;326;329;345;348;351;361;364;367;370;470;557;560;563;566;598;601;604;607;639;642
+FRONTIER 7,47,365,383,93075,97665,47,365,383,BOUNDED
+SCHEDULE 7,47,47,383,10837,6;9;10;16;19;20;25;28;29;47;50;51;60;61;66;69;70;88;91;92;101;102;107;110;111;171;300;303;304;313;314;319;322;323;332;333;341;344;345;354;360;363;364;373;374;382;383
+FRONTIER 7,48,359,374,91545,95370,48,359,374,BOUNDED
+SCHEDULE 7,48,48,374,127,1;6;10;12;14;16;20;42;47;51;53;55;57;61;83;88;92;94;96;98;102;124;129;300;304;306;308;310;314;323;325;327;329;333;335;337;339;341;345;347;349;351;355;364;366;368;370;374
+FRONTIER 7,49,358,365,91290,93075,49,358,365,BOUNDED
+SCHEDULE 7,49,49,365,127,1;3;5;7;9;11;42;44;46;48;50;52;83;87;89;91;93;97;124;128;129;301;303;305;309;314;316;318;320;322;324;326;328;330;332;334;336;338;340;342;344;346;350;355;357;359;361;363;365
+FRONTIER 7,50,355,365,90525,93075,49,355,365,BOUNDED
+SCHEDULE 7,50,49,365,127,1;3;5;7;9;11;42;44;46;48;50;52;83;87;89;91;93;97;124;128;129;301;303;305;309;314;316;318;320;322;324;326;328;330;332;334;336;338;340;342;344;346;350;355;357;359;361;363;365
+FRONTIER 7,51,272,359,69360,91545,51,272,359,BOUNDED
+SCHEDULE 7,51,51,359,10837,1;3;4;5;34;36;38;42;44;45;46;79;83;85;86;87;120;124;126;127;128;171;308;312;313;314;316;317;318;320;324;325;326;327;328;329;330;332;336;337;338;339;340;341;349;353;354;355;357;358;359
+FRONTIER 7,52,261,355,66555,90525,52,261,355,BOUNDED
+SCHEDULE 7,52,52,355,10837,1;42;83;112;124;171;303;304;305;306;308;309;310;311;312;313;314;315;316;317;318;320;321;322;323;324;325;326;327;328;329;330;332;333;334;335;337;338;339;340;341;344;345;346;347;349;350;351;352;353;354;355
+FRONTIER 7,53,130,214,33150,54570,53,130,214,BOUNDED
+SCHEDULE 7,53,53,214,10966,41;76;77;78;79;80;81;82;83;84;85;86;87;88;89;90;91;92;93;95;96;97;98;99;100;101;102;103;104;105;107;108;109;110;111;112;113;114;115;116;117;118;119;120;121;122;123;124;125;126;127;128;214
+FRONTIER 7,54,129,129,32895,32895,54,129,129,EXACT
+SCHEDULE 7,54,54,129,127,1;2;3;4;5;6;7;8;9;10;11;12;13;14;15;16;17;18;19;20;21;22;23;24;25;26;27;28;29;30;31;32;33;34;35;36;37;38;39;40;41;42;43;44;45;46;47;48;49;50;51;52;53;129
+M7J4_INHERITED_WITNESSES=28
+M7J4_TOTAL_PROBES=110
+M7J4_FEASIBLE_PROBES=0
+M7J4_IMPOSSIBLE_PROBES=0
+M7J4_UNRESOLVED_PROBES=110
+M7J4_IMPROVED_LOWER_ROWS=0
+M7J4_IMPROVED_UPPER_ROWS=0
+M7J4_EXACT_ROWS=2
+M7J4_CERTIFIED_FRONTIER_ROWS=28
+M7J4_COMPLETE=PASS

@@ -1,8 +1,13 @@
+# ============================================================
+# K8DNZ / Cadence Algorithm
+# Repository reproducibility and generated artifact policy
+# ============================================================
+
 # --- Rust / Cargo ---
 /target/
 **/target/
-Cargo.lock
 **/*.rs.bk
+.cargo-cache/
 
 # --- Rust Analyzer / IDE ---
 /.idea/
@@ -10,7 +15,6 @@ Cargo.lock
 *.iml
 *.swp
 *.swo
-.DS_Store
 
 # --- macOS ---
 .DS_Store
@@ -18,53 +22,95 @@ Cargo.lock
 .LSOverride
 Icon?
 ._*
+.Spotlight-V100
+.Trashes
+.fseventsd
 
-# --- Logs / temp ---
-*.log
+# --- Windows / OS junk ---
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# --- Local environment / secrets ---
+.env
+.env.*
+!.env.example
+!.env.sample
+*.pem
+*.key
+
+# --- Temporary files ---
 *.tmp
 *.temp
 *.bak
 *.old
-*.out
-*.err
 *.pid
-*.seed
-*.trace
 
-# --- Local env / secrets ---
-.env
-.env.*
-!.env.example
-
-# --- OS / editor junk ---
-Thumbs.db
-ehthumbs.db
-
-# --- K8DNZ local artifacts (generated outputs) ---
+# --- Local build outputs ---
 /tmp/
 /out/
 /outputs/
-/artifacts/
 /build/
 /dist/
 
-# Generated binary / analysis outputs
-*.ark
-*.k8r
-*.jsonl
-*.bin
-*.dec
+# --- Generated research artifacts ---
+/artifacts/runs/
+/artifacts/logs/
+/artifacts/datasets/
+/artifacts/scratch/
+/artifacts/cache/
+/artifacts/build/
+/artifacts/benchmarks/
+/artifacts/intermediate/
+/artifacts/exports/
 
-# If you want to keep small sample outputs in-repo, comment these out:
-# *.ark
-# *.k8r
-# *.jsonl
-# *.bin
+# --- Generated research workspaces ---
+/research/**/target/
+/research/**/runs/
+/research/**/logs/
+/research/**/scratch/
+/research/**/cache/
+/research/**/generated/
+/research/**/workspaces/
 
-# --- Bundles / scratch ---
+# --- Generated documentation outputs ---
+/docs/**/generated/
+/docs/**/raw-logs/
+/docs/**/scratch/
+
+# --- Compiled standalone research executables ---
+/docs/vision-evidence-m7j/**/circular_coverage
+/docs/vision-evidence-m7j/**/coupled_schedules
+/docs/vision-evidence-m7j/**/mandatory_coverage
+/docs/vision-evidence-m7j/**/frontier_refinement
+
+# --- Generated codec artifacts ---
+/artifacts/**/*.ark
+/artifacts/**/*.arkm
+/artifacts/**/*.ark1
+/artifacts/**/*.ark2
+/artifacts/**/*.k8r
+/artifacts/**/*.jsonl
+/artifacts/**/*.bin
+/artifacts/**/*.dec
+
+# --- Generated code bundles ---
 codebundle*.md
 CODEBUNDLE*.md
 *codebundle*
+
+# --- Local scratch and private materials ---
 scratch/
 notes_local/
 /.license-backups/
+/private/
+
+# --- Reproducibility requirements ---
+# Preserve Cargo.lock for reproducible dependency resolution.
+!Cargo.lock
+
+# Preserve source, scripts, configurations, mathematical proofs,
+# reference vectors, seeds, certificates and essential evidence.
+# Do not globally ignore CSV, TXT, BIN, JSON, JSONL, SEED,
+# TRACE, LOG or other potentially research-critical formats.
+# Large regenerable outputs belong in ignored artifact directories.

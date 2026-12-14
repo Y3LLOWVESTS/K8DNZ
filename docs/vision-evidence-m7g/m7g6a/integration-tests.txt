@@ -1,0 +1,46 @@
+   Compiling k8dnz-core v0.1.0 (/Users/mymac/Desktop/K8DNZ/crates/k8dnz-core)
+warning: unused imports: `same_free`, `same_lock`, and `same_quant`
+ --> crates/k8dnz-core/src/recipe/format.rs:7:83
+  |
+7 |     default_recipe, recipe_matches_default_profile, same_field, same_field_clamp, same_free,
+  |                                                                                   ^^^^^^^^^
+8 |     same_lock, same_quant, same_rgb, DEFAULT_PROFILE_ID_TUNED_V4,
+  |     ^^^^^^^^^  ^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `gen_pred_stream_with_omega` is never used
+   --> crates/k8dnz-core/src/lane/mod.rs:635:4
+    |
+635 | fn gen_pred_stream_with_omega(eng: &mut Engine, symbols: u64, max_ticks: u64, omega: LaneOmega) -> Result<Vec<u8>> {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `k8dnz-core` (lib) generated 2 warnings (run `cargo fix --lib -p k8dnz-core` to apply 1 suggestion)
+    Finished `release` profile [optimized] target(s) in 5.10s
+     Running tests/vision_wave_b_field.rs (target/release/deps/vision_wave_b_field-b2ad4c910198809e)
+
+running 6 tests
+test vision_m7g_field_identifiers ... ok
+test vision_m7g_orientation_and_invalid_record ... ok
+M7G_MOTION_GATE_CASES=49056
+test vision_m7g_actual_motion_landing_gate ... ok
+M7G_DIVERSITY cycle=256 field=wave-b-v1-beta2 period=256 seed_zero=224 min=224 max=224
+M7G_ALIAS_COMPARISONS=8256
+M7G_ALIAS_SPLIT_EMISSION=129
+test vision_m7g_seed_symmetry_and_break ... ok
+M7G_DIVERSITY cycle=256 field=wave-b-v1-beta7 period=256 seed_zero=241 min=241 max=241
+M7G_SURFACE_ORACLE_CASES=16000
+test vision_m7g_full_surface_integer_oracle ... ok
+M7G_DIVERSITY cycle=256 field=wave-b2-v1-beta2 period=256 seed_zero=224 min=224 max=255
+M7G_DIVERSITY cycle=256 field=wave-b2-v1-beta7 period=256 seed_zero=241 min=241 max=256
+M7G_DIVERSITY cycle=255 field=wave-b-v1-beta2 period=65536 seed_zero=65072 min=65060 max=65096
+M7G_DIVERSITY cycle=255 field=wave-b-v1-beta7 period=65536 seed_zero=65093 min=65059 max=65094
+M7G_DIVERSITY cycle=255 field=wave-b2-v1-beta2 period=65536 seed_zero=65072 min=65060 max=65121
+M7G_DIVERSITY cycle=255 field=wave-b2-v1-beta7 period=65536 seed_zero=65093 min=64945 max=65093
+M7G_PERIOD_ORACLE_PAIRS=2105344
+test vision_m7g_complete_sampled_periods ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.73s
+

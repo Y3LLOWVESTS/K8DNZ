@@ -1,0 +1,17 @@
+./isolated-source-integrity.txt: OK
+./isolated-source-postflight.txt: OK
+./m7g-evidence-integrity.txt: OK
+./milestone-summary.txt: OK
+./new-test-source-sha256.txt: OK
+./observation-tests.txt: OK
+./protected-source-hashes.txt: OK
+./reference-build.txt: OK
+./reference-first16.bin: OK
+./reference-run.txt: OK
+./reference-summary.txt: OK
+./source-postflight.txt: OK
+./source-preflight.txt: OK
+./toolchain.txt: OK
+./vision_wave_b_observation_schedules.rs: OK
+./workspace-summary.txt: OK
+./workspace-tests.txt: OK

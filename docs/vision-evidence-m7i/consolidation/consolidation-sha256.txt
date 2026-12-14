@@ -1,0 +1,7 @@
+d052e54c67ea567588b4497f9a903ff245c75211762a90040b45a381644dcf77  ./acceptance.txt
+92135d03a369955f4433c40028b5b54dcafbd322ef779a8b15e269247edd5c88  ./evidence-integrity.txt
+4cdcbef0389772ea6a3c558af9813370fab62f10c65025524c66bc5a18a9434e  ./original-evidence-manifest.txt
+88fc671cba353e665793982f72e9ff0bd22a8ec463a6c95bba9fc61a2b2b1b2f  ./regression-record.txt
+c13cc65e2f57ebcfaba3850d03e7fe7d062c2d2c3b1352782490ed3d0e2bec1e  ./source-integrity.txt
+7af05c1ff515386a049a8d868ac03c84b5905cf7fa0dea4f3c3e95e26baa0eae  ./vision-wave-m7i.md
+0a990dc8436d94e97cd8d1b0b9c5ca28cea30e9788373bcb8e99be30d2e1c6e4  ./vision_wave_b_observation_schedules.rs

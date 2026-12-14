@@ -1,0 +1,54 @@
+   Compiling k8dnz-core v0.1.0 (/Users/mymac/Desktop/K8DNZ/crates/k8dnz-core)
+warning: unused imports: `same_free`, `same_lock`, and `same_quant`
+ --> crates/k8dnz-core/src/recipe/format.rs:7:83
+  |
+7 |     default_recipe, recipe_matches_default_profile, same_field, same_field_clamp, same_free,
+  |                                                                                   ^^^^^^^^^
+8 |     same_lock, same_quant, same_rgb, DEFAULT_PROFILE_ID_TUNED_V4,
+  |     ^^^^^^^^^  ^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `gen_pred_stream_with_omega` is never used
+   --> crates/k8dnz-core/src/lane/mod.rs:635:4
+    |
+635 | fn gen_pred_stream_with_omega(eng: &mut Engine, symbols: u64, max_ticks: u64, omega: LaneOmega) -> Result<Vec<u8>> {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `k8dnz-core` (lib) generated 2 warnings (run `cargo fix --lib -p k8dnz-core` to apply 1 suggestion)
+    Finished `release` profile [optimized] target(s) in 4.99s
+     Running tests/vision_wave_b_sequence.rs (target/release/deps/vision_wave_b_sequence-12593ec072d7bf20)
+
+running 6 tests
+M7G6B_PARTITION cycle=256 beta=2 n=63 a=65018 c=65018 capacity=2147215324
+M7G6B_CLOCK_LIMITS=PASS
+test vision_m7g6b_clock_limits ... ok
+M7G6B_PARTITION cycle=256 beta=2 n=64 a=65536 c=65536 capacity=2147483648
+M7G6B_SPLIT_STRUCTURE=PASS
+test vision_m7g6b_split_selector_structure ... ok
+M7G6B_CAPACITY cycle=256 field=wave-b-v1-beta2 base_saturation=64 effective=64 count=2147483648 bits=31
+M7G6B_PARTITION cycle=256 beta=7 n=76 a=65530 c=65494 capacity=2147483396
+M7G6B_PARTITION cycle=256 beta=7 n=77 a=65536 c=65500 capacity=2147483648
+M7G6B_CAPACITY cycle=256 field=wave-b-v1-beta7 base_saturation=77 effective=77 count=2147483648 bits=31
+M7G6B_PARTITION cycle=255 beta=2 n=56 a=65286 c=64782 capacity=2147295148
+M7G6B_PARTITION cycle=255 beta=2 n=57 a=65336 c=65536 capacity=2147483648
+M7G6B_CAPACITY cycle=256 field=wave-b2-v1-beta2 base_saturation=64 effective=129 count=4294967296 bits=32
+M7G6B_PARTITION cycle=255 beta=7 n=52 a=61836 c=64408 capacity=2143310048
+M7G6B_PARTITION cycle=255 beta=7 n=53 a=62576 c=65536 capacity=2147483648
+test vision_m7g6b_independent_partition_oracle ... ok
+M7G6B_CAPACITY cycle=256 field=wave-b2-v1-beta7 base_saturation=77 effective=129 count=4294967296 bits=32
+M7G6B_CAPACITY cycle=255 field=wave-b-v1-beta2 base_saturation=57 effective=57 count=2147483648 bits=31
+M7G6B_CAPACITY cycle=255 field=wave-b-v1-beta7 base_saturation=53 effective=53 count=2147483648 bits=31
+M7G6B_CAPACITY cycle=255 field=wave-b2-v1-beta2 base_saturation=57 effective=129 count=4294967296 bits=32
+M7G6B_CAPACITY cycle=255 field=wave-b2-v1-beta7 base_saturation=53 effective=129 count=4294967296 bits=32
+M7G6B_CAPACITY_CASES=96
+test vision_m7g6b_exact_capacities ... ok
+M7G6B_SEQUENCE_PAIR_CHECKS=611616
+test vision_m7g6b_actual_sequence_equivalence ... ok
+M7G6B_SELECTOR_PROBES=237272
+test vision_m7g6b_selector_roundtrips ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s
+

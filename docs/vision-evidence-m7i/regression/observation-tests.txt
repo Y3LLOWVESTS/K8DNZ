@@ -1,0 +1,389 @@
+   Compiling proc-macro2 v1.0.106
+   Compiling unicode-ident v1.0.23
+   Compiling quote v1.0.44
+   Compiling find-msvc-tools v0.1.9
+   Compiling shlex v1.3.0
+   Compiling cfg-if v1.0.4
+   Compiling crc32fast v1.5.0
+   Compiling thiserror v2.0.18
+   Compiling arrayvec v0.7.6
+   Compiling cpufeatures v0.2.17
+   Compiling constant_time_eq v0.4.2
+   Compiling cc v1.2.55
+   Compiling arrayref v0.3.9
+   Compiling blake3 v1.8.3
+   Compiling syn v2.0.114
+   Compiling thiserror-impl v2.0.18
+   Compiling k8dnz-core v0.1.0 (/private/var/folders/nw/36byqj_s4_v5bz8zd_w52_680000gn/T/tmp.C8PJ5uJxSx/source/crates/k8dnz-core)
+warning: unused imports: `same_free`, `same_lock`, and `same_quant`
+ --> crates/k8dnz-core/src/recipe/format.rs:7:83
+  |
+7 |     default_recipe, recipe_matches_default_profile, same_field, same_field_clamp, same_free,
+  |                                                                                   ^^^^^^^^^
+8 |     same_lock, same_quant, same_rgb, DEFAULT_PROFILE_ID_TUNED_V4,
+  |     ^^^^^^^^^  ^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `gen_pred_stream_with_omega` is never used
+   --> crates/k8dnz-core/src/lane/mod.rs:635:4
+    |
+635 | fn gen_pred_stream_with_omega(eng: &mut Engine, symbols: u64, max_ticks: u64, omega: LaneOmega) -> Result<Vec<u8>> {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `k8dnz-core` (lib) generated 2 warnings (run `cargo fix --lib -p k8dnz-core` to apply 1 suggestion)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 12.20s
+     Running tests/vision_wave_b_observation_schedules.rs (/var/folders/nw/36byqj_s4_v5bz8zd_w52_680000gn/T/tmp.C8PJ5uJxSx/target/debug/deps/vision_wave_b_observation_schedules-cb144d8c2570d35c)
+
+running 5 tests
+test m7i_all_seed_partition_certificates ... M7I_CERTIFICATE fixed-b2-2 readings=65 last=129 a=(65536, 1) c=(65536, 1) spread=256
+M7I_CERTIFICATE fixed-b2-7 readings=65 last=129 a=(65536, 1) c=(65536, 1) spread=256
+M7I_CERTIFICATE shifted-b2-2-deadline readings=58 last=129 a=(65336, 2) c=(65536, 1) spread=127
+M7I_CERTIFICATE shifted-b2-7-deadline readings=54 last=129 a=(62576, 2) c=(65536, 1) spread=127
+M7I_CERTIFICATE shifted-b2-2-flexible readings=43 last=46789 a=(52472, 2) c=(65536, 1) spread=257
+M7I_CERTIFICATE shifted-b2-7-flexible readings=43 last=58704 a=(47944, 2) c=(65536, 1) spread=257
+M7I_ALL_SEED_CERTIFICATES=6
+ok
+test m7i_every_selected_reading_matters ... M7I_COLLISION fixed-b2-2 removed=1 seeds=00900002,00910002
+M7I_COLLISION fixed-b2-2 removed=2 seeds=00350004,00360004
+M7I_COLLISION fixed-b2-2 removed=3 seeds=005BFFB0,005BFFB1
+M7I_COLLISION fixed-b2-2 removed=4 seeds=006B001D,006B001E
+M7I_COLLISION fixed-b2-2 removed=5 seeds=0025000A,0026000A
+M7I_COLLISION fixed-b2-2 removed=6 seeds=004BFFB6,004BFFB7
+M7I_COLLISION fixed-b2-2 removed=7 seeds=0045000E,0046000E
+M7I_COLLISION fixed-b2-2 removed=8 seeds=00150010,00160010
+M7I_COLLISION fixed-b2-2 removed=9 seeds=007B0027,007B0028
+M7I_COLLISION fixed-b2-2 removed=10 seeds=00350014,00360014
+M7I_COLLISION fixed-b2-2 removed=11 seeds=005BFFC0,005BFFC1
+M7I_COLLISION fixed-b2-2 removed=12 seeds=006B002D,006B002E
+M7I_COLLISION fixed-b2-2 removed=13 seeds=0025001A,0026001A
+M7I_COLLISION fixed-b2-2 removed=14 seeds=004BFFC6,004BFFC7
+M7I_COLLISION fixed-b2-2 removed=15 seeds=805B8033,805B8034
+M7I_COLLISION fixed-b2-2 removed=16 seeds=006BFFCA,006BFFCB
+M7I_COLLISION fixed-b2-2 removed=17 seeds=0025FFE2,0026FFE2
+M7I_COLLISION fixed-b2-2 removed=18 seeds=004B0039,004B003A
+M7I_COLLISION fixed-b2-2 removed=19 seeds=0045FFBB,0046FFBB
+M7I_COLLISION fixed-b2-2 removed=20 seeds=006B003D,006B003E
+M7I_COLLISION fixed-b2-2 removed=21 seeds=007BFFD4,007BFFD5
+M7I_COLLISION fixed-b2-2 removed=22 seeds=0035FFEC,0036FFEC
+M7I_COLLISION fixed-b2-2 removed=23 seeds=005B0043,005B0044
+M7I_COLLISION fixed-b2-2 removed=24 seeds=006BFFDA,006BFFDB
+M7I_COLLISION fixed-b2-2 removed=25 seeds=0025FFF2,0026FFF2
+M7I_COLLISION fixed-b2-2 removed=26 seeds=004B0049,004B004A
+M7I_COLLISION fixed-b2-2 removed=27 seeds=0045FFF6,0046FFF6
+M7I_COLLISION fixed-b2-2 removed=28 seeds=0015FFF8,0016FFF8
+M7I_COLLISION fixed-b2-2 removed=29 seeds=0090FFFA,0091FFFA
+M7I_COLLISION fixed-b2-2 removed=30 seeds=0035FFFC,0036FFFC
+M7I_COLLISION fixed-b2-2 removed=31 seeds=0005FFFE,0006FFFE
+M7I_COLLISION fixed-b2-2 removed=32 seeds=00550000,00560000
+M7I_COLLISION fixed-b2-2 removed=33 seeds=00250002,00260002
+M7I_COLLISION fixed-b2-2 removed=34 seeds=00A00004,00A10004
+M7I_COLLISION fixed-b2-2 removed=35 seeds=00450006,00460006
+M7I_COLLISION fixed-b2-2 removed=36 seeds=00150008,00160008
+M7I_COLLISION fixed-b2-2 removed=37 seeds=0090000A,0091000A
+M7I_COLLISION fixed-b2-2 removed=38 seeds=0035000C,0036000C
+M7I_COLLISION fixed-b2-2 removed=39 seeds=005BFFB8,005BFFB9
+M7I_COLLISION fixed-b2-2 removed=40 seeds=006B0025,006B0026
+M7I_COLLISION fixed-b2-2 removed=41 seeds=00250012,00260012
+M7I_COLLISION fixed-b2-2 removed=42 seeds=004BFFBE,004BFFBF
+M7I_COLLISION fixed-b2-2 removed=43 seeds=005B002B,005B002C
+M7I_COLLISION fixed-b2-2 removed=44 seeds=006BFFC2,006BFFC3
+M7I_COLLISION fixed-b2-2 removed=45 seeds=007B002F,007B0030
+M7I_COLLISION fixed-b2-2 removed=46 seeds=0035001C,0036001C
+M7I_COLLISION fixed-b2-2 removed=47 seeds=805B7FC8,805B7FC9
+M7I_COLLISION fixed-b2-2 removed=48 seeds=006B0035,006B0036
+M7I_COLLISION fixed-b2-2 removed=49 seeds=00250022,00260022
+M7I_COLLISION fixed-b2-2 removed=50 seeds=0035FFE4,0036FFE4
+M7I_COLLISION fixed-b2-2 removed=51 seeds=005B003B,005B003C
+M7I_COLLISION fixed-b2-2 removed=52 seeds=006BFFD2,006BFFD3
+M7I_COLLISION fixed-b2-2 removed=53 seeds=0025FFEA,0026FFEA
+M7I_COLLISION fixed-b2-2 removed=54 seeds=004B0041,004B0042
+M7I_COLLISION fixed-b2-2 removed=55 seeds=005BFFD8,005BFFD9
+M7I_COLLISION fixed-b2-2 removed=56 seeds=0015FFF0,0016FFF0
+M7I_COLLISION fixed-b2-2 removed=57 seeds=0090FFF2,0091FFF2
+M7I_COLLISION fixed-b2-2 removed=58 seeds=0035FFF4,0036FFF4
+M7I_COLLISION fixed-b2-2 removed=59 seeds=005B004B,005B004C
+M7I_COLLISION fixed-b2-2 removed=60 seeds=006BFFE2,006BFFE3
+M7I_COLLISION fixed-b2-2 removed=61 seeds=0010000F,00100010
+M7I_COLLISION fixed-b2-2 removed=62 seeds=00A0FFFC,00A1FFFC
+M7I_COLLISION fixed-b2-2 removed=63 seeds=0045FFFE,0046FFFE
+M7I_COLLISION fixed-b2-2 removed=64 seeds=00150000,00160000
+M7I_COLLISION fixed-b2-2 removed=129 seeds=00000000,80008000
+M7I_COLLISION fixed-b2-7 removed=1 seeds=00900007,00910007
+M7I_COLLISION fixed-b2-7 removed=3 seeds=005BFFBF,005BFFC0
+M7I_COLLISION fixed-b2-7 removed=5 seeds=00250023,00260023
+M7I_COLLISION fixed-b2-7 removed=7 seeds=005B0046,005B0047
+M7I_COLLISION fixed-b2-7 removed=9 seeds=0025FFFF,0026FFFF
+M7I_COLLISION fixed-b2-7 removed=11 seeds=0045000D,0046000D
+M7I_COLLISION fixed-b2-7 removed=13 seeds=0025FFDB,0026FFDB
+M7I_COLLISION fixed-b2-7 removed=15 seeds=005BFFD3,005BFFD4
+M7I_COLLISION fixed-b2-7 removed=17 seeds=0090FFF7,0091FFF7
+M7I_COLLISION fixed-b2-7 removed=19 seeds=00050005,00060005
+M7I_COLLISION fixed-b2-7 removed=21 seeds=00250013,00260013
+M7I_COLLISION fixed-b2-7 removed=23 seeds=005B0036,005B0037
+M7I_COLLISION fixed-b2-7 removed=25 seeds=0025FFEF,0026FFEF
+M7I_COLLISION fixed-b2-7 removed=27 seeds=0045FFFD,0046FFFD
+M7I_COLLISION fixed-b2-7 removed=29 seeds=0090000B,0091000B
+M7I_COLLISION fixed-b2-7 removed=31 seeds=805B7FC3,805B7FC4
+M7I_COLLISION fixed-b2-7 removed=33 seeds=007BFFD1,007BFFD2
+M7I_COLLISION fixed-b2-7 removed=35 seeds=005B004A,005B004B
+M7I_COLLISION fixed-b2-7 removed=37 seeds=00250003,00260003
+M7I_COLLISION fixed-b2-7 removed=39 seeds=005B0026,005B0027
+M7I_COLLISION fixed-b2-7 removed=41 seeds=0025FFDF,0026FFDF
+M7I_COLLISION fixed-b2-7 removed=43 seeds=005BFFD7,005BFFD8
+M7I_COLLISION fixed-b2-7 removed=45 seeds=0090FFFB,0091FFFB
+M7I_COLLISION fixed-b2-7 removed=47 seeds=005BFFB3,005BFFB4
+M7I_COLLISION fixed-b2-7 removed=49 seeds=00250017,00260017
+M7I_COLLISION fixed-b2-7 removed=51 seeds=005B003A,005B003B
+M7I_COLLISION fixed-b2-7 removed=53 seeds=0025FFF3,0026FFF3
+M7I_COLLISION fixed-b2-7 removed=55 seeds=00450001,00460001
+M7I_COLLISION fixed-b2-7 removed=57 seeds=0090000F,0091000F
+M7I_COLLISION fixed-b2-7 removed=59 seeds=005BFFC7,005BFFC8
+M7I_COLLISION fixed-b2-7 removed=61 seeds=007BFFD5,007BFFD6
+M7I_COLLISION fixed-b2-7 removed=63 seeds=005B004E,005B004F
+M7I_COLLISION fixed-b2-7 removed=65 seeds=00250007,00260007
+M7I_COLLISION fixed-b2-7 removed=67 seeds=005B002A,005B002B
+M7I_COLLISION fixed-b2-7 removed=69 seeds=0025FFE3,0026FFE3
+M7I_COLLISION fixed-b2-7 removed=71 seeds=0045FFF1,0046FFF1
+M7I_COLLISION fixed-b2-7 removed=73 seeds=0090FFFF,0091FFFF
+M7I_COLLISION fixed-b2-7 removed=75 seeds=005BFFB7,005BFFB8
+M7I_COLLISION fixed-b2-7 removed=77 seeds=0025001B,0026001B
+M7I_COLLISION fixed-b2-7 removed=79 seeds=005B003E,005B003F
+M7I_COLLISION fixed-b2-7 removed=81 seeds=0025FFF7,0026FFF7
+M7I_COLLISION fixed-b2-7 removed=83 seeds=00450005,00460005
+M7I_COLLISION fixed-b2-7 removed=85 seeds=007B0028,007B0029
+M7I_COLLISION fixed-b2-7 removed=87 seeds=005BFFCB,005BFFCC
+M7I_COLLISION fixed-b2-7 removed=89 seeds=007BFFD9,007BFFDA
+M7I_COLLISION fixed-b2-7 removed=91 seeds=0005FFFD,0006FFFD
+M7I_COLLISION fixed-b2-7 removed=93 seeds=0025000B,0026000B
+M7I_COLLISION fixed-b2-7 removed=95 seeds=805B802E,805B802F
+M7I_COLLISION fixed-b2-7 removed=97 seeds=0025FFE7,0026FFE7
+M7I_COLLISION fixed-b2-7 removed=99 seeds=0045FFF5,0046FFF5
+M7I_COLLISION fixed-b2-7 removed=101 seeds=00900003,00910003
+M7I_COLLISION fixed-b2-7 removed=103 seeds=005BFFBB,005BFFBC
+M7I_COLLISION fixed-b2-7 removed=105 seeds=0025001F,0026001F
+M7I_COLLISION fixed-b2-7 removed=107 seeds=005B0042,005B0043
+M7I_COLLISION fixed-b2-7 removed=109 seeds=0025FFFB,0026FFFB
+M7I_COLLISION fixed-b2-7 removed=111 seeds=00450009,00460009
+M7I_COLLISION fixed-b2-7 removed=113 seeds=007B002C,007B002D
+M7I_COLLISION fixed-b2-7 removed=115 seeds=005BFFCF,005BFFD0
+M7I_COLLISION fixed-b2-7 removed=117 seeds=0090FFF3,0091FFF3
+M7I_COLLISION fixed-b2-7 removed=119 seeds=00050001,00060001
+M7I_COLLISION fixed-b2-7 removed=121 seeds=0025000F,0026000F
+M7I_COLLISION fixed-b2-7 removed=123 seeds=005B0032,005B0033
+M7I_COLLISION fixed-b2-7 removed=125 seeds=0025FFEB,0026FFEB
+M7I_COLLISION fixed-b2-7 removed=127 seeds=0045FFF9,0046FFF9
+M7I_COLLISION fixed-b2-7 removed=129 seeds=00000000,80008000
+M7I_COLLISION shifted-b2-2-deadline removed=1 seeds=00270020,00270021
+M7I_COLLISION shifted-b2-2-deadline removed=2 seeds=0075FFD2,0075FFD3
+M7I_COLLISION shifted-b2-2-deadline removed=3 seeds=004AFFB6,004AFFB7
+M7I_COLLISION shifted-b2-2-deadline removed=4 seeds=0066FFE1,0066FFE2
+M7I_COLLISION shifted-b2-2-deadline removed=5 seeds=005EFFE9,005FFFE9
+M7I_COLLISION shifted-b2-2-deadline removed=6 seeds=003E0002,003E0003
+M7I_COLLISION shifted-b2-2-deadline removed=7 seeds=003A000D,003A000E
+M7I_COLLISION shifted-b2-2-deadline removed=8 seeds=00320015,00330015
+M7I_COLLISION shifted-b2-2-deadline removed=9 seeds=002B001C,002B001D
+M7I_COLLISION shifted-b2-2-deadline removed=10 seeds=0039000E,0039000F
+M7I_COLLISION shifted-b2-2-deadline removed=11 seeds=00310016,00320016
+M7I_COLLISION shifted-b2-2-deadline removed=12 seeds=0027001A,0027001B
+M7I_COLLISION shifted-b2-2-deadline removed=13 seeds=0071FFC9,0072FFC9
+M7I_COLLISION shifted-b2-2-deadline removed=14 seeds=0066FFCD,0067FFCD
+M7I_COLLISION shifted-b2-2-deadline removed=15 seeds=005BFFD1,005CFFD1
+M7I_COLLISION shifted-b2-2-deadline removed=16 seeds=0050FFD5,0051FFD5
+M7I_COLLISION shifted-b2-2-deadline removed=17 seeds=0030FFEE,0030FFEF
+M7I_COLLISION shifted-b2-2-deadline removed=18 seeds=0025FFF2,0025FFF3
+M7I_COLLISION shifted-b2-2-deadline removed=19 seeds=001AFFF6,001AFFF7
+M7I_COLLISION shifted-b2-2-deadline removed=20 seeds=000FFFFA,000FFFFB
+M7I_COLLISION shifted-b2-2-deadline removed=21 seeds=0004FFFE,0004FFFF
+M7I_COLLISION shifted-b2-2-deadline removed=22 seeds=00240002,00240003
+M7I_COLLISION shifted-b2-2-deadline removed=23 seeds=00190006,00190007
+M7I_COLLISION shifted-b2-2-deadline removed=24 seeds=000E000A,000E000B
+M7I_COLLISION shifted-b2-2-deadline removed=25 seeds=0058FFB9,0059FFB9
+M7I_COLLISION shifted-b2-2-deadline removed=26 seeds=804D7FBD,804E7FBD
+M7I_COLLISION shifted-b2-2-deadline removed=27 seeds=0042FFC1,0043FFC1
+M7I_COLLISION shifted-b2-2-deadline removed=28 seeds=00470000,00480000
+M7I_COLLISION shifted-b2-2-deadline removed=29 seeds=00400007,00400008
+M7I_COLLISION shifted-b2-2-deadline removed=30 seeds=0038000F,0039000F
+M7I_COLLISION shifted-b2-2-deadline removed=31 seeds=00310016,00310017
+M7I_COLLISION shifted-b2-2-deadline removed=32 seeds=0029001E,002A001E
+M7I_COLLISION shifted-b2-2-deadline removed=33 seeds=00370010,00380010
+M7I_COLLISION shifted-b2-2-deadline removed=34 seeds=00300017,00300018
+M7I_COLLISION shifted-b2-2-deadline removed=35 seeds=0028001F,0029001F
+M7I_COLLISION shifted-b2-2-deadline removed=36 seeds=0075FFCF,0075FFD0
+M7I_COLLISION shifted-b2-2-deadline removed=37 seeds=006AFFD3,006AFFD4
+M7I_COLLISION shifted-b2-2-deadline removed=38 seeds=005FFFD7,005FFFD8
+M7I_COLLISION shifted-b2-2-deadline removed=39 seeds=0054FFDB,0054FFDC
+M7I_COLLISION shifted-b2-2-deadline removed=40 seeds=0033FFF5,0034FFF5
+M7I_COLLISION shifted-b2-2-deadline removed=41 seeds=0028FFF9,0029FFF9
+M7I_COLLISION shifted-b2-2-deadline removed=42 seeds=001DFFFD,001EFFFD
+M7I_COLLISION shifted-b2-2-deadline removed=43 seeds=00120001,00130001
+M7I_COLLISION shifted-b2-2-deadline removed=44 seeds=00070005,00080005
+M7I_COLLISION shifted-b2-2-deadline removed=45 seeds=0012FFF3,0012FFF4
+M7I_COLLISION shifted-b2-2-deadline removed=46 seeds=001C000D,001D000D
+M7I_COLLISION shifted-b2-2-deadline removed=47 seeds=00110011,00120011
+M7I_COLLISION shifted-b2-2-deadline removed=48 seeds=005CFFBF,005CFFC0
+M7I_COLLISION shifted-b2-2-deadline removed=49 seeds=0051FFC3,0051FFC4
+M7I_COLLISION shifted-b2-2-deadline removed=50 seeds=0046FFC7,0046FFC8
+M7I_COLLISION shifted-b2-2-deadline removed=51 seeds=0025FFE1,0026FFE1
+M7I_COLLISION shifted-b2-2-deadline removed=52 seeds=0030FFFA,0030FFFB
+M7I_COLLISION shifted-b2-2-deadline removed=53 seeds=0025FFFE,0025FFFF
+M7I_COLLISION shifted-b2-2-deadline removed=54 seeds=001A0002,001A0003
+M7I_COLLISION shifted-b2-2-deadline removed=55 seeds=000F0006,000F0007
+M7I_COLLISION shifted-b2-2-deadline removed=56 seeds=00360011,00360012
+M7I_COLLISION shifted-b2-2-deadline removed=57 seeds=002E0019,002F0019
+M7I_COLLISION shifted-b2-2-deadline removed=129 seeds=00000000,80008000
+M7I_COLLISION shifted-b2-7-deadline removed=1 seeds=001AFFF2,001AFFF3
+M7I_COLLISION shifted-b2-7-deadline removed=2 seeds=000DFFFF,000EFFFF
+M7I_COLLISION shifted-b2-7-deadline removed=3 seeds=0041FFCB,0041FFCC
+M7I_COLLISION shifted-b2-7-deadline removed=4 seeds=001FFFED,001FFFEE
+M7I_COLLISION shifted-b2-7-deadline removed=5 seeds=0012FFFA,0013FFFA
+M7I_COLLISION shifted-b2-7-deadline removed=6 seeds=001BFFF1,001CFFF1
+M7I_COLLISION shifted-b2-7-deadline removed=7 seeds=000FFFFD,000FFFFE
+M7I_COLLISION shifted-b2-7-deadline removed=8 seeds=0018FFF4,0018FFF5
+M7I_COLLISION shifted-b2-7-deadline removed=9 seeds=0008FFFD,0008FFFE
+M7I_COLLISION shifted-b2-7-deadline removed=10 seeds=0027FFE1,0028FFE1
+M7I_COLLISION shifted-b2-7-deadline removed=11 seeds=00060005,00070006
+M7I_COLLISION shifted-b2-7-deadline removed=12 seeds=00070007,00080008
+M7I_COLLISION shifted-b2-7-deadline removed=13 seeds=00090008,000A0009
+M7I_COLLISION shifted-b2-7-deadline removed=14 seeds=000A000A,000B000B
+M7I_COLLISION shifted-b2-7-deadline removed=15 seeds=0056FFB6,0056FFB7
+M7I_COLLISION shifted-b2-7-deadline removed=16 seeds=0049FFC3,004AFFC3
+M7I_COLLISION shifted-b2-7-deadline removed=17 seeds=0068FFA4,0068FFA5
+M7I_COLLISION shifted-b2-7-deadline removed=18 seeds=001BFFF1,001BFFF2
+M7I_COLLISION shifted-b2-7-deadline removed=19 seeds=000EFFFE,000FFFFE
+M7I_COLLISION shifted-b2-7-deadline removed=20 seeds=0017FFF5,0018FFF5
+M7I_COLLISION shifted-b2-7-deadline removed=21 seeds=000B0001,000B0002
+M7I_COLLISION shifted-b2-7-deadline removed=22 seeds=0054FFB8,0054FFB9
+M7I_COLLISION shifted-b2-7-deadline removed=23 seeds=0047FFC5,0048FFC5
+M7I_COLLISION shifted-b2-7-deadline removed=24 seeds=0025FFE7,0026FFE7
+M7I_COLLISION shifted-b2-7-deadline removed=25 seeds=0019FFF3,0019FFF4
+M7I_COLLISION shifted-b2-7-deadline removed=26 seeds=000C0000,000D0000
+M7I_COLLISION shifted-b2-7-deadline removed=27 seeds=0015FFF7,0016FFF7
+M7I_COLLISION shifted-b2-7-deadline removed=28 seeds=00090003,00090004
+M7I_COLLISION shifted-b2-7-deadline removed=29 seeds=0052FFBA,0052FFBB
+M7I_COLLISION shifted-b2-7-deadline removed=30 seeds=0045FFC7,0046FFC7
+M7I_COLLISION shifted-b2-7-deadline removed=31 seeds=0023FFE9,0024FFE9
+M7I_COLLISION shifted-b2-7-deadline removed=32 seeds=0017FFF5,0017FFF6
+M7I_COLLISION shifted-b2-7-deadline removed=33 seeds=000A0002,000B0002
+M7I_COLLISION shifted-b2-7-deadline removed=34 seeds=0013FFF9,0014FFF9
+M7I_COLLISION shifted-b2-7-deadline removed=35 seeds=00070005,00070006
+M7I_COLLISION shifted-b2-7-deadline removed=36 seeds=0050FFBC,0050FFBD
+M7I_COLLISION shifted-b2-7-deadline removed=37 seeds=0043FFC9,0044FFC9
+M7I_COLLISION shifted-b2-7-deadline removed=38 seeds=0021FFEB,0022FFEB
+M7I_COLLISION shifted-b2-7-deadline removed=39 seeds=0015FFF7,0015FFF8
+M7I_COLLISION shifted-b2-7-deadline removed=40 seeds=005C005B,005D005C
+M7I_COLLISION shifted-b2-7-deadline removed=41 seeds=005D005D,005E005E
+M7I_COLLISION shifted-b2-7-deadline removed=42 seeds=005F005E,0060005F
+M7I_COLLISION shifted-b2-7-deadline removed=43 seeds=00600060,00610061
+M7I_COLLISION shifted-b2-7-deadline removed=44 seeds=0016FFF6,0017FFF6
+M7I_COLLISION shifted-b2-7-deadline removed=45 seeds=000A0002,000A0003
+M7I_COLLISION shifted-b2-7-deadline removed=46 seeds=0013FFF9,0013FFFA
+M7I_COLLISION shifted-b2-7-deadline removed=47 seeds=00060006,00070006
+M7I_COLLISION shifted-b2-7-deadline removed=48 seeds=000FFFFD,0010FFFD
+M7I_COLLISION shifted-b2-7-deadline removed=49 seeds=0043FFC9,0043FFCA
+M7I_COLLISION shifted-b2-7-deadline removed=50 seeds=001BFFE5,001BFFE6
+M7I_COLLISION shifted-b2-7-deadline removed=51 seeds=0010FFF3,0010FFF4
+M7I_COLLISION shifted-b2-7-deadline removed=52 seeds=00050001,00050002
+M7I_COLLISION shifted-b2-7-deadline removed=53 seeds=000FFFFA,0010FFFA
+M7I_COLLISION shifted-b2-7-deadline removed=129 seeds=00000000,80008000
+M7I_COLLISION shifted-b2-2-flexible removed=332 seeds=00000000,00010000
+M7I_COLLISION shifted-b2-2-flexible removed=513 seeds=00000000,80008000
+M7I_COLLISION shifted-b2-2-flexible removed=1034 seeds=000FFFF1,000FFFF2
+M7I_COLLISION shifted-b2-2-flexible removed=1385 seeds=000BFFF5,000CFFF5
+M7I_COLLISION shifted-b2-2-flexible removed=2087 seeds=0004FFFC,0005FFFC
+M7I_COLLISION shifted-b2-2-flexible removed=2438 seeds=0001FFFF,00010000
+M7I_COLLISION shifted-b2-2-flexible removed=3140 seeds=000FFFF1,0010FFF1
+M7I_COLLISION shifted-b2-2-flexible removed=4193 seeds=0005FFFB,0005FFFC
+M7I_COLLISION shifted-b2-2-flexible removed=4895 seeds=0013FFED,0014FFED
+M7I_COLLISION shifted-b2-2-flexible removed=5246 seeds=0010FFF0,0010FFF1
+M7I_COLLISION shifted-b2-2-flexible removed=5948 seeds=0009FFF7,0009FFF8
+M7I_COLLISION shifted-b2-2-flexible removed=7001 seeds=00000000,00010001
+M7I_COLLISION shifted-b2-2-flexible removed=8054 seeds=000C000C,000D000D
+M7I_COLLISION shifted-b2-2-flexible removed=8756 seeds=0002FFFE,0003FFFE
+M7I_COLLISION shifted-b2-2-flexible removed=9107 seeds=0014FFEC,0015FFEC
+M7I_COLLISION shifted-b2-2-flexible removed=9809 seeds=000DFFF3,000EFFF3
+M7I_COLLISION shifted-b2-2-flexible removed=10862 seeds=0003FFFD,0003FFFE
+M7I_COLLISION shifted-b2-2-flexible removed=11915 seeds=000EFFF2,000EFFF3
+M7I_COLLISION shifted-b2-2-flexible removed=12617 seeds=0007FFF9,0007FFFA
+M7I_COLLISION shifted-b2-2-flexible removed=12968 seeds=0003FFFD,0004FFFD
+M7I_COLLISION shifted-b2-2-flexible removed=13670 seeds=0012FFEE,0012FFEF
+M7I_COLLISION shifted-b2-2-flexible removed=32398 seeds=0007FFF9,0008FFF9
+M7I_COLLISION shifted-b2-2-flexible removed=32749 seeds=0004FFFC,0004FFFD
+M7I_COLLISION shifted-b2-2-flexible removed=33451 seeds=0012FFEE,0013FFEE
+M7I_COLLISION shifted-b2-2-flexible removed=34504 seeds=0008FFF8,0008FFF9
+M7I_COLLISION shifted-b2-2-flexible removed=35557 seeds=0013FFED,0013FFEE
+M7I_COLLISION shifted-b2-2-flexible removed=36259 seeds=000CFFF4,000CFFF5
+M7I_COLLISION shifted-b2-2-flexible removed=36610 seeds=0008FFF8,0009FFF8
+M7I_COLLISION shifted-b2-2-flexible removed=37312 seeds=0001FFFF,0002FFFF
+M7I_COLLISION shifted-b2-2-flexible removed=38365 seeds=002A0029,002B002A
+M7I_COLLISION shifted-b2-2-flexible removed=39067 seeds=00150014,00160015
+M7I_COLLISION shifted-b2-2-flexible removed=39418 seeds=00200020,00210021
+M7I_COLLISION shifted-b2-2-flexible removed=40120 seeds=000C000B,000D000C
+M7I_COLLISION shifted-b2-2-flexible removed=40471 seeds=00410041,00420042
+M7I_COLLISION shifted-b2-2-flexible removed=41173 seeds=0006FFFA,0006FFFB
+M7I_COLLISION shifted-b2-2-flexible removed=42226 seeds=0011FFEF,0011FFF0
+M7I_COLLISION shifted-b2-2-flexible removed=42928 seeds=000AFFF6,000AFFF7
+M7I_COLLISION shifted-b2-2-flexible removed=43279 seeds=0006FFFA,0007FFFA
+M7I_COLLISION shifted-b2-2-flexible removed=43981 seeds=0015FFEB,0015FFEC
+M7I_COLLISION shifted-b2-2-flexible removed=44332 seeds=0011FFEF,0012FFEF
+M7I_COLLISION shifted-b2-2-flexible removed=45034 seeds=000AFFF6,000BFFF6
+M7I_COLLISION shifted-b2-2-flexible removed=46087 seeds=0015FFEB,0016FFEB
+M7I_COLLISION shifted-b2-2-flexible removed=46789 seeds=000EFFF2,000FFFF2
+M7I_COLLISION shifted-b2-7-flexible removed=513 seeds=00000000,80008000
+M7I_COLLISION shifted-b2-7-flexible removed=1038 seeds=000AFFF6,000BFFF6
+M7I_COLLISION shifted-b2-7-flexible removed=2612 seeds=002AFFD6,002BFFD6
+M7I_COLLISION shifted-b2-7-flexible removed=3089 seeds=00040004,00050005
+M7I_COLLISION shifted-b2-7-flexible removed=4663 seeds=000E000E,000F000F
+M7I_COLLISION shifted-b2-7-flexible removed=6237 seeds=0001FFFF,0002FFFF
+M7I_COLLISION shifted-b2-7-flexible removed=6714 seeds=0002FFFE,0003FFFE
+M7I_COLLISION shifted-b2-7-flexible removed=7811 seeds=000CFFF4,000DFFF4
+M7I_COLLISION shifted-b2-7-flexible removed=8288 seeds=000DFFF3,000EFFF3
+M7I_COLLISION shifted-b2-7-flexible removed=9862 seeds=00490049,004A004A
+M7I_COLLISION shifted-b2-7-flexible removed=10339 seeds=0004FFFC,0004FFFD
+M7I_COLLISION shifted-b2-7-flexible removed=11436 seeds=000EFFF2,000EFFF3
+M7I_COLLISION shifted-b2-7-flexible removed=11913 seeds=000FFFF1,000FFFF2
+M7I_COLLISION shifted-b2-7-flexible removed=13487 seeds=0004FFFC,0005FFFC
+M7I_COLLISION shifted-b2-7-flexible removed=15538 seeds=0010FFF0,0011FFF0
+M7I_COLLISION shifted-b2-7-flexible removed=23408 seeds=0007FFF9,0007FFFA
+M7I_COLLISION shifted-b2-7-flexible removed=24982 seeds=0012FFEE,0012FFEF
+M7I_COLLISION shifted-b2-7-flexible removed=25459 seeds=00240023,00250024
+M7I_COLLISION shifted-b2-7-flexible removed=27033 seeds=0008FFF8,0009FFF8
+M7I_COLLISION shifted-b2-7-flexible removed=27510 seeds=0009FFF7,000AFFF7
+M7I_COLLISION shifted-b2-7-flexible removed=28607 seeds=0013FFED,0014FFED
+M7I_COLLISION shifted-b2-7-flexible removed=29084 seeds=0014FFEC,0015FFEC
+M7I_COLLISION shifted-b2-7-flexible removed=30181 seeds=0009FFF7,0009FFF8
+M7I_COLLISION shifted-b2-7-flexible removed=30658 seeds=00090009,000A000A
+M7I_COLLISION shifted-b2-7-flexible removed=32232 seeds=00130013,00140014
+M7I_COLLISION shifted-b2-7-flexible removed=32709 seeds=00000000,00010000
+M7I_COLLISION shifted-b2-7-flexible removed=34283 seeds=000BFFF5,000CFFF5
+M7I_COLLISION shifted-b2-7-flexible removed=37908 seeds=000DFFF3,000DFFF4
+M7I_COLLISION shifted-b2-7-flexible removed=42153 seeds=0002FFFE,0002FFFF
+M7I_COLLISION shifted-b2-7-flexible removed=45778 seeds=0003FFFD,0004FFFD
+M7I_COLLISION shifted-b2-7-flexible removed=47352 seeds=000EFFF2,000FFFF2
+M7I_COLLISION shifted-b2-7-flexible removed=47829 seeds=002F002E,0030002F
+M7I_COLLISION shifted-b2-7-flexible removed=49403 seeds=0005FFFB,0005FFFC
+M7I_COLLISION shifted-b2-7-flexible removed=49880 seeds=0006FFFA,0006FFFB
+M7I_COLLISION shifted-b2-7-flexible removed=50977 seeds=0010FFF0,0010FFF1
+M7I_COLLISION shifted-b2-7-flexible removed=51454 seeds=0011FFEF,0011FFF0
+M7I_COLLISION shifted-b2-7-flexible removed=52551 seeds=0005FFFB,0006FFFB
+M7I_COLLISION shifted-b2-7-flexible removed=53028 seeds=003E003E,003F003F
+M7I_COLLISION shifted-b2-7-flexible removed=53505 seeds=0007FFF9,0008FFF9
+M7I_COLLISION shifted-b2-7-flexible removed=54602 seeds=0011FFEF,0012FFEF
+M7I_COLLISION shifted-b2-7-flexible removed=55079 seeds=0012FFEE,0013FFEE
+M7I_COLLISION shifted-b2-7-flexible removed=56653 seeds=0008FFF8,0008FFF9
+M7I_COLLISION shifted-b2-7-flexible removed=58704 seeds=0014FFEC,0014FFED
+M7I_DELETION_WITNESSES=328
+ok
+test m7i_fixed_minimum_65 ... M7I_FIXED_MINIMUM=65
+ok
+test m7i_public_api_recovery ... M7I_UNIQUE_RECOVERIES=72
+M7I_ORDERED_PAIR_CHECKS=3936
+ok
+test m7i_shifted_deadline_bounds ... M7I_DEADLINE beta=2 covers=[58, 58, 57]
+M7I_DEADLINE beta=7 covers=[57, 57, 53]
+ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.76s
+

@@ -19156,3 +19156,7707 @@ That raises a fascinating possibility: two different evolving surface-color fiel
 I would consider investigating these symmetries a valuable part of M7g before we settle on a final mathematical formulation of the Cadence Algorithm.
 
 ### END NOTES - DECEMBER 13 2026 - 15:30 CST
+
+
+### BEGIN NOTES - DECEMBER 13 2026 - 17:30 CST
+
+# K8DNZ / The Cadence Algorithm
+
+## Comprehensive continuation dossier through M7h — Work-session edition
+
+- Prepared: December 13, 2026.
+- Latest accepted local milestone: M7h-v1.
+- Latest completed code milestone: M7g.6d.
+- Latest workspace regression: 414 passed, 0 failed, 1 intentionally ignored across 57 test-result targets.
+- Language: Rust; scripting: Bash only.
+- Repository root reported by Stevan: `/Users/mymac/Desktop/K8DNZ`.
+- Repository: `Y3LLOWVESTS/K8DNZ`.
+- Owner and decision maker: Stevan White.
+- Intended reader: the more advanced model in the next ChatGPT Work session.
+- Expected prompt budget in that session: approximately THREE user prompts.
+- Primary instruction: maximize scientific impact per prompt, not the number of new modules.
+- Status of this file: current handoff plus explicitly labeled historical technical records.
+- No Rust code, existing project documents, evidence or Git state was changed to prepare this handoff.
+
+## 0. READ THIS FIRST — a five-minute orientation
+
+The project reconstructs a personally described geometric mechanism. The original account is the design inspiration, not evidence that a particular codec law is physically or mathematically privileged.
+
+The stationary frustum, counter-rotating free orbits, simultaneous contact, shared spiral, opposite endpoints and timing-sensitive paired color emission are the essential mechanism. The current discrete calibration implements those features faithfully enough for the user's numerical research, but a full visual review has been deferred.
+
+The latest work discovered that the original complementary hue field artificially restricted selectable output. A separate experimental shared surface field removed complementarity. A triangular temporal differential substantially increased sampled temporal diversity. A delayed common seed-bit pulse then eliminated the remaining two-to-one seed ambiguity in complete prefixes. The final experimental B2 model uses all 32 bits of its existing seed at both calibrated mechanical durations, with first guaranteed full distinguishability at emission 129.
+
+We have not discovered a way to compress arbitrary independent files. A long generated stream is not additional information. Existing reference K8T1 arbitrary-byte representation expands input. Existing K8S1 compactly describes native reachable sequences only. Do not erase this distinction when evaluating the next breakthrough.
+
+### 0.1 Verified endpoint of this session
+
+| Item | Accepted result |
+|---|---|
+| M7e | Canonical Candidate A indexing, verified |
+| M7f | Exact Candidate A inverse, verified |
+| M7g.1–.5 | Alternative field mathematical experiments, verified at stated scope |
+| M7g.6a | Four new Rust field configurations, 8 targeted tests passed |
+| M7g.6b | Exact B/B2 prefix indexing, 7 targeted tests passed |
+| M7g.6c | B/B2 inverse, 5 targeted tests passed |
+| M7g.6d | Full workspace regression 414/0/1, 20 source hashes, 24 evidence files |
+| M7h | Specification written and checked, 1191 lines, consolidation PASS |
+| P4 | Visual renderer deferred |
+| M8 | Independent-data work not authorized |
+
+The last terminal output literally contained `M7H_CONSOLIDATION=PASS`. Do not reimplement M7e, M7f, M7g or M7h.
+
+### 0.2 Most important files to attach to Work
+
+1. THIS file. Read the current front matter and Parts 1–12 before the historical appendices.
+2. The NEW codebundle Stevan will generate after M7h. It supersedes all older bundles and is the source authority for the next patch.
+3. `docs/vision-wave-m7h.md` (1191 lines, verified in the last user terminal output).
+4. `UPDATED_BUILDPLAN.MD` and `VISUAL.jpeg`, for original mechanism and design context.
+5. If available: `docs/vision-evidence-m7g/` and `docs/vision-evidence-m7h/`, or their manifests and summaries.
+6. Optional historical `NOTES3.MD` if investigating an earlier decision not reproduced here.
+
+Do not assume Work has the Mac's actual local checkout, filesystem, Cargo toolchain, or connected repository. A Markdown codebundle is not a mounted working repository. If only the bundle is available, inspect it and return complete paste-ready files and a guarded Bash installer. Distinguish tests actually run from expected results.
+
+The newest bundle actually available at preparation of this dossier was `codebundle(6).md` (generated 2026-12-13T21:52:34Z, 267 sections), containing M7e and M7f but predating B/B2. The new user-generated bundle is expected to contain the later modules. We have not seen it. The B/B2 contracts below come from the complete code supplied in this conversation and its successful user terminal output, not from inspecting the future bundle.
+
+### 0.3 Authority and precedence
+
+- Latest explicit user corrections override earlier assumptions.
+- Actual local source and user terminal evidence override expected outputs and old code snippets.
+- The newest source bundle supersedes prior bundles.
+- The accepted M7h specification establishes the current documented model, not permission to change defaults.
+- This current handoff supersedes historical next-action instructions in the appendices.
+- Archived notes remain valuable for proofs and evidence, but may describe old pending milestones as if they were current.
+- An earlier commit or branch report is not evidence of current branch status.
+- Never infer an unobserved commit, push, file copy, benchmark, test or publication.
+
+## 1. A high-impact THREE-PROMPT strategy for the next Work session
+
+The next session is unusually scarce. Use the advanced model for new reasoning and rigorous experiments rather than spending a prompt rediscovering context. Each prompt should ask for a finished, inspectable deliverable. These are suggested prompts for Stevan, not commands already submitted. They may be adapted to whichever direction he chooses.
+
+### Prompt 1 — mathematical audit and a decisive research question
+
+Paste with the newest codebundle and this dossier:
+
+> Resume K8DNZ / Cadence Algorithm at verified M7h using the attached current carryover, newest codebundle, fixed-frustum plan and evidence. We have roughly three Work prompts total. Do not spend the first prompt asking routine questions, repeating completed M7 work, refactoring, or merely proposing a generic plan. Read the current source and use the mathematical results already established. Independently audit the strongest claims, especially the distinction between pointwise alphabet, per-seed temporal diversity, exact prefix capacity, and actual information conveyed by selectable time/seed/field parameters. Then identify and pursue the highest-impact *new* mathematical question for the mechanism. My suggested target is the exact tradeoff between selectable emission times and shared seeds: can the existing fields support a useful, rigorously characterized timing address space or stronger shared-surface law without adding unaccounted information? Compare this with the direct-RGB Candidate C control and B2's full 32-bit prefix capacity. Establish precise assumptions, prove bounds, derive constructive rank/inverse methods where possible, and run independent finite oracles on tractable domains. Falsify your own strongest hypothesis. If this is not the highest-value question, explain why and choose one demonstrably better scoped mathematical experiment. Deliver concrete equations, counterexamples, exact numbers, complexity and a minimal executable Rust or Bash verification when practical. Preserve the fixed geometry, ordered emissions, existing seed budget, reference output, legacy engine and descriptor semantics. No Python, Git commands, permission checks or independent-data compression experiments without my explicit authorization. Do not imply that a generated stream is compression. Report what actually ran, what was only derived, what is still unverified, and a single best next implementation checkpoint. I want a research breakthrough or a strong falsification, not scope drift.
+
+Why this prompt is useful:
+
+- It directs the stronger model to an unresolved mathematical question instead of spending most of the context on M7 review.
+- It asks for a concrete result in the first response, not a proposal to work later.
+- It encourages independent correction of earlier model errors.
+- It makes a negative theorem valuable, rather than rewarding a fabricated positive result.
+- It recognizes that widening a color alphabet or stretching a period may merely re-encode the same information.
+
+A suitable alternative, if Stevan prefers original-vision fidelity over abstract information research, is to replace the research target with a minimal deterministic trace-based renderer and a rigorous visual comparison of A/B/B2 fields. This would complete P4, not M8. The viewer is allowed floating point only in rendering. Its source colors and motion must come from Rust. Do not combine both large projects in the same scarce session unless the work is genuinely small.
+
+### Prompt 2 — implement the strongest result from prompt 1
+
+Use only after reviewing the actual first response and choosing the result to implement:
+
+> Continue from the concrete result you just established. Use the remaining prompt budget to implement the smallest meaningful experimental checkpoint that demonstrates or falsifies it. Reopen the relevant current source files and preserve existing public contracts and goldens. Keep the implementation isolated under the vision namespace and experimental identifiers; do not change the reference defaults, K8T1/K8S1, or legacy subsystems. Provide complete files with paths, strong independent mathematical oracle tests, negative controls, boundary cases, deterministic replay, exact capacities and measured resource bounds appropriate to the experiment. If a live working tree and Rust compiler are actually available, implement and run the tests there; otherwise provide a complete paste-ready guarded Bash patch for my Mac and clearly label it unexecuted. Avoid redundant giant tables, unbounded searches and target-specific data. Do not implement M8 or a new production codec format. Include a concise explanation of the mathematical novelty and the one acceptance marker I should look for. No Python, Git commands, chmod, permission/ownership inspection, or unnecessary dependencies.
+
+If prompt 1 disproves the proposed approach, a strong result may be documentation plus an independent executable counterexample rather than production code. Do not force a patch just to make activity visible.
+
+### Prompt 3 — evidence, decision and carryover
+
+If Stevan has run local tests, attach the actual output and use:
+
+> Review the actual terminal results and your preceding mathematical/implementation work. Repair any real failure in the narrowest scope, without rewriting the baseline. Run or supply the exact final regression/evidence commands. Verify the original 96-byte stream SHA-256 and all protected source hashes. Consolidate the new theorem, experiment, negative results, API contract, source paths, limitations and actual evidence in an independently versioned Markdown record, and produce an efficient but thorough carryover for the next session. Make a clear decision: is this result mathematically useful, redundant with M7, falsified, or still unverified? Recommend one next research direction, with explicit assumptions and measurable acceptance conditions. Keep the original reference and existing descriptors unchanged. Do not claim compression performance, launch M8, or perform Git operations unless I have expressly authorized them. Do not invent test totals or tool access. Use no Python or permission checks.
+
+If local execution is not possible before the third prompt, preserve an unverified patch and exact run instructions instead of asserting PASS. If a large task is incomplete, deliver the useful partial result, its exact blocker and what remains. Do not promise a future background task.
+
+### 1.1 A practical priority order for the advanced model
+
+1. Read this current handoff and the new bundle; verify interfaces and fingerprint expectations.
+2. Check for mathematical errors in the prior conclusions before extending them.
+3. Choose one high-impact question with an exact stopping condition.
+4. Deliver an independent proof or counterexample and reduced-domain verification.
+5. Implement only if the result warrants it.
+6. Preserve the evidence and identify the next unresolved question.
+
+Avoid spending the first Work prompt on a full regression already completed locally, broad web literature searches without a specific need, a new UI, a renamed project structure, a large generic optimization sweep or automatic conversion to M8.
+
+### 1.2 Research triage: which new result would change our decisions?
+
+The following are proposals, not completed work. Stevan has not yet selected one.
+
+| Candidate direction | Potential value | Principal trap | Suggested stopping condition |
+|---|---|---|---|
+| Exact seed/time joint addressability | Clarify whether timing provides useful additional controllability | Treating chosen timestamps as free bits | Exact reachable set or bound, constructive inverse, bit ledger |
+| Short-prefix field design | Reduce the latency to distinguish existing seed bits | Merely changing to a larger arbitrary palette | Proved lower bound and candidate meeting it under defined constraints |
+| Candidate C full shared surface | Test direct channel permutation law with a larger palette | Four seed bytes directly embedded in RGB is not compression | Full surface definition, continuity and exact endpoint inverse, honest comparison |
+| B/B2 global diversity distribution | Replace eight-seed samples with exact all-domain statistics | Brute-forcing 2^32 seeds times 65536 | Analytic reduction, tractable enumeration or meaningful bounds |
+| Comparative benchmark | Decide whether new indexing costs are justified | Comparing test durations as per-operation production speeds | Controlled workload, exact allocation ledger and timings |
+| P4 visual fidelity | Return to the original vision and correct modeling assumptions | Viewer silently modifying motion or field | Trace-derived images/animation reviewed by Stevan |
+
+My recommended starting question is seed/time addressability and its information cost, with short-prefix field design as a strong alternative. This recommendation is a planning judgment, not a new theorem. Candidate C's mathematical endpoint construction already achieves one-emission seed injectivity by using a larger palette; a new law must be evaluated for more than that cardinality achievement.
+
+### 1.3 Fresh research framing: what would constitute a real advance?
+
+At a known time and field with 32-bit seed, a fixed-length prefix is a deterministic map from a set of 2^32 elements. Its cardinality cannot exceed that number. B2 already reaches the ceiling. Any future increase in cardinality must involve additional selectable parameters, a different output alphabet, a different seed width, a different map/domain, or fewer required emissions. Such parameters may be useful, but their bits are not free.
+
+For the existing hue palette K=1530, one ordinary landing has at most K^2=2,340,900 ordered colors. Consequently no single-emission hue-field law with this palette can be injective on all 32-bit seeds. Two independent emissions have an alphabet upper bound K^4, which exceeds 2^32, but independence is not guaranteed by the bound. This is an elementary pigeonhole result and is independent of the mechanics. It suggests a meaningful new research objective: design and rigorously verify a shared surface law using the existing palette that reaches full seed distinguishability in as few emissions as possible. It is not an assertion that a two-emission construction exists under the project's continuity constraints.
+
+If a timing index n may range over a period P, a single selectable time contributes at most log2(P) bits of choice before collisions. For a fixed seed, it contributes at most log2(D), where D is the number of distinct emitted pairs in that seed's orbit. If seed and time are jointly variable, a crude upper bound is min(2^32 * P, K^2) for one hue-field pair. The actual image and multiplicities require exact analysis. Choosing one time per byte can be a reversible representation but cannot generally avoid storing its selection information. Shared timing rules, monotonic schedules, gaps and initial offsets must all be defined and costed.
+
+A useful experiment could compare:
+
+- Known seed, arbitrary random-access time in a period.
+- Known seed, strictly increasing physical emission times (with bounded gaps).
+- Unknown shared seed, known schedule.
+- Unknown seed and schedule, both counted.
+- Fixed field versus selectable field, with explicit model identifier overhead.
+
+These are different mathematical domains and must not be merged into one capacity number. For unknown shared seed plus sparse observed times, the existing inverse already gives exact compatible seed sets. For unknown times, candidate time sets may depend on seed; simply taking the product of counts risks overcounting and ignores constraints. An advanced session may derive better combinatorial or arithmetic constructions.
+
+### 1.4 Potential short-prefix experiment (not yet verified)
+
+A 32-bit seed has four independent bytes or two 16-bit words. The hue alphabet can distinguish about 21.16 bits per pointwise ordered pair. It is possible in principle for multiple observations to reveal complementary portions of a seed. B2 was designed to preserve the first 128 emissions of B before splitting the alias, not to minimize the number of observations. Its saturation at 129 is a deliberate consequence of the pulse schedule, not a universal lower bound.
+
+A legitimate next hypothesis is to design time-dependent common and antisymmetric components so that two or a few authorized observations have partitions whose joint same-parity classes isolate all seeds. The design must still be a single continuous ideal surface, use fixed-point sampling, preserve dot identity, not change the mechanical gate, and count all configuration choices. A nonperiodic affine extension of differential phase has continuity/winding issues if periodicity is required; a bounded periodic piecewise-linear function is a safer initial family.
+
+Do not conclude that every two-observation target is reachable merely because the raw alphabet has sufficient cardinality. Prove injectivity of the actual seed-to-vector map or produce a collision. The existing interval partition method offers an independent oracle for additive shifts. A model whose offset depends on a seed bit may require branch-specific partition intersections. Exact results for two branches cannot simply be added if their observed sequence images overlap. B2's split proof avoided this by first saturating the common base prefix and then separating the two aliases. A new early pulse would need a fresh cross-branch collision argument.
+
+This cross-branch issue is likely a high-value use of the stronger model. It prevents a deceptively easy but incorrect generalization of the M7g rank/unrank algorithm.
+
+## 2. Current project rules and workspace discipline
+
+### 2.1 Nonnegotiable rules
+
+- Implement in Rust.
+- Core arithmetic uses fixed-point integer turns, deterministic ticks and modular arithmetic.
+- No Python. Do not use Python for independent oracles, script generation or plotting.
+- No floating point, pi, trigonometric functions or wall-clock dependence in the new core mechanism.
+- Only rendering may use configurable pi or tau and floating point.
+- Same recipe/field/seed/length must reproduce the same trajectory and bytes.
+- No new dependency unless clearly justified and separately accepted.
+- Keep geometry stationary; the changing radius along the ascent is a fixed spatial cross-section, not a time-dependent cone.
+- Preserve legacy engine, legacy formats, goldens and original reference field.
+- Preserve Candidate A and B/B2 experimental APIs.
+- Keep ARK, ApexTrace, lanes, timemap, old compression tuning and Genesis fitting parked.
+- No independent-data M8 or new production descriptor without explicit approval.
+- No Git commands unless the user explicitly requests them. The user handles commits and publication.
+- The user specifically asked to stop checking file permissions. Do not inspect ownership, modes, chmod, stat, or use `ls -lh` as a routine check.
+- SHA-256 content verification is appropriate and distinct from checking permissions.
+- All Bash code blocks must contain NO comments, so the user can paste directly into Terminal.
+- Provide complete files with repository-relative paths when coding, not disconnected snippets that require guessing.
+- Work in a subshell `( ... )` with `set -e` and `set -o pipefail` for multi-command paste blocks.
+- Use `unset UPDATE_GOLDENS` before test runs.
+- Refuse unexpected overwrites with `test ! -e`; save a backup of intentionally changed existing files.
+- Run rustfmt only on changed Rust files unless user requests broad formatting.
+- Use exact fingerprints to verify protected source content before and after a patch.
+- Never automatically restore old files over possible user changes when a hash mismatches.
+- Report actual results, blockers and unverified predictions honestly.
+
+### 2.2 Local checkpoint and startup
+
+The user intends to generate a newer bundle with:
+
+```bash
+bash scripts/make_codebundle.sh
+```
+
+The user already ran the M7h consolidation. The following is a suggested *optional* short local integrity verification when beginning a new patch, not a request to repeat completed tests:
+
+```bash
+(
+set -e
+set -o pipefail
+unset UPDATE_GOLDENS
+cd /Users/mymac/Desktop/K8DNZ
+shasum -a 256 -c docs/vision-evidence-m7g/protected-source-hashes.txt
+shasum -a 256 -c docs/vision-evidence-m7h/specification-sha256.txt
+(
+cd docs/vision-evidence-m7g
+shasum -a 256 -c evidence-sha256.txt
+)
+cat docs/vision-evidence-m7h/acceptance.txt
+)
+```
+
+The previous manifest contains the latest intended hash for the two module declarations. Old M7f manifests contain pre-B module hashes and will fail on those two known intentional edits if checked blindly against the latest tree. Do not replace the new modules to satisfy an old manifest. For the latest tree use M7g's merged manifest.
+
+The user accepted the proposed isolated vision namespace; prior project instructions mention branch `vision/fixed-frustum-v1`, whereas an earlier M6 handoff reports a manual main-branch publication. Do not infer the live branch. Do not issue Git checks without permission. Namespace isolation and preservation are the immediate engineering requirements.
+
+### 2.3 Source layout at the accepted M7h checkpoint
+
+All paths below relative to repository root.
+
+| Path | Responsibility |
+|---|---|
+| `crates/k8dnz-core/src/vision/mod.rs` | Vision public namespace and exports |
+| `crates/k8dnz-core/src/vision/recipe.rs` | Geometry, recipe, validation |
+| `crates/k8dnz-core/src/vision/dynamics.rs` | Sequential exact motion and tick records |
+| `crates/k8dnz-core/src/vision/field.rs` | Reference shared surface |
+| `crates/k8dnz-core/src/vision/emission.rs` | Reference authorized RGB emission |
+| `crates/k8dnz-core/src/vision/wave_field.rs` | Candidate A adapter |
+| `crates/k8dnz-core/src/vision/wave_field_tests.rs` | Candidate A private tests |
+| `crates/k8dnz-core/src/vision/wave_b_field.rs` | Four B/B2 adapters and temporal functions |
+| `crates/k8dnz-core/src/vision/math/alignment.rs` | Exact contact congruences |
+| `crates/k8dnz-core/src/vision/math/closed_form.rs` | Direct tick/emission records |
+| `crates/k8dnz-core/src/vision/math/period.rs` | Reference sampled period |
+| `crates/k8dnz-core/src/vision/math/inverse.rs` | Reference RGB rank and time/seed inverse |
+| `crates/k8dnz-core/src/vision/math/capacity.rs` | Reference joint constraints and exact prefix capacity |
+| `crates/k8dnz-core/src/vision/math/representation.rs` | Reference byte timing representation |
+| `crates/k8dnz-core/src/vision/math/sequence.rs` | Reference canonical index |
+| `crates/k8dnz-core/src/vision/math/descriptor.rs` | Reference K8S1/K8T1 |
+| `crates/k8dnz-core/src/vision/math/wave_sequence.rs` | Candidate A index |
+| `crates/k8dnz-core/src/vision/math/wave_inverse.rs` | Candidate A inverse |
+| `crates/k8dnz-core/src/vision/math/wave_b_sequence.rs` | B/B2 index |
+| `crates/k8dnz-core/src/vision/math/wave_b_inverse.rs` | B/B2 inverse |
+| `crates/k8dnz-core/src/vision/math/mod.rs` | Math exports |
+| `crates/k8dnz-core/src/fixed/turn32.rs` | Existing wrapping Turn32 |
+| `crates/k8dnz-core/src/signal/token.rs` | Existing Rgb and RgbPairToken |
+| `crates/k8dnz-cli/src/bin/vision.rs` | Standalone original vision simulation |
+| `crates/k8dnz-cli/src/bin/vision_repr.rs` | Reference descriptor CLI |
+| `crates/k8dnz-core/tests/vision_wave_b_field.rs` | M7g.6a public verification |
+| `crates/k8dnz-core/tests/vision_wave_b_sequence.rs` | M7g.6b public verification |
+| `crates/k8dnz-core/tests/vision_wave_b_inverse.rs` | M7g.6c public verification |
+| `crates/k8dnz-core/tests/vision_wave_sequence.rs` | M7e public verification |
+| `crates/k8dnz-core/tests/vision_wave_inverse.rs` | M7f public verification |
+| `crates/k8dnz-core/tests/vision_wave_alphabet.rs` | M7d exact alphabet and temporal statistics |
+| `crates/k8dnz-core/tests/vision_field_wave_math.rs` | M7b mathematical oracle |
+| `crates/k8dnz-core/tests/vision_wave_field.rs` | M7c public adapter tests |
+| `crates/k8dnz-core/tests/vision_field_characterization.rs` | M7a reference field characterization |
+| `crates/k8dnz-core/tests/vision_cycle.rs` | Original calibrated dynamics |
+| `crates/k8dnz-core/tests/vision_bench.rs` | Explicit release-mode benchmark |
+| `crates/k8dnz-cli/tests/vision_cli.rs` | CLI behavior and reference bytes |
+
+The B field module is public via `pub mod wave_b_field;` in `vision/mod.rs`. The B sequence and inverse modules are private implementation modules with selected public exports in `vision/math/mod.rs`. Do not double-register modules.
+
+## 3. Mechanism and mathematical baseline
+
+### 3.1 Original account versus provisional choices
+
+The account describes three equal-circumference circles A, B and C; A and C traveling in opposite directions at unequal steady speeds; a simultaneous alignment along an inferred horizontal centerline; the fixed truncated cone with B at the bottom; ascent in perfect tandem on opposite sides; constantly changing orderly waves of color; simultaneous arrival at the upper centerline and departure as a color pair. The black background and steady high-pitched hum belong to the description, but the function of the hum is unknown.
+
+The exact tangent-circle arrangement, initial angles, velocities, number of turns, pitch, tick duration, endpoint interpretation, reset, field laws and seed are engineering hypotheses. The user accepted the working numerical reconstruction, not a claim that the original vision uniquely mandates the equations. P4 visual comparison remains deferred. Do not infer an audio coupling, a force law, a third dot, a changing cone or accumulated color during travel.
+
+### 3.2 Symbols
+
+| Symbol | Meaning |
+|---|---|
+| Q | 2^32 raw units in one turn |
+| H | Q/2 |
+| U | Q/256 |
+| L | 2^16 = 65536, reduced endpoint lattice |
+| K | 1530 full-brightness RGB ranks |
+| T | Mechanical cycle ticks: 256 fixed, 255 shifted |
+| P | Sampled period in emissions, not physical ticks |
+| N | Climb steps: 128 |
+| j | Climb coordinate 0..N |
+| p | Raw unsigned phase 0..Q-1 |
+| t | Checked absolute u64 tick |
+| n | One-based positive emission index |
+| s | u32 seed |
+| u,v | High unsigned and low signed 16-bit seed components |
+| b | Seed high bit (s >> 31), not brightness |
+| B | RGB brightness |
+
+Avoid symbol collision: the historical documents sometimes use W for the reference raw hue rate, L for lockstep angle, and b for brightness. The current sections reserve W(t) for the temporal triangle, L for 65536, and b for the seed branch.
+
+### 3.3 Fixed geometry and cadence
+
+Base radius r=128; upper radius R=256; height Z=640. A/B/C centers are (-256,0), (0,0), (+256,0). Equal base circumference is represented without pi in core. At j/N, radius=(r*(N-j)+R*j)/N, height=Z*j/N, exact ratios. For the calibrated recipe radius=128+j, height=5j.
+
+Fixed initial phases A=H, C=0. Free steps add 5U and subtract 7U. Inward targets A=0 and C=H simultaneously. Both congruences reduce to n=128 mod 256. At t=32 and 96 the local phases coincide but neither valid inward contact is reached. Tick zero is outward facing, not an emission or transfer.
+
+At t=128, physical contact locations are preserved: A's local zero becomes B-local H; C's local H becomes B-local zero. No extra tick. Shared climb phase p=H+3U*j mod Q; C=p+H. Both have the same j. At j=128, A=0, C=H. Emit at t=256. Reset initial free phases with seed and global clock intact.
+
+Shifted-v1 advances both initial free phases by one tick: A0=H+5U, C0=-7U mod Q. First contact at 127, emit 255. Its cycle T=255. Advancing just one initial phase makes exact contacts incompatible. Adding one raw phase unit to climb velocity makes the calibrated landing tilted by 128 raw units, requiring a terminal rim miss and no output.
+
+For general exact-contact parameters, solve each linear congruence. Divide coefficient, RHS and modulus by gcd if divisible; reduced coefficient invertible. Periods are powers of two, so congruence compatibility is equality modulo smaller period. Residue zero means first positive solution is the period. Upper gate requires N*v_lock = 0 mod H and actual final phase exactly zero or H. Valid mechanics can be non-emitting. Do not rescue a missed rim by rotating in place.
+
+### 3.4 Reference color function
+
+Let D=floor(Q*j/(4*N)), W0=5*(Q/4096), B=128+floor(127*j/N).
+
+h=(p+D+W0*(t mod4096)+s) mod Q.
+
+sector=floor(6*h/Q), fraction=(6*h) mod Q, up=floor(B*fraction/Q), down=B-up.
+
+| sector | RGB |
+|---:|---|
+| 0 | (B,up,0) |
+| 1 | (down,B,0) |
+| 2 | (0,B,up) |
+| 3 | (0,down,B) |
+| 4 | (up,0,B) |
+| 5 | (B,0,down) |
+
+Reject N=0 or j>N. Every brightness B gives 6B distinct colors. Different brightness levels give disjoint sets because the maximum channel equals B. Across B=128..255 there are 147072 colors. At the rim B=255 there are 1530 ranks. For the reference, opposite points give complementary RGB channel sums equal to B. Only K ordered pairs at a known ordinary upper landing.
+
+The original seed-zero 16-pair reference has 96 bytes and SHA-256:
+
+```text
+e912e64067b89d53f0bd11e9c32eede2f426aae692a0d4e096401544dcec5aa6
+```
+
+First reference pairs, A then C:
+
+| n | tick | A | C |
+|---:|---:|---|---|
+| 1 | 256 | 00A0FF | FF5F00 |
+| 2 | 512 | FF00C0 | 00FF3F |
+| 3 | 768 | E0FF00 | 1F00FF |
+| 4 | 1024 | 00FFFF | FF0000 |
+| 17 | 4352 | 00A0FF | FF5F00 |
+
+Shifted first pair: tick 255, 00A2FF FF5D00. Seed+H swaps reference colors without changing motion. `vision` binary defaults remain reference, not B2.
+
+### 3.5 Reference capacities and descriptor limitations
+
+Reference sampled period P=4096/gcd(4096,T): 16 fixed, 4096 shifted. Fixed per-seed distinct pairs=16; shifted=1530, with 2 or 3 visits per rank. Reference all-seed prefix capacity saturates at 12240 at fixed length8 and 3133440 at shifted length2048. These counts refer to distinct complete indexed sequence vectors, not to distinct colors seen by one seed.
+
+Reference quantizer intervals `[ceil(k*Q/K),ceil((k+1)*Q/K))` have width 2807168 or 2807169. A known observation translates its interval into seed space; intersection yields exact seed constraints. Translated quantizer-boundary unions give reference capacity. For the calibrated reference, capacity at length n is K*min(n,P/2) when n>0; n=0 yields one. Boundary classes repeat at half the sampled period; the actual ordered color sequence has period P, not P/2.
+
+K8T1 uses shifted-v1 seed zero, byte symbol mapping rank 0..255 and canonical earliest address in its 4096 period. Each address needs 12 bits. Header 12 bytes; total 12+ceil(12*m/8). No checksum. This is reversible arbitrary-byte representation but expands input, even without header. The decoder accepts valid noncanonical timing addresses, and the encoder chooses earliest. The timing addresses are independently random-access, not physically monotonic. Consecutive shared-seed two-byte messages with this exact mapping are all unreachable for the two calibrated reference recipes, verified over 131072 cases. This negative result is narrow but important.
+
+K8S1 stores native reference sequence selector. Header 13 bytes: ASCII magic 4, recipe ID one byte (0 fixed, 1 shifted), u64 little-endian count. Selector payload is ceil(selector_bits/8), little-endian. Padding must be canonical and selector valid. At fixed saturation 14 selector bits => total 15 bytes; shifted saturation 22 => total 16. This can replay only the native reachable set, not arbitrary independent six-byte color streams. No experimental wave descriptor is authorized yet.
+
+M6 release benchmark and old exact ledger are reproduced in the historical appendix. Do not compare the B-family test-suite times directly to M6's per-operation benchmark timings.
+
+## 4. Candidate A — spatial decomposition, M7a–M7d
+
+### 4.1 Field law
+
+Split s into u=s>>16 (unsigned high word) and v=low16 interpreted signed i16. Let G_raw(p)=H-2*min(p,Q-p). G_raw/H is the ideal spatial triangle, +1 at p=0 and -1 at p=H. It is continuous on the circle and antipodally antisymmetric. The production field uses:
+
+```text
+common = u*L
+spatial = trunc((v*L)*G_raw(p)/H)
+effective_seed = (common + spatial) mod Q
+```
+
+Use i128 for the signed product and division. Truncation toward zero matters. v may be reinterpreted unsigned only in the modular endpoint equations, not in the full surface product. Invoke the existing reference color function with the effective seed. One shared field; no separate laws for A and C, no sampling of prior accumulated color.
+
+Identifier `wave-a-v1`; implementation `wave_field.rs`. It does not replace default motion events or CLI. `color_at(phase,j,n,tick,seed)->Option<Rgb>`, `sample_landing(record:&TickRecord,seed)->Option<RgbPairToken>`. Gate requires Emit event, Stage::Climb, nonzero tick/cycle/total steps, climb_step==total, A at zero or half, C exactly opposite. A and C remain identity ordered. The function validates the record shape; it does not authenticate an arbitrarily fabricated public record as actual mechanical history. The closed form and stepper are the trusted sources for real observations.
+
+### 4.2 Endpoint lattice
+
+At ordinary A=0/C=H upper landings:
+
+```text
+x=(L/4+80*t+u+v) mod L
+y=(3*L/4+80*t+u-v) mod L
+rank_A=floor(K*x/L)
+rank_C=floor(K*y/L)
+```
+
+The reduced lattice is valid at ordinary authorized endpoints for the calibrated recipes. For arbitrary full-surface p or j/N, use the full raw Q equation. In particular do not reduce signed differential amplitudes before the spatial product.
+
+The unshifted map (u,v)->(u+v,u-v) mod L has determinant -2. Both output coordinates have same parity. Its kernel is {(0,0),(L/2,L/2)}. Exactly 2^31 coordinate pairs are reachable, each from two seeds `s` and `s XOR 0x80008000`. Aliasing applies to ordinary landing sequences, not necessarily every point on the full surface. Each endpoint can individually attain all 65536 lattice coordinates. Every RGB rank interval has both parities. Therefore all 1530^2=2340900 ordered top color pairs are attainable at a fixed known landing across seeds.
+
+### 4.3 Quantizer multiplicity
+
+Reduced rank interval `I(k)=[ceil(k*L/K),ceil((k+1)*L/K))`.
+
+There are 254 width-42 and 1276 width-43 cells. Width42 has 21 even and 21 odd positions. Width43 has 22 of one parity and 21 of the other. Parity-compatible pair counts multiply, then multiply by two for the seed kernel. The verified histogram at a fixed known ordinary landing is:
+
+| Seeds per ordered pair | Pair count |
+|---:|---:|
+| 1764 | 64516 |
+| 1806 | 648208 |
+| 1848 | 814088 |
+| 1850 | 814088 |
+
+Pair counts sum to 2340900 and weighted seed sum is 4294967296. Full pointwise alphabet and multiplicity have not changed for B/B2; see proof in Part 7. This is not a claim of independent successive pair selection.
+
+### 4.4 Temporal period and exact global histogram
+
+For A the common endpoint offset advances by d=80*T mod L; relative difference fixed. Exact sampled period as reference: fixed16, shifted4096. Fixed per-seed diversity always16.
+
+Shifted full-domain temporal histogram was computed by reducing all seeds to 524288 temporal orbit classes each weighted by 8192 seeds, not by brute-forcing all 2^32 seeds. There are 766 bins:
+
+| Distinct pairs per period d | Orbit classes | Seed weight |
+|---|---:|---:|
+| 1530 | 256 | 2097152 |
+| each even d=1532,1534,...,3058 | 512 | 4194304 |
+| 3060 | 132864 | 1088421888 |
+
+764 intermediate bins. Total classes=524288, total seeds=4294967296, class-weighted diversity sum=1304686080. Mean=2488.4912109375. Max fraction 25.341796875%, min 0.048828125%. Verified exact finite enumeration of analytically reduced domain; not a symbolic closed-form proof of all bins. Actual M7d public oracle checked 291952 emitted pairs for 71 seeds. The CSV at `docs/vision-evidence-m7d/temporal-distribution.csv` has 767 lines including header. It remains authoritative for the full histogram.
+
+M7d surface test: 8454144 checks, 128 brightness levels, 147072 colors. Candidate B and B2 preserve this global palette by derivation (same quantizer, W=J=0 reduces to A at a periodic tick, varying seed allows all ranks at each height), not a separately exhaustive full-surface enumeration for each new variant.
+
+## 5. M7e — exact Candidate A sequence indexing
+
+### 5.1 Mathematics
+
+Use first-landing coordinates x,y. Subsequent emissions translate both by (n-1)*d. For n observations, mark quantizer boundaries `ceil(k*L/K)` shifted backwards by each offset modulo L; include zero and append L as exclusive upper sentinel. Sort unique starts. Each half-open cell is a distinct endpoint rank vector. Reason: first observation restricts x to a nonwrapping short interval of length <=43. Intersecting later translated short circular arcs with it cannot produce two disjoint pieces separated by a long complement; a complement has length >=L-43. Thus repeated disconnected full rank-vector classes do not arise. Any crossing of a marked boundary changes at least one rank.
+
+For partition m cells, e even singleton cells, o odd singleton cells, valid pair classes C=m^2-2eo. A nonsingleton has both parities. Only an even singleton paired with an odd singleton (in either order) is impossible. Counts and ordering refer to the requested prefix, not arbitrary sparse observations.
+
+Fixed saturates at prefix8, shifted at66. Fixed saturated capacity 149817600, shifted 2147483648. Exact tested prefix counts:
+
+| n | fixed | shifted |
+|---:|---:|---:|
+| 0 | 1 | 1 |
+| 1 | 2340900 | 2340900 |
+| 2 | 9363600 | 9363600 |
+| 4 | 37454400 | 37454400 |
+| 7 | 114704100 | 108855900 |
+| 8 | 149817600 | 139420800 |
+| 16 | 149817600 | 505699200 |
+| 32 | 149817600 | 1835954468 |
+| 64 | 149817600 | 2146875248 |
+| 65 | 149817600 | 2147331548 |
+| 66 | 149817600 | 2147483648 |
+
+Selector bits ceil(log2(C)), integer bit length C-1, 0 for empty. Rank order is lexicographic A cell then compatible C cell. Choose even compatible parity first, then smallest coordinates of that parity within the selected cells, then the smaller of the two alias seeds. Representative not necessarily smallest of every seed in an unsaturated class. Direct rank/unrank is constructive and bounded, not a 2^31 sequence vector array.
+
+### 5.2 API and verification
+
+`WaveSequenceIndex::new(recipe_id:RecipeId,length:u64)->Result<Self,WaveSequenceError>` validates known recipes, closed-form cycle, first authorized orientation and checked clock. Relevant getters: recipe_id, length, effective_length, cycle_ticks, class_count, sequence_count, selector_bits. Methods rank_for_seed(u32)->u64; seed_for_rank(u64)->Option<u32>; canonical_seed(u32)->u32. Error variants Model(VisionError), ModelMismatch. Check exact live signatures in newest bundle.
+
+Empty prefix => rank0, representative0. Reject selectors at or above sequence_count. Requested length still matters for clock validation even after partition saturation. A prefix-equivalent seed is not automatically equivalent for longer prefixes unless already saturated.
+
+M7e added `wave_sequence.rs` and `vision_wave_sequence.rs` plus module registration. Exhaustive first-emission selector tests across both recipes: 4681800 rank/unrank cases. Larger-family deterministic selector checks: 393222 probes (consult exact evidence log). Actual motion replay and independent partition boundary checks. Full workspace 385 passed, 0 failed, 1 ignored, 53 targets. Evidence under `docs/vision-evidence-m7e/` (seven files). User terminal confirmed `M7E_FULL_REGRESSION=PASS`.
+
+## 6. M7f — Candidate A inverse mathematics
+
+### 6.1 Contract and method
+
+Public `WaveObservation { emission: NonZeroU64, pair: [u8;6] }`. `wave_seed_constraints(recipe_id, observations:&[WaveObservation])->Result<WaveSeedSet,WaveInverseError>`. Each observation has known recipe, field (A), time index, and ordered six bytes. Reject RGB not in full-brightness hue alphabet, and overflow in T*n. A single observation leaves a short arc on each coordinate, not a unique seed. Translate both arcs to the common first-landing frame. Split wrap into sorted linear half-open ranges. Intersect independently. Apply same-parity condition.
+
+`WaveSeedSet` provides recipe_id, a_ranges, c_ranges, a_parity_counts, c_parity_counts, coordinate_pair_count, seed_count, is_empty, contains(seed), representative_seed(). Coordinate-pair count Ea*Ec+Oa*Oc; seed count twice that. For no observations, seed_count=2^32. Duplicate constraints are idempotent; conflicting same-index constraints may make empty. Validate every observation even if an earlier contradiction emptied the feasible set. Return deterministic witness or None, not necessarily numerical minimum. Public tests forward-verify witnesses.
+
+`inverse_wave_emissions(recipe_id,seed,target:[u8;6])->Result<WaveTimingMatches,WaveInverseError>` returns cycle_ticks, period and Vec<u64> one-based matches within the complete sampled period. A uses modular congruence arithmetic instead of scanning all intermediate ticks. Error variants Index(WaveSequenceError), ClockOverflow, InvalidColor([u8;3]). Rank lookup reuses reference `rank_for_pair` with synthetic complementary pair for a single color; no nearest-color coercion.
+
+### 6.2 Actual verified tests
+
+- M7f single pair representative cases: 1850 candidates in both recipes.
+- Independent coordinate oracle: 242 candidates fixed, 176 shifted for its particular sparse fixture.
+- Saturated fixed prefix candidate counts 36 for seed0,30 for seed1,36 for 12345678,30 for abcdef01,36 for ffffffff. Fixed A cannot distinguish all underlying coordinates with its period.
+- Saturated shifted: exactly two candidates for each listed seed, the two XOR aliases.
+- Temporal oracle fixed16, shifted4096.
+- Wrapped ranges fixture `[0..32, 65525..65536]`.
+- Nine new targeted tests (one internal/eight integration), 394 full workspace passes, no failures, one ignored, 54 targets.
+- 14 protected source hashes passed; evidence copy and 11-file SHA256SUMS verified.
+- Permanent `docs/vision-evidence-m7f/`.
+- Temporary backup `/tmp/k8dnz-m7f-backup.jBn0ZR`; temporary log `/tmp/k8dnz-m7f.Qgxep3` (not guaranteed to persist).
+
+The new B-family inverse uses a separate unshifted coordinate convention and two branches; do not directly compare its range endpoints with A's first-landing-frame ranges unless translating them.
+
+## 7. M7g — alternative field mathematics, exact derivations and experiments
+
+### 7.1 Motivation
+
+Candidate A proved spatial variation can remove reference complementarity while preserving one shared stationary surface. A still has a fixed relative endpoint hue displacement for a given seed and a short fixed-v1 sampled period; shifted full sequence capacity has a persistent seed alias. The aim of M7g was to test temporal differential structure, reduce these restrictions and preserve an honest 32-bit seed budget.
+
+### 7.2 M7g.1 and .2: affine exploration (not implemented as a production field)
+
+First test an affine differential beta*t at the landing coordinates. Endpoint increments `(80+beta)*T` and `(80-beta)*T` modulo L. Side periods L/gcd(L,d_A), L/gcd(L,d_C); joint lcm. The two endpoint partitions may differ. Exact class capacity `mA*mC-eA*oC-oA*eC`. The affine law increases temporal diversity but cannot eliminate seed kernel by itself.
+
+Initial independent AWK output:
+
+```text
+T beta da dc Pa Pc joint_capacity cap_sat side_sat_A side_sat_C
+256 0 20480 20480 16 16 149817600 8 8 8
+256 1 20736 20224 256 256 2147483648 69 69 101
+256 16 24576 16384 8 4 18727200 4 4 2
+255 0 20400 20400 4096 4096 2147483648 66 66 66
+255 1 20655 20145 65536 65536 2147483648 432 2047 125
+255 16 24480 16320 2048 1024 2147483648 164 57 168
+```
+
+Selected beta1 exact prefix results:
+
+| n | fixed | shifted |
+|---:|---:|---:|
+| 1 | 2340900 | 2340900 |
+| 2 | 9363600 | 9363600 |
+| 4 | 37454400 | 37454400 |
+| 8 | 149817600 | 149817600 |
+| 16 | 511125120 | 599270400 |
+| 32 | 1409408504 | 1125351072 |
+| 64 | 2147325188 | 1480972320 |
+| 66 | 2147407004 | 1503198648 |
+| 128 | 2147483648 | 1969422336 |
+| 256 | 2147483648 | 2044919808 |
+| 512 | 2147483648 | 2147483648 |
+
+Sweep beta=0..32 for both cycles (66 configs): 24/33 fixed attain 2^31, 33/33 shifted attain 2^31. Independent JS boundary and direct rank-transition oracles, then user AWK verification. Selected affine results:
+
+| beta | fixed P | fixed saturation | shifted P | shifted saturation |
+|---:|---:|---:|---:|---:|
+| 0 | 16 | 8* | 4096 | 66 |
+| 1 | 256 | 69 | 65536 | 432 |
+| 2 | 128 | 64 | 32768 | 57 |
+| 4 | 64 | 32* | 16384 | 4763 |
+| 7 | 256 | 77 | 65536 | 53 |
+| 11 | 256 | 81 | 65536 | 57 |
+| 16 | 8 | 4* | 2048 | 164 |
+| 22 | 128 | 64 | 32768 | 122 |
+| 23 | 256 | 116 | 65536 | 28181 |
+| 24 | 32 | 16* | 8192 | 52 |
+| 30 | 128 | 64 | 32768 | 53 |
+
+* saturates below 2^31. Fixed multiples of 4: beta0,32 cap149817600; beta4,12,20,28 cap1872719872; beta8,24 cap599270400; beta16 cap18727200. Balanced saturation candidates include 30,2,14,7,3. This is affine exploration, not the later triangular period law. Do not mix the periods in a table.
+
+Selected prefix n=8,16,32,64 before folding:
+
+| beta | T | n8 | n16 | n32 | n64 |
+|---:|---:|---:|---:|---:|---:|
+| 2 | 256 | 149817600 | 546565440 | 1580805380 | 2147483648 |
+| 2 | 255 | 140368320 | 504777600 | 1355077152 | 2147483648 |
+| 7 | 256 | 147150600 | 547835400 | 1740617440 | 2147474756 |
+| 7 | 255 | 149817600 | 540803040 | 1476381956 | 2147483648 |
+| 30 | 256 | 149817600 | 599270400 | 1725897116 | 2147483648 |
+| 30 | 255 | 122003340 | 374300172 | 1214807820 | 2147483648 |
+
+Affine opposite temporal winding cannot in general be extended periodically in time as one continuous circle-valued hue law on a connected surface if the time winding number varies across spatial locations. This is a topological concern about the continuous extension, not a prohibition on discrete landing-only laws. The next experiment replaced the affine differential by a continuous periodic triangle, which preserves the useful early prefixes.
+
+### 7.3 M7g.3: periodic triangular differential (Candidate B)
+
+Define r=t mod L. `W(t)=min(r,L-r)`. Range 0..32768, period L ticks, slope +/-1 per integer tick, ideal continuous piecewise linear extension. Raw spatial product:
+
+```text
+amplitude=(v+beta*W(t))*L
+displacement=trunc(amplitude*G_raw(p)/H)
+effective_seed=(u*L+displacement) mod Q
+```
+
+The amplitude is signed and widened; do not wrap before spatial multiplication. Reference field base drift 80*r reduced lattice units per tick. For actual upper endpoints:
+
+```text
+x=(L/4+80*r+u+v+beta*W(t)) mod L
+y=(3*L/4+80*r+u-v-beta*W(t)) mod L
+```
+
+At beta0 this is exactly Candidate A with same rounding. B's differential law does not destroy the two-element kernel. A and C's relative shift now varies with time. Both mechanical cycles hit the ascending half through emission128, so beta2,7,30 reach the same early capacities as affine model. The final sampled period for these triangular variants is L/gcd(L,T) (256 or65536) rather than some shorter affine periods.
+
+User's verified AWK results:
+
+```text
+CYCLE,BETA,PERIOD,SATURATION,PRIOR_CAPACITY,CAPACITY,SEED_ZERO,MIN_SAMPLE,MAX_SAMPLE
+256,0,16,8,114704100,149817600,16,16,16
+256,2,256,64,2147215324,2147483648,224,224,224
+256,7,256,77,2147483396,2147483648,241,241,241
+256,30,256,64,2147215324,2147483648,224,224,224
+255,0,4096,66,2147331548,2147483648,1530,1530,3060
+255,2,65536,57,2147295148,2147483648,65072,65060,65096
+255,7,65536,53,2143310048,2147483648,65093,65059,65094
+255,30,65536,53,2121269248,2147483648,40638,40638,41064
+M7G_TRIANGULAR_WAVE=PASS
+```
+
+Seven initial seeds 0,1,0x4000,0x8000,0x12345678,0xabcdef01,0xffffffff. Fixed B sampled diversity equals number of distinct coordinate shifts because all offsets multiples of256 and quantizer width<=43; the reported fixed B values apply globally to those beta choices. Shifted diversity values are sampled, not full-domain extrema. Later B2 tests include an eighth seed 0x80008000. Beta30 became a mathematical control only, not one of the four Rust variants.
+
+### 7.4 M7g.4: delayed common pulse (Candidate B2)
+
+A prior alternative considered unequal endpoint seed weights +1 and -2, using `(3G-1)/2`, determinant -3 invertible mod L; this would destroy the two-to-one lattice at a fixed time and change pointwise multiplicity. It was not selected or implemented. Do not accidentally merge that alternative into B2. It may be worth revisiting for short-prefix research.
+
+The implemented idea uses the seed's existing high bit b=u>>15. Define:
+
+```text
+J(t)=max(0,min(r-L/2,L-r))
+effective_seed=(u*L+b*J(t)*L+displacement) mod Q
+x=(L/4+80*r+u+v+beta*W(t)+b*J(t)) mod L
+y=(3*L/4+80*r+u-v-beta*W(t)+b*J(t)) mod L
+```
+
+J is zero on first half of period, reaches 16384 at r=49152, returns to zero at L; ideal continuous piecewise linear. Adjacent samples differ by at most1. The common hue shift is one shared surface term, not a dot-specific modification.
+
+At a fixed tick, for each b, the original same-parity unshifted coordinate lattice is covered bijectively by the 2^31 seeds in that branch. Both endpoint offsets have same parity because their difference is L/2-2*beta*W. Common bJ preserves parity. Hence each branch maps bijectively onto the same reachable endpoint parity lattice, and the two combined branches give exactly two seeds per endpoint coordinate pair at that tick. Pointwise pair alphabet and multiplicity histogram unchanged. Important: the two seeds producing a given instantaneous coordinate pair need not be XOR aliases when pulse active; the old persistent aliases instead split in time.
+
+For n<=128 at T=256 or255, r<=32768, J=0. All base partitions already reach 2^31 by n<=77 for selected beta2,7,30. Thus by n128 any equal-prefix seeds must be exact XOR0x80008000 aliases. They have different b. At n129, fixed tick33024 J256, shifted tick32895 J127. A displacement of 127 or256 (and its circular complement) exceeds maximum rank-cell width43. Therefore neither corresponding endpoint can remain in the same rank interval. This separates every old alias. No collision enumeration over 2^32 seeds is necessary. Earlier prefixes cannot have capacity >2^31 because the pulse is identically zero. Thus first full-capacity prefix exactly129 for these variants and two recipes.
+
+Actual independent verification:
+
+```text
+CYCLE,BETA,PERIOD,SPLIT_TICK,DISPLACEMENT,COLLISIONS,PROVEN_CAPACITY
+256,2,256,33024,256,0,4294967296
+256,7,256,33024,256,0,4294967296
+256,30,256,33024,256,0,4294967296
+255,2,65536,32895,127,0,4294967296
+255,7,65536,32895,127,0,4294967296
+255,30,65536,32895,127,0,4294967296
+SEED_BITS=32
+CAPACITY_SATURATION=129
+M7G_SEED_SYMMETRY_BREAK=PASS
+```
+
+The COLLISIONS column here means same-rank collisions under the split displacement across all 65536 coordinate values, not zero global pointwise quantization collisions. The global pointwise multiplicities remain ~1800 seeds per pair. This wording distinction is essential.
+
+### 7.5 Period proof details
+
+W,J repeat every L absolute ticks. The common reference drift 80*r is also periodic modulo L. Sampling at T gives period upper bound P=L/gcd(L,T), a power of two. For these beta and branches, at first observation vs observation 1+P/2, the circular distances of the two endpoint coordinate shifts exceed max rank-cell width43. Thus half-period not a quantized sequence period for any seed in that branch. A strictly smaller fundamental period of a periodic sequence must divide P, and because P is a power of two would divide P/2. Therefore the stated P is exact. This proof is for the calibrated cycles and selected beta only. A single repeated pair within a period is not a shorter period.
+
+Independent half-distance examples (A,C), b0 then b1:
+
+| T | beta | b0 | b1 |
+|---:|---:|---|---|
+| 256 | 2 | 1024,1024 | 768,1280 |
+| 256 | 7 | 29184,29184 | 29440,28928 |
+| 256 | 30 | 15360,15360 | 15104,15616 |
+| 255 | 2 | 1020,1020 | 765,1275 |
+| 255 | 7 | 29198,29198 | 29453,28943 |
+| 255 | 30 | 15300,15300 | 15045,15555 |
+
+B uses b0 offsets regardless of seed bit. B2 uses actual branch. The Rust period test uses first and half-shifted records, and repeat at P+1, for eight seeds.
+
+### 7.6 M7g.5: Candidate C direct-channel mathematical control
+
+C is not implemented in Rust. It changes the endpoint palette. Split seed into bytes a0,a1,a2,a3 from most to least significant. Let `V(a,k,t)=floor(min(r,L-1-r)/128)` with `r=(256*a+k*(t mod L)) mod L`.
+
+A endpoint R=V(a0,1,t), G=V(a1,3,t); C endpoint R=V(a2,5,t), G=V(a3,7,t). At each endpoint blue=255-floor((R+G)/2). Color determined injectively by (R,G). Endpoint values can be extended to one common surface by interpolating R,G via `(1+G(p))/2` and deriving blue, but full height-dependent brightness law and continuous quantizer extension have not been finalized or tested. Do not claim full-surface C implementation or exact C global surface palette.
+
+Proof of per-tick channel permutation: shift=`k*t mod L` =256*d+q. e=floor(q/128) in {0,1}. Let j=(a+d) mod256. For j<128 output 2j+e. For j>=128 output 511-2j-e. Each half covers one parity; union is a permutation 0..255. Inverse for output c: if c%2=e then j=(c-e)/2 else j=(511-c-e)/2; return `(j-d) mod256`. All operations exact integers. Since odd k, shift by half period L/2 complements channel (V+V'=255). Hence no half-period repetition. With T fixed or shifted, sampled periods256 and65536. At any fixed tick 256^2 colors per endpoint and 256^4=2^32 pointwise ordered pairs; each seed is recoverable after a single pair. This embeds the four bytes in two RG channel combinations, not a compression discovery.
+
+M7g.5 actual AWK terminal output:
+
+```text
+CHANNEL_PERMUTATION_CASES=65536
+CHANNEL_HALF_PERIOD_CASES=65536
+POINTWISE_PALETTE=65536
+POINTWISE_PAIR_CAPACITY=4294967296
+CYCLE,MODEL,BETA,PERIOD,SEED_ZERO,MIN_SAMPLE,MAX_SAMPLE
+256,A,0,16,16,16,16
+256,B2,2,256,224,224,255
+256,B2,7,256,241,241,256
+256,B2,30,256,224,224,255
+256,C,0,256,256,256,256
+255,A,0,4096,1530,1530,3060
+255,B2,2,65536,65072,65060,65121
+255,B2,7,65536,65093,64945,65093
+255,B2,30,65536,40638,40638,52898
+255,C,0,65536,3316,3316,6632
+M7G_ALTERNATIVE_FIELD_COMPARISON=PASS
+```
+
+The byte/remainder permutation check enumerated 65536 cases for k1; the proof generalizes any shift. The half-period check enumerated 65536 channel positions for k1. For C, fixed T256 yields all 256 distinct time samples for every seed because each channel sees its own permutation over time (odd k). Shifted eight-seed diversity 3316..6632 is only sampled. The theoretical endpoint palette is 65536; full height surface palette pending.
+
+Eight seeds, in order: `00000000`, `00000001`, `00004000`, `00008000`, `12345678`, `abcdef01`, `ffffffff`, `80008000`. Independent JS diversity arrays for these seeds:
+
+```text
+T256 A       16,16,16,16,16,16,16,16
+T256 B/2     224,224,224,224,224,224,224,224
+T256 B/7     241,241,241,241,241,241,241,241
+T256 B2/2    224,224,224,224,224,255,255,255
+T256 B2/7    241,241,241,241,241,256,256,256
+T256 B2/30   224,224,224,224,224,255,255,255
+T256 C       256,256,256,256,256,256,256,256
+T255 A       1530,1720,1530,1530,3060,2170,1722,1530
+T255 B/2     65072,65096,65072,65072,65060,65068,65080,65072
+T255 B/7     65093,65093,65059,65093,65083,65073,65094,65093
+T255 B2/2    65072,65096,65072,65072,65060,65121,65097,65079
+T255 B2/7    65093,65093,65059,65093,65083,64973,64953,64945
+T255 B2/30   40638,41064,40638,40638,40926,52816,52898,52771
+T255 C       3316,6620,6624,3316,6632,6632,6632,3316
+```
+
+B2/7 is the preferred experimental comparison because fixed temporal diversity and shifted base saturation compare favorably with beta2, while beta2 is competitive or better on sampled shifted diversity. Do not claim B2/7 dominates every metric or has exhaustive best performance. B2's pulse increases seed distinguishability, not necessarily each fixed-seed temporal diversity. No user-authorized default field change.
+
+## 8. M7g.6a — Rust B/B2 adapter implementation
+
+### 8.1 Exact identifiers and exports
+
+File `crates/k8dnz-core/src/vision/wave_b_field.rs`, exported by `pub mod wave_b_field;`.
+
+```rust
+pub enum WaveBField {
+    Triangle2,
+    Triangle7,
+    Modulated2,
+    Modulated7,
+}
+```
+
+Enum derives Clone, Copy, Debug, PartialEq, Eq. `ALL: [Self;4]` in the above order. `id(self)->&'static str` maps exactly:
+
+| Variant | Identifier | beta | pulse |
+|---|---|---:|---|
+| Triangle2 | wave-b-v1-beta2 | 2 | false |
+| Triangle7 | wave-b-v1-beta7 | 7 | false |
+| Modulated2 | wave-b2-v1-beta2 | 2 | true |
+| Modulated7 | wave-b2-v1-beta7 | 7 | true |
+
+`beta(self)->i64`, `uses_seed_pulse(self)->bool`, `color_at(self,phase:Turn32,j:u32,n:u32,tick:u64,seed:u32)->Option<Rgb>`, `sample_landing(self,record:&TickRecord,seed:u32)->Option<RgbPairToken>`. Public `TIME_PERIOD:u64=65536`, `temporal_wave(tick:u64)->i64`, `seed_pulse(tick:u64)->i64`. Private triangle and effective_seed functions. `reference_color_at` is reused after computing effective seed. Full signed product i128. Tick reduced modulo period before multiplication, including u64::MAX. Gate mirrors Candidate A: Emit, Climb, positive tick/cycle/steps, exact terminal climb, opposite diameter endpoints. Swapped spatial orientation swaps RGB components. No change to existing MotionEvent payload or default generation; use the adapter's returned pair, not the reference pair embedded in a motion record.
+
+### 8.2 Test strategy and actual evidence
+
+Internal tests: temporal wave range, wrap and per-tick slope over all 65536 ticks; actual lower/upper mechanical miss records reject all fields. Integration independent oracle directly computes full hue using raw p,j,N,t,u,v and spatial product, then `floor(6*B*hue/Q)` and six-sector RGB rank. It does not call the implementation's effective_seed. Test heights 0,1,64,127,128; phases at seam and triangle corners; ticks at period transitions and u64::MAX; eight seeds and four fields. Other tests: unique IDs, authorized actual motion, invalid record, swapped orientation, alias comparisons through129, full periods with independent oracle and expected diversity.
+
+Observed output:
+
+```text
+M7G_MISSED_LANDINGS=PASS
+M7G_TEMPORAL_TICKS=65536
+2 passed; 0 failed (internal)
+M7G_MOTION_GATE_CASES=49056
+M7G_ALIAS_COMPARISONS=8256
+M7G_ALIAS_SPLIT_EMISSION=129
+M7G_SURFACE_ORACLE_CASES=16000
+M7G_PERIOD_ORACLE_PAIRS=2105344
+6 passed; 0 failed (integration)
+M7G6A_TARGETED_TESTS=PASS
+```
+
+Release integration execution time 0.73s, excluding compilation. Two existing warnings in legacy recipe format/lane. 13 unchanged M7f source hashes verified after intentional vision/mod.rs registration.
+
+M7g.6a new hashes:
+
+```text
+2ecda8d571b3030bfd69f074584f10227be4cdafbc3799f077efc276e4b60137  crates/k8dnz-core/src/vision/mod.rs
+b3ef1dc1a91eb2e86191130df159490f17b443cee50387428fdd918cb66c4a52  crates/k8dnz-core/src/vision/wave_b_field.rs
+f4f4c62e592a611f8579447331d53ccb292065e267934f612a21e0530d124b15  crates/k8dnz-core/tests/vision_wave_b_field.rs
+```
+
+Temporary backup `/tmp/k8dnz-m7g-backup.COOKWx`, evidence `/tmp/k8dnz-m7g.ilNndE`. Permanent copy in M7g evidence `m7g6a/` exists after M7g.6d.
+
+## 9. M7g.6b — Rust exact B/B2 indexing
+
+### 9.1 Mathematical contracts
+
+Before split use separate A/C partition shifts, base coordinate frame at first landing. For A, offset=80*r+beta*W(t), for C=80*r-beta*W(t), each mod L. For observation n, translate by offset(T*n)-offset(T), mod L. Build union of translated ceil quantizer boundaries independently per side. Each class has mask EVEN=1, ODD=2, BOTH=3; mask BOTH iff width>=2. Exact capacity C=mA*mC-eA*oC-oA*eC. For length zero one class with BOTH per side, rank0 rep0. After base saturation, partition can be reused because no later observation distinguishes additional base coordinate pairs. For B2 first128 emissions identical to B; after 129 pulse splits all remaining aliases, not an arbitrary branch summation.
+
+| Cycle | beta | saturation | prior capacity | saturated A classes | saturated C classes |
+|---:|---:|---:|---:|---:|---:|
+| 256 | 2 | 64 | 2147215324 | 65536 | 65536 |
+| 256 | 7 | 77 | 2147483396 | 65536 | 65500 |
+| 255 | 2 | 57 | 2147295148 | 65336 | 65536 |
+| 255 | 7 | 53 | 2143310048 | 62576 | 65536 |
+
+All four saturated capacities=2147483648. A partition may have fewer than65536 cells and still reach full parity-lattice capacity, because the other side resolves ambiguous coordinate parity. It would be incorrect to require both sides to be singleton partitions. The exact prior counts below saturation prove the listed saturation boundaries are minimal for consecutive prefixes, not merely sufficient upper bounds.
+
+For B2 length>=129, `selector=2*base_selector+b`; full count4294967296, width32. For unsplit B/B2 choose branch b0. For saturated B and B2 prior to split, canonical seed = min(seed,seed XOR alias). For saturated B2 canonical seed = original seed. The formula only applies after the verified split gate; do not use it for arbitrary new early pulse fields without proving disjoint branch images.
+
+### 9.2 Implementation
+
+New `vision/math/wave_b_sequence.rs`; module private, `pub use wave_b_sequence::WaveBSequenceIndex;` in math/mod.rs.
+
+`WaveBSequenceIndex::new(recipe_id:RecipeId,field:WaveBField,length:u64)->Result<Self,WaveSequenceError>`.
+
+- Validate expected cycle 256/255 using ClosedForm.
+- Check T*length fits u64 even when effective prefix is shorter.
+- Validate first authorized tick and phases (zero,half).
+- Hardcoded proven saturation for the four cycle/beta pairs.
+- `base_length=min(length,base_saturation)`.
+- `split=field.uses_seed_pulse() && length>=129`.
+- `effective_length=min(length,129)` for B2, base_length for B.
+- Construct separate `Partition { starts:Vec<usize>, masks:Vec<u8> }`.
+- Mark present boundaries in vec<bool> size65536 then extract sorted starts, append L.
+- Store `even_columns` and `odd_columns` sorted C-class indices.
+- `row_start:Vec<u64>` stores cumulative compatible column counts per A row.
+- At base saturation verify row prefix total exactly 2^31; error ModelMismatch otherwise.
+- All counts/ranks u64 (2^32 count does not fit u32).
+- rank_for_seed: translate seed to first landing x,y, locate classes by partition_point, lookup compatible column rank (binary search where needed), add row prefix; include bit if split.
+- seed_for_rank: validate range, remove bit if split, binary search row prefix, select C class, choose even common parity else odd, choose first coordinate with parity in each cell, solve congruences, flip alias to requested branch.
+- Storage O(L) not O(C); construction roughly O(K*min(n,sat)+L). No huge seed/sequence materialization.
+- Clock overflow uses `WaveSequenceError::Model(VisionError::ClockOverflow)`.
+
+First-landing seed inversion: alpha=L/4+80*T, q=beta*W(T), x=alpha+u+v+q mod L, y=alpha+u-v+L/2-q mod L. With same parity, `u=((x+y-L/2)/2-alpha) mod L`, `v=((x-y+L/2)/2-q) mod L`. Choose representative high bit via XOR alias. The divisions are exact because x,y same parity and L/2 even. Do not reduce sum/difference modulo L before division without preserving the branch ambiguity.
+
+Public getters: recipe_id(), field(), length(), effective_length(), base_length(), cycle_ticks(), class_counts()->(usize,usize), seed_bit_observable()->bool, sequence_count()->u64, selector_bits()->u32. Rank methods `rank_for_seed(seed:u32)->u64`, `seed_for_rank(selector:u64)->Option<u32>`, `canonical_seed(seed:u32)->u32`.
+
+### 9.3 Actual verified results
+
+```text
+M7G6B_ROW_BOUNDARY_PROBES=1060416
+1 passed; 0 failed (internal)
+M7G6B_PARTITION cycle=256 beta=2 n=63 a=65018 c=65018 capacity=2147215324
+M7G6B_PARTITION cycle=256 beta=2 n=64 a=65536 c=65536 capacity=2147483648
+M7G6B_PARTITION cycle=256 beta=7 n=76 a=65530 c=65494 capacity=2147483396
+M7G6B_PARTITION cycle=256 beta=7 n=77 a=65536 c=65500 capacity=2147483648
+M7G6B_PARTITION cycle=255 beta=2 n=56 a=65286 c=64782 capacity=2147295148
+M7G6B_PARTITION cycle=255 beta=2 n=57 a=65336 c=65536 capacity=2147483648
+M7G6B_PARTITION cycle=255 beta=7 n=52 a=61836 c=64408 capacity=2143310048
+M7G6B_PARTITION cycle=255 beta=7 n=53 a=62576 c=65536 capacity=2147483648
+M7G6B_CAPACITY_CASES=96
+M7G6B_SEQUENCE_PAIR_CHECKS=611616
+M7G6B_SELECTOR_PROBES=237272
+M7G6B_CLOCK_LIMITS=PASS
+M7G6B_SPLIT_STRUCTURE=PASS
+6 passed; 0 failed (integration)
+M7G6B_TARGETED_TESTS=PASS
+```
+
+Full capacity for both recipes B/2, B/7: 2147483648/31 bits. B2/2, B2/7: 4294967296/32 bits at129. Tests checked length0, early prefixes, just-before and at saturation,128,129,130,1 billion and maximum valid clock length. Independent partition oracle enumerates each coordinate boundary and compares rank on adjacent points under affine early-prefix steps, rather than translating boundary sets like implementation. The prefix under comparison is <=77 so the triangular wave is still ascending. Test also covers rank/sequence equivalence maps on selected actual emissions, not all billions of selectors. Release integration execution 0.20s, internal 0.31s. 7 targeted tests passed.
+
+M7g.6b fingerprints (math/mod.rs here is historical, later intentionally changed by .6c):
+
+```text
+07cf2457e3964c18038f52844d68595a96c04c6eace685ed6e30f7517120a73c  crates/k8dnz-core/src/vision/math/mod.rs
+7b0697b6cb03fb4a540478cbb07cba054e6778a2aa8487e81ee96745de844e06  crates/k8dnz-core/src/vision/math/wave_b_sequence.rs
+43d4c03a7629fda85db4e0365cc0ccb914d441d801151d8b6439bf8010162e00  crates/k8dnz-core/tests/vision_wave_b_sequence.rs
+```
+
+Backup `/tmp/k8dnz-m7g6b-backup.aPPC0E`, evidence `/tmp/k8dnz-m7g6b.IPg5y5`; permanent copy `docs/vision-evidence-m7g/m7g6b/`.
+
+## 10. M7g.6c — Rust B/B2 inverse
+
+### 10.1 Distinct inverse coordinate frame and branch representation
+
+Use unshifted X=(u+v) mod L and Y=(u-v) mod L, not the index's first-landing frame. For branch bit b=0 or1, known temporal offsets:
+
+```text
+da=(L/4+80*r+beta*W(t)+pulse) mod L
+dc=(3*L/4+80*r-beta*W(t)+pulse) mod L
+pulse=b*J(t) for B2, 0 for B
+```
+
+For each observed pair convert each RGB to canonical full-brightness rank using reference rank_for_pair on synthetic complementary pair. Recover reduced interval bounds ceil(kL/K). Translate modulo L by subtracting da and dc. Split wrapped arcs into sorted nonoverlapping half-open ranges. Intersect each side independently per branch. Seed map from same-parity X,Y yields exactly one seed in each branch; thus branch count `Ea*Ec+Oa*Oc`. Total sum of both branches counts distinct seeds because seed bit partitions the domain. This is a count of compatible seeds, not a sum of distinct output sequence image capacities (which could overlap).
+
+Seed reconstruction in unshifted frame: `u=(X+Y)/2 mod L`, `v=(X-Y)/2 mod L`, form `(u<<16)|v`, XOR alias if bit mismatches requested branch. Parity compatible ensures integer division. For any branch with nonzero count, choose even compatible parity first, otherwise odd, then first matching coordinates. Branch0 witness preferred at set level. Deterministic witness not necessarily minimal numerical seed. For empty observations each branch a,c ranges `[0..65536]` and count2^31. Total2^32. For nonempty one observation, intervals width<=43, so at most 1850 seeds total under current parity map. Later constraints cannot increase count. No unbounded seed enumeration required.
+
+### 10.2 Public contract
+
+New `vision/math/wave_b_inverse.rs` and exports:
+
+```rust
+pub use wave_b_inverse::{
+    inverse_wave_b_emissions, wave_b_seed_constraints,
+    WaveBSeedBranch, WaveBSeedSet,
+};
+```
+
+`wave_b_seed_constraints(recipe_id:RecipeId,field:WaveBField,observations:&[WaveObservation])->Result<WaveBSeedSet,WaveInverseError>`.
+
+`WaveBSeedSet` fields private: recipe_id, field, cycle_ticks, branches:[WaveBSeedBranch;2]. Derives Clone, Debug, PartialEq, Eq. Methods recipe_id(), field(), cycle_ticks(), branches()->&[WaveBSeedBranch;2], seed_count()->u64, is_empty()->bool, contains(seed:u32)->bool, representative_seed()->Option<u32>.
+
+`WaveBSeedBranch` fields bit:u32, a:Vec<Range<u32>>, c:Vec<Range<u32>>. Same derives. Methods bit(), a_ranges(), c_ranges(), a_parity_counts()->[u64;2], c_parity_counts()->[u64;2], seed_count(), contains(seed), representative_seed().
+
+`inverse_wave_b_emissions(recipe_id,field,seed,target:[u8;6])->Result<WaveTimingMatches,WaveInverseError>` returns cycle_ticks, period, indices. Uses `WaveBSequenceIndex::new(...,0)` to validate known recipe and cycle. Period computed as `TIME_PERIOD >> min(cycle_ticks.trailing_zeros(),TIME_PERIOD.trailing_zeros())`, valid since TIME_PERIOD power of two. Enumerate 1..=P, evaluate integer endpoint coordinates, collect all matches. At most65536 iterations. No per-tick physical stepping. This intentionally chooses bounded simple enumeration instead of an unproven piecewise congruence shortcut. A faster exact method is a legitimate open research option if measured workload warrants it.
+
+Validation: malformed RGB rejected even if prior observations contradict; positive emission index via NonZeroU64; T*n checked; empty set not treated as malformed input; duplicate constraints idempotent; sparse/nonmonotonic input order allowed; wrapped ranges supported. Returned intervals are not seed numeric intervals: they are separate lattice-coordinate ranges subject to parity and branch constraints.
+
+### 10.3 Test oracle and results
+
+Independent single-pair oracle enumerates all 65536 coordinate values to find each target RGB rank interval by direct RGB function, enumerates their small Cartesian product for both seed-bit branches, solves seed equations, and forward-samples each seed from an actual ClosedForm emission. Sparse oracle filters this exhaustive initial witness set with further actual observations. It compares exact candidate count, membership, branch counts and witness. Order reversal must give equal set. This is an exhaustive enumeration of the bounded single-pair candidate set, not the full seed domain.
+
+Five seeds: 0,1,0x12345678,0xabcdef01,u32::MAX. Both recipes, four fields, initial observations at 1,129,193; sparse at 65539,257,17. 120 cases. For seed0xabcdef01, B2 emission129 alone has 1848 compatible seeds (924 each branch) in both recipes and both implemented beta. Before first129 consecutive observations B2 (first128) gives exactly two, after129 gives one. B retains two. These are different observation sets; do not display the single observation and prefix as if they form a monotonic sequence of identical data sets without explaining.
+
+```text
+M7G6C_EMPTY_CAPACITY=4294967296
+M7G6C_WRAP_AND_VALIDATION=PASS
+M7G6C_SATURATED_RECOVERY_CASES=40
+M7G6C_TEMPORAL_ORACLE_PAIRS=1315840
+M7G6C_TEMPORAL_QUERIES=200
+M7G6C_SPARSE_ORACLE_CASES=120
+M7G6C_SINGLE_PAIR_WITNESSES=221378
+5 passed; 0 failed; 0 ignored (integration)
+M7G6C_TARGETED_TESTS=PASS
+```
+
+Release integration 0.19s. Temporal oracle generates all P pairs for each seed/field/recipe and checks five targets, including boundary positions; returned matches repeat after P. Clock test handles maximal valid index and rejects overflow. All unchanged field and sequence source fingerprints matched.
+
+M7g.6c final hashes:
+
+```text
+97b3f7a636ddd73ab133d2de3f90df9687f658f69185933a1d161e86ff0f5bff  crates/k8dnz-core/src/vision/math/mod.rs
+0c4241259db1a5f31f791cd52a2f8b5bd512fe8d51e7c3cfd20a9089b701fda8  crates/k8dnz-core/src/vision/math/wave_b_inverse.rs
+e843e0b157b1ff82617c6b66c2fe312bb7c982f3ecc084dbc1979596e24b19ca  crates/k8dnz-core/tests/vision_wave_b_inverse.rs
+```
+
+Backup `/tmp/k8dnz-m7g6c-backup.s2fqOu`, evidence `/tmp/k8dnz-m7g6c.zxlXm8`; permanent `docs/vision-evidence-m7g/m7g6c/`.
+
+## 11. M7g.6d and M7h — final evidence and accepted state
+
+### 11.1 Final full regression
+
+The actual latest full workspace output is in user-supplied `Pasted text(20261213-231658).txt` (2757 lines in mounted file). The last result confirms:
+
+```text
+WORKSPACE_SUITES=57
+WORKSPACE_PASSED=414
+WORKSPACE_FAILED=0
+WORKSPACE_IGNORED=1
+WORKSPACE_REGRESSION=PASS
+REFERENCE_BYTES=96
+REFERENCE_SHA256=e912e64067b89d53f0bd11e9c32eede2f426aae692a0d4e096401544dcec5aa6
+REFERENCE_STREAM=PASS
+PROTECTED_SOURCE_FILES=20
+EVIDENCE_FILES_VERIFIED=24
+M7G6D_FULL_REGRESSION=PASS
+Temporary evidence: /tmp/k8dnz-m7g6d.GnBvCx
+Permanent evidence: docs/vision-evidence-m7g
+```
+
+Rustc 1.96.1 (31fca3adb 2026-06-26), cargo 1.96.1 (356927216 2026-06-26). Full compile debug about1m06s on reported Mac; new debug integration suites 5.38s field, 2.27s inverse, 2.89s sequence. These are not isolated performance measurements. One ignored `vision_m6_benchmark` intentional. Warnings in legacy ApexTrace, lane, recipe, other CLI code; no cleanup requested.
+
+M7g added 20 tests (3 internal +17 integration). Prior full workspace 394, new 414. 57 targets include zero-test suites and repeated compiled modules, so call it test executions, not necessarily unique source functions.
+
+### 11.2 Permanent M7g evidence inventory
+
+The merged protected-source manifest includes latest intentional hashes for vision/mod.rs and math/mod.rs. Evidence manifest is relative to its own directory. The user checked each file in temp and again after copying, then verified final source integrity. 24 entries, not counting the evidence manifest itself.
+
+```text
+m7f-original-source-hashes.txt
+m7g6a/integration-tests.txt
+m7g6a/new-source-hashes.txt
+m7g6a/unchanged-baseline.txt
+m7g6a/unit-tests.txt
+m7g6b/integration-tests.txt
+m7g6b/new-source-hashes.txt
+m7g6b/preflight-baseline.txt
+m7g6b/unchanged-baseline.txt
+m7g6b/unit-tests.txt
+m7g6c/integration-tests.txt
+m7g6c/new-source-hashes.txt
+m7g6c/unchanged-baseline.txt
+m7g6c/unchanged-sequence.txt
+milestone-summary.txt
+postflight.txt
+preflight.txt
+protected-source-hashes.txt
+reference-first16.bin
+reference-run.txt
+reference-summary.txt
+toolchain.txt
+workspace-summary.txt
+workspace-tests.txt
+```
+
+Plus `evidence-sha256.txt` (self excluded). Do not overwrite it. New experiments should create a separate evidence directory and manifest.
+
+### 11.3 M7h specification
+
+`docs/vision-wave-m7h.md`, version M7h-v1, 1191 lines. Created and verified by user. Sections include purpose, original vision vs provisional assumptions, arithmetic, mechanics, reference, A/B/B2 laws, seed decomposition, shared surface, lattice and kernel, multiplicity, exact capacity, split proof, period, exact Candidate A histogram, B-family sampled diversity, C control, index and inverse contracts, source map, versioning, evidence, limitations and research boundary.
+
+`docs/vision-evidence-m7h/` holds acceptance.txt, specification-sha256.txt and source-integrity.txt. The manifest includes document, acceptance, M7g protected source manifest, M7g evidence manifest, and M7d histogram CSV. These are the exact five checked paths. No Rust source changes during M7h.
+
+Actual final acceptance terminal excerpt:
+
+```text
+docs/vision-wave-m7h.md: OK
+docs/vision-evidence-m7h/acceptance.txt: OK
+docs/vision-evidence-m7g/protected-source-hashes.txt: OK
+docs/vision-evidence-m7g/evidence-sha256.txt: OK
+docs/vision-evidence-m7d/temporal-distribution.csv: OK
+SPECIFICATION=docs/vision-wave-m7h.md
+SPECIFICATION_VERSION=M7h-v1
+M7G_WORKSPACE_SUITES=57
+M7G_WORKSPACE_PASSED=414
+M7G_WORKSPACE_FAILED=0
+M7G_WORKSPACE_IGNORED=1
+M7G_SOURCE_FILES=20
+M7G_EVIDENCE_FILES=24
+M7D_HISTOGRAM_ROWS=766
+RUST_SOURCE_CHANGES=0
+REFERENCE_DEFAULT_CHANGED=NO
+DESCRIPTOR_FORMAT_CHANGED=NO
+M8_AUTHORIZED=NO
+M7H_SPECIFICATION_WRITTEN=PASS
+SPECIFICATION_LINES=1191
+M7H_CONSOLIDATION=PASS
+Specification: docs/vision-wave-m7h.md
+Evidence: docs/vision-evidence-m7h
+```
+
+The actual final M7h document hash was not printed in the terminal excerpt, only verification OK. Obtain it from the manifest if needed. Do not invent it. The new codebundle and any later commit/push have not yet been provided. M7h does not assert all possible mathematical research exhausted; it closes the planned implementation/consolidation scope while documenting open questions.
+
+### 11.4 Full progression
+
+| Checkpoint | Passed | Failed | Ignored |
+|---|---:|---:|---:|
+| M6 corrected | 352 | 0 | 1 |
+| M7a | 358 | 0 | 1 |
+| M7b | 365 | 0 | 1 |
+| M7c | 372 | 0 | 1 |
+| M7d | 376 | 0 | 1 |
+| M7e | 385 | 0 | 1 |
+| M7f | 394 | 0 | 1 |
+| M7g | 414 | 0 | 1 |
+| M7h | no new Rust tests; prior regression checked | — | — |
+
+## 12. Scientific conclusions, open problems, and safety rails for new work
+
+### 12.1 Summary table (all same 32-bit seed domain)
+
+| Field | Pointwise pairs | Fixed max prefixes | Shifted max prefixes | Fixed period | Shifted period |
+|---|---:|---:|---:|---:|---:|
+| Reference | 1530 | 12240 | 3133440 | 16 | 4096 |
+| wave-a-v1 | 2340900 | 149817600 | 2147483648 | 16 | 4096 |
+| B/2 | 2340900 | 2147483648 | 2147483648 | 256 | 65536 |
+| B/7 | 2340900 | 2147483648 | 2147483648 | 256 | 65536 |
+| B2/2 | 2340900 | 4294967296 | 4294967296 | 256 | 65536 |
+| B2/7 | 2340900 | 4294967296 | 4294967296 | 256 | 65536 |
+| C endpoint only, unimplemented | 4294967296 | 4294967296 | 4294967296 | 256 | 65536 |
+
+The C entries are mathematical endpoint-model results, not a Rust field or descriptor. The implemented hue fields share global surface palette147072 across heights and seed/phase/time; C uses different palette. Max prefix capacities saturate at fixed reference8, shifted reference2048, A fixed8/shifted66, B/2 64/57, B/7 77/53, both B2 129/129, C endpoint model1/1. B2 fixed capacity is ~350896 times reference fixed. This is a cardinality ratio, not compression ratio. Effective fixed information log2(C) grows from ~13.58 to32 bits. Reference shifted ~21.58. A fixed ~27.16 and shifted31. Selector width rounds up. Physical timing unchanged.
+
+### 12.2 Claims we can defend
+
+- Exact motion for the specified deterministic recipes and integer geometry.
+- Reproducibility of the same recipe/field/seed.
+- Closed-form authorized landing access and checked clock arithmetic.
+- Reference and experimental field equations with independent verification at stated scope.
+- Exact finite pointwise alphabet and seed multiplicities for the hue families.
+- Exact prefix capacity, saturation, rank/unrank and inverse constraints for the implemented models.
+- Full 32-bit distinguishability for B2 consecutive prefixes >=129.
+- Exact periods for the specified recipes and variants.
+- Candidate A complete temporal histogram through reduced-domain enumeration.
+- B/B2 sampled per-seed temporal diversity through complete-period oracles.
+- Exact C endpoint permutation, palette and capacity for mathematical control.
+- 414 passing workspace test executions and original 96-byte reference hash.
+
+### 12.3 Claims we cannot defend
+
+- A universal physical law inferred from the vision, or proof that the hum has a mathematical role.
+- Any evidence for arbitrary-file compression advantage of the reconstructed fields.
+- Additional independently selectable information beyond the seed without additional parameters.
+- Independence of successive color pairs.
+- All B/B2 seeds achieving the displayed sampled minimum/maximum temporal diversity.
+- Exhaustive all-domain B/B2 temporal histogram.
+- Full C surface implementation, height law, resource measurements or visual fidelity.
+- Generalized exact period/capacity for arbitrary beta, recipes or a new seed-pulse schedule.
+- Independent-data generalization from generated-stream self-replay.
+- Any claim that a newer model, more compute or more colors invalidates information-theoretic counting bounds.
+- New Git publication or verified live checkout not present in supplied evidence.
+
+### 12.4 Specific research gaps (prioritize instead of blindly closing every one)
+
+**Timing addressability:** exact image cardinality with selected timestamps and known/shared seed; construct canonical schedules, account for monotonicity, index costs and finite clock. Compare to K8T1 expansion and its narrow no-two-byte-consecutive result. A rigorous negative result is useful.
+
+**Earlier seed separation:** B2 delay was chosen to preserve already proven prefixes. Can a shorter prefix achieve full capacity while retaining K^2 palette, common surface, deterministic law, and manageable inverse? Need cross-branch overlap proof for any new pulse. Two observations are an information-theoretic lower bound for current palette, not a proven achievable bound under constraints.
+
+**Global B/B2 temporal statistics:** derive symmetry classes, rank-transition collisions, possible gcd/parity reductions. Fixed cycles may be reducible to exact displacement orbits; shifted period65536 makes naive full-domain computation infeasible. Seek symbolic reduction or rigorous bounds, then validate reduced oracle. Do not enumerate 2^32*65536 emissions. Compare beta2 and7 without selecting on eight probes alone. Full histogram not needed for correctness of existing sequence index, but could inform a research decision.
+
+**Candidate C:** define complete height law, one continuous ideal surface (or precise quantized extension), endpoint inversion and all-surface palette. Check orientation and timing sensitivity, same motion, no dot-specific sampling. Quantify what C buys besides trivially exposing seed bytes. Candidate C is not a default recommendation solely for having larger palette. It has much lower sampled shifted temporal diversity than B2 despite injective single-time mapping.
+
+**Performance:** M6 reference benchmark not comparable to B-family test execution. Measure deterministic identical workloads, build time/size, rank/unrank, seed constraints with varying observation counts, timing inverse queries, direct forward sampling, peak or logical allocation. Explicit warm/cold policy, release toolchain, machine conditions, no permission inspection, no hidden target data. Use u64/usize accounting for O(L) arrays; report actual sizes rather than assuming allocator layout.
+
+**P4:** renderer deferred. Use trace as immutable authority; fixed geometry; two dots only; invisible centerline by default; visual diagnostic overlay optional. Geometry and field should not depend on renderer frame rate. Keep seed/recipe/time deterministic and display configurable tau/π only in visualization. User reviews resemblance, not a claim of physical validation.
+
+**M8:** explicitly deferred. If Stevan authorizes later, freeze independent held-out data before fitting, include synthetic structured, shuffled, random and already compressed controls, compare conventional baselines, count model/seed/schedule/residual/framing/length bits, require decoding with original source absent. Positive control native sequence, negative controls random. Never present generated-stream expansion ratio as independent-data compression. Do not use ARK or old Genesis fitting metrics as results for this reconstruction.
+
+### 12.5 Falsification and acceptance template for a new experiment
+
+Record before implementation:
+
+- Research question and why it changes a project decision.
+- Exact domain of seeds, times, fields and recipes.
+- Fixed versus selectable parameters and their bits.
+- Claimed capacity, period, collision bound or inverse complexity.
+- Independent proof method and finite oracle scope.
+- What result would falsify the hypothesis.
+- How surface continuity, fixed geometry and ordered pair identity are preserved.
+- Explicit negative controls, clock limits and malformed data behavior.
+- What existing files are protected and what new files are allowed.
+- Whether the experiment is pure math, a test-only implementation or a new isolated public adapter.
+
+Record after execution:
+
+- Commands actually executed and actual outputs.
+- Any observed failure and smallest repair.
+- Full exact results, not just a PASS marker.
+- Whether enumerations are full domain, reduced exact classes or samples.
+- Source hashes before and after, intentional changes only.
+- Reference stream hash verification.
+- Full workspace results with actual test totals if run.
+- Resource measurements, including limitations and hardware.
+- An explicit status: VERIFIED, FALSIFIED, PARTIAL or NOT RUN.
+- One next step that is justified by the result.
+
+### 12.6 Review of earlier assistant decisions and mistakes
+
+- Earlier notes occasionally called raw test totals unique tests; correct wording is executions across workspace targets.
+- M7a installation/reporting had a corrected script problem; M7d AWK multiline conditional failed after successful Rust tests, then was fixed without changing Rust. Historical appendices retain the details.
+- M6 initial doctest failed due an indented formula being parsed as Rust; fixed and corrected 352-pass baseline supersedes it.
+- M7g B2 pointwise collision distribution was derived from the parity-lattice translation, with targeted inverse witness checks. No separate exhaustive all 2,340,900 B2 pair multiplicity test was reported. The extension is a mathematical argument, not a claim of full brute force.
+- B2 global palette preservation derived from quantizer and reachable A at W=J=0; 16,000 new surface checks are independent samples, not exhaustive surface enumeration.
+- The earlier assistant described M7g as complete after regression. Scope clarification: the implemented B-family, comparison endpoint model and intended checkpoints were complete; global B-family histogram, C full surface and comparative resource measurements remain open. M7h records these limitations.
+- The B2 pulse branch split at129 is exact for consecutive prefixes, not for one observation at129 or arbitrary schedules. Do not infer seed uniqueness from a single active pulse observation.
+- B2/7 preference is a research decision made by the assistant; the user has not authorized replacing the reference. Beta2 remains a credible comparison.
+- Candidate C endpoint mapping has full 32-bit pointwise capacity because its palette is deliberately wider; this does not violate the hue-palette K^2 bound.
+- Some older notes propose branch creation and Git checks; these are superseded by the user's no-Git preference. Do not repeat them.
+- The current handoff was assembled from existing source/terminal files and conversation, not from a new compile or local Mac access. The new bundle is still required to confirm exact live source.
+
+## 13. Provenance and appendix reading guide
+
+The current front matter is newly consolidated for this handoff. The following appendices preserve substantive original technical records rather than padding with repeated filler. Historical sections are copied from the supplied NOTES3.MD and selected actual terminal outputs. They may contain instructions, pending status statements, source paths or numbers tied to a former milestone. Treat those as dated archival evidence; the current Sections 0–12 control next actions.
+
+Appendix A preserves earlier reference mathematics, M5 representation contracts, benchmark, and M7a characterization from the December 13 13:15 CST handoff.
+
+Appendix B preserves the M7d mathematical proof and exact distribution record from the December 13 15:05 CST handoff.
+
+Appendix C includes the exact Candidate A index and inverse source files from the latest *available* pre-B codebundle, for contract reference. The fresh bundle supersedes these excerpts. Do not re-install them.
+
+Appendix D includes selected actual terminal evidence from M7e, M7f and M7g.6d. Routine legacy compiler warnings and permission-listing lines are excluded from the excerpt, not hidden as failures. The original full logs remain the authoritative records in the evidence directories.
+
+The work-session model should not read every archived line before starting research. Use headings and search to retrieve exact formulas, tests or benchmark data as needed. This is deliberate context compression at the prompt level, not deletion of research evidence.
+
+## 14. Two fresh mathematical leads for the Work session (added during handoff)
+
+These are new deductions made while preparing this dossier, not results already present in the accepted M7h document. They need not be implemented before the Work session. The second one could substantially sharpen the first Work prompt. A small independent AWK check was run in the preparation environment; no Rust tests were run for these new leads.
+
+### 14.1 Fixed-v1 temporal histogram reduces exactly to two seed-bit branches
+
+For T=256, every r=T*n mod65536 is divisible by256.
+
+Therefore W(t) and J(t) at all fixed-v1 landing ticks are divisible by256.
+
+The temporal offsets of A and C relative to their fixed seed coordinates are each divisible by256, excluding the fixed L/4 and 3L/4 height/orientation constants (which are themselves divisible by256).
+
+For a given bit branch and seed, two times have identical ordered hue-coordinate pairs if and only if the two ordered offset pairs coincide modulo L.
+
+If either coordinate offset differs, it differs by a nonzero multiple of256 modulo L. The circular separation is at least256.
+
+The maximum quantizer cell width is43. Two coordinates differing by at least256 circular units cannot be in the same rank cell.
+
+The ordered RGB pairs coincide exactly when the two offset pairs coincide. This equivalence is independent of u and v within a fixed bit branch.
+
+We can enumerate the 256 temporal offset pairs, without enumerating seeds, to get the exact diversity for every seed in a branch.
+
+The following independent AWK calculation was actually executed in the preparation container, not on the user's Mac:
+
+```text
+beta=2 pulse_branch=0 distinct_offset_pairs=224
+beta=2 pulse_branch=1 distinct_offset_pairs=255
+beta=7 pulse_branch=0 distinct_offset_pairs=241
+beta=7 pulse_branch=1 distinct_offset_pairs=256
+```
+
+Thus the fixed-v1 all-seed diversity histogram follows from the proof and the exact offset enumeration:
+
+| Field | Distinct pairs per period | Number of seeds |
+|---|---:|---:|
+| B/2 | 224 | 4294967296 |
+| B/7 | 241 | 4294967296 |
+| B2/2 | 224 | 2147483648 |
+| B2/2 | 255 | 2147483648 |
+| B2/7 | 241 | 2147483648 |
+| B2/7 | 256 | 2147483648 |
+
+For B2, each high-bit branch contains exactly half of the seed domain. For B without the pulse, the same b0 offset law applies to both branches.
+
+This upgrades fixed-v1's sampled range to an exact global result for the specified models, subject to review of the argument. It does NOT upgrade shifted-v1's sampled range. Shifted offsets need not be multiples of256, so quantization may merge distinct coordinate pairs. The shifted all-domain temporal histogram remains unresolved.
+
+Reproducible independent command (small exact integers; no floating point in production Rust):
+
+```bash
+awk 'BEGIN {
+    L=65536
+    for (k=2;k<=7;k+=5) {
+        for (b=0;b<=1;b++) {
+            for (i in seen) delete seen[i]
+            count=0
+            for (n=1;n<=256;n++) {
+                r=(256*n)%L
+                w=(r<=L-r?r:L-r)
+                j=(r<=L/2?0:(r-L/2<=L-r?r-L/2:L-r))
+                a=((80*r+k*w+b*j)%L+L)%L
+                c=((80*r-k*w+b*j)%L+L)%L
+                key=a SUBSEP c
+                if (!(key in seen)) {
+                    seen[key]=1
+                    count++
+                }
+            }
+            printf "beta=%d pulse_branch=%d distinct_offset_pairs=%d\n",k,b,count
+        }
+    }
+}'
+```
+
+### 14.2 A stronger necessary prefix bound for additive-offset fields
+
+Scope: a restricted but important subclass of the existing A/B/B2 hue endpoint maps. For a fixed seed-bit branch, suppose the seed domain is the entire same-parity coordinate lattice (X,Y) modulo L, and the n observations independently translate X and Y by known offsets (possibly depending on time and the fixed branch bit), then apply the same K-rank scalar quantizer. This covers the current B and B2 branches. It does not cover arbitrary nonlinear seed-dependent endpoint maps, the reference raw-Q map, or direct-channel Candidate C.
+
+For injectivity on a branch, every pair of independent endpoint coordinate equivalence classes must contain at most one same-parity coordinate pair.
+
+If an A class contains at least two coordinates of the same parity, choose any C coordinate of that parity. They are distinct valid same-parity coordinate pairs with identical n observed ranks. This contradicts injectivity. The analogous statement holds for C. In particular, no contiguous class can have width greater than2, since three consecutive integers include two of one parity.
+
+If both endpoint partitions contain a width-2 interval, each interval has one even and one odd coordinate. The Cartesian product then contains two same-parity pairs, one even-even and one odd-odd. Both map to the same observed rank vector. This also contradicts injectivity.
+
+It follows that at least one endpoint partition must be entirely singleton, and the other must have no same-parity ambiguity in any class. For ordinary translated interval partitions, the other may contain width2 cells but not width3 or larger.
+
+Each observation contributes at most K distinct boundary starts to a circular endpoint partition. After n observations that partition has at most n*K classes.
+
+A singleton partition on L coordinates requires at least L distinct boundary starts.
+
+Hence for full seed distinguishability, even just within one fixed branch:
+
+```text
+n*K >= L
+n >= ceil(L/K)
+n >= ceil(65536/1530)
+n >= 43
+```
+
+This is a stronger lower bound than the general alphabet counting bound of two observations. It results from the restricted additive-offset structure and parity lattice, not from the geometric vision itself. It holds even if the per-branch temporal translations are chosen freely rather than generated by the current beta schedule. A seed-bit branch pulse cannot eliminate this within-branch bound.
+
+It is useful to distinguish:
+
+- Two observations: universal cardinality lower bound for any 32-bit injective seed-to-pair-vector map with the existing hue palette.
+- Forty-three observations: lower bound for the existing independent additive-coordinate-offset subclass on each full parity-lattice branch.
+- Fifty-three to seventy-seven: verified base saturation lengths of the selected periodic B laws, depending on recipe and beta.
+- One hundred twenty-nine: verified full B2 saturation for the specific delayed pulse, not a universal mathematical optimum.
+
+### 14.3 A constructive target for a shorter-prefix experiment
+
+Every quantizer cell has length42 or43. If we choose 43 successive translated versions of its boundary set with shifts 0,1,...,42, their union covers every coordinate modulo L: any coordinate lies at distance at most42 from the preceding boundary.
+
+An independent AWK calculation in the preparation container marked every translated boundary and returned:
+
+```text
+43_TRANSLATES_COVERAGE=65536
+```
+
+Reproduce:
+
+```bash
+awk 'BEGIN {
+    L=65536
+    K=1530
+    for (k=0;k<K;k++) {
+        p=int((k*L+K-1)/K)
+        for (i=0;i<43;i++) seen[(p+i)%L]=1
+    }
+    count=0
+    for (x in seen) count++
+    printf "43_TRANSLATES_COVERAGE=%d\n",count
+    if (count!=L) exit 1
+}'
+```
+
+Thus the lower bound of43 is attainable for the base parity lattice if arbitrary translated endpoints are allowed. For example, a hypothetical field can choose endpoint offset increments +1 and -1 at the authorized observations (the translated boundary shifts are then -i and +i). Both endpoint partitions become singleton in43 observations. The pair of offsets has matching parity, which permits decomposition into common and differential integer hue offsets.
+
+The next engineering/mathematical challenge is to realize those offsets using a *single* periodic continuous ideal surface law, at both calibrated mechanical durations, without quietly changing the project's reference drift or hiding a time schedule in decoder constants. An additional periodic common correction would be a new field choice, not the existing B law. The prescribed finite observation times for T=255 and256 do not coincide for n<=43 (first positive common multiple is65280); a piecewise interpolation is possible in principle but needs precise wrap, version and bit-accounting decisions. A contrived arbitrary schedule is less compelling than a simple analytic law and must be judged for fidelity and cost.
+
+One obvious sufficient construction to investigate is 43 base observations with no bit pulse, followed by one observation with common seed-bit displacement exceeding43 and less than L-43, analogously to B2. That would separate the two remaining aliases if the base observations already achieve injectivity modulo the kernel. This suggests a 44-observation target within a broader additive-offset design space. No such full field has been implemented or independently tested here. It is NOT yet a verified 44-emission model for both recipes. It is a research hypothesis with clear mathematical proof obligations.
+
+Could both branch separation and full base identification fit in43 observations? The cross-branch image-overlap problem is unresolved. The lower-bound proof does not answer it. It would be valuable for the more advanced Work model to settle this, or produce a rigorously justified upper/lower bound and demonstrate the simplest valid construction. This is a concrete new research question that could be high impact within three prompts.
+
+### 14.4 How to use these new leads in Prompt 1
+
+Add the following sentence to the suggested first prompt if pursuing earlier seed separation:
+
+> Review Sections 14.2–14.3 of the carryover independently: a proposed 43-observation lower bound within the additive parity-lattice hue subclass, an exact 43-translate boundary coverage construction, and a possible 44-observation branch-splitting design. Prove or disprove the reasoning, then derive the simplest full shared-surface field achieving the strongest justified bound for fixed-v1 and shifted-v1; check actual endpoint collisions and quantify any common correction or timing-law complexity. Do not assume the current B2 pulse or its saturation is optimal.
+
+This is a recommendation from handoff preparation, not user authorization to change production behavior. It provides the next model an immediate mathematical target that is more concrete than a generic optimization sweep.
+
+---
+
+# Appendix A — Historical reference mathematics, M5, M6 and M7a
+
+Source: supplied `NOTES3.MD`, December 13 13:15 CST handoff archival copy, original file lines 14042–15561. Preserved as written for technical continuity. Historical references to pending work, appendix cross-links and earlier workflow do not override the current Sections 0–14. No historical commands are authorized for automatic execution.
+
+## 08. Notation and model choices
+
+| Symbol | Definition |
+|---|---|
+| Q | 2^32 = 4,294,967,296 raw units per turn |
+| H | Q/2 = 2,147,483,648 |
+| U | Q/256 = 16,777,216 |
+| r | Lower radius = 128 |
+| R | Upper radius = 256 |
+| Z | Frustum height = 640 |
+| N | Climb steps = 128 |
+| j | Completed climb steps, 0 through N |
+| p | Local surface phase, u32 |
+| t | Absolute tick, checked u64 |
+| s | Initial hue seed, u32 |
+| T | Mechanical cycle length in ticks, if emitting |
+| P | Sampled hue period in emissions |
+| K | Upper pair alphabet = 1,530 |
+| W | 5Q/4096 = 5,242,880 raw hue units/tick |
+| g | Q/P, sampled lattice step magnitude |
+
+The actual angle domain is the ring Z/QZ, not floating-point radians.
+
+The geometry is fixed in space; the apparent increase in radius during ascent results from the fixed larger cross-sections at higher j.
+
+Use `u128` for wide intermediate products when required.
+
+The numerical choices r, R, Z, rates, starting phases, exact contact, reset and field formula are provisional engineering choices accepted for the reference model, not independently measured physical facts from the original account.
+
+The new mechanics distinguish equality of local angular phases from simultaneous world-space contact.
+
+### Free orbit
+
+A(n) = A0 + n*vA mod Q.
+
+C(n) = C0 - n*vC mod Q.
+
+Reference A0=H, C0=0, vA=5U, vC=7U.
+
+Reference lower gate is A=0 and C=H at the same positive tick.
+
+Each congruence requires n=128 modulo 256.
+
+At n=32 and n=96 the local phases agree but both contacts are false.
+
+At n=0 the dots are outward; neither is at the appropriate transfer point.
+
+At n=128 the correct contacts hold.
+
+### Transfer
+
+Centers of A,B,C on x-axis: -2r, 0, +2r.
+
+A's right edge and B's left edge are the same position x=-r.
+
+C's left edge and B's right edge are the same position x=+r.
+
+Transfer A=0 on its original ring into L=H on B.
+
+Transfer C=H on its original ring into L+H=0 on B.
+
+The changed angle origin is not a physical teleportation.
+
+There is no additional time tick for transfer.
+
+Velocity changes are instantaneous in this model; no force or acceleration law has been inferred.
+
+### Lockstep
+
+L(j)=H+j*vL mod Q.
+
+C phase=L(j)+H mod Q.
+
+Reference vL=3U, N=128.
+
+Both advance in tandem for 1.5 turns and reach upper rim L=0, C=H.
+
+Exact section radius numerator = r*(N-j)+R*j.
+
+Exact height numerator = Z*j.
+
+Common denominator = N.
+
+For reference, radius=128+j, height=5j.
+
+At j=N authorize only L=0 or L=H.
+
+Equivalent condition: N*vL=0 modulo H.
+
+An invalid landing terminates the attempt without output; no extra in-place rotation rescues it.
+
+### Cycle and reset
+
+At a successful landing, capture terminal tick, both phases and both colors before resetting.
+
+A is always the first sample, including swapped spatial orientation.
+
+No extra tick for the emission or reset.
+
+Next cycle starts with original free phases, global clock and seed preserved.
+
+Fixed T=128+128=256 ticks.
+
+The shifted diagnostic initializes A0=H+vA and C0=0-vC, so first contact is at 127 and T=255.
+
+The shifted diagnostic still samples the same field and lands on the same upper diameter.
+
+Changing only A's initial phase in that direction makes the exact contacts incompatible.
+
+### Independent field formula
+
+D(j,N)=floor(Q*j/(4*N)).
+
+B(j,N)=128+floor(127*j/N).
+
+h=(p+D(j,N)+W*(t mod4096)+s) mod Q.
+
+b=B(j,N).
+
+sector=floor(6h/Q).
+
+fraction=6h mod Q.
+
+up=floor(b*fraction/Q).
+
+down=b-up.
+
+| Sector | RGB |
+|---|---|
+| 0 | b,up,0 |
+| 1 | down,b,0 |
+| 2 | 0,b,up |
+| 3 | 0,down,b |
+| 4 | up,0,b |
+| 5 | b,0,down |
+
+Reject N=0 or j>N.
+
+Color depends on current position and time, not on accumulated travel or dot identity.
+
+Sampling both locations on this one field is essential.
+
+Antipodal points share brightness and differ in hue by H.
+
+For every channel, A+C=b.
+
+At top b=255, the second color is determined by the first.
+
+### Reference output examples
+
+| Emission | Tick | A | C |
+|---|---:|---|---|
+| 1 | 256 | 00 A0 FF | FF 5F 00 |
+| 2 | 512 | FF 00 C0 | 00 FF 3F |
+| 3 | 768 | E0 FF 00 | 1F 00 FF |
+| 4 | 1024 | 00 FF FF | FF 00 00 |
+| 17 | 4352 | 00 A0 FF | FF 5F 00 |
+
+Seed zero and seed 42 are in the same fixed-v1 16-pair equivalence cell.
+
+The 96-byte 16-pair reference hash is:
+
+```text
+e912e64067b89d53f0bd11e9c32eede2f426aae692a0d4e096401544dcec5aa6
+```
+
+The shifted seed-zero first pair at tick 255 is `00 A2 FF FF 5D 00`.
+
+A seed shifted by H swaps A/C colors without changing the trajectory.
+
+The same seed and recipe always reproduce the same output, subject to the checked clock domain.
+
+## 09. M1–M4 mathematical bridge
+
+M1 solves simultaneous contact by two linear congruences.
+
+For `a*n=b mod Q`, let d=gcd(a,Q).
+
+No solution exists unless d divides b.
+
+Divide a,b,Q by d; the reduced coefficient is invertible modulo Q/d.
+
+Solve for the residue using the modular inverse.
+
+The two moduli are powers of two.
+
+Their congruences are compatible precisely when residues agree modulo the smaller modulus.
+
+If compatible, use the larger modulus and its residue; zero residue means the first positive solution is that modulus, not tick zero.
+
+M2 computes direct records and emission ticks, using checked multiplication of cycle length and one-based index.
+
+The sequential machine is retained as an independent motion oracle.
+
+A valid recipe can be non-emitting: unreachable contact and an invalid rim landing are different cases.
+
+M3 gives `P=4096/gcd(4096,T)` for sampled hue.
+
+For fixed-v1 P=16; for shifted P=4096.
+
+Each per-seed fixed sequence has 16 distinct pairs; shifted visits all 1,530 ranks with multiplicity 2 or 3.
+
+For supported power-of-two P>1, moving P/2 emission positions shifts hue by H and swaps the ordered pair.
+
+Distinguish recurrence of the hue from recurrence of quantized samples; the code checks RGB period and collisions.
+
+M4 characterizes a canonical upper-rim rank:
+
+`k=floor(K*h/Q)` where K=1530.
+
+The rank interval is `[ceil(kQ/K),ceil((k+1)Q/K))`.
+
+Each rank interval is nonempty and has width 2,807,168 or 2,807,169 raw hues.
+
+There is a bijection between ranks 0..1529 and valid ordered complementary upper-rim RGB pairs.
+
+Invalid color pairs cannot be represented by this field and must not be silently projected to nearest ranks.
+
+At one known emission index, the inverse seed set is the rank interval shifted by the negative of that index's base hue.
+
+The shifted interval may wrap across zero; its raw length remains unchanged.
+
+At a known seed, solve for the emission indices whose sampled lattice points lie in the interval, using modular arithmetic.
+
+M4 returns all matches in one period; repeat by adding periods, subject to absolute clock limits.
+
+Further details, reference vectors, exact public contracts and early verification are in Part IX (archived M4 reference).
+
+---
+
+# Part III — M5 completed mathematical and codec work
+
+## 10. M5a: joint inversion and exact sequence capacity
+
+### Question
+
+For a fixed recipe, is there a single seed that explains an entire set of observed emission pairs?
+
+This is stronger than finding a different seed for each color.
+
+### Exact joint inversion
+
+For each observation (one-based index i, ordered pair y), compute the individual inverse seed interval.
+
+Start with the full raw seed domain `[0,Q)` for an emitting recipe.
+
+Convert a wrapping modular interval to one or two ordinary half-open linear spans.
+
+Intersect those spans with the accumulated feasible set.
+
+An invalid pair clears the feasible set.
+
+Even after the set becomes empty, continue validating later indices so a clock-overflow error is not suppressed by an earlier impossible target.
+
+The final set is empty or one circular arc, represented by at most two sorted linear spans.
+
+The total count of compatible seeds is the sum of span lengths, not the count of grid probes.
+
+The result can return a witness seed without enumerating all seeds.
+
+### Why the intersection has this structure
+
+Every individual color-rank seed interval is strictly shorter than H.
+
+If a nonempty intersection exists, choose a point common to all constraints and unwrap around that point.
+
+Each short interval has a unique connected representation through that point.
+
+The common intersection in that representation is one interval.
+
+The modular image is therefore connected, with at most two spans when split at raw seed zero.
+
+This is a deduction from the interval law, not a universal theorem for arbitrary future fields.
+
+### Exact family capacity
+
+For a nonempty consecutive prefix of length m and sampled period P:
+
+```text
+B(m,P) = 1530 * min(m,max(1,P/2))
+B(0,P) = 1
+```
+
+For an arbitrary finite selection of indices, replace the prefix count with the number of distinct index classes modulo `max(1,P/2)`.
+
+The theorem applies to the fixed-v1 field with the supported power-of-two periods.
+
+Do not automatically generalize it to experimental waves.
+
+### Proof sketch
+
+Let `b_k=ceil(kQ/K)` denote the boundary for rank k.
+
+For emission i with base hue a_i, the seed-domain boundaries are `(b_k-a_i) mod Q`.
+
+The ordered vector of colors changes at these boundaries.
+
+Since K=1530 is even, translating the rank boundary set by H yields the same set.
+
+The sampled hue offsets traverse a P-point uniform lattice.
+
+For P>1, offsets i and i+P/2 translate by H and have the same boundary set.
+
+Other offset classes yield disjoint sets of boundaries.
+
+To see this, write `b_k=kQ/K+e_k` with 0<=e_k<1.
+
+For a collision of translated boundaries, compare the unrounded difference with a lattice multiple g=Q/P.
+
+The nonzero rational discrepancy is at least g/K, which is greater than one raw unit for P<=4096.
+
+The difference of rounding errors has absolute value less than one.
+
+Consequently a collision requires the unrounded difference itself to be a lattice multiple.
+
+Since gcd(K,P)=2 for P>=2 (K has one factor of two), the only such classes are equality or a half-turn shift.
+
+For P=1, there is one class.
+
+Counting distinct translated boundaries gives the stated capacity.
+
+Distinct cells produce distinct ordered observation vectors: the inverse set for each such vector is an intersection of short circular intervals and is connected if nonempty.
+
+A vector cannot reappear in a separated cell with a different vector between them.
+
+This proof avoids enumerating 2^32 seeds.
+
+### Capacity table
+
+| Prefix m | Fixed P=16 | Shifted P=4096 |
+|---:|---:|---:|
+| 0 | 1 | 1 |
+| 1 | 1,530 | 1,530 |
+| 2 | 3,060 | 3,060 |
+| 3 | 4,590 | 4,590 |
+| 4 | 6,120 | 6,120 |
+| 5 | 7,650 | 7,650 |
+| 6 | 9,180 | 9,180 |
+| 7 | 10,710 | 10,710 |
+| 8 | 12,240 | 12,240 |
+| 16 | 12,240 | 24,480 |
+| 128 | 12,240 | 195,840 |
+| 1024 | 12,240 | 1,566,720 |
+| 2048 | 12,240 | 3,133,440 |
+| 4096 | 12,240 | 3,133,440 |
+
+One rank has log2(1530) approximately 10.58 bits of selection capacity; it requires 11 bits in a fixed-width index.
+
+The fixed sequence family saturates at 8 observations: 12,240 possibilities, about 13.58 bits, 14 fixed selector bits.
+
+The shifted sequence family saturates at 2,048 observations: 3,133,440 possibilities, about 21.58 bits, 22 fixed selector bits.
+
+These are distinct output families across all seeds, not serialized lengths or input entropy estimates.
+
+A single seed has only 16 or 4,096 emissions per respective cycle of the sampled hue.
+
+The complete family is far smaller than an unrestricted product of 1,530 possibilities per observation.
+
+### Seed-42 control
+
+Fixed-v1 seed 42, first 16 observed pairs, joint feasible seed span `[0,350897)`.
+
+350,897 raw seeds generate the same observed fixed sequence.
+
+This is not a failure of inversion; it is the exact ambiguity due to quantization.
+
+Canonicalization removes this redundant choice rather than serializing a full seed.
+
+The separate release benchmark uses seed `0x12345678`, which yielded a 350,896-seed fixed cell; this differs by one and is not a contradiction.
+
+### Public API record
+
+Path: `crates/k8dnz-core/src/vision/math/capacity.rs`.
+
+Names below were supplied in the implemented M5a patch; verify exact visibility and method signatures in the updated bundle before editing.
+
+- `SeedConstraint { pub index: NonZeroU64, pub pair: [u8; 6] }`.
+- `SeedSpan { pub lo: u64, pub hi: u64 }`.
+- `JointSeedReport` exposes `cycle_ticks`, `period`, and a private span vector.
+- Report accessors: `spans`, `total_seeds`, `is_reachable`, `contains`, `witness_seed`.
+- `joint_seed_intervals(recipe, constraints) -> Result<Option<JointSeedReport>, VisionError>`.
+- `prefix_sequence_count(period: NonZeroU64, length: u64) -> Option<u64>`.
+- `selected_sequence_count(period, indices: &[NonZeroU64]) -> Option<u64>`.
+- `selection_bits(count: u64) -> Option<u32>`.
+
+`None` for joint inversion indicates a non-emitting model; an emitting model with no matching seeds returns a report with empty spans.
+
+Use exact integer bit count: zero possibilities is invalid, one requires zero selection bits, otherwise ceil(log2(count)).
+
+A non-power-of-two or unsupported P>4096 is rejected by capacity helpers.
+
+### Verification
+
+M5a new isolated tests: 14 passed, zero failed.
+
+Vision library targeted tests after patch: 70 passed, one unrelated test filtered.
+
+Reference seed cell and boundary-oracle calculations matched.
+
+The workspace and all later milestones also passed this module's tests.
+
+## 11. M5b: reversible timing representation and its negative result
+
+### Byte alphabet
+
+Define byte b (0..255) as canonical upper pair rank b.
+
+This is one chosen reversible mapping into the 1,530-rank alphabet, not a unique natural interpretation of RGB.
+
+Ranks 256..1529 are not byte symbols in this mode.
+
+Use shifted diagnostic recipe, fixed seed zero and P=4096.
+
+For each byte, compute the earliest matching one-based emission index in one period using the inverse.
+
+Store its zero-based address in [0,4095].
+
+Decode by direct indexed sampling, recover rank, reject non-byte ranks.
+
+All 256 bytes are reachable in this model.
+
+In one complete period there are 686 addresses whose rank belongs to the byte subset; choose the earliest for canonical encoding.
+
+The decoder accepts other valid addresses that yield the same byte; the encoder produces canonical ones.
+
+The schedule is independent random access per byte, not a strictly increasing physical timeline.
+
+Repeated addresses and addresses in decreasing order are valid in this representation.
+
+Do not conflate this with the older first-future-hit SRTM experiment.
+
+### K8T1 timing descriptor
+
+The fixed recipe, seed, schedule mode and mapping are part of the decoder's shared format law.
+
+Layout:
+
+```text
+0..4   ASCII K8T1
+4..12  input byte count, unsigned u64 little endian
+12..   12-bit addresses, packed high-first
+```
+
+Pack two addresses a,b as:
+
+```text
+byte0 = a >> 4
+byte1 = ((a & 15) << 4) | (b >> 8)
+byte2 = b & 255
+```
+
+For an odd number of addresses, the last low nibble is zero padding.
+
+Reject nonzero padding, invalid header, invalid exact length, integer overflow and invalid decoded symbol.
+
+Stored payload bytes = ceil(12*m/8).
+
+Total bytes = 12 + ceil(12*m/8).
+
+No checksum is stored.
+
+Every nonempty input expands by at least 50% before header cost (and odd-address padding).
+
+An empty input still requires the 12-byte header.
+
+### Crucial negative result: consecutive shared-seed bytes
+
+Could we avoid storing an address for each byte by asking one common seed to generate consecutive byte ranks?
+
+For fixed and shifted recipe with this specific mapping, no ordered two-byte input is reachable in consecutive emissions using one shared seed.
+
+Why: the rank arc 0..255 occupies only 256 of 1,530 ranks.
+
+Between fixed landings the hue shift is 5/16 turns, about 478 rank positions.
+
+Between shifted landings the shift is 1275/4096 turns, about 476 rank positions.
+
+The corresponding circular displacement cannot fit within the byte arc; the wraparound alternative is even farther away.
+
+The exact quantized displacement is one of the neighboring integers, and neither fits the 255-step span.
+
+This rules out this mapping plus consecutive shared seed under these two recipes, not all possible data mappings or future field laws.
+
+Exhaustive verification covered all 65,536 ordered two-byte messages for each of two recipes: 131,072 cases, zero reachable.
+
+This is a useful falsification, not a reason to hide the result.
+
+### Implemented interface
+
+Path: `math/representation.rs` under vision.
+
+Constants:
+
+```text
+TIMING_PERIOD = 4096
+TIMING_CYCLE_TICKS = 255
+TIMING_SEED = 0
+TIMING_ADDRESS_BITS = 12
+TIMING_HEADER_BYTES = 12
+```
+
+`RepresentationError` variants supplied in the patch:
+
+- `Model(VisionError)`
+- `ModelMismatch`
+- `MissingAddress(u8)`
+- `InvalidAddress(u16)`
+- `NonBytePair`
+- `InvalidHeader`
+- `InvalidLength`
+- `InvalidPadding`
+- `LengthOverflow`
+
+`TimingCodec` contains a direct model and a canonical `[u16;256]` address table.
+
+Methods: `new`, `address_for_byte`, `pair_at_address`, `byte_at_address`, `encode`, `decode`.
+
+Helpers: `byte_to_pair`, `pair_to_byte`, `timing_recipe`, `timing_payload_bytes`, `timing_encoded_bytes`, `fit_shared_seed_bytes`.
+
+`fit_shared_seed_bytes(recipe,input)` returns a joint report or model error rather than pretending every input is reachable.
+
+### Verification and limits
+
+Eight isolated tests passed in 0.56 s.
+
+78 vision library tests then passed.
+
+All 65,536 two-byte messages round-tripped through the timing codec.
+
+131,072 shared-seed consecutive-byte cases had zero reachable sequences.
+
+This proves lossless representability, not compression.
+
+No data-independent argument can make the stored 12-bit addresses smaller than the original bytes without exploiting additional structure or an alternative encoding.
+
+## 12. M5c: canonical sequence selector
+
+### Problem
+
+A seed is not a unique output identifier.
+
+Millions of different raw seeds can share a quantization cell for a single emission.
+
+Many seeds still share a cell for a complete periodic sequence.
+
+We want a compact bijective index over the distinct output sequences of a given recipe and length.
+
+### Index construction
+
+For m>0 use the first min(m,max(1,P/2)) representative indices.
+
+For each representative compute its rank-zero inverse seed interval start.
+
+The negative of this start is the base hue shift for its translated boundary set.
+
+Store only these u32 bases.
+
+Do not allocate all 3,133,440 boundaries in production.
+
+Each base describes 1,530 boundaries analytically.
+
+The maximum logical base storage is 2,048*4=8,192 bytes.
+
+For fixed-v1 m>=8, the base vector uses 8*4=32 logical bytes.
+
+The benchmark reported 96 inline bytes for the index struct on the tested architecture, separate from base vector heap storage.
+
+Do not interpret these logical numbers as precise allocator or cross-platform memory measurements.
+
+### Counting boundaries
+
+For x in [0,Q], the unshifted number of boundaries strictly below x is:
+
+```text
+C(x)=0 if x=0
+C(x)=1+floor(K*(x-1)/Q) otherwise
+```
+
+This follows from `ceil(kQ/K)<x` iff `kQ/K<=x-1`.
+
+For a translated boundary set, count the boundaries in the circular interval from base through base+seed inclusive.
+
+Split the interval at Q if necessary.
+
+Sum the translated counts for all representative bases.
+
+The result counts boundaries at or below the raw seed in sorted seed order.
+
+### Rank and unrank
+
+If m=0 there is exactly one sequence, selector zero and canonical seed zero.
+
+Otherwise if cumulative count is positive, rank=count-1.
+
+If count is zero, the seed is in the wrapped final cell, rank=B-1.
+
+Unrank r by binary search for the smallest seed whose cumulative count exceeds r.
+
+There are at most 32 decisions across the raw u32 domain.
+
+That boundary is the canonical representative of the cell.
+
+A canonical seed need not be the numerically smallest member of a wrapping interval: the choice is the cell's starting boundary, consistently ordered by boundaries.
+
+Recovering a selector from target pairs uses joint seed inversion, then ranks a witness seed.
+
+Out-of-range selectors and unreachable sequences are not accepted.
+
+The exact sequence length participates in the model; count multiplication must fit the supported clock domain.
+
+### Independent boundary-oracle controls
+
+| Recipe/length | Boundaries | First | Last | Seed42 rank | Seed42 canonical |
+|---|---:|---:|---:|---:|---:|
+| Fixed m=1 | 1,530 | 1,052,689 | 4,293,212,816 | 1,529 | 4,293,212,816 |
+| Fixed m=8 | 12,240 | 0 | 4,294,616,400 | 0 | 0 |
+| Shifted m=2048 | 3,133,440 | 0 | 4,294,965,926 | 0 | 0 |
+
+An earlier independent integer JavaScript calculation formed and sorted the complete boundary arrays; no Python was used.
+
+The production code uses analytical counting, not this large oracle array.
+
+### Interface record
+
+Path `math/sequence.rs`.
+
+`SequenceError`: `Model(VisionError)`, `ModelMismatch`, `OutputTooLarge`.
+
+`SequenceIndex` owns recipe, length, cycle_ticks, period, sequence_count and a vector of u32 bases.
+
+Important methods (check live signatures):
+
+```text
+new(recipe,length)
+length()
+cycle_ticks()
+period()
+sequence_count()
+boundary_class_count()
+selector_bits()
+boundary_count_at_or_below(seed)
+rank_for_seed(seed)
+seed_for_rank(selector)
+canonical_seed(seed)
+rank_for_pairs(pairs)
+model_for_rank(selector)
+decode_prefix(selector)
+```
+
+`new` returns `Result<Option<Self>,SequenceError>`; no emitting model => None.
+
+`rank_for_pairs` returns `Result<Option<u64>,SequenceError>`; unreachable => None.
+
+`seed_for_rank` returns `Option<u32>`; selector outside family => None.
+
+The other model/decode methods respect these errors and optional values.
+
+### Verification
+
+Nine isolated tests passed.
+
+87 vision library tests passed.
+
+Canonicalization verified for all 13 sampled power-of-two periods.
+
+All 12,240 fixed sequence selectors round-tripped.
+
+The shifted oracle enumerated 3,133,440 distinct boundaries, with 266 selector checks.
+
+Do not say that every shifted selector was independently fully decoded; the exact boundary set and sampled rank/unrank checks plus proof are the evidence.
+
+The largest index build remains bounded to 2,048 stored bases.
+
+## 13. M5d: standalone descriptors and byte ledger
+
+### Purpose
+
+Move from in-memory proofs to actual file encode/decode and exact accounting.
+
+Ensure decoding works without the original input file present in the decoder's working directory.
+
+Do not use the historical ARK formats for the new proof.
+
+Two descriptor formats are recognized by the new CLI.
+
+K8T1 is the timing format already described.
+
+K8S1 stores a canonical native sequence selector.
+
+### K8S1 binary layout
+
+```text
+0..4    ASCII K8S1
+4       recipe ID: 0 fixed, 1 shifted
+5..13   number of RGB pairs, u64 little endian
+13..    canonical selector, little endian, ceil(selector_bits/8) bytes
+```
+
+The source is interpreted as ordered six-byte RGB pairs; an invalid input length is rejected.
+
+The exact allowed selector width is derived from recipe period and count.
+
+Unused high bits of the selector payload are zero.
+
+The selector must be in range.
+
+Count and clock multiplication are checked.
+
+The count is part of the descriptor, so very long periodic sources cannot be reconstructed from selector alone without a length.
+
+Header size is 13 bytes.
+
+Empty sequences need no selector payload, thus 13 bytes.
+
+Fixed m>=8 uses 14 selection bits plus 2 padding bits, total 15 bytes.
+
+Shifted m>=2048 uses 22 selection bits plus 2 padding bits, total 16 bytes.
+
+At one pair, 11 selector bits require two bytes, thus 15 bytes for either recipe.
+
+The header overhead is not optimized yet; this was a clarity and verification milestone.
+
+No checksum, explicit seed, residual or target corpus is embedded in these descriptors.
+
+The shared recipe law, field, mapping and decoder must be available to both sides.
+
+They are not universal standalone executable programs.
+
+### Exact byte ledger
+
+The ledger separates:
+
+- format identifier bits
+- recipe identifier bits
+- count bits
+- selection bits
+- padding bits
+- recipe parameter bits (zero for these named built-ins)
+- explicit seed bits (zero)
+- start position bits (zero)
+- mapping parameter bits (zero)
+- schedule mode parameter bits (zero)
+- block table bits (zero)
+- residual bits (zero)
+- checksum bits (zero)
+
+A zero in a category means that category is fixed by the versioned shared model or absent, not that the associated information is magically unnecessary.
+
+For fixed 16 pairs: 32+8+64+14+2=120 bits.
+
+For shifted 4,096 pairs: 32+8+64+22+2=128 bits.
+
+For timing seven bytes: 32+64+84+4=184 bits.
+
+For timing 4,096 bytes: 32+64+49152=49248 bits.
+
+`accounted_bits` must equal `actual_bits` and `unaccounted_bits` must be zero.
+
+Output bytes and output bits are reported separately from stored descriptor bits.
+
+`shared_model_required=true` is explicitly printed.
+
+### CLI contract
+
+Binary: `vision_repr`.
+
+```bash
+cargo build -p k8dnz-cli --bin vision_repr
+cargo build --release -p k8dnz-cli --bin vision_repr
+target/release/vision_repr encode-timing INPUT OUTPUT
+target/release/vision_repr encode-sequence fixed INPUT OUTPUT
+target/release/vision_repr encode-sequence shifted INPUT OUTPUT
+target/release/vision_repr decode DESCRIPTOR OUTPUT MAX_OUTPUT_BYTES
+target/release/vision_repr inspect DESCRIPTOR
+```
+
+Use actual filenames and an explicit numeric output limit when invoking.
+
+The CLI uses create-new output semantics so an existing output file is not overwritten.
+
+It reads the whole input/descriptor into memory; streaming is a possible future improvement, not implemented here.
+
+A failed write can leave a partial output file; atomic temporary-file rename is not established.
+
+Decoder checks maximum reconstructed bytes before allocation.
+
+Malformed descriptors, lengths, padding, selectors, non-byte addresses and excessive output sizes are rejected.
+
+The inspect path validates framing and ledger; it does not establish that every timing address maps to a byte. Semantic validation happens in decode.
+
+### Interface record
+
+Path `math/descriptor.rs`.
+
+`RecipeId { FixedV1, ShiftedV1 }`, methods `to_byte`, `from_byte`, `recipe`.
+
+`DescriptorMode { Timing, Sequence(RecipeId) }`.
+
+`DescriptorError` variants supplied:
+
+```text
+Representation(RepresentationError)
+Sequence(SequenceError)
+InvalidHeader
+InvalidRecipe
+InvalidLength
+InvalidPadding
+InvalidSelector
+UnreachableSequence
+LengthOverflow
+OutputLimitExceeded
+AllocationFailed
+ModelMismatch
+```
+
+`BitLedger` fields include mode, item_count, output_bytes, format_bits, recipe_id_bits, count_bits, selection_bits, padding_bits.
+
+Methods include total_bits, total_bytes, output_bits.
+
+```text
+inspect_descriptor(bytes: &[u8]) -> Result<BitLedger, DescriptorError>
+encode_timing(input: &[u8]) -> Result<Vec<u8>, DescriptorError>
+encode_sequence(recipe: RecipeId, input: &[u8]) -> Result<Vec<u8>, DescriptorError>
+decode_descriptor(bytes: &[u8], max_output_bytes: u64) -> Result<Vec<u8>, DescriptorError>
+```
+
+### Actual standalone proof
+
+Proof directory: `/tmp/k8dnz-m5d.yP8MrD`.
+
+The encoder and decoder ran in separate temporary directories and with a clean explicit environment.
+
+The input source remained in the encoder directory; the decoder was supplied its binary, descriptor and output limit.
+
+The equality/hash comparison was done outside the decoder.
+
+This is practical standalone evidence, not OS-enforced sandbox isolation or a proof that no filesystem read was possible at all.
+
+Fixed RGB input 96 bytes => K8S1 15 bytes => 96 bytes, exact.
+
+Seven-byte binary `K8DNZ\0\xff` => K8T1 23 bytes => 7 bytes, exact.
+
+Debug and release encoder outputs matched.
+
+The expected too-small-output-limit failure was printed as `vision_repr: OutputLimitExceeded`.
+
+No false success was reported for that deliberately failing command.
+
+Fixed descriptor hex:
+
+```text
+4b 38 53 31 00 10 00 00 00 00 00 00 00 00 00
+```
+
+Binary timing descriptor hex:
+
+```text
+4b 38 54 31 07 00 00 00 00 00 00 00 20 a2 47 27 40 08 03 50 65 44 30
+```
+
+RGB source and reconstruction SHA-256:
+
+```text
+e912e64067b89d53f0bd11e9c32eede2f426aae692a0d4e096401544dcec5aa6
+```
+
+Seven-byte source and reconstruction SHA-256:
+
+```text
+07d33db9f36409c99e3e4c048b39cedccd016fa3bdaaf952b030635a89649967
+```
+
+### Verification totals
+
+Eight isolated descriptor tests passed.
+
+95 targeted vision library tests passed.
+
+Eight vision cycle integration tests passed.
+
+Two vision binary unit tests passed.
+
+Nine vision CLI integration tests passed.
+
+Three selected legacy cadence/golden tests passed.
+
+117 targeted test executions in the combined suite; 125 including the repeated isolated eight.
+
+Debug and release builds succeeded.
+
+The native descriptors encode reachable native sequences only; invalid complementary relationships and incompatible sequences are rejected.
+
+---
+
+# Part IV — M6 evidence and published checkpoint
+
+## 14. Benchmark methodology and release verification
+
+M6a added `crates/k8dnz-core/tests/vision_bench.rs`.
+
+The benchmark is intentionally ignored in default test runs.
+
+Use `cargo test --release -p k8dnz-core --test vision_bench -- --ignored --nocapture --test-threads=1` for explicit measurement.
+
+The test requires release mode.
+
+It uses a warm-up plus five repetitions, with median timing and min/max reporting.
+
+`Instant` is for measurement only, not simulation.
+
+`black_box` discourages optimization away of the workload.
+
+Assertions check exact equality of output; no timing threshold is an acceptance assertion.
+
+Benchmark seed: decimal 305419896 = hex 0x12345678.
+
+Fixed and shifted recipes are both exercised.
+
+Generation uses 10,000 emissions in each case.
+
+Distant query workload uses 4,096 indices beginning at one billion with stride 1,000,003.
+
+Individual inverse comparison uses 128 target pairs and uncached scans over one period.
+
+Joint inverse comparison uses 4,100 grid seeds and 8 or 16 constraints.
+
+Canonical rank/unrank compares exact selector roundtrips.
+
+Descriptor tests compare byte equality and exact bit ledgers.
+
+Benchmark system recorded:
+
+```text
+rustc 1.96.1 (31fca3adb 2026-06-26)
+cargo 1.96.1 (356927216 2026-06-26)
+Darwin x86_64
+Intel(R) Core(TM) i5-8257U CPU @ 1.40GHz
+8589934592 bytes RAM
+```
+
+These are reported system/toolchain values, not assumed current in every next session.
+
+### Release regression before benchmark
+
+95 vision library tests passed in release.
+
+8 core vision integration tests passed.
+
+2 vision binary unit tests passed.
+
+9 CLI integration tests passed.
+
+114 targeted release test executions, zero failures.
+
+### Generation performance
+
+| Recipe | Emissions | Ticks stepped | State machine median ns | Direct median ns | Speedup |
+|---|---:|---:|---:|---:|---:|
+| Fixed | 10000 | 2560000 | 41255897 | 581701 | 70.922x |
+| Shifted | 10000 | 2550000 | 41187333 | 583334 | 70.606x |
+
+Distant fixed direct queries: 249,784 ns for 4,096 (~60 ns/op as printed).
+
+Distant shifted direct queries: 246,310 ns for 4,096 (~60 ns/op).
+
+No iterative scan to a billionth emission is needed.
+
+The benchmark establishes speed relative to the specific reference iterative engine, not the fastest possible implementation of other generators.
+
+### Individual inverse performance
+
+| Recipe | Queries | Scan candidates | Scan median ns | Modular median ns | Speedup |
+|---|---:|---:|---:|---:|---:|
+| Fixed | 128 | 2048 | 117620 | 12350 | 9.523x |
+| Shifted | 128 | 524288 | 28891418 | 28627 | 1009.236x |
+
+Fixed: one reachable target, one matching index across the workload.
+
+Shifted: 128 reachable targets, 342 matching indices.
+
+Baseline preconstructs a model; modular inverse includes its own model construction.
+
+The scan is uncached. A precomputed rank->index table could be faster for repeated fixed-period queries; it was not the compared algorithm.
+
+### Joint inverse performance
+
+| Recipe | Grid seeds | Constraints | Scan median ns | Intersection+grid median ns | Speedup |
+|---|---:|---:|---:|---:|---:|
+| Fixed | 4100 | 8 | 383069 | 18006 | 21.274x |
+| Shifted | 4100 | 16 | 388786 | 26622 | 14.603x |
+
+Both grids had three matching sampled seeds.
+
+The exact domain counts are 350,896 fixed and 475,628 shifted.
+
+Both exact solutions had one span.
+
+The full domain counts come from the mathematical interval solver; do not claim a full-domain brute-force scan was performed.
+
+The baseline constructs a model per grid seed and may exit early on mismatch; the mathematical path constructs one report then checks grid membership.
+
+### Canonical indexing performance
+
+| Recipe | Prefix | Selectors | Bits | Build median ns | Queries | Unrank median ns total | Rank median ns total |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Fixed | 8 | 12240 | 14 | 1354 | 4096 | 2841298 | 276789 |
+| Shifted | 2048 | 3133440 | 22 | 277470 | 256 | 52834979 | 1618001 |
+
+Fixed unrank ~693 ns/op, rank ~67 ns/op.
+
+Shifted unrank ~206,386 ns/op, rank ~6,320 ns/op.
+
+Shifted unrank total min 37,193,460 ns and max 99,109,149 ns; note timing variability.
+
+The shift in rank/unrank cost is explained by the larger number of representative boundary bases.
+
+Fixed logical base storage 32 bytes; shifted 8,192 bytes.
+
+Inline struct size on measured host 96 bytes in both cases.
+
+### Descriptor performance and exact size
+
+| Mode | Input bytes | Artifact bytes | Encode median ns | Decode median ns | Ledger bits |
+|---|---:|---:|---:|---:|---:|
+| Native fixed | 24576 | 15 | 1635920 | 227181 | 120 |
+| Native shifted | 24576 | 16 | 1789431 | 604233 | 128 |
+| Timing binary | 4096 | 6156 | 60840 | 312290 | 49248 |
+
+All reconstructed exactly.
+
+Fixed/shifted sources each contain 4,096 six-byte pairs.
+
+Timing source is a deterministic xorshift-generated 4,096-byte test fixture, not a natural-text compression result.
+
+No original text or binary file is used by the mathematical generator during decode.
+
+### Resource measurement
+
+Benchmark test itself completed in 1.08 s.
+
+`/usr/bin/time -l` reported 1.50 s real.
+
+Maximum resident set size 2,244,608 bytes (~2.14 MiB).
+
+Peak memory footprint 1,622,016 bytes (~1.55 MiB).
+
+These are process measurements, not isolated per-index allocation measurements.
+
+The benchmark summary was printed again at the end of the command; it is not a second independent benchmark execution.
+
+Full actual benchmark record is appended in Part X.
+
+## 15. M6a.1: doctest issue and corrected baseline
+
+The initial full workspace run after M6a executed all 352 ordinary passing tests and one intentionally ignored benchmark, but failed one Rust doctest.
+
+The failure was in a documentation formula in `math/capacity.rs`:
+
+```text
+///     (boundary - base) mod Q
+```
+
+The indented doc text was interpreted as Rust code.
+
+The minimal repair changed it to inline code:
+
+```text
+/// `(boundary - base) mod Q`
+```
+
+This was a documentation-only correction, not an algorithm change.
+
+The follow-up doctest command had zero discovered doctests and zero failures.
+
+The full corrected workspace run then ended:
+
+```text
+TOTAL passed=352 failed=0 ignored=1
+Evidence directory: /tmp/k8dnz-m6-final.FpTE4I
+```
+
+The old log's doctest failure must not be ignored or treated as the final state.
+
+The corrected M6a.1 run supersedes it.
+
+## 16. M6b: consolidation and published state
+
+`docs/vision-math-v1.md` was supplied as the consolidated mathematical specification and evidence summary.
+
+It documents the reference model, math, descriptor formats, benchmark results and limitations.
+
+The user preserved the M6 evidence under `docs/vision-evidence-v1/`.
+
+The copies succeeded and the following SHA-256 hashes were printed by the user's Mac:
+
+```text
+dbf96c8fd4514c74e3b6780509238606f98e05a12da37b76ad5fddd92afa92c2  docs/vision-math-v1.md
+a2843c6d29a85714624b28ef83982fcbd3fd7cbc81b54a9ea5ba971008594a3e  docs/vision-evidence-v1/benchmark.txt
+3f18f0eb9488b24847d0fb31e26e34b7e13659fb907a09eaabbc206a14098479  docs/vision-evidence-v1/environment.txt
+9fc8842404763a582a0d716c7289ef3981ad54105d11f143979010298150b5c4  docs/vision-evidence-v1/workspace-tests.txt
+```
+
+Evidence filenames and sizes as displayed: benchmark 5.9K, environment 138B, workspace 113K.
+
+The original evidence directories were:
+
+```text
+/tmp/k8dnz-m6.5pKWy6/environment.txt
+/tmp/k8dnz-m6-final.FpTE4I/workspace-tests.txt
+/tmp/k8dnz-m6-bench.VHFdwt/benchmark.txt
+```
+
+Those copies are already reported successful; do not redo them unless needed.
+
+The user chose to commit and push to main manually.
+
+Reported commit: `c984b5a`.
+
+Parent transition shown by push: `ab870f8..c984b5a main -> main`.
+
+Repository: `github.com:Y3LLOWVESTS/K8DNZ.git`.
+
+Commit summary: 26 files changed, 11,231 insertions, 1 deletion.
+
+The line count includes documentation and evidence logs, not just Rust source.
+
+The user used the following commit description:
+
+> Reconstructed and mathematically verified the original Cadence mechanism, implementing fixed-frustum dynamics, deterministic color emissions, closed-form evaluation, modular inversion, exact sequence capacity analysis, and standalone reversible encoding, with 352 workspace tests passing.
+
+This is an important reproducible checkpoint, not proof that the original experience has one unique physical mathematical explanation.
+
+No Git commands are needed from the assistant to preserve this known checkpoint.
+
+---
+
+# Part V — M7a completed: field characterization
+
+## 17. Why we started M7
+
+M1–M6 made the existing mechanism invertible and mathematically tractable.
+
+The current restriction is the provisional traveling spectrum's use of one effective hue coordinate.
+
+The original account specifies orderly changing colors on one surface, not a mandatory complementary hue law.
+
+We can investigate alternate field laws while preserving mechanics.
+
+M7a deliberately changed no production code.
+
+The purpose was to fully understand the existing field at every height, before attempting an extension.
+
+## 18. M7a mathematical results
+
+At a fixed height, let D and b be the height displacement and brightness.
+
+Let `F(p,j,N,t,s)=RGB_b((p+D+Wt+s) mod Q)`.
+
+The following exact identities hold at any valid height:
+
+```text
+F(p,j,N,t,s)=F(p,j,N,0,s+Wt)
+F(p,j,N,t,s)=F(0,j,N,t,s+p)
+F(p,j,N,t,s)=F(p+d,j,N,t,s-d)
+```
+
+All phase and seed sums in these expressions are modulo Q.
+
+They hold for both samples of an antipodal pair as well.
+
+The field's angular position, time and seed contributions are interchangeable as hue offsets at a fixed height.
+
+Do not infer that compensating a seed also changes the actual mechanical alignment or preserves a different trajectory.
+
+### Full alphabet at one brightness
+
+At b in [128,255], define K_b=6b.
+
+For hue h, rank k=floor(K_b*h/Q).
+
+The sector equals floor(k/b).
+
+The up step equals k mod b, and down=b-up.
+
+This follows from taking the sector and fractional piece of 6h/Q before multiplying the fraction by b; b is an integer.
+
+Every rank has a nonempty half-open raw interval `[ceil(kQ/K_b),ceil((k+1)Q/K_b))`.
+
+The intervals partition Q exactly.
+
+Widths are floor(Q/K_b) or ceil(Q/K_b).
+
+The rank colors are distinct: one channel is zero, another is b, and the remaining one follows the sector ramp; the boundary convention avoids duplicate corner values.
+
+The antipodal sample equals b minus each channel of the first.
+
+Therefore the number of distinct ordered antipodal pairs at brightness b is exactly 6b.
+
+### Combined surface alphabet
+
+Brightness is recovered as the maximum of the three channels of either RGB sample.
+
+Thus distinct brightness levels have disjoint color alphabets.
+
+The minimum brightness is 128 and maximum 255, all 128 values reachable.
+
+```text
+sum_{b=128}^{255} 6b
+=6*128*(128+255)/2
+=147072
+```
+
+This is ~17.17 bits of selection capacity across the union of surface pairs.
+
+It is not the authorized upper-rim emission alphabet.
+
+At the top, only b=255 is sampled for emission; its alphabet stays exactly 1,530.
+
+No path sampling or additional emission mode was introduced.
+
+### Reference climb multiplicities
+
+For N=128:
+
+B(0,128)=128.
+
+For 1<=j<=128, floor(127j/128)=j-1 except at j=128 where it equals 127, still j-1.
+
+Hence B(j,128)=127+j for positive j.
+
+There are 129 discrete climb states.
+
+b=128 occurs at j=0 and j=1.
+
+b=129..255 each occurs once.
+
+At bottom and step one the hue displacement differs, but a compensating seed gives the same RGB pair.
+
+At step two brightness differs, so its pair cannot match one at b=128.
+
+The height ambiguity is an exact model property, not an error.
+
+M7a uses N=127 as a diagnostic to enumerate each brightness exactly once with j=b-128.
+
+This does not change the fixed reference N=128.
+
+### Temporal coverage at each brightness
+
+W=5Q/4096; 5 is coprime to 4096.
+
+As t traverses 0..4095, temporal hue offsets permute every point of a uniform lattice of spacing g=Q/4096=1,048,576.
+
+Adding a fixed position, seed and height shift translates that lattice.
+
+For K_b<=1530<4096, each rank interval is wider than the lattice spacing.
+
+Therefore all 6b ranks appear for any fixed position, height and seed over one field period.
+
+The exact count in each rank is floor(4096/K_b) or ceil(4096/K_b).
+
+To justify the floor/ceil bound with integer quantization, lattice points are integer raw hues. Membership in the rounded integer interval is equivalent to membership in the underlying half-open rational interval `[kQ/K_b,(k+1)Q/K_b)`. Its length in lattice spacings is exactly 4096/K_b.
+
+A uniform periodic lattice has either floor or ceil of that length in any such interval.
+
+If r=4096 mod K_b>0, exactly r ranks attain the higher count because the sum of all counts is 4096.
+
+| Brightness | Ranks | Min hits | Max hits | Higher count ranks |
+|---:|---:|---:|---:|---:|
+| 128 | 768 | 5 | 6 | 256 |
+| 191 | 1146 | 3 | 4 | 658 |
+| 255 | 1530 | 2 | 3 | 1036 |
+
+These multiplicities concern unrestricted temporal sampling, not the mechanics that authorize emissions only every T ticks.
+
+### Symmetries and exact fundamental period
+
+At fixed height:
+
+F(p+H)=b*ones-F(p).
+
+Adding H to phase swaps an ordered pair.
+
+Adding H to seed swaps an ordered pair.
+
+Adding 2048 to the tick shifts hue by 5H=H mod Q and swaps an ordered pair.
+
+Adding 4096 to tick repeats the field exactly.
+
+A pair cannot equal its swapped version under this field: one color has at least a zero and a b channel, b>0, so it cannot equal its complement.
+
+The fundamental period of a periodic sequence divides any full period, here 4096.
+
+Every proper divisor of 4096 divides 2048.
+
+The half-period swap rules out every such divisor.
+
+Thus 4096 is the exact fundamental temporal period for fixed position and height.
+
+A sampled mechanical period is a separate quantity and may be smaller.
+
+### Symmetric and antisymmetric decomposition
+
+Use doubled components to avoid fractions:
+
+```text
+E2(p)=F(p)+F(p+H)
+O2(p)=F(p)-F(p+H)
+E2(p+H)=E2(p)
+O2(p+H)=-O2(p)
+F(p)=(E2(p)+O2(p))/2
+F(p+H)=(E2(p)-O2(p))/2
+```
+
+For fixed-v1, E2=(b,b,b), independent of p,t,s at a fixed height.
+
+All angular and temporal variation at that height is in O2.
+
+This is the precise mathematical limitation that motivates M7b.
+
+It does not follow that every nonconstant E2 automatically increases alphabet capacity or improves compression.
+
+A field could have nonconstant E2 yet depend on the same one-dimensional phase.
+
+We need to analyze independent degrees of freedom and actual reachable quantized pairs, not simply count wave terms.
+
+## 19. M7a test file and acceptance results
+
+New files:
+
+```text
+crates/k8dnz-core/tests/vision_field_characterization.rs
+docs/vision-field-m7a.md
+```
+
+The six integration tests use the actual public `k8dnz_core::vision::color_at` implementation and an independent canonical-rank formula.
+
+No production source modifications were intended or required.
+
+### Test 1: `vision_field_exact_surface_alphabet`
+
+For b=128..255 choose j=b-128, N=127.
+
+For each canonical rank form exact low and high boundaries.
+
+Compute actual phase by compensating the height shift.
+
+Sample first raw hue, last raw hue, and preceding raw hue (wrapping around zero).
+
+Compare both antipodal samples against independent rank construction.
+
+Check widths are floor or ceil of Q/K_b.
+
+Sum the widths and require Q.
+
+Require unique pair within slice and across brightness slices.
+
+Check maximum channel equals b, minimum channel equals zero.
+
+Check all three sums equal b and a swap changes the pair.
+
+Observed: 147,072 boundaries, 147,072 distinct pairs, 441,216 probes.
+
+These are all quantization cells and selected boundary-adjacent probes, not exhaustive enumeration of every raw hue at every brightness.
+
+### Test 2: `vision_field_reference_climb_brightness`
+
+N=128, sample all 129 j states.
+
+Compare max channel against 128+floor(127j/N).
+
+Require 128 distinct brightnesses, b=128 occurring twice and all others once.
+
+Require sum of distinct brightness alphabets equals 147,072.
+
+Observed: all assertions passed.
+
+### Test 3: `vision_field_phase_time_seed_equivalence`
+
+Use seed 0x12345678.
+
+Traverse all 4,096 tick residues with varied phases.
+
+Use j in [0,1,32,64,127,128].
+
+Compare time-as-seed, phase-as-seed and compensated phase/seed pairs.
+
+Verify every time offset distinct.
+
+Also exercise tick values up to u64::MAX safely via modulo reduction.
+
+Observed: 73,728 tested equivalences plus additional maximum-tick checks.
+
+### Test 4: `vision_field_exact_temporal_coverage`
+
+Use fixed diagnostic phase 0x89ABCDEF and seed 0x13579BDF.
+
+Enumerate all 4,096 ticks for each of 128 brightness values.
+
+Count unique ordered pairs and hit multiplicities.
+
+Check lower/middle/upper reported examples.
+
+Observed: 524,288 samples, complete coverage at all brightness levels.
+
+This verifies one set of translated lattice coordinates exhaustively across ticks and brightness; the universal statement for all translated phases follows from the lattice proof.
+
+### Test 5: `vision_field_antipodal_temporal_symmetry`
+
+All 128 brightness levels.
+
+Five phases including zero, one, 0x12345678, H, u32::MAX.
+
+Six tick cases including wrap and near-maximum checked time.
+
+Verify phase half-turn, seed half-turn and time half-period swaps.
+
+Verify full-period recurrence.
+
+Verify doubled component identities using signed i16.
+
+Observed: 3,840 states, all passed.
+
+### Test 6: `vision_field_height_alias`
+
+N=128, j=0 vs j=1, same brightness b=128.
+
+Test every one of 768 ranks with seed compensation for D shift.
+
+Compare j=2 with compensated hue but distinct brightness; must differ.
+
+Observed: 768 equivalent pairs and distinct next-brightness samples, all passed.
+
+## 20. M7a installation mishap and repair
+
+The first isolated compile failed because the complete Bash creation block was pasted into the `.rs` file.
+
+Exact errors included:
+
+```text
+error: character literal may only contain one codepoint
+ --> crates/k8dnz-core/tests/vision_field_characterization.rs:5:66
+5 | cat > crates/k8dnz-core/tests/vision_field_characterization.rs <<'EOF'
+error: expected one of `!` or `::`, found `/`
+ --> crates/k8dnz-core/tests/vision_field_characterization.rs:1:4
+1 | cd /Users/mymac/Desktop/K8DNZ
+```
+
+This was not a mathematical failure.
+
+A repair command backed up the malformed file, extracted from the first Rust `use std::collections::{BTreeMap, BTreeSet};` through the first exact closing `EOF`, verified six test annotations, copied the extracted Rust and ran rustfmt on that file only.
+
+Backup directory: `/tmp/k8dnz-m7a-repair.wh0LeQ`.
+
+The documentation file was inspected with head/tail and appeared correctly formatted, without the shell wrapper.
+
+The user also ran `cargo clean`, so the subsequent successful test compiled dependencies and core fresh.
+
+Do not repeat the repair on the already repaired file; the extraction deliberately assumes a wrapper is present.
+
+Do not clean again merely because a new patch starts.
+
+### Actual isolated result
+
+```text
+M7A_SYMMETRY states=3840 half_period_swaps=true full_period_repeats=true constant_even_component=true
+M7A_SURFACE brightness_levels=128 distinct_pairs=147072 boundaries=147072 boundary_probes=441216
+M7A_TEMPORAL_SLICE brightness=128 alphabet=768 min_hits=5 max_hits=6
+M7A_TEMPORAL_SLICE brightness=191 alphabet=1146 min_hits=3 max_hits=4
+M7A_TEMPORAL_SLICE brightness=255 alphabet=1530 min_hits=2 max_hits=3
+M7A_TEMPORAL_COVERAGE brightness_levels=128 samples=524288 complete_coverage=true
+M7A_HEIGHT_ALIAS equivalent_slices=0,1 equivalent_pairs=768 different_brightness_separable=true
+M7A_EQUIVALENCE identities=73728 distinct_time_offsets=4096 maximum_tick_verified=true
+M7A_REFERENCE_CLIMB states=129 brightness_levels=128 repeated_brightness=128 surface_alphabet=147072
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.24s
+Evidence directory: /tmp/k8dnz-m7a.XRtOuy
+```
+
+This excerpt preserves the substantive output lines; the terminal also included test-name prefixes, `ok` lines and duplicated grep summary.
+
+### Full workspace result
+
+The complete workspace was rebuilt after the clean and ran all targets.
+
+The core library target had 96 tests, of which 95 are the new vision tests and one is preexisting.
+
+The new integration suite had six tests and passed in 0.62s in the full run.
+
+The CLI vision tests and both golden stream tests remained green.
+
+The release benchmark remained intentionally ignored.
+
+All doc-test targets passed.
+
+Final summary:
+
+```text
+TOTAL passed=358 failed=0 ignored=1
+Evidence directory: /tmp/k8dnz-m7a-workspace.ix9D4e
+```
+
+Source: `Pasted text(20261213-184043).txt`, final summary lines 2611–2620 (conversation display numbering).
+
+The user asked whether to conclude the session; we agreed because M7a now has a fully passing acceptance gate, and M7b is a distinct research phase.
+
+### Warning triage
+
+Known legacy warnings still occur:
+
+- unused `same_free`, `same_lock`, `same_quant` imports in `recipe/format.rs`.
+- unused `gen_pred_stream_with_omega` in `lane/mod.rs`.
+- unused variables in old ApexTrace tests/CLI.
+- legacy dead fields/functions in law-program code.
+
+They are warnings, not test failures in this log.
+
+Do not run broad automatic `cargo fix` during M7b to remove them.
+
+The old code is outside the present research scope.
+
+---
+
+---
+
+# Appendix B — Historical Candidate A derivation, M7b–M7d
+
+Source: supplied `NOTES3.MD`, December 13 15:05 CST handoff, original file lines 11046–11525. This is the detailed contemporaneous record of Candidate A mathematics, source adapter, exact alphabet, temporal class reduction, proof scope and reporting repair. Current Parts 4–12 supersede old milestone status. Any earlier proposed Candidate C law is historical; current Part 7.6 describes the later evaluated endpoint model.
+
+## 4. M7b — candidate field mathematics
+
+### 4.1 Research motivation
+
+We want greater ordered-pair expressivity without violating one shared frustum surface or making A and C independent output generators.
+
+A purely common-mode field shift retains the reference complementarity. To break that mathematical constraint while preserving the opposite positions, add a spatially antisymmetric component.
+
+For a half-turn H, an even spatial component E satisfies E(p+H)=E(p). An odd component O satisfies O(p+H)=-O(p). These describe antipodal symmetry, not necessarily parity of a time index.
+
+The field remains a function of p,j,N,tick,seed only. It must not depend on dot identity, target bytes or an output history buffer.
+
+### 4.2 Integer decomposition
+
+For channel values a,c within [0,b], define E2=a+c and O2=a-c. The exact integer admissibility conditions are:
+
+```text
+0 <= E2 <= 2*b
+abs(O2) <= min(E2, 2*b-E2)
+E2 mod2 = O2 mod2
+```
+
+Then a=(E2+O2)/2 and c=(E2-O2)/2. The parity rule makes both reconstructions integers. This is a useful future Candidate C approach but is not the implemented wave-a field. M7b tested the equivalence over small brightness domains exhaustively.
+
+### 4.3 Candidate A triangular displacement
+
+Let Q=2^32, H=Q/2, L=2^16, K=1530.
+
+```text
+tri(p) = H - 2*min(p,Q-p),   p in [0,Q)
+tri(0)=H
+tri(Q/4)=0
+tri(H)=-H
+tri(3Q/4)=0
+tri(Q-1)=H-2
+```
+
+For all p, tri(p+H modQ)=-tri(p). Even harmonic multiplication preserves antipodal sign; odd harmonics flip it.
+
+Split the 32-bit seed into upper and lower 16-bit words:
+
+```text
+u_idx = seed >> 16
+v_signed = signed_i16(seed & 0xffff)
+u = u_idx * L
+v = v_signed * L
+displacement(p,v) = trunc_toward_zero(v*tri(p)/H)
+effective_seed = (u + displacement(p,v)) mod Q
+```
+
+The signed product is widened to i128 before division. Truncation toward zero is deliberate; it preserves exact odd symmetry for negative products. Do not replace it with a floor division without revisiting the proofs and vectors.
+
+The actual RGB comes from the reference palette, height and time law evaluated at this effective seed. Zero differential matches the reference for seeds whose low word is zero. It does not claim that Candidate A's arbitrary 32-bit seed is interpreted like the reference seed.
+
+The range of v is [-H,H-L]; the lattice step is L. Common u ranges [0,Q-L]. The arithmetic mod Q is Euclidean for signed offsets.
+
+### 4.4 Landing lattice reduction
+
+At the ordinary orientation A=0,C=H and full height, tri values are +H and -H, so the displacement is exactly +v and -v. Define v_idx as the lower word interpreted modulo L, not as a signed value for the reduced lattice.
+
+```text
+L = 65,536
+K = 1,530
+alpha(t) = (L/4 + 80*(t mod4096)) mod L
+x = (alpha(t) + u_idx + v_idx) mod L
+y = (alpha(t) + u_idx - v_idx + L/2) mod L
+rank_A = floor(K*x/L)
+rank_C = floor(K*y/L)
+```
+
+The 80 comes from 5*(Q/4096)/L. Height contributes L/4. At the swapped orientation A=H,C=0, swap the ordinary orientation's coordinates and colors by identity. Do not apply the unswapped formulas to a swapped recipe without making this explicit.
+
+All raw top hues are on the L-coordinate lattice. Intermediate height / phase samples need not be on it. The top-lattice kernel does not imply equality of the entire surface field.
+
+### 4.5 Exact reachability and seed kernel
+
+The affine map from (u_idx,v_idx) to (x,y) has linear matrix [[1,1],[1,-1]] over Z/LZ. The determinant is -2 and is not invertible modulo even L.
+
+Its kernel is exactly:
+
+```text
+(0,0)
+(L/2,L/2)
+```
+
+Proof: a kernel pair obeys du+dv=0 and du-dv=0, hence 2du=0 modL. The only residues are0 and L/2; dv=-du gives the same two kernel pairs.
+
+The image is exactly the equal-parity pairs x mod2 = y mod2, because their sum/difference equations admit halves when the parity agrees and alpha and L/2 are even. The affine offset does not change this condition.
+
+Every equal-parity pair has exactly two original seeds. An unequal-parity pair has none. The image contains L^2/2 = 2,147,483,648 raw ordered top coordinates. This is the eventual shifted full-sequence capacity, after enough samples distinguish all raw coordinates.
+
+The alias seed can be formed by XOR with `0x80008000`. This identity applies to the top landing stream, not necessarily intermediate surface colors or arbitrary positions.
+
+### 4.6 Quantizer intervals and constructive inverse
+
+For rank k in [0,K), use the half-open integer interval:
+
+```text
+lo(k) = ceil(k*L/K)
+hi(k) = ceil((k+1)*L/K)
+I_k = [lo(k),hi(k))
+```
+
+The 1,530 intervals partition the lattice exactly. 254 have width42, 1,276 have width43. Every interval includes both parities.
+
+For arbitrary desired ordered ranks k_a,k_c, take an even x from I_ka and even y from I_kc. Then solve:
+
+```text
+c0 = (x+y-L/2)/2
+v0 = (x-y+L/2)/2
+u_idx = (c0-alpha(t)) mod L
+v_idx = v0 mod L
+seed = (u_idx <<16) | v_idx
+```
+
+All halves are exact integers; signed intermediates are allowed. The two seed solutions differ by the kernel. Forward-check the witness through the actual public field at a real landing.
+
+Since every rank interval contains an even coordinate, every ordered rank combination has a witness. The pointwise upper-rim alphabet is K^2 = 2,340,900. This is an exact 1,530-fold increase relative to the reference alphabet, not a 1,530-fold increase in information bits.
+
+### 4.7 Sequence capacity theorem
+
+For a fixed emitting recipe of duration T and a shared seed, each coordinate advances by `d = (80*T) mod L` per authorized emission. At the first landing, take x1,y1 as above. Then at emission index i>=1:
+
+```text
+x_i = (x1 + (i-1)*d) mod L
+y_i = (y1 + (i-1)*d) mod L
+```
+
+A coordinate's length-n rank sequence changes only at translated quantizer boundaries. In the M7b experiment the base coordinate was defined before the first time advance, hence translated boundaries were `lo(k)-80*T*i modL` for i=1..n. In proposed M7e, using first-landing coordinates permits i=0..n-1. They differ by a global even shift; capacities agree. Selector values need not agree if their conventions differ.
+
+Take the union of all distinct translated starts on the circular lattice. Consecutive starts partition the circle into intervals. Since each rank interval is shorter than a half-circle, intersections of translated rank intervals that share a point are connected on the circle. A direct way to verify this: cut at a point outside the first required arc, and use its short length to show every other compatible short arc intersects it in a single interval. Thus a given rank vector cannot occupy multiple disconnected intervals. Distinct partition intervals have distinct observable rank vectors.
+
+Let m be the number of intervals, e the number of even-only intervals and o odd-only. Every width>=2 interval contains both parities; a singleton has exactly one. Two coordinate classes are jointly reachable unless one is even-only and the other odd-only. The exact ordered sequence family count is:
+
+```text
+S(n) = m*m - 2*e*o
+```
+
+Use u64 or wider for counts and products: m^2 can be 2^32 even though the final count fits 31 bits of indexing at full shifted saturation. The prefix0 case is separately defined as one empty sequence.
+
+### 4.8 Verified prefix family sizes
+
+| Prefix emissions | Fixed T256 | Shifted T255 |
+|---:|---:|---:|
+| 1 | 2,340,900 | 2,340,900 |
+| 2 | 9,363,600 | 9,363,600 |
+| 4 | 37,454,400 | 37,454,400 |
+| 8 | 149,817,600 | 139,420,800 |
+| 16 | 149,817,600 | 505,699,200 |
+| 32 | 149,817,600 | 1,835,954,468 |
+| 64 | 149,817,600 | 2,146,875,248 |
+| 66 | 149,817,600 | 2,147,483,648 |
+
+Fixed saturation first at8 emissions (m=12,240, no incompatible singletons in the saturated partition). Shifted saturation first at66 (m=L, e=o=L/2). Prefix counts after saturation remain constant. The first-landing-coordinate construction should reproduce these results exactly; M7e must test it rather than merely assume it.
+
+The fixed full family is 12,240 times the reference fixed family. The shifted full family is about685.34 times the reference shifted family. The maximum selection widths are28 and31 bits respectively. These bits encode an index given the recipe, length and field conventions; they are not standalone descriptor sizes.
+
+### 4.9 Periods and per-seed diversity
+
+Raw time period 4096 ticks. The advance `d` is20,480 for T256, whose gcd with L is4096. The sampled orbit length is16. For T255, d=20,400, gcd16, and orbit length4096. Multiplication by the reduced odd step permutes each residue class. Fixed per-seed diversity is16. Shifted per-seed diversity ranges1530..3060 and is fully determined by the two relative boundary patterns, characterized in M7d.
+
+Observable period and diversity are different. A 4096-emission period does not mean all 4096 pairs are distinct. A repeated pair at two indices does not establish a shorter period. The full time pattern, not merely a set of outputs, defines a sequence equivalence class.
+
+### 4.10 M7b test and evidence record
+
+New test-only source: `crates/k8dnz-core/tests/vision_field_wave_math.rs`.
+
+Seven tests:
+
+- `vision_m7b_triangle_symmetry`
+- `vision_m7b_integer_decomposition`
+- `vision_m7b_reference_and_negative_controls`
+- `vision_m7b_reduced_lattice_kernel`
+- `vision_m7b_full_rank_pair_witnesses`
+- `vision_m7b_authorized_timing_and_periods`
+- `vision_m7b_exact_sequence_capacity`
+
+Actual release test result: 7 passed, 0 failed, 0 ignored; 0.15s. Full workspace: 365 passed, 0 failed, 1 ignored. Original evidence `/tmp/k8dnz-m7b.p8vT0Q`. Preserved evidence `docs/vision-evidence-m7b/` with `m7b-tests.txt`, `workspace-tests.txt`, `source-sha256.txt` (reported earlier). Hash:
+
+```text
+eb55038b32b4f145bcec7a6c53a8ef116caff44b8cdb4a8cceff01441ac8282d  crates/k8dnz-core/tests/vision_field_wave_math.rs
+```
+
+This source was subsequently rechecked during M7c and M7d. No production field change was needed to verify M7b.
+
+---
+
+## 5. M7c — separate experimental adapter
+
+### 5.1 Design decision and public contract
+
+Production module `crates/k8dnz-core/src/vision/wave_field.rs`. Identifier `FIELD_ID = "wave-a-v1"`. Registered with `pub mod wave_field;` in `vision/mod.rs`.
+
+Public functions:
+
+```rust
+pub fn color_at(phase: Turn32, j: u32, n: u32, tick: u64, seed: u32) -> Option<Rgb>;
+pub fn sample_landing(record: &TickRecord, seed: u32) -> Option<RgbPairToken>;
+```
+
+The first samples any valid surface coordinate; the second only resamples a structurally authorized landing. Neither advances time nor changes geometry. The adapter reuses the reference `field::color_at` and applies only the effective-seed transformation.
+
+`sample_landing` must reject records without `MotionEvent::Emit`, non-Climb stage, tick/cycle0, zero climb steps, incomplete climb, non-diameter A, or non-antipodal C. It evaluates both positions at the same absolute tick and returns A then C. It does not use the embedded reference RGB to manufacture the experimental result.
+
+This is not cryptographic authentication of a TickRecord. Its public inputs can be constructed by callers; structural checks are not a proof that a caller-generated record actually occurred under a particular recipe. In indexing/inverse research use records derived from the verified sequential or closed-form machine. Preserve this distinction.
+
+No CLI flag selects the experimental field yet. No wave descriptor format has been shipped. The default reference event output and K8S1/K8T1 are unaffected.
+
+### 5.2 Initial compile problem and repair
+
+Two tests attempted to mutate private recipe fields from an integration test crate. Rust rejected visibility of fields such as `a0`, `v_a`, and `v_l`. The solution was a test-only relocation rather than public exposure of internal recipe fields.
+
+Current arrangement:
+
+```text
+crates/k8dnz-core/src/vision/mod.rs
+crates/k8dnz-core/src/vision/wave_field.rs
+crates/k8dnz-core/src/vision/wave_field_tests.rs
+crates/k8dnz-core/tests/vision_wave_field.rs
+```
+
+The module registration also includes `#[cfg(test)] mod wave_field_tests;`.
+
+Internal tests (2):
+
+- `vision_m7c_golden_pairs_and_orientation`
+- `vision_m7c_rejects_missed_and_invalid_landings`
+
+External integration tests (5):
+
+- `vision_m7c_independent_surface_oracle`
+- `vision_m7c_zero_differential_matches_reference`
+- `vision_m7c_sequential_and_direct_agree`
+- `vision_m7c_kernel_and_temporal_period`
+- `vision_m7c_full_alphabet_through_public_api`
+
+Backup during repair: `/tmp/k8dnz-m7c-repair.f8vTtP`.
+
+The production adapter, reference field, dynamics, emission, recipe and M7b test source all passed integrity checks during the repair. Only test placement and module registration needed correction. The available codebundle predates the correction, so use the new source bundle, not its old integration test contents, for future changes.
+
+### 5.3 Verified outputs and controls
+
+Seed0 at tick256: `[00,a0,ff,ff,5f,00]`, matching the reference.
+
+Seed `0x00004000` at tick256: `[df,00,ff,df,00,ff]`, an identical-color pair. This explicitly disproves the old complementarity restriction for Candidate A. Both dots still occupy opposite physical locations.
+
+Swapped mechanical landing orientation preserves A/C identity and swaps the corresponding surface samples. A missed gate remains a miss. Invalid records produce None.
+
+Public API witness count:2,340,900. Independent surface oracle checks:123,360. Sequential and direct motion comparisons were run under both recipes. The authorized-emission test reported three emissions for each cycle length.
+
+Release internal2 pass, external5 pass (0.08s), M7b regression7 pass (0.15s). Workspace372 pass,0 fail,1 ignored.
+
+### 5.4 Accepted M7c fingerprints
+
+```text
+34ffe4f55c493fb4217f8d4f75522674b00819ee46a71d0ffa93008323cdf691  crates/k8dnz-core/src/vision/mod.rs
+c27c975737447deb27113ad0dd27f846d6706287ac6d3b6418f1d682597383e0  crates/k8dnz-core/src/vision/wave_field.rs
+815e45e6d8249939fbd101cdb9d1e3145a2a3ab015e0ac691ad075b9f6fcae71  crates/k8dnz-core/src/vision/wave_field_tests.rs
+8a97d078f69cac0c41d6809fd84ac8ef54e1b5799e29eebdb265c00fcd490073  crates/k8dnz-core/tests/vision_wave_field.rs
+eb55038b32b4f145bcec7a6c53a8ef116caff44b8cdb4a8cceff01441ac8282d  crates/k8dnz-core/tests/vision_field_wave_math.rs
+```
+
+Original evidence directory `/tmp/k8dnz-m7c-verified.T76fSV`.
+
+Confirmed preservation to `docs/vision-evidence-m7c/`:
+
+```text
+internal-tests.txt
+integration-tests.txt
+m7b-regression.txt
+workspace-tests.txt
+workspace-totals.txt
+source-sha256.txt
+```
+
+The M7d installation and final verification checked all five hashes successfully. Do not alter these files unless a future intentional versioned patch requires it. A new module registration will necessarily change `mod.rs`; preserve the old fingerprint evidence and explicitly document the allowed delta rather than overwriting historical hashes.
+
+---
+
+## 6. M7d — complete alphabet and temporal distribution
+
+### 6.1 Patch scope
+
+New test file only: `crates/k8dnz-core/tests/vision_wave_alphabet.rs`, 397 lines after rustfmt. No production source change or new dependency.
+
+Four tests:
+
+- `vision_m7d_exact_surface_alphabet`
+- `vision_m7d_exact_pointwise_seed_multiplicity`
+- `vision_m7d_complete_shifted_temporal_distribution`
+- `vision_m7d_actual_emissions_match_temporal_prediction`
+
+Source SHA-256:
+
+```text
+dae54901c2d5b53a25579fedeacbe67ddc3362c615bcf99a3507659717b932b5  crates/k8dnz-core/tests/vision_wave_alphabet.rs
+```
+
+The full exact current file was not included in the last codebundle. Its installation, line count, hash, passing tests and results were provided in the actual terminal output. Read the real file before reusing implementation details. The equations and helper designs below describe the prior patch, not a replacement source file.
+
+### 6.2 Surface alphabet
+
+For a fixed coordinate/height/tick and fixed lower word, the high seed word shifts the hue across a uniformly spaced lattice of 65,536 samples. All 6b palette bins are reachable because each is much wider than that spacing. The arbitrary phase offset merely translates the sample lattice. The M7d experiment swept all 65,536 common values at each of 129 height steps, using phase `0x12345678`, tick257, lower word `0x9abc`.
+
+Sample count =129*65,536 = 8,454,144. There are128 distinct brightness levels because the 129 climb states include one brightness alias. Every level has6b colors. The total distinct RGB values across heights is147,072. Brightness separates the levels because max channel=b.
+
+The field therefore increases ordered-pair diversity without increasing the individual surface palette. It changes the relation between the two local samples.
+
+The test decoded each RGB to a canonical rank at that brightness, with exact sector corner ownership. Each interval includes its lower hue boundary and excludes its upper one. Invalid RGB should not be silently mapped to a valid rank.
+
+### 6.3 Exact top-rim seed multiplicity
+
+For rank interval I_k, let E_k be its even coordinate count and O_k its odd count.
+
+Each reachable raw coordinate pair has two original seeds. For ordered ranks a,c:
+
+```text
+N(a,c) = 2*(E_a*E_c + O_a*O_c)
+```
+
+Width42 implies E=O=21. Width43 implies (E,O)=(22,21) or (21,22). The rank intervals cover all 65,536 coordinates and each parity count totals32,768. Thus 638 width43 intervals favor even and638 favor odd.
+
+For two width42 intervals multiplicity=2*(21*21+21*21)=1764.
+
+For one width42 and one width43 interval multiplicity=2*(21*22+21*21)=1806.
+
+For two width43 intervals favoring opposite parities multiplicity=2*(22*21+21*22)=1848.
+
+For two width43 intervals favoring the same parity multiplicity=2*(22*22+21*21)=1850.
+
+Exact histogram:
+
+| Seeds per ordered pair | Number of ordered pairs | Calculation |
+|---:|---:|---|
+| 1,764 | 64,516 | 254^2 |
+| 1,806 | 648,208 | 2*254*1276 |
+| 1,848 | 814,088 | 2*638^2 |
+| 1,850 | 814,088 | 2*638^2 |
+
+All2,340,900 pairs are included. Weighted seed total is2^32. No unrepresented pair occurs at a fixed authorized ordinary landing. The same histogram was checked for tick255, tick256 and u64::MAX. The last is a **surface evaluation at a large tick**, not a claim that either mechanical recipe authorizes an emission at u64::MAX.
+
+Uniform seeds induce a nearly uniform but not perfectly uniform distribution over the pair alphabet. Multiplicity varies from1764 to1850. Do not confuse this pointwise distribution with temporal diversity for one seed.
+
+### 6.4 Shifted temporal orbit classes
+
+For T255, d=20400, gcd(d,L)=16. The orbit of x under repeated advance comprises all x with the same residue modulo16. Write:
+
+```text
+x = r + 16*i
+y = s + 16*j
+r,s in [0,16)
+i,j in Z/4096Z
+r mod2 = s mod2
+relative displacement D = (j-i) mod4096
+```
+
+The two coordinates advance by the same reduced step, 1275, which is odd and invertible modulo4096. Consequently D is invariant. The pair orbit is determined by (r,s,D), independent of the starting position along it.
+
+There are 16*8=128 ordered residue pairs of matching parity, and4096 displacements. Total orbit classes=524,288. Each has4096 raw coordinate pairs and each coordinate pair has two seeds, so each class represents8192 original seeds. This exactly accounts for 4,294,967,296 seeds.
+
+Do not confuse these orbit classes with canonical full-sequence classes. Rotations of a temporal orbit generally produce different sequences when the first emission is fixed. M7e indexes the latter, not the former.
+
+### 6.5 Boundary bitsets and exact distinct-pair count
+
+For each residue r, order its 4096 coordinates by increasing i. The chronological step is a permutation of that order; diversity is invariant under permutation. Define a circular boundary bitset B_r marking positions where the color rank changes relative to the previous coordinate in this order.
+
+Each B_r has1530 set bits: all color ranks occur, each in one short interval in that circular order.
+
+For a pair of residue classes with relative displacement D, align the C boundary pattern to A. The joint color pair changes whenever at least one boundary is encountered. The union boundary count equals the number of distinct ordered pairs because intersections of the short circular rank arcs are connected, and hence no pair label recurs in disconnected pieces in the sorted circular ordering.
+
+```text
+Diversity(r,s,D) = popcount(B_r OR shifted(B_s,D))
+                 = 3060 - popcount(B_r AND shifted(B_s,D))
+```
+
+The exact implementation used arrays of64 u64 words per residue (4096 bits each) and circular word/bit shifts. It handled bit_offset=0 separately to avoid shifting a u64 by64. For each matching-parity residue pair and displacement, count the union. This reduces the complete 32-bit seed census to524,288 cheap bitset comparisons, not billions of individual seed trajectories.
+
+This is a finite exact enumeration of an analytically reduced domain. It is not yet a symbolic derivation of every intermediate histogram bin frequency. That distinction matters if preparing a mathematical paper; a closed-form histogram proof can be pursued later if useful.
+
+### 6.6 Complete verified histogram
+
+The distribution consists of exactly766 possible distinct-pair counts, all even:
+
+```text
+N_classes(1530) = 256
+N_classes(d)    = 512, d=1532,1534,...,3058
+N_classes(3060) = 132864
+```
+
+Every orbit class represents8192 seeds. Therefore:
+
+```text
+N_seeds(1530) = 2,097,152
+N_seeds(d)    = 4,194,304 for every intermediate even count
+N_seeds(3060) = 1,088,421,888
+```
+
+There are764 intermediate bins. 256 + 764*512 + 132864 = 524288.
+
+Weighted sum over orbit classes =1,304,686,080.
+
+Mean diversity for a uniformly selected seed =1,304,686,080/524,288 = 2488.4912109375.
+
+Maximum-diversity fraction =132864/524288 = 25.341796875%.
+
+Minimum-diversity fraction =256/524288 = 0.048828125%.
+
+Each intermediate bin fraction =512/524288 = 0.09765625%.
+
+The even counts are consistent with the exact half-period symmetry: shifting the sorted orbit by2048 indices shifts both hues by half a turn, and transforms each full-brightness RGB to its complement. Boundary bits repeat after2048, so their unions have even cardinality. This does not restore pair complementarity between A and C at one instant.
+
+The histogram is orderly because the field and the seed map are arithmetic structures, not because the seeds are independent random streams. The observed distribution is exact for this specified field, palette, lattice and two recipe durations, not for every possible Cadence field.
+
+### 6.7 Direct public emission verification
+
+M7d also generated real authorized landing records through `ClosedForm` for71 seeds, both recipes, and complete sampled periods.
+
+The seed list starts with `00000000`, `00000001`, `00004000`, `00008000`, `12345678`, `80008000`, `ffffffff`, followed by64 deterministic LCG samples starting state `0x31415926` and recurrence `state=state*1664525+1013904223 mod2^32`.
+
+For each record, checked exact tick and ordinary orientation, sampled `wave_field::sample_landing`, decoded actual RGB ranks, compared with lattice formulas, accumulated the distinct six-byte tokens, and compared diversity with the bitset prediction.
+
+Total comparisons =71*(16+4096)=291,952. Every comparison passed.
+
+| Seed | Fixed diversity | Shifted diversity |
+|---|---:|---:|
+| 00000000 | 16 | 1530 |
+| 00000001 | 16 | 1720 |
+| 00004000 | 16 | 1530 |
+| 00008000 | 16 | 1530 |
+| 12345678 | 16 | 3060 |
+| 80008000 | 16 | 1530 |
+| ffffffff | 16 | 1722 |
+| 7afb9e4d | 16 | 2304 |
+| 31cdab48 | 16 | 2948 |
+
+These direct checks corroborate the reduced model for selected seeds; the full-domain count relies on the orbit and parity arguments. It is incorrect to say that 4.29 billion individual seed trajectories were simulated.
+
+### 6.8 Result chronology and reporting repair
+
+Actual release result:4 passed,0 failed,0 ignored,0 measured,0 filtered out,0.57 seconds. The Rust experiments succeeded before the reporting script failed.
+
+Original temporary directory `/tmp/k8dnz-m7d.fAKz1r`.
+
+The initial AWK script had a syntax error at source line2 in a multiline if expression. The repair did not alter Rust. It re-extracted the766 histogram rows (CSV767 lines including header), checked each distinct count in order, expected class count, seed weight, total bins, total classes, total seeds, and weighted sum. It then ran `cargo test --workspace`, checked the expected totals and rechecked source hashes.
+
+Final full workspace passed376 tests; zero failures; one intentionally ignored `vision_m6_benchmark`. M7d debug suite2.02s; M7b debug suite1.54s; M7c integration suite1.51s; M7a characterization suite0.62s. Core lib98 tests passed. These timings are per suite, not total workspace time and not universal hardware benchmarks.
+
+M7d acceptance output:
+
+```text
+BINS=766
+CLASSES=524288
+SEEDS=4294967296
+DIVERSITY_SUM=1304686080
+HISTOGRAM_VERIFIED=true
+PASSED=376
+FAILED=0
+IGNORED=1
+M7d verification complete.
+```
+
+All six relevant hashes passed. The final evidence copy succeeded. There is no need to repeat the old failed AWK command or alter the M7d tests.
+
+### 6.9 Preserved evidence files
+
+Under `docs/vision-evidence-m7d/`:
+
+| File | Displayed size |
+|---|---|
+| distribution-totals.txt | 90B |
+| m7d-tests.txt | 55K |
+| protected-integrity.txt | 243B |
+| source-sha256.txt | 114B |
+| temporal-distribution.csv | 13K |
+| workspace-tests.txt | 115K |
+| workspace-totals.txt | 30B |
+
+The actual latest terminal output confirms this directory listing and final totals. These files are preserved locally, not confirmed committed. Do not claim publication of the checkpoint without the user's Git evidence.
+
+---
+
+---
+
+# Appendix C — Exact pre-B Candidate A index and inverse source reference
+
+Source: `codebundle(6).md`, generated 2026-12-13T21:52:34Z. These two source sections are preserved because the next research may need their exact parity and interval contracts. This is historical source, NOT a patch. Use the new codebundle for actual current files. Do not reinstall these copies.
+
+## crates/k8dnz-core/src/vision/math/wave_inverse.rs
+
+```rust
+use std::num::NonZeroU64;
+use std::ops::Range;
+
+use super::descriptor::RecipeId;
+use super::{rank_for_pair, WaveSequenceError, WaveSequenceIndex};
+
+const L: u32 = 1 << 16;
+const K: u32 = 1530;
+const ALIAS: u32 = 0x8000_8000;
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum WaveInverseError {
+    Index(WaveSequenceError),
+    ClockOverflow,
+    InvalidColor([u8; 3]),
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct WaveObservation {
+    pub emission: NonZeroU64,
+    pub pair: [u8; 6],
+}
+
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct WaveSeedSet {
+    recipe_id: RecipeId,
+    alpha: u32,
+    a: Vec<Range<u32>>,
+    c: Vec<Range<u32>>,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct WaveTimingMatches {
+    pub cycle_ticks: u64,
+    pub period: u64,
+    pub indices: Vec<u64>,
+}
+
+fn model_cycle(recipe: RecipeId) -> Result<u64, WaveInverseError> {
+    let index = WaveSequenceIndex::new(recipe, 0).map_err(WaveInverseError::Index)?;
+
+    Ok(index.cycle_ticks())
+}
+
+fn alpha_for_cycle(cycle: u64) -> u32 {
+    (L / 4 + 80 * (cycle % 4096) as u32) % L
+}
+
+fn step_for_cycle(cycle: u64) -> u32 {
+    (80 * (cycle % 4096) as u32) % L
+}
+
+fn rgb_rank(rgb: [u8; 3]) -> Option<u16> {
+    let [r, g, b] = rgb;
+
+    rank_for_pair([r, g, b, 255 - r, 255 - g, 255 - b])
+}
+
+fn bounds(rank: u16) -> Range<u32> {
+    let k = u32::from(rank);
+
+    let lo = (k * L + K - 1) / K;
+
+    let hi = ((k + 1) * L + K - 1) / K;
+
+    lo..hi
+}
+
+fn pair_bounds(pair: [u8; 6]) -> Result<(Range<u32>, Range<u32>), WaveInverseError> {
+    let a = [pair[0], pair[1], pair[2]];
+
+    let c = [pair[3], pair[4], pair[5]];
+
+    let ar = rgb_rank(a).ok_or(WaveInverseError::InvalidColor(a))?;
+
+    let cr = rgb_rank(c).ok_or(WaveInverseError::InvalidColor(c))?;
+
+    Ok((bounds(ar), bounds(cr)))
+}
+
+fn coordinates(alpha: u32, seed: u32) -> (u32, u32) {
+    let u = seed >> 16;
+
+    let v = seed & 0xffff;
+
+    let x = (alpha + u + v) % L;
+
+    let y = (alpha + u + L - v + L / 2) % L;
+
+    (x, y)
+}
+
+fn seed_from_coordinates(alpha: u32, x: u32, y: u32) -> Option<u32> {
+    if x >= L || y >= L || x % 2 != y % 2 {
+        return None;
+    }
+
+    let x = i64::from(x);
+    let y = i64::from(y);
+    let l = i64::from(L);
+
+    let u = ((x + y - l / 2) / 2 - i64::from(alpha)).rem_euclid(l) as u32;
+
+    let v = ((x - y + l / 2) / 2).rem_euclid(l) as u32;
+
+    let seed = (u << 16) | v;
+
+    let canonical = seed.min(seed ^ ALIAS);
+
+    debug_assert_eq!(coordinates(alpha, canonical), (x as u32, y as u32));
+
+    Some(canonical)
+}
+
+fn translated(interval: Range<u32>, shift: u32) -> Vec<Range<u32>> {
+    let width = interval.end - interval.start;
+
+    let start = (interval.start + L - shift) % L;
+
+    let end = start + width;
+
+    if end <= L {
+        vec![start..end]
+    } else {
+        vec![0..end - L, start..L]
+    }
+}
+
+fn intersect(left: &[Range<u32>], right: &[Range<u32>]) -> Vec<Range<u32>> {
+    let mut result = Vec::new();
+
+    for a in left {
+        for b in right {
+            let lo = a.start.max(b.start);
+
+            let hi = a.end.min(b.end);
+
+            if lo < hi {
+                result.push(lo..hi);
+            }
+        }
+    }
+
+    result
+}
+
+fn parity_counts(intervals: &[Range<u32>]) -> [u64; 2] {
+    let mut counts = [0u64; 2];
+
+    for interval in intervals {
+        let width = u64::from(interval.end - interval.start);
+
+        let even = u64::from((interval.end + 1) / 2 - (interval.start + 1) / 2);
+
+        counts[0] += even;
+
+        counts[1] += width - even;
+    }
+
+    counts
+}
+
+fn first_with_parity(intervals: &[Range<u32>], parity: u32) -> Option<u32> {
+    for interval in intervals {
+        let x = interval.start + u32::from(interval.start % 2 != parity);
+
+        if x < interval.end {
+            return Some(x);
+        }
+    }
+
+    None
+}
+
+impl WaveSeedSet {
+    pub fn recipe_id(&self) -> RecipeId {
+        self.recipe_id
+    }
+
+    pub fn a_ranges(&self) -> &[Range<u32>] {
+        &self.a
+    }
+
+    pub fn c_ranges(&self) -> &[Range<u32>] {
+        &self.c
+    }
+
+    pub fn a_parity_counts(&self) -> [u64; 2] {
+        parity_counts(&self.a)
+    }
+
+    pub fn c_parity_counts(&self) -> [u64; 2] {
+        parity_counts(&self.c)
+    }
+
+    pub fn coordinate_pair_count(&self) -> u64 {
+        let a = self.a_parity_counts();
+
+        let c = self.c_parity_counts();
+
+        a[0] * c[0] + a[1] * c[1]
+    }
+
+    pub fn seed_count(&self) -> u64 {
+        2 * self.coordinate_pair_count()
+    }
+
+    pub fn is_empty(&self) -> bool {
+        self.seed_count() == 0
+    }
+
+    pub fn contains(&self, seed: u32) -> bool {
+        let (x, y) = coordinates(self.alpha, seed);
+
+        self.a.iter().any(|r| r.contains(&x)) && self.c.iter().any(|r| r.contains(&y))
+    }
+
+    pub fn representative_seed(&self) -> Option<u32> {
+        if self.seed_count() == (1u64 << 32) {
+            return Some(0);
+        }
+
+        for parity in [0, 1] {
+            if let (Some(x), Some(y)) = (
+                first_with_parity(&self.a, parity),
+                first_with_parity(&self.c, parity),
+            ) {
+                let seed = seed_from_coordinates(self.alpha, x, y)?;
+
+                debug_assert!(self.contains(seed));
+
+                return Some(seed);
+            }
+        }
+
+        None
+    }
+}
+
+pub fn wave_seed_constraints(
+    recipe: RecipeId,
+    observations: &[WaveObservation],
+) -> Result<WaveSeedSet, WaveInverseError> {
+    let cycle = model_cycle(recipe)?;
+
+    let alpha = alpha_for_cycle(cycle);
+
+    let step = step_for_cycle(cycle);
+
+    for observation in observations {
+        cycle
+            .checked_mul(observation.emission.get())
+            .ok_or(WaveInverseError::ClockOverflow)?;
+    }
+
+    let mut a = vec![0..L];
+
+    let mut c = vec![0..L];
+
+    for observation in observations {
+        let (ab, cb) = pair_bounds(observation.pair)?;
+
+        let offset = ((observation.emission.get() - 1) % u64::from(L)) as u32;
+
+        let shift = (u64::from(step) * u64::from(offset) % u64::from(L)) as u32;
+
+        a = intersect(&a, &translated(ab, shift));
+
+        c = intersect(&c, &translated(cb, shift));
+    }
+
+    Ok(WaveSeedSet {
+        recipe_id: recipe,
+        alpha,
+        a,
+        c,
+    })
+}
+
+fn inverse_odd(odd: u32) -> u32 {
+    debug_assert_eq!(odd % 2, 1);
+
+    let mut inverse = 1u32;
+
+    for _ in 0..5 {
+        inverse = inverse.wrapping_mul(2u32.wrapping_sub(odd.wrapping_mul(inverse)));
+    }
+
+    debug_assert_eq!(odd.wrapping_mul(inverse), 1);
+
+    inverse
+}
+
+pub fn inverse_wave_emissions(
+    recipe: RecipeId,
+    seed: u32,
+    target: [u8; 6],
+) -> Result<WaveTimingMatches, WaveInverseError> {
+    let cycle = model_cycle(recipe)?;
+
+    let alpha = alpha_for_cycle(cycle);
+
+    let step = step_for_cycle(cycle);
+
+    let gcd = 1u32 << step.trailing_zeros();
+
+    let period = L / gcd;
+
+    let inverse = inverse_odd(step / gcd) % period;
+
+    let (ab, cb) = pair_bounds(target)?;
+
+    let (x0, y0) = coordinates(alpha, seed);
+
+    let mut indices = Vec::new();
+
+    for x in ab {
+        let delta = (x + L - x0) % L;
+
+        if delta % gcd != 0 {
+            continue;
+        }
+
+        let offset = ((u64::from(delta / gcd) * u64::from(inverse)) % u64::from(period)) as u32;
+
+        let y = ((u64::from(y0) + u64::from(offset) * u64::from(step)) % u64::from(L)) as u32;
+
+        if cb.contains(&y) {
+            indices.push(u64::from(offset) + 1);
+        }
+    }
+
+    indices.sort_unstable();
+
+    Ok(WaveTimingMatches {
+        cycle_ticks: cycle,
+        period: u64::from(period),
+        indices,
+    })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn vision_m7f_interval_primitives() {
+        assert_eq!(translated(10..20, 15), vec![0..5, L - 5..L]);
+
+        assert_eq!(
+            intersect(&[0..5, L - 5..L], &[2..8, L - 3..L]),
+            vec![2..5, L - 3..L]
+        );
+
+        assert_eq!(parity_counts(&[0..L]), [32768, 32768]);
+
+        assert_eq!(parity_counts(&[1..2]), [0, 1]);
+
+        assert_eq!(parity_counts(&[2..3]), [1, 0]);
+
+        assert_eq!(parity_counts(&[0..43]), [22, 21]);
+
+        assert_eq!(first_with_parity(&[1..2], 0), None);
+
+        assert_eq!(seed_from_coordinates(0, 1, 2), None);
+
+        let impossible = WaveSeedSet {
+            recipe_id: RecipeId::FixedV1,
+            alpha: 0,
+            a: vec![0..1],
+            c: vec![1..2],
+        };
+
+        assert!(impossible.is_empty());
+        assert_eq!(impossible.seed_count(), 0);
+        assert_eq!(impossible.representative_seed(), None);
+    }
+}
+
+```
+
+---
+
+## crates/k8dnz-core/src/vision/math/wave_sequence.rs
+
+```rust
+//! Canonical sequence indexing for the experimental wave-a-v1 field.
+//!
+//! Ordering is lexicographic in first-landing coordinate classes,
+//! excluding class pairs without a common parity.
+
+use std::num::NonZeroU64;
+
+use super::descriptor::RecipeId;
+use super::ClosedForm;
+
+use crate::fixed::turn32::Turn32;
+use crate::vision::VisionError;
+
+const L: usize = 1 << 16;
+const K: usize = 1530;
+
+const EVEN: u8 = 1;
+const ODD: u8 = 2;
+const BOTH: u8 = EVEN | ODD;
+
+const KERNEL_ALIAS: u32 = 0x8000_8000;
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum WaveSequenceError {
+    Model(VisionError),
+    ModelMismatch,
+}
+
+impl From<VisionError> for WaveSequenceError {
+    fn from(error: VisionError) -> Self {
+        Self::Model(error)
+    }
+}
+
+fn interval_mask(lo: usize, hi: usize) -> u8 {
+    debug_assert!(lo < hi);
+
+    if hi - lo >= 2 {
+        BOTH
+    } else if lo % 2 == 0 {
+        EVEN
+    } else {
+        ODD
+    }
+}
+
+fn partition(cycle_ticks: u64, effective: u64) -> Vec<usize> {
+    if effective == 0 {
+        return vec![0, L];
+    }
+
+    let step = (80 * (cycle_ticks % L as u64)) as usize % L;
+
+    let mut present = vec![false; L];
+
+    for i in 0..effective as usize {
+        let shift = step * i % L;
+
+        for k in 0..K {
+            let boundary = (k * L + K - 1) / K;
+
+            let translated = (boundary + L - shift) % L;
+
+            present[translated] = true;
+        }
+    }
+
+    let mut starts: Vec<usize> = present
+        .iter()
+        .enumerate()
+        .filter_map(|(x, &yes)| yes.then_some(x))
+        .collect();
+
+    assert_eq!(starts.first().copied(), Some(0));
+
+    starts.push(L);
+
+    starts
+}
+
+/// One exact index over the observable prefixes of wave-a-v1.
+///
+/// The requested length is retained even after the coordinate
+/// partition has saturated. The final emission must fit in u64.
+///
+/// Storage is linear in the number of coordinate classes.
+pub struct WaveSequenceIndex {
+    recipe_id: RecipeId,
+    length: u64,
+    effective_length: u64,
+    cycle_ticks: u64,
+    alpha: usize,
+    starts: Vec<usize>,
+    masks: Vec<u8>,
+    even_columns: Vec<usize>,
+    odd_columns: Vec<usize>,
+    row_start: Vec<u64>,
+}
+
+impl WaveSequenceIndex {
+    pub fn new(recipe_id: RecipeId, length: u64) -> Result<Self, WaveSequenceError> {
+        let (expected_cycle, saturation) = match recipe_id {
+            RecipeId::FixedV1 => (256u64, 8u64),
+            RecipeId::ShiftedV1 => (255u64, 66u64),
+        };
+
+        let model = ClosedForm::new(recipe_id.recipe(), 0)?;
+
+        let cycle_ticks = model
+            .cycle_ticks()
+            .ok_or(WaveSequenceError::ModelMismatch)?;
+
+        if cycle_ticks != expected_cycle {
+            return Err(WaveSequenceError::ModelMismatch);
+        }
+
+        cycle_ticks
+            .checked_mul(length)
+            .ok_or(VisionError::ClockOverflow)?;
+
+        let first = model
+            .emission_at(NonZeroU64::new(1).unwrap())?
+            .ok_or(WaveSequenceError::ModelMismatch)?;
+
+        if first.tick != cycle_ticks || first.a != Turn32::ZERO || first.c != Turn32::HALF {
+            return Err(WaveSequenceError::ModelMismatch);
+        }
+
+        let effective_length = length.min(saturation);
+
+        let alpha = (L / 4 + 80 * (cycle_ticks % 4096) as usize) % L;
+
+        let starts = partition(cycle_ticks, effective_length);
+
+        let masks: Vec<u8> = starts
+            .windows(2)
+            .map(|w| interval_mask(w[0], w[1]))
+            .collect();
+
+        let even_columns: Vec<usize> = masks
+            .iter()
+            .enumerate()
+            .filter_map(|(i, &m)| (m & EVEN != 0).then_some(i))
+            .collect();
+
+        let odd_columns: Vec<usize> = masks
+            .iter()
+            .enumerate()
+            .filter_map(|(i, &m)| (m & ODD != 0).then_some(i))
+            .collect();
+
+        let mut row_start = Vec::with_capacity(masks.len() + 1);
+
+        row_start.push(0u64);
+
+        for &mask in &masks {
+            let allowed = match mask {
+                EVEN => even_columns.len(),
+                ODD => odd_columns.len(),
+                BOTH => masks.len(),
+                _ => unreachable!(),
+            };
+
+            let next = row_start.last().copied().unwrap() + allowed as u64;
+
+            row_start.push(next);
+        }
+
+        let m = masks.len() as u64;
+
+        let e = masks.iter().filter(|&&x| x == EVEN).count() as u64;
+
+        let o = masks.iter().filter(|&&x| x == ODD).count() as u64;
+
+        assert_eq!(row_start.last().copied(), Some(m * m - 2 * e * o));
+
+        Ok(Self {
+            recipe_id,
+            length,
+            effective_length,
+            cycle_ticks,
+            alpha,
+            starts,
+            masks,
+            even_columns,
+            odd_columns,
+            row_start,
+        })
+    }
+
+    pub fn recipe_id(&self) -> RecipeId {
+        self.recipe_id
+    }
+
+    pub fn length(&self) -> u64 {
+        self.length
+    }
+
+    pub fn effective_length(&self) -> u64 {
+        self.effective_length
+    }
+
+    pub fn cycle_ticks(&self) -> u64 {
+        self.cycle_ticks
+    }
+
+    pub fn class_count(&self) -> usize {
+        self.masks.len()
+    }
+
+    pub fn sequence_count(&self) -> u64 {
+        *self.row_start.last().unwrap()
+    }
+
+    pub fn selector_bits(&self) -> u32 {
+        u64::BITS - (self.sequence_count() - 1).leading_zeros()
+    }
+
+    fn coordinates(&self, seed: u32) -> (usize, usize) {
+        let u = (seed >> 16) as usize;
+
+        let v = seed as u16 as usize;
+
+        let x = (self.alpha + u + v) % L;
+
+        let y = (self.alpha + u + L - v + L / 2) % L;
+
+        (x, y)
+    }
+
+    fn class_for_coordinate(&self, x: usize) -> usize {
+        debug_assert!(x < L);
+
+        self.starts.partition_point(|&lo| lo <= x) - 1
+    }
+
+    fn allowed_columns(&self, mask: u8) -> Option<&[usize]> {
+        match mask {
+            EVEN => Some(&self.even_columns),
+            ODD => Some(&self.odd_columns),
+            BOTH => None,
+            _ => unreachable!(),
+        }
+    }
+
+    /// Rank an arbitrary raw seed by its observable prefix.
+    pub fn rank_for_seed(&self, seed: u32) -> u64 {
+        if self.length == 0 {
+            return 0;
+        }
+
+        let (x, y) = self.coordinates(seed);
+
+        debug_assert_eq!(x % 2, y % 2);
+
+        let a = self.class_for_coordinate(x);
+
+        let c = self.class_for_coordinate(y);
+
+        let mask = self.masks[a];
+
+        debug_assert_ne!(mask & self.masks[c], 0);
+
+        let local = match self.allowed_columns(mask) {
+            Some(columns) => columns.binary_search(&c).expect("reachable column"),
+            None => c,
+        };
+
+        self.row_start[a] + local as u64
+    }
+
+    /// Return a deterministic representative of a selector.
+    ///
+    /// This is not a claim of globally minimal numeric seed.
+    pub fn seed_for_rank(&self, selector: u64) -> Option<u32> {
+        if selector >= self.sequence_count() {
+            return None;
+        }
+
+        if self.length == 0 {
+            return Some(0);
+        }
+
+        let a = self.row_start.partition_point(|&start| start <= selector) - 1;
+
+        let local = (selector - self.row_start[a]) as usize;
+
+        let c = match self.allowed_columns(self.masks[a]) {
+            Some(columns) => *columns.get(local)?,
+            None => local,
+        };
+
+        let common = self.masks[a] & self.masks[c];
+
+        if common == 0 {
+            return None;
+        }
+
+        let parity = if common & EVEN != 0 { 0 } else { 1 };
+
+        let lo_a = self.starts[a];
+
+        let lo_c = self.starts[c];
+
+        let x = lo_a + usize::from(lo_a % 2 != parity);
+
+        let y = lo_c + usize::from(lo_c % 2 != parity);
+
+        if x >= self.starts[a + 1] || y >= self.starts[c + 1] {
+            return None;
+        }
+
+        let x = x as i64;
+        let y = y as i64;
+        let l = L as i64;
+        let alpha = self.alpha as i64;
+
+        let u = ((x + y - l / 2) / 2 - alpha).rem_euclid(l) as u32;
+
+        let v = ((x - y + l / 2) / 2).rem_euclid(l) as u32;
+
+        let seed = (u << 16) | v;
+
+        let canonical = seed.min(seed ^ KERNEL_ALIAS);
+
+        debug_assert_eq!(self.coordinates(canonical), (x as usize, y as usize));
+
+        debug_assert_eq!(self.rank_for_seed(canonical), selector);
+
+        Some(canonical)
+    }
+
+    pub fn canonical_seed(&self, seed: u32) -> u32 {
+        self.seed_for_rank(self.rank_for_seed(seed))
+            .expect("calculated selector is valid")
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn vision_m7e_partition_and_row_boundaries() {
+        let fixtures = [
+            (RecipeId::FixedV1, 1),
+            (RecipeId::FixedV1, 8),
+            (RecipeId::ShiftedV1, 7),
+            (RecipeId::ShiftedV1, 32),
+            (RecipeId::ShiftedV1, 65),
+            (RecipeId::ShiftedV1, 66),
+        ];
+
+        for (recipe, n) in fixtures {
+            let index = WaveSequenceIndex::new(recipe, n).unwrap();
+
+            assert_eq!(index.starts[0], 0);
+            assert_eq!(index.starts.last().copied(), Some(L));
+
+            let step = 80 * index.cycle_ticks as usize % L;
+
+            for x in 0..L {
+                let class = index.class_for_coordinate(x);
+
+                assert!(index.starts[class] <= x);
+                assert!(x < index.starts[class + 1]);
+
+                if x == 0 {
+                    continue;
+                }
+
+                let changed = (0..index.effective_length as usize).any(|i| {
+                    let shift = step * i % L;
+
+                    let before = (x - 1 + shift) % L;
+
+                    let after = (x + shift) % L;
+
+                    K * before / L != K * after / L
+                });
+
+                let boundary = index.starts[class] == x;
+
+                assert_eq!(boundary, changed);
+            }
+
+            for row in 0..index.class_count() {
+                let first = index.row_start[row];
+
+                let last = index.row_start[row + 1] - 1;
+
+                for selector in [first, last] {
+                    let seed = index.seed_for_rank(selector).unwrap();
+
+                    assert_eq!(index.rank_for_seed(seed), selector);
+                }
+            }
+        }
+    }
+}
+
+```
+
+---
+
+---
+
+# Appendix D — Selected original terminal evidence
+
+This appendix quotes actual user-supplied terminal excerpts, not reconstructed or predicted logs. Compiler warnings unrelated to the new modules and old directory permission listings are omitted from these selected excerpts. The complete source terminal records are retained by the user and in the named evidence folders. Line numbering here is from the mounted source files, which can differ by one from the attachment display. These are records of past commands, not instructions to rerun them.
+
+## D.1 M7e actual verification
+
+Source: `Pasted text(20261213-211856).txt`.
+
+```text
+)
+crates/k8dnz-core/src/vision/mod.rs: OK
+crates/k8dnz-core/src/vision/wave_field.rs: OK
+crates/k8dnz-core/src/vision/wave_field_tests.rs: OK
+crates/k8dnz-core/tests/vision_wave_field.rs: OK
+crates/k8dnz-core/tests/vision_field_wave_math.rs: OK
+crates/k8dnz-core/tests/vision_wave_alphabet.rs: OK
+crates/k8dnz-core/src/vision/math/descriptor.rs: OK
+crates/k8dnz-core/src/vision/math/sequence.rs: OK
+crates/k8dnz-core/src/vision/math/closed_form.rs: OK
+crates/k8dnz-core/src/vision/math/mod.rs: OK
+crates/k8dnz-core/src/vision/math/wave_sequence.rs: OK
+crates/k8dnz-core/tests/vision_wave_sequence.rs: OK
+rustc 1.96.1 (31fca3adb 2026-06-26)
+     Running tests/vision_wave_sequence.rs (target/debug/deps/vision_wave_sequence-82b93e9f3815c758)
+
+running 8 tests
+test vision_m7e_prefix_is_not_always_full_equivalence ... ok
+test vision_m7e_empty_prefix_and_clock_limits ... ok
+test vision_m7e_actual_motion_replay ... ok
+test vision_m7e_saturated_period_equivalence ... ok
+test vision_m7e_forward_prefix_equivalence ... ok
+test vision_m7e_exact_capacities ... ok
+test vision_m7e_large_family_rank_unrank ... ok
+test vision_m7e_exhaustive_first_emission_selectors ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.94s
+TEST_SUITES=53
+TOTAL_PASSED=385
+TOTAL_FAILED=0
+TOTAL_IGNORED=1
+EXPECTED_PASSED=385
+M7E_REGRESSION_ACCOUNTING=PASS
+
+M7E_FULL_REGRESSION=PASS
+EVIDENCE=docs/vision-evidence-m7e
+```
+
+## D.2 M7f actual verification
+
+Source: `Pasted text(20261213-213621).txt`.
+
+```text
+STAGING_EVIDENCE=docs/.vision-evidence-m7f.FIhC9d
+MANIFEST_ENTRIES=14
+M7F_MANIFEST_VALIDATION=PASS
+crates/k8dnz-core/src/vision/mod.rs: OK
+crates/k8dnz-core/src/vision/wave_field.rs: OK
+crates/k8dnz-core/src/vision/wave_field_tests.rs: OK
+crates/k8dnz-core/tests/vision_wave_field.rs: OK
+crates/k8dnz-core/tests/vision_field_wave_math.rs: OK
+crates/k8dnz-core/tests/vision_wave_alphabet.rs: OK
+crates/k8dnz-core/src/vision/math/descriptor.rs: OK
+crates/k8dnz-core/src/vision/math/sequence.rs: OK
+crates/k8dnz-core/src/vision/math/closed_form.rs: OK
+crates/k8dnz-core/src/vision/math/wave_sequence.rs: OK
+crates/k8dnz-core/tests/vision_wave_sequence.rs: OK
+crates/k8dnz-core/src/vision/math/mod.rs: OK
+crates/k8dnz-core/src/vision/math/wave_inverse.rs: OK
+crates/k8dnz-core/tests/vision_wave_inverse.rs: OK
+crates/k8dnz-core/src/vision/math/mod.rs: OK
+crates/k8dnz-core/src/vision/math/wave_inverse.rs: OK
+crates/k8dnz-core/tests/vision_wave_inverse.rs: OK
+crates/k8dnz-core/src/vision/math/wave_sequence.rs: OK
+crates/k8dnz-core/src/vision/wave_field.rs: OK
+     Running tests/vision_wave_inverse.rs (target/debug/deps/vision_wave_inverse-0f65b469055866e4)
+
+running 8 tests
+test vision_m7f_empty_constraints ... ok
+test vision_m7f_exact_single_pair_multiplicity ... ok
+test vision_m7f_impossible_and_invalid_observations ... ok
+test vision_m7f_wrapped_intervals ... ok
+test vision_m7f_sparse_and_duplicate_constraints ... ok
+test vision_m7f_temporal_inverse_oracle ... ok
+test vision_m7f_saturated_index_agreement ... ok
+test vision_m7f_independent_coordinate_oracle ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+TEST_SUITES=54
+TOTAL_PASSED=394
+TOTAL_FAILED=0
+TOTAL_IGNORED=1
+EXPECTED_PASSED=394
+M7F_REGRESSION_ACCOUNTING=PASS
+crates/k8dnz-core/src/vision/mod.rs: OK
+crates/k8dnz-core/src/vision/wave_field.rs: OK
+crates/k8dnz-core/src/vision/wave_field_tests.rs: OK
+crates/k8dnz-core/tests/vision_wave_field.rs: OK
+crates/k8dnz-core/tests/vision_field_wave_math.rs: OK
+crates/k8dnz-core/tests/vision_wave_alphabet.rs: OK
+crates/k8dnz-core/src/vision/math/descriptor.rs: OK
+crates/k8dnz-core/src/vision/math/sequence.rs: OK
+crates/k8dnz-core/src/vision/math/closed_form.rs: OK
+crates/k8dnz-core/src/vision/math/wave_sequence.rs: OK
+crates/k8dnz-core/tests/vision_wave_sequence.rs: OK
+crates/k8dnz-core/src/vision/math/mod.rs: OK
+crates/k8dnz-core/src/vision/math/wave_inverse.rs: OK
+crates/k8dnz-core/tests/vision_wave_inverse.rs: OK
+./interval-tests.txt: OK
+./inverse-tests.txt: OK
+./manifest-validation.txt: OK
+./post-regression-source-verification.txt: OK
+./protected-source-hashes.txt: OK
+./protected-source-verification.txt: OK
+./source-hashes.txt: OK
+./targeted-source-verification.txt: OK
+./toolchain.txt: OK
+./workspace-summary.txt: OK
+./workspace-tests.txt: OK
+
+M7F_FULL_REGRESSION=PASS
+EVIDENCE=docs/vision-evidence-m7f
+```
+
+## D.3 M7g actual verification
+
+Source: `Pasted text(20261213-231658).txt`. Excerpt includes all latest protected-source preflight checks, new wave integration suites and exact final acceptance/evidence verification.
+
+```text
+rustc 1.96.1 (31fca3adb 2026-06-26)
+cargo 1.96.1 (356927216 2026-06-26)
+
+SOURCE INTEGRITY BEFORE REGRESSION
+crates/k8dnz-core/src/vision/mod.rs: OK
+crates/k8dnz-core/src/vision/wave_field.rs: OK
+crates/k8dnz-core/src/vision/wave_field_tests.rs: OK
+crates/k8dnz-core/tests/vision_wave_field.rs: OK
+crates/k8dnz-core/tests/vision_field_wave_math.rs: OK
+crates/k8dnz-core/tests/vision_wave_alphabet.rs: OK
+crates/k8dnz-core/src/vision/math/descriptor.rs: OK
+crates/k8dnz-core/src/vision/math/sequence.rs: OK
+crates/k8dnz-core/src/vision/math/closed_form.rs: OK
+crates/k8dnz-core/src/vision/math/wave_sequence.rs: OK
+crates/k8dnz-core/tests/vision_wave_sequence.rs: OK
+crates/k8dnz-core/src/vision/math/mod.rs: OK
+crates/k8dnz-core/src/vision/math/wave_inverse.rs: OK
+crates/k8dnz-core/tests/vision_wave_inverse.rs: OK
+crates/k8dnz-core/src/vision/wave_b_field.rs: OK
+crates/k8dnz-core/tests/vision_wave_b_field.rs: OK
+crates/k8dnz-core/src/vision/math/wave_b_sequence.rs: OK
+crates/k8dnz-core/tests/vision_wave_b_sequence.rs: OK
+crates/k8dnz-core/src/vision/math/wave_b_inverse.rs: OK
+crates/k8dnz-core/tests/vision_wave_b_inverse.rs: OK
+     Running tests/vision_wave_b_field.rs (target/debug/deps/vision_wave_b_field-1a89bd46673b6967)
+
+running 6 tests
+test vision_m7g_orientation_and_invalid_record ... ok
+test vision_m7g_field_identifiers ... ok
+test vision_m7g_actual_motion_landing_gate ... ok
+test vision_m7g_seed_symmetry_and_break ... ok
+test vision_m7g_full_surface_integer_oracle ... ok
+test vision_m7g_complete_sampled_periods ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.38s
+
+     Running tests/vision_wave_b_inverse.rs (target/debug/deps/vision_wave_b_inverse-a6890eb5a7555ffc)
+
+running 5 tests
+test vision_m7g6c_empty_constraints ... ok
+test vision_m7g6c_wrap_conflicts_and_validation ... ok
+test vision_m7g6c_saturated_seed_recovery ... ok
+test vision_m7g6c_temporal_inverse_oracle ... ok
+test vision_m7g6c_single_and_sparse_oracle ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.27s
+
+     Running tests/vision_wave_b_sequence.rs (target/debug/deps/vision_wave_b_sequence-ebeadcf68ab8ead0)
+
+running 6 tests
+test vision_m7g6b_split_selector_structure ... ok
+test vision_m7g6b_clock_limits ... ok
+test vision_m7g6b_selector_roundtrips ... ok
+test vision_m7g6b_actual_sequence_equivalence ... ok
+test vision_m7g6b_exact_capacities ... ok
+test vision_m7g6b_independent_partition_oracle ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.89s
+
+     Running tests/vision_wave_field.rs (target/debug/deps/vision_wave_field-c2db5bf594fa8c2b)
+
+running 5 tests
+test vision_m7c_kernel_and_temporal_period ... ok
+test vision_m7c_zero_differential_matches_reference ... ok
+test vision_m7c_sequential_and_direct_agree ... ok
+test vision_m7c_independent_surface_oracle ... ok
+test vision_m7c_full_alphabet_through_public_api ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.51s
+
+     Running tests/vision_wave_inverse.rs (target/debug/deps/vision_wave_inverse-0f65b469055866e4)
+
+running 8 tests
+test vision_m7f_exact_single_pair_multiplicity ... ok
+test vision_m7f_wrapped_intervals ... ok
+test vision_m7f_empty_constraints ... ok
+test vision_m7f_impossible_and_invalid_observations ... ok
+test vision_m7f_sparse_and_duplicate_constraints ... ok
+test vision_m7f_temporal_inverse_oracle ... ok
+test vision_m7f_saturated_index_agreement ... ok
+test vision_m7f_independent_coordinate_oracle ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+
+     Running tests/vision_wave_sequence.rs (target/debug/deps/vision_wave_sequence-82b93e9f3815c758)
+
+running 8 tests
+test vision_m7e_prefix_is_not_always_full_equivalence ... ok
+test vision_m7e_empty_prefix_and_clock_limits ... ok
+test vision_m7e_actual_motion_replay ... ok
+test vision_m7e_saturated_period_equivalence ... ok
+test vision_m7e_forward_prefix_equivalence ... ok
+test vision_m7e_exact_capacities ... ok
+test vision_m7e_large_family_rank_unrank ... ok
+test vision_m7e_exhaustive_first_emission_selectors ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.74s
+WORKSPACE_SUITES=57
+WORKSPACE_PASSED=414
+WORKSPACE_FAILED=0
+WORKSPACE_IGNORED=1
+WORKSPACE_REGRESSION=PASS
+
+REFERENCE STREAM VERIFICATION
+REFERENCE_BYTES=96
+REFERENCE_SHA256=e912e64067b89d53f0bd11e9c32eede2f426aae692a0d4e096401544dcec5aa6
+REFERENCE_STREAM=PASS
+
+SOURCE INTEGRITY AFTER REGRESSION
+crates/k8dnz-core/src/vision/mod.rs: OK
+crates/k8dnz-core/src/vision/wave_field.rs: OK
+crates/k8dnz-core/src/vision/wave_field_tests.rs: OK
+crates/k8dnz-core/tests/vision_wave_field.rs: OK
+crates/k8dnz-core/tests/vision_field_wave_math.rs: OK
+crates/k8dnz-core/tests/vision_wave_alphabet.rs: OK
+crates/k8dnz-core/src/vision/math/descriptor.rs: OK
+crates/k8dnz-core/src/vision/math/sequence.rs: OK
+crates/k8dnz-core/src/vision/math/closed_form.rs: OK
+crates/k8dnz-core/src/vision/math/wave_sequence.rs: OK
+crates/k8dnz-core/tests/vision_wave_sequence.rs: OK
+crates/k8dnz-core/src/vision/math/mod.rs: OK
+crates/k8dnz-core/src/vision/math/wave_inverse.rs: OK
+crates/k8dnz-core/tests/vision_wave_inverse.rs: OK
+crates/k8dnz-core/src/vision/wave_b_field.rs: OK
+crates/k8dnz-core/tests/vision_wave_b_field.rs: OK
+crates/k8dnz-core/src/vision/math/wave_b_sequence.rs: OK
+crates/k8dnz-core/tests/vision_wave_b_sequence.rs: OK
+crates/k8dnz-core/src/vision/math/wave_b_inverse.rs: OK
+crates/k8dnz-core/tests/vision_wave_b_inverse.rs: OK
+./m7f-original-source-hashes.txt: OK
+./m7g6a/integration-tests.txt: OK
+./m7g6a/new-source-hashes.txt: OK
+./m7g6a/unchanged-baseline.txt: OK
+./m7g6a/unit-tests.txt: OK
+./m7g6b/integration-tests.txt: OK
+./m7g6b/new-source-hashes.txt: OK
+./m7g6b/preflight-baseline.txt: OK
+./m7g6b/unchanged-baseline.txt: OK
+./m7g6b/unit-tests.txt: OK
+./m7g6c/integration-tests.txt: OK
+./m7g6c/new-source-hashes.txt: OK
+./m7g6c/unchanged-baseline.txt: OK
+./m7g6c/unchanged-sequence.txt: OK
+./milestone-summary.txt: OK
+./postflight.txt: OK
+./preflight.txt: OK
+./protected-source-hashes.txt: OK
+./reference-first16.bin: OK
+./reference-run.txt: OK
+./reference-summary.txt: OK
+./toolchain.txt: OK
+./workspace-summary.txt: OK
+./workspace-tests.txt: OK
+./m7f-original-source-hashes.txt: OK
+./m7g6a/integration-tests.txt: OK
+./m7g6a/new-source-hashes.txt: OK
+./m7g6a/unchanged-baseline.txt: OK
+./m7g6a/unit-tests.txt: OK
+./m7g6b/integration-tests.txt: OK
+./m7g6b/new-source-hashes.txt: OK
+./m7g6b/preflight-baseline.txt: OK
+./m7g6b/unchanged-baseline.txt: OK
+./m7g6b/unit-tests.txt: OK
+./m7g6c/integration-tests.txt: OK
+./m7g6c/new-source-hashes.txt: OK
+./m7g6c/unchanged-baseline.txt: OK
+./m7g6c/unchanged-sequence.txt: OK
+./milestone-summary.txt: OK
+./postflight.txt: OK
+./preflight.txt: OK
+./protected-source-hashes.txt: OK
+./reference-first16.bin: OK
+./reference-run.txt: OK
+./reference-summary.txt: OK
+./toolchain.txt: OK
+./workspace-summary.txt: OK
+./workspace-tests.txt: OK
+
+WORKSPACE_SUITES=57
+WORKSPACE_PASSED=414
+WORKSPACE_FAILED=0
+WORKSPACE_IGNORED=1
+WORKSPACE_REGRESSION=PASS
+REFERENCE_BYTES=96
+REFERENCE_SHA256=e912e64067b89d53f0bd11e9c32eede2f426aae692a0d4e096401544dcec5aa6
+REFERENCE_STREAM=PASS
+PROTECTED_SOURCE_FILES=20
+EVIDENCE_FILES_VERIFIED=24
+M7G6D_FULL_REGRESSION=PASS
+Temporary evidence: /tmp/k8dnz-m7g6d.GnBvCx
+Permanent evidence: docs/vision-evidence-m7g
+```
+
+## D.4 Source snapshot provenance
+
+The following content fingerprints were calculated while assembling this dossier from the actually mounted input files. They identify historical attachments only, not the current Mac checkout. No file modes or ownership were checked.
+
+```text
+275b21137e6dd7fe3443968c5a15319ffd300e16ddf584385f5aac52dd4fa79e  NOTES3.MD
+273306fbb1f7019e75654cfd023e5634c86ff1459b566dcf5034a567e8cf813a  UPDATED_BUILDPLAN.MD
+22cefd695722532fb2c67acf2df05961595d4b851ee61704b3e49dfccd143dc7  codebundle(6).md
+273c4894c7de09c8622a178bdd3e86d5a61acc4bf2228bb19f6085723c28e07e  Pasted text(20261213-211856).txt
+2061e826a349b164daab2050d40817d521948bceb3312f983cf5566056ddb45a  Pasted text(20261213-213621).txt
+fc606c95f8651809e03385218d1a17d8a4d58ad2f79790e5b1f5713d6851212c  Pasted text(20261213-231658).txt
+```
+
+## Final handoff record
+
+The current project remains at M7h. The last accepted local regression is 414 passed, zero failed, one intentional ignore. No M8 authorization exists. The next session should read the current front matter and pursue one high-impact mathematical question rather than repeat prior milestones. The newly derived fixed branch histogram and restricted additive-offset prefix lower bound are promising leads to audit, not reasons to silently revise the accepted specification. All historical source and evidence remain preserved. Stevan's forthcoming newer codebundle and local results will determine the actual state of any subsequent patch.
+
+End of M7h Work-session carryover.
+
+
+### END NOTES - DECEMBER 13 2026 - 17:30 CST
+
+### BEGIN NOTES - DECEMBER 13 2026 - 18:05 CST
+
+# K8DNZ / Cadence Algorithm
+## Continuation plan after M7h · What the paired colors reveal
+
+**13 December 2026 · Prepared for Stevan White and the next Rust session**  
+**Accepted baseline** M7h-v1 documentation and M7g.6d code · **Proposed checkpoint** M7i · **Scope** Reconstruction, mathematical verification and test planning
+
+> **First decision.** Keep the current mechanism intact. Verify the minimum number of scheduled readings needed to identify one shared 32-bit seed by the first possible deadline. Start with shifted B2/7 at emissions 1 through 53 and 129. Its 54 readings use an existing public API. The same proof explains why the 129th emission still matters. A separate control reaches full distinguishability in 43 consecutive emissions, with a specific cost to the moving field.
+
+This is a continuation of the December 11 build plan. It replaces its startup queue and the speculative next actions in the December 13 handoff. It preserves the original account, the accepted specification, the historical record and the production defaults. No M7i repository integration, field promotion, P4 signoff or M8 authorization is implied.
+
+**Reading path.** For a new session start with §§1–3 and §9. For the proofs use §§4–7. For source details, evidence and exact commands use §§8, 10 and 11. The companion `K8DNZ_PROJECT_INSTRUCTIONS.md` is the short persistent instruction block. The complete verifier is `k8dnz_m7i_audit.rs`. Keep the three files together. The plan is usable on its own.
+
+## 1. What changed the recommendation
+
+The important transition has already happened. The mechanism can generate exactly reproducible ordered colors, and B2 can distinguish every seed given a long enough prefix. With the recipe, field, length and time origin fixed, all 4,294,967,296 seed choices are accounted for. More output cannot create a 33rd independent seed bit. The useful next questions concern *which observations carry the information*, how long observation takes and which field laws preserve the intended motion and color behavior.
+
+The decisive example is a pair of seeds differing by `0x80008000`. With B2 they give identical first 128 ordered emissions. The pulse at 129 separates them. Recording every one of those first 128 pairs wastes observations for the specific task of identifying a seed. Skipping readings still leaves the physical clock running.
+
+### New results from this review
+
+Assume a known recipe, known B2 variant, one shared unknown seed, a known cycle origin, exact ordered pairs and a fixed, seed-independent schedule of positive emission indices. Require recovery for **every** seed. Count one reading as both RGB colors at a single valid landing.
+
+| Existing field | Earliest possible last emission | Minimum readings by that deadline | A schedule attaining it | Minimum readings with a flexible deadline | Last emission of the flexible example |
+|---|---:|---:|---|---:|---:|
+| fixed-v1 B2/2 | 129 | 65 | 1 through 64, then 129 | 65 | 129 |
+| fixed-v1 B2/7 | 129 | 65 | 1, 3, 5, …, 127, then 129 | 65 | 129 |
+| shifted-v1 B2/2 | 129 | 58 | 1 through 57, then 129 | 43 | 46,789 |
+| shifted-v1 B2/7 | 129 | **54** | 1 through 53, then 129 | 43 | 58,704 |
+
+These are new mathematical results supported by finite certificates in this review. The waiting times in the last column are **witnesses**. No earliest possible deadline for 43 shifted readings is claimed. The 54-reading schedule ends at tick 32,895. Waiting for all 43 observations in the illustrated shifted B2/7 schedule takes 14,969,520 ticks. A closed-form query can jump to a landing computationally. It does not move that landing earlier on the modeled clock.
+
+**A separate existence result.** Within the restricted additive parity-lattice class in §4, at least 43 readings are necessary. Section 7 gives a single provisional time law for both calibrated cadences attaining this bound with the **first 43** readings. Its early discrimination comes from a new seed-dependent differential motion of hue. It also leaves one endpoint's time contribution flat for part of each block and can create dense bands. Retain it as a control. Its color behavior needs its own review.
+
+**Recommended order.** First audit the existing B2 result and record the proof independently. Then, if visual review is selected, compare the original reference, B2/7 and B2/2 on the same trace before choosing any field. Keep the 43-emission control separate. If visual review stays deferred, the strongest next mathematical question is how early 43 known readings can finish under the existing shifted B2 fields. Do not let an unbounded search displace mechanism verification.
+
+## 2. State of the project and the sources
+
+### 2.1 Evidence checked
+
+| Material | What it settles | How it was used |
+|---|---|---|
+| `UPDATED_BUILDPLAN(5).MD`, §§1, 4–8, 11–15 | Original account, provisional tangent layout, exact gate and P4 criteria | Retain its contract and correct its stale startup order. The first numerical cycle is implemented. |
+| `NOTES3(2).MD` | Work history, corrected failures and terminal records | The latest entry starts at line 19,161. Its dossier starts at 19,163. Earlier M7a and M7d queues are historical. |
+| `Pasted text(20261213-233953).txt`, parts 0–14 | Latest handoff, evidence limits and open 43/44 question | Its 4,421 lines also occur in the final notes entry. This is one source of claims, not independent corroboration. |
+| `codebundle(7).md`, generated 23:27:58 UTC, 273 files | Current implementation and tests | It includes all six B/B2 field, sequence, inverse and test additions. It supersedes the 267-file bundle discussed in the handoff. |
+| Local `docs/vision-wave-m7h.md`, §§12–30 and evidence directories | Accepted research specification, comparison, inverse and scope | Read from the checkout. SHA-256 manifests were checked. The Markdown bundle excludes the full specification and several evidence types. |
+| Local `VISUAL.jpeg` and original plan §14 | Spatial reference for later review | The image juxtaposes gray lower dots with colored upper dots. Use two identities across time. The picture alone cannot establish a quantitative field, pitch, timing or number of turns. |
+
+**Authority when the records disagree.** Current explicit corrections govern intent. Actual source and reproducible runs determine implementation behavior. M7h-v1 records the accepted scope. This plan's new proofs are review material, separate from that frozen record. Historical prompts and proposed constants carry no automatic authorization. If current code differs from a frozen claim, document both and test the difference before deciding which to revise.
+
+### 2.2 Fresh checkout observations
+
+The read-only checkout inspection found `/Users/mymac/Desktop/K8DNZ` on `main` at `077f06f81f1e9994bb1ab5e868fb16ef59ba0828` with pending changes. The requested `vision/fixed-frustum-v1` branch was absent from the local listing. The notes and two module registration files were modified. The six B/B2 sources and tests, M7f/g/h evidence directories and M7h specification were untracked. **The recorded commit alone does not reconstruct the tested snapshot.** Treat these observations as time-specific.
+
+No branch was changed, no repository file was written, and no commit or push was made. The disposable validation copy included pending source files. Preserve the whole working state, including untracked evidence. Stevan manages Git. Future sessions should avoid Git and permission inspections unless expressly asked. Work outside the live tree until the designated branch is confirmed by the user. This leaves independent proof, tests in disposable copies and complete proposed files available immediately.
+
+### 2.3 What actually ran
+
+| Check | Result of this review |
+|---|---|
+| Source consistency | 35 vision-related Rust sections in the local generated bundle matched the checkout. The supplied bundle's reviewed ranges, including the B/B2 sources and tests, matched the local bundle. |
+| Integrity | 20/20 protected M7g source entries, 5/5 M7h manifest entries and 24/24 M7g evidence entries passed. These are different manifests with overlapping coverage. |
+| Fresh baseline | `cargo test --workspace --frozen` against an isolated copy on Intel macOS, rustc and Cargo 1.96.1. 57 test-result targets, **414 passed, 0 failed, 1 ignored**. The ignored test was the explicit release benchmark. Existing compiler warnings remain. |
+| Reference | Freshly built `vision` run in an empty working directory. 4,096 ticks, 16 transfers, 16 emissions and 96 bytes. Byte comparison with the saved reference passed. |
+| Standalone certificate | Optimized standalone Rust verified the fixed counts, the new schedules, deadline bounds, lower-bound lemmas, 42-reading collisions and 43-reading controls. |
+| Public API cross-check | 12 deterministic seeds across six schedule and field combinations. 72 unique recoveries, 72 alias-restoration controls, 3,936 actual ordered pairs and 2,064 control endpoint RGB checks. |
+| Unperformed work | No four-billion-seed enumeration, new production field, renderer, release benchmark, new codec, data fitting or independent compression experiment. |
+
+The fresh reference digest is `e912e64067b89d53f0bd11e9c32eede2f426aae692a0d4e096401544dcec5aa6`. The regression verifies the **existing** workspace. The research program ran separately and contributes zero tests to the 414 total. A passing proof program verifies its implemented finite checks. Its reduction to all seeds still depends on the arguments below.
+
+## 3. Preserve the original mechanism
+
+### 3.1 Separate the account from the calibration
+
+| Preserve from the account | Currently modeled choice | What could change it |
+|---|---|---|
+| Equal circles, central B and one stationary frustum | Base centers at −256, 0, +256. Base radius 128, top radius 256, height 640. Circles are tangent. | User correction of spacing, tangency or proportions |
+| Opposite unequal free orbits and simultaneous alignment | Counterclockwise A, clockwise C, inward contacts on the x-axis at zero tolerance | A different release location or direction in the visual review |
+| Perfect tandem and opposite positions | Shared phase, 128 climb steps, 1½ turns and constant angular increment | A corrected pitch, number of turns or angular direction |
+| Changing orderly colors, sampled locally at the upper rim | A reference hue wheel and alternative shared waves | Visual evidence about band motion, color pickup or the moment of sampling |
+| Paired departure | Capture A then C. Single-cycle upward float is a display effect. Subsequent cycles reset free phases and preserve the clock. | A user correction about departure or reset |
+| Black background and steady high-pitched hum | Black display. The hum has no assigned clock or mechanical role. | An explicit interpretation or a separate experiment |
+
+The model preserves spatial continuity **at transfer**. Angular coordinates change because the center changes. Velocity need not be continuous. The per-cycle restart is a modeling convention. It does not describe a continuous physical path from the upper rim to the outward free-orbit positions.
+
+### 3.2 Numerical invariants for every future patch
+
+Set `Q=2^32`, `H=Q/2`, `U=Q/256`. Phases wrap modulo Q. Absolute time increments as checked `u64`. Use wider products, signed division toward zero where specified and Euclidean reduction for negative values.
+
+1. At fixed tick zero A is at H, C at zero. In free orbit A adds 5U and C subtracts 7U. Equal local phases at 32 and 96 fail the two inward predicates.
+2. At tick 128 incoming phases are (0,H). On B the same two world points become (H,0), with x positions −128 and +128. Set climb step zero on that tick. No second clock increment.
+3. At step `j=0..128` use `pA=H+3Uj mod Q`, `pC=pA+H mod Q`, radius `128+j` and height `5j`. The geometry itself has no time input.
+4. At tick 256 the ordinary landing is (0,H). The seed-zero reference emits `00A0FF FF5F00`. Keep A first regardless of its screen side. The terminal tick record remains available after the internal reset.
+5. Shift both starts by one free step for shifted-v1. Transfer and emission occur at 127 and 255, with seed-zero reference `00A2FF FF5D00`. Shifting only A makes the calibrated contacts incompatible. Adding one raw unit to the lockstep velocity misses by 128 raw units. End with `RimMiss` and zero output for that attempt.
+6. Clock overflow, a bounded wait ending, an impossible lower contact and a terminal upper miss have different meanings. Never repair a miss by snapping position, waiting on the rim or injecting a color.
+
+### 3.3 Keep the mathematical quantities separate
+
+| Model | Pairs at one known ordinary landing over seeds | Fixed maximum prefixes and first length | Shifted maximum prefixes and first length | Exact sampled periods, fixed / shifted |
+|---|---:|---:|---:|---:|
+| Reference | 1,530 | 12,240 at 8 | 3,133,440 at 2,048 | 16 / 4,096 |
+| A | 2,340,900 | 149,817,600 at 8 | 2³¹ at 66 | 16 / 4,096 |
+| B/2 | 2,340,900 | 2³¹ at 64 | 2³¹ at 57 | 256 / 65,536 |
+| B/7 | 2,340,900 | 2³¹ at 77 | 2³¹ at 53 | 256 / 65,536 |
+| B2/2 and B2/7 | 2,340,900 | 2³² at 129 | 2³² at 129 | 256 / 65,536 |
+| C endpoint control | 2³² | 2³² at 1 | 2³² at 1 | 256 / 65,536 |
+
+C uses 65,536 colors per endpoint and directly exposes four transformed seed bytes. It is an endpoint comparison with a different palette. There is no accepted full-surface Rust C model. The implemented hue palette has 1,530 full-brightness colors at the rim, 147,072 across the supported brightness levels. The prefix column counts complete ordered vectors from emission one, with a shared seed. Neither column describes the number of different pairs one seed sees while time passes.
+
+**Fixed-v1 diversity is now exactly reducible.** At every landing the two temporal shifts, including the pulse, are multiples of 256. Distinct shift pairs differ by at least 256 circular units on some axis. The widest rank cell spans only 43 integer positions. Counting distinct ordered offsets among 256 landings therefore gives the diversity for *every* seed in that branch.
+
+| Field | Seed high bit 0 | Seed high bit 1 | Population per column |
+|---|---:|---:|---:|
+| B/2 | 224 | 224 | 2³¹ |
+| B/7 | 241 | 241 | 2³¹ |
+| B2/2 | 224 | 255 | 2³¹ |
+| B2/7 | 241 | 256 | 2³¹ |
+
+The independent enumeration reproduced all four distinct counts. The shifted recipe samples finer offsets. Its B/B2 all-seed histogram remains open. The eight historical example seeds do not establish global extrema.
+
+## 4. A proof that avoids enumerating four billion seeds
+
+### 4.1 Exact domain
+
+Let `L=65536`, `M=L/2=32768` and `K=1530`. Use `u=s>>16`, `v=low16(s)`, `b=u>>15`, `X=u+v mod L` and `Y=u−v mod L`. Use the signed interpretation of v for the full surface. The residue interpretation is sufficient at the two ordinary endpoints.
+
+The map from seeds to (X,Y) has kernel `{(0,0),(M,M)}`. Indeed, equal coordinates require `Δu=Δv` and `2Δu=0 mod L`. Both coordinates have the same parity. There are L²/2 such pairs. Every pair has one representative in each high-bit branch, and the two representatives differ by XOR `0x80008000`. For the inverse, take same-parity X,Y, compute integer halves of X+Y and X−Y before reducing modulo L, pack the words, and apply the mask if the requested high bit differs.
+
+For B2 at positive index n set `t=Tn`, `r=t mod L`, `W=min(r,L−r)` and `J=max(0,min(r−M,L−r))`. Only use a checked clock for actual observations. For each known branch the ranks are
+
+```text
+dA = L/4   + 80r + βW + bJ
+dC = 3L/4  + 80r − βW + bJ
+q(z) = floor(1530 × (z mod 65536) / 65536)
+observed ranks = (q(X + dA), q(Y + dC))
+```
+
+The full-brightness rank-to-RGB map is one-to-one. Side labels are preserved. B uses the zero-pulse offsets in both branches. These equations apply to authenticated calibrated upper landings. Arbitrary off-rim locations use the full raw phase and height.
+
+### 4.2 The 43-observation bound and an exact branch test
+
+A rank interval is `[ceil(kL/K),ceil((k+1)L/K))`. There are 254 intervals of length 42 and 1,276 of length 43. Two coordinates in the same cell differ by **at most 42** circular units.
+
+Within one branch each observation translates each scalar coordinate by a known offset. The set yielding one observed scalar vector is a short circular interval. To see this, cut at the first observed cell's start and work inside that cell. A second short arc cannot meet both ends in separate pieces by going around the far side of a 65,536-point circle. Further intersections therefore stay contiguous. This justifies the direct neighbor test in the verifier.
+
+- A class containing three consecutive points includes two same-parity values. Hold the other coordinate fixed with that parity to construct a collision.
+- If both axes have even one two-point class, their product contains an even-even and an odd-odd pair. Those are two distinct valid coordinates with the same complete report.
+- Conversely, if one axis is all singletons and every class of the other has length at most two, the first coordinate fixes parity and the second is unique.
+
+This is necessary and sufficient **within a branch**. In particular at least one scalar partition must be entirely singleton. Each observation contributes at most K distinct scalar boundary starts, so `mK ≥ L`. With 42 observations there are at most 64,260 starts. Hence `m ≥ 43`. The argument covers predetermined translations of a full parity lattice in each branch, including those selected by time and the fixed branch bit. It does not bound arbitrary seed-dependent nonlinear fields, dependent sampling policies, richer palettes or the reference raw-Q map. The bare hue alphabet alone only implies at least two observations because `K² < 2³² < K⁴`.
+
+### 4.3 Cross-branch separation
+
+Proving both branch maps injective is insufficient. They can have identical images. With zero pulse, both maps do.
+
+For a cross-branch collision on one axis there must be a constant coordinate difference `c` such that `c + d₁(n) − d₀(n)` lies within circular distance 42 of zero at every chosen n. Subtract this requirement at any two chosen indices. The distance between their branch-offset differences cannot exceed 84. Therefore **one axis with a spread greater than 84 proves the images disjoint**. This is sufficient. A smaller spread leaves a question for an exact intersection test.
+
+For B2 the difference is simply J. Both cadences have J=0 through 128. Reading at least one inactive and one active position with J greater than 84 and sufficiently far from wrap separates the branches. At 129 the fixed and shifted values are 256 and 127. The example long shifted schedules instead use J=257 at index 513. Without the active observation the exact XOR ambiguity returns. A single observation of the active pulse by itself still cannot identify the seed.
+
+### 4.4 Transform that makes a minimum provable
+
+Set `z = 765x mod M`. Since 765 is odd, this permutes the M residues. The same scalar boundary pattern occurs twice over L. A rank changes from x−1 to x under offset d exactly when `765(x+d) mod M < 765`. This follows by comparing the two integer floors, including wrap. In z-space an observation covers precisely the 765 consecutive boundary residues beginning at `−765d mod M`.
+
+Consequently a scalar is fully resolved if and only if consecutive circular gaps between its selected starts are at most 765. To find the fewest permitted starts giving full coverage, sort and deduplicate them. Duplicate the list shifted by M. Try each start i and compute the fewest forward jumps to its copy one revolution later. A jump is allowed when its length is at most 765. A path of k jumps corresponds to k selected starts because the terminal start repeats the first. Trying every start includes each possible cyclic cover. The verifier's exact dynamic program uses O(h³) time and O(h) working storage for h distinct starts, here at most 129. No combinatorial search over seeds or schedules is needed for these scalar lower bounds.
+
+## 5. Minimum readings for the current B2 fields
+
+### 5.1 Fixed-v1 requires 65, even if waiting is free
+
+**Upper bound.** Before the pulse, dividing the temporal offsets by 256 gives slopes 82 and 78 for β=2 and 87 and 73 for β=7. For β=2 take indices 1 through 64. The two sequences each visit every even residue modulo 128 because 41 and 39 are odd. For β=7 choose the 64 odd indices through 127. Both slopes are odd, so both visit every odd residue. Multiplying by −765 preserves these grids. The transformed start gaps are 512. Thus both coordinates are resolved before the active observation. Add 129 to separate the branches. This works even though the β=7 **consecutive** base prefix takes 77 emissions.
+
+**Why 64 cannot suffice.** Each fixed offset is divisible by 256. Transformed gaps are multiples of 256, and a fully covered scalar has no gap greater than 765. The largest permissible gap is therefore 512. It takes at least `32768/512=64` starts. At exactly 64 they must be distinct and evenly spaced. In units of 256 modulo 128 the selected offset residues on a fully resolving axis are all 64 evens or all 64 odds.
+
+For the next argument remove the static endpoint constants first. In these units they are 64 and 192, both 64 modulo 128. Removing them preserves the even/odd grid. Let `ν(n)` count the factors of two in n modulo 128, capped at seven for zero. Reduce n to one sampled period with representatives 1 through 256. The active indices are 129 through 255. On each half the triangle contributes ±n modulo 128. On active indices the pulse contributes ±n as well. Each branch may use a different fully resolving side. The following comparisons hold for either choice.
+
+- **β=2.** The unpulsed slopes 78 and 82 have one factor of two. Branch zero therefore has valuation `min(7,ν(n)+1)` and would need the complete even grid. In branch one, each active slope is odd, so each active valuation falls strictly to `ν(n)`. The active n are never multiples of 128. Inactive valuations stay the same. An all-odd grid for branch one would require every selected n to be active and odd, which confines branch zero to valuation one. That cannot give the complete even grid. Two complete even grids have the same valuation sum, contradicted by the strict decrease at every active index.
+- **β=7.** Branch zero has odd slopes and valuation `ν(n)`. If its grid is even, all n are even. Each active slope becomes even in branch one and strictly increases valuation. Branch one would also need a complete even grid, impossible by the same sum argument. If branch zero's grid is odd, all n are odd. Mixing inactive and active odd indices gives mixed parity in branch one. With any active observation the only remaining possibility is all 64 active odd indices. Direct reduction yields only 40 distinct residues on each branch-one axis. In particular, in one quarter the slope is divisible by eight, so that quarter's 32 odd samples cannot all be distinct modulo 128.
+- With no active index, the XOR aliases survive. Repeated times across periods contribute the same starts and cannot repair the argument.
+
+Together these give **65 exactly** for fixed B2/2 and B2/7 under the stated observation model. Both attain the earliest possible last emission, 129.
+
+### 5.2 Shifted-v1 with deadline 129
+
+At least one observation must be active and 129 is the only active choice by this deadline. The scalar covering program in §4.4 gives the following exact minima. Each column can optimize its own schedule, so it supplies a valid lower bound on any common schedule.
+
+| β | A, branch 0 through 129 | A, branch 1 through 129 | C using indices 1–128 only |
+|---|---:|---:|---:|
+| 2 | 58 | 58 | 57 |
+| 7 | 57 | 57 | 53 |
+
+Suppose 57 readings for β=2 or 53 for β=7 could suffice. Neither branch can fully resolve A at that count. Both must therefore fully resolve C. At 129 their C boundary intervals are displaced by `765 × 127 mod 32768`, whose shorter circular distance is 1,149. Each interval has length 765. They are disjoint. Any gap left by their shared earlier readings would have to belong to both final intervals. This is impossible, so C must already be fully resolved before 129. That requires at least 57 or 53 prior readings **plus** the active one. This proves the lower bounds 58 and 54.
+
+Taking the complete unpulsed base prefixes of those lengths minus one, then 129, attains both bounds. The exact branch checks give the following A and C counts as (number of classes, widest class). Both branches give the same entries here.
+
+| Schedule | A | C | Pulse spread |
+|---|---:|---:|---:|
+| fixed β=2, 65 readings | (65,536, 1) | (65,536, 1) | 256 |
+| fixed β=7, 65 readings | (65,536, 1) | (65,536, 1) | 256 |
+| shifted β=2, 58 readings | (65,336, 2) | (65,536, 1) | 127 |
+| shifted β=7, 54 readings | (62,576, 2) | (65,536, 1) | 127 |
+
+This is the most useful checkpoint for current code. An independent attempt to falsify the lower bounds should check every choice of fully resolved axis, especially the possibility that opposite branches fully resolve different axes.
+
+### 5.3 Shifted-v1 without a tight deadline
+
+Here is a short generating rule for two 43-reading schedules. Their constants are certificate parameters found by modular search. They do not belong to the original mechanical account.
+
+| β | origin | stride | Latest n | A classes and width | C classes and width |
+|---|---:|---:|---:|---:|---:|
+| 2 | 12,753 | 23,969 | 46,789 | (52,472, 2) | (65,536, 1) |
+| 7 | 9,569 | 17,743 | 58,704 | (47,944, 2) | (65,536, 1) |
+
+For i=1 through 42 form `rᵢ=(origin+i×stride) mod 32768` and `nᵢ=−257rᵢ mod 65536`. Represent zero by 65,536. Add index 513 and sort numerically. This is a strictly increasing schedule of 43 distinct indices in one period. Since `255×(−257)=1−65536`, the first 42 constructed residues are on the inactive half. The added index has `r=65279` and J=257. This physically large displacement moves a transformed boundary by only three positions up to sign, since `765×257=6×32768−3`.
+
+The verifier scans each of the 65,536 coordinates separately for both axes and branches, comparing direct rank vectors with their neighbors. It obtains the class counts above for both branches. C fixes parity and A has width at most two. The pulse spread proves disjointness, so 43 works. Section 4 proves fewer cannot. The construction is independent of the unknown seed. There is no 43-reading shortcut to a time before the B2 pulse.
+
+## 6. What the timing results mean for a codec
+
+The observation problem takes a stream and identifies its seed. The generation problem asks whether one shared seed can produce a desired stream. The direction matters. A statistically attractive output alphabet can still generate only a tiny subset of possible multi-pair messages.
+
+| Question | Exact count or safe upper bound | What must be accounted for |
+|---|---|---|
+| One fixed field, seed and schedule | One stream | A fixed convention is reproducible. It conveys no choice. |
+| Known seed, one freely selected emission in one period | D distinct pairs for that seed, at most P | Canonical first matching index or a ranked distinct pair. Repeated indices can alias. |
+| Known seed, m independent choices with replacement | Dᵐ distinct vectors | This allows repeated and backward addresses. The clock semantics differ from physical playback. |
+| Known seed, m increasing times in one period | At most `min(Dᵐ, choose(P,m))` | Repeated colors can merge different schedules. Equality with the binomial holds if all P observations differ. |
+| Unknown shared seed and one predeclared schedule | At most 2³² vectors | The schedules in §5 attain this ceiling. A predeclared schedule adds no per-message choice. |
+| Selectable seed and schedule from F known schedules | At most `min(2³² × F, K^(2m))` | Count schedule choices and overlapping images. Knowing the selected times at decode is an assumption. |
+| Selectable recipe, field, phase origin, gaps or corrections | At most the product of their domain sizes before collisions | Price every selected parameter, target-specific rule, escape, residual, model, header, length and padding. |
+
+**Example.** Fixed B2/7 on the high-bit-one branch has 256 distinct pairs in 256 emissions. With that seed already known, you can identify one of 256 time positions from one of its reachable pairs. Selecting a position encodes eight bits of choice. The other branch has 241 distinct pairs. It cannot use this same one-to-one time interpretation for all 256 positions.
+
+**Counterexample to a compression inference.** The shifted 54-reading certificate observes 324 RGB bytes to identify at most 32 seed bits. The 43-reading certificate observes 258 bytes. Neither assigns every possible 258-byte or 324-byte input a unique seed. A 32-bit seed already imposes a lower bound of 32 fixed selector bits when all seeds are distinct. A longer deterministic expansion does not change that bound.
+
+**Existing formats remain frozen.** K8T1 represents arbitrary bytes with independent 12-bit timing addresses plus a 12-byte header, totaling `12+ceil(12m/8)` bytes. K8S1 selects reachable native reference prefixes with a 13-byte header and a packed selector, totaling 15 or 16 bytes at the respective saturations. The historical consecutive two-byte negative result concerns one exact reference mapping. It cannot be generalized to all possible fields. No wave descriptor is part of this plan.
+
+## 7. Can the first 43 consecutive observations ever suffice?
+
+**Yes, in the broader additive branch class.** This answers the specific 43-versus-44 question in the handoff. It changes the temporal differential. The existing B2 fields still need their 129th emission. The following analytic construction is a mathematical control, provisional name `control-43`. It has no registered field ID.
+
+### 7.1 A single shared surface law
+
+Retain the reference quantizer, time drift, height dependence and phase. Use the same seed words and bit b. Let p be raw turn phase. Define
+
+```text
+w       = min(t mod L, L − (t mod L))
+q, m    = quotient and remainder of w divided by 256
+E(w)    = 516q + 3 min(m,172)
+D_b(t)  = (2b−1) × (80w + E(w))
+G(p)    = H − 2 min(p,Q−p)
+amp     = (signed_v + D_b(t)) × L
+eff     = (uL + trunc_toward_zero(amp × G(p) / H)) mod Q
+surface = reference_color_at(p, j, N, t, eff)
+```
+
+The same formula applies at every position. It never asks which dot is sampling or which recipe is active. Use a checked clock, reduce the time first, widen the signed spatial product to `i128`, and only wrap after the spatial multiplication and division. In the ideal real-valued extension the block boundary is continuous because `3×172=516`. The triangle returns to zero and G joins at the circular seam. The underlying hue is continuous modulo a turn. Integer RGB is quantized and may repeat.
+
+**Why these constants.** The design seeks one scalar step that fully partitions 65,536 points in 43 observations, leaving width at most two for the opposite step under each cadence. Testing arithmetic-progression boundary spacings identified −516 as a common solution. The other step must be `160T+516` to preserve the average reference drift. The 172-tick ramp gives exactly 516 at three units per tick and a long enough constant interval to make both calibrated sample grids coincide in the correction term. The constants were selected for these two cadences. There is no claim of generality across arbitrary T, speeds or palettes.
+
+### 7.2 Proof and counterexamples
+
+For `1 ≤ n ≤ 43` both clocks are on the rising half, so w=Tn. At T=256 the remainder is zero and the quotient is n. At T=255 the quotient is n−1 and the remainder is `256−n ≥ 213`. Either way `E(w)=516n`. Thus the branch-zero coordinate increments per emission are `−516` on A and `160T+516` on C. Branch one exchanges the increments while keeping the A and C identities and static constants.
+
+| T | Slow increment modulo L | Other increment | Slow classes at 42 → 43 | Other classes at 42 → 43 | Largest widths at 43 |
+|---|---:|---:|---:|---:|---:|
+| 256 | 65,020 | 41,476 | 64,018 → 65,536 | 46,950 → 47,326 | 1 and 2 |
+| 255 | 65,020 | 41,316 | 64,018 → 65,536 | 60,046 → 60,412 | 1 and 2 |
+
+These widths meet the branch criterion. For the cross-branch proof take observations one and two on A. The change in their branch-offset difference is `160T+1032`. Its circular distances are 23,544 and 23,704, both greater than 84. Thus no cross-branch pair of seeds can have equal reports. The first 43 readings identify every seed. Section 4.2 excludes any shorter selection in this subclass.
+
+Explicit failures at 42, independently checked by the verifier, are valuable regression fixtures. Each row gives two distinct branch-zero seeds agreeing through 42, followed by their different ordered rank pairs at 43.
+
+| T | Seed 1 | Seed 2 | Pair 1 at 43 | Pair 2 at 43 |
+|---|---|---|---|---|
+| 256 | `0x000D0008` | `0x000D0009` | (1394, 1474) | (1395, 1474) |
+| 255 | `0x00110004` | `0x00120004` | (1394, 1313) | (1395, 1313) |
+
+**Constructive inverse.** For each b separately, validate the RGB colors against the rank palette. Translate each observed rank interval back by that branch's offset, split at wrap and intersect per axis. Reject opposite-parity coordinate combinations. At 43 there is at most one surviving coordinate pair for valid observations, across both branches together. Reconstruct the seed by §4.1 and forward-check every observation. Zero survivors means inconsistent valid observations. Malformed colors and overflowing indices are errors. For short prefixes return allowable sets or counts. Do not sum branch *image* sizes without proving disjointness. For the full 43 vector, the original u32 seed itself is already a bijective selector of the reachable family. No new format is needed.
+
+### 7.3 Why this is a control
+
+- The first 43 landings take 11,008 or 10,965 ticks, one third of the B2 prefix latency. Both models have exactly the same 32-bit ceiling.
+- On the rising half one endpoint has net time term `−E(w)`. It is constant for the final 84 tick intervals of each 256 block. The other endpoint still evolves, and a moving dot samples other phases. If changing color at each fixed endpoint throughout that interval is a requirement, this candidate fails it. Even without that requirement its behavior deserves inspection.
+- At the triangle peak the added differential is 2,687,488 reduced units, a little over 41 turns of unwrapped amplitude. B2/7 has 229,376, or 3½ turns, before adding v. High spatial variation can alias on a coarse mesh. A test-only renderer should check convergence under finer angular sampling.
+- The first two readings already reveal which branch direction was used. This is an intentionally engineered timing signal. There is no evidence that the original account specifies a high-bit-dependent direction, a ramp or a plateau.
+- The program implements the endpoint reduction, computes its widths and tests the reference RGB mapping at endpoints. The full off-rim adapter, generic inverse, temporal diversity histogram, period proof for this control and visual comparison are pending. The registered B2 prefix index hardcodes its split at 129. Reusing it for this law would be wrong.
+
+**Decision rule.** Preserve this construction as an existence proof even if it is rejected on visual grounds. Promote no new field merely because it identifies a seed faster. A further field experiment needs an independently specified fidelity criterion, such as a bound on the duration of stationary endpoint hue and on spatial variation, fixed before any search.
+
+## 8. Engineering map and tests
+
+The following paths are relative to the project root. No production patch is required to test the main recommendation.
+
+| Existing path | Read it for | Preserve or check |
+|---|---|---|
+| `crates/k8dnz-core/src/vision/recipe.rs` | Geometry and fixed calibration | `Geometry::section` has no time input. Retain exact rational geometry. |
+| `crates/k8dnz-core/src/vision/dynamics.rs` | `VisionMachine`, `TickRecord`, terminal state and reset | Stepper supplies real trajectory. Preserve the terminal record. |
+| `crates/k8dnz-core/src/vision/field.rs` and `emission.rs` | Reference RGB and paired sampling | The embedded `MotionEvent::Emit` payload is the reference pair. |
+| `crates/k8dnz-core/src/vision/math/closed_form.rs` and `descriptor.rs` | Known recipe and exact random access | Use `RecipeId::recipe()` and `ClosedForm::emission_at(NonZeroU64)`. Check all clock products. |
+| `crates/k8dnz-core/src/vision/wave_field.rs` and `wave_b_field.rs` | Candidate A and B family surface functions | Generate a genuine record, then call the experimental field's `sample_landing`. A fabricated record of valid shape does not prove its own history. |
+| `crates/k8dnz-core/src/vision/math/wave_b_sequence.rs` | Complete consecutive prefixes | `WaveBSequenceIndex` has calibrated saturation lengths and pulse split. Never pass a sparse reading count as a prefix length. |
+| `crates/k8dnz-core/src/vision/math/wave_b_inverse.rs` | Arbitrary known positive indices | `wave_b_seed_constraints` returns exact seed sets. `inverse_wave_b_emissions` solves the other direction with a supplied seed and a period scan. |
+| `crates/k8dnz-core/src/vision/math/wave_inverse.rs` | `WaveObservation` and Candidate A conventions | A's stored coordinate frame differs from B's unshifted X,Y. |
+| `crates/k8dnz-cli/src/bin/vision.rs` and `vision_repr.rs` | Public reference simulation and existing formats | The simulator runs fixed-v1 reference. Do not assume it has B2 or shifted CLI flags. |
+| `crates/k8dnz-core/tests/vision_wave_b_{field,sequence,inverse}.rs` | Independent examples, malformed inputs, replay and class boundaries | Keep all existing coverage. Use a separate integration test if M7i is adopted. |
+
+### 8.1 Minimal M7i change set if selected
+
+1. **Test only.** Add `crates/k8dnz-core/tests/vision_wave_b_observation_schedules.rs` with independent scalar calculations, named schedules and public-API fixtures. Existing Cargo integration-test discovery requires no new module export or dependency. The companion file is a standalone proof program with `main`. Simply placing it in the tests directory would not register any `#[test]` cases.
+2. **Specification addendum.** Add `docs/vision-observations-m7i.md` citing M7h-v1 by digest. State theorem, hypotheses, lower bounds, example schedules, evidence scope and failed alternatives. The 43 control should have its own clearly labeled section or remain a separate research note.
+3. **Evidence.** Use a fresh `docs/vision-evidence-m7i/` only when recording an accepted run. Save exact toolchain, input digests, test log, summary with counts, scalar covers, example schedule lists, alias checks, reference hash and post-run source check. Keep old records immutable. Do not include build outputs or a target corpus.
+4. **Defer APIs.** Keep all six schedules as test fixtures until there is a caller with a concrete requirement. If a public schedule function becomes useful, specify horizon, indexing, determinism, error behavior and cost first. Expose no new descriptor or production field on the strength of a test.
+
+### 8.2 Acceptance and falsification matrix
+
+| Claim | Independent challenge | Pass condition or response |
+|---|---|---|
+| Model matches the implementation | Compare direct fixed-point equations to real records for both recipes, all four B variants, angular seams, signed low words and clock limits | Every claimed RGB byte and landing matches. Stop at the first reproducible discrepancy. |
+| Reading schedules identify every seed | Second implementation using translated boundary unions or full scalar signatures, separate from the direct neighbor test | Same counts and maximum widths for each axis and branch. Prove disjoint branch images. |
+| The 129-deadline lower bounds are tight | Independently recompute minimum equal-interval covers, preferably with a different method such as farthest reachable start from each anchor | Reproduce [58,58,57] and [57,57,53], check both sides, the disjoint pulse arcs and the fixed 64-grid contradiction. |
+| The active observation matters | Delete 129 or 513 as appropriate and query the inverse | Both s and `s XOR 0x80008000` survive. More than two survivors can be legitimate. |
+| Every reading in a minimum schedule matters globally | Remove each index in turn. Find at least one collision or prove ambiguity across the reduced family. | One successful seed after a deletion cannot disprove a worst-case bound. Provide a colliding pair for each deletion if practical. |
+| Index semantics are correct | Permute observation order while retaining each index, add an exact duplicate, offer a distinct valid pair at the same index | Same set for the first two. Empty set for the conflict. Test invalid RGB and overflow even after a conflict. |
+| No hidden dependence on A/C order or time | Cross-check swapped records, single-index shifts and wrong recipes against an independent evaluator | Report actual feasibility. A wrong but syntactically valid observation can identify a different seed. Do not demand rejection for every perturbation. |
+| Proposed control is tight | Verify both explicit 42-prefix collisions and both arrays of scalar widths at 43. Check first two branch shifts. | Preserve as a separate proof if confirmed. No production update follows automatically. |
+| Baseline preserved | Repeat protected hashes, frozen workspace, reference bytes and direct comparison | Explain any count changes by target. A real regression blocks acceptance of the patch. |
+
+An efficient independent oracle for deletion witnesses searches for adjacent indistinguishable scalar coordinates. A three-point run supplies a same-parity collision directly. Otherwise pair the two axes' ambiguous adjacent runs by parity. Translate the two coordinate pairs into seeds in the same branch and replay them. For a missing active index use the known XOR pair. This produces human-checkable negative fixtures without enumerating billions of seeds.
+
+### 8.3 Resource limits and evidence discipline
+
+The direct neighbor test uses O(Lm) integer comparisons per scalar branch and O(m) offsets, with short-circuit evaluation. The active-spread test costs O(m²). The small horizon cover check uses O(h³) time and O(h) memory. These are bounds on the review algorithms. There is no measured production speed claim. For performance work use fixed release-mode workloads, explicit warm/cold conditions, logical sizes and repeated measurements. Keep benchmark time out of the core.
+
+Use the M7g merged manifest for the accepted tree. The old M7f module fingerprints predate B/B2 registration. Treat mismatches as evidence to investigate, never a reason to restore old modules automatically. The 20 protected entries are a subset of the workspace. Also record fingerprints for the recipe, dynamics, field, emission, CLI, manifests and new tests when sealing a future change.
+
+## 9. Next-session work order
+
+### 9.1 One primary checkpoint
+
+Call the next proposed step **M7i — scheduled observation and seed recovery**. It is complete when another derivation and the public API agree on the six schedules, the reading and deadline bounds are reviewed, and a short evidence record can stand independently. No changes to the motion model, accepted field laws or public interfaces are needed.
+
+| Order | Work | Deliverable | Stop or redirect when |
+|---|---|---|---|
+| 0 | Confirm current source and pending materials by content | Brief source and evidence statement | A mismatch changes which model is being tested. Keep any standalone result scoped to its actual inputs. |
+| 1 | Try to disprove §§4–5 with independent scalar partitions and explicit deletion witnesses | Named fixtures, counts and a proof or smallest counterexample | A surviving collision refutes a claimed schedule. Preserve it and narrow the conclusion. |
+| 2 | Run the real inverse and forward replay with controls | One isolated test file, actual results and protected-source comparison if implementation is requested | No test may silently substitute the reference payload for B2 colors. |
+| 3 | Record M7i independently of M7h | One addendum and a succinct decision | Leave any Git staging or publication to Stevan. |
+| 4 | Choose the next fidelity or mathematics question | P4 stills if selected, otherwise a bounded earliest-43 investigation | Do not start an open-ended field sweep or jump to M8. |
+
+### 9.2 Three prompts ready for the next session
+
+**Prompt 1 · Start here**
+
+> Resume K8DNZ from the accepted M7h-v1 baseline. Read K8DNZ_NEXT_SESSION.md, the current source and the attached k8dnz_m7i_audit.rs. Complete a falsification-first review of proposed M7i. Independently check the 43-reading bound, the fixed-v1 65-reading proof, the shifted deadline minima of 58 and 54, and the two 43-reading shifted schedules. Use a second scalar partition or covering method, generate actual collision witnesses after deleting observations, and compare the exact schedules with the public B2 forward and inverse APIs. Return concrete results, any counterexample, the smallest useful test-only checkpoint and one decision. Keep the 43-consecutive control separate. Follow the project instructions, use Rust and Bash, preserve pending work, and perform no Git or permission checks. Use a disposable copy if branch placement is unresolved. No M8, new codec, default change or renderer in this step.
+
+**Prompt 2 · After the mathematical review**
+
+> Use the reviewed result to prepare or implement only the M7i integration test and specification addendum from §8.1. If a theorem failed, preserve its minimal counterexample and revise only the affected claim. Run the deadline and flexible schedules, removal and malformed-input controls and deterministic replay. Provide complete files with paths and actual logs. Keep the M7h baseline immutable and leave the production modules, public APIs and formats unchanged. Work in a disposable copy if the intended branch is unavailable. Do not run Git or permission checks.
+
+**Prompt 3 · Close the checkpoint**
+
+> Review the actual results, fix any narrow failure, run the frozen workspace and verify the protected hashes and 96-byte reference in an empty working directory. Produce a concise versioned evidence record with exact schedules, latency, counts, proof scope, limitations and one recommended next step. Distinguish verified results from open proposals and preserve any negative findings. Keep P4 deferred unless I explicitly select it. Keep all compression work suspended.
+
+If only one session is available, prioritize Prompt 1 and its concrete evidence. If the user has already requested the test file and the proof survives, complete the narrow test and regression in that session. The prompts are a convenience, not a requirement to wait between routine steps.
+
+### 9.3 What comes after the checkpoint
+
+**First preference for the original objective, when selected — P4.** Numerical self-consistency cannot answer whether the motion looks right. Begin with stills generated from Rust records and a Rust-sampled field grid. Keep the reference first. Show A, B2/7 and B2/2 with identical camera, geometry, seed, tick and sampling density as comparisons. Include the new control only as a labeled diagnostic after its full surface is independently implemented.
+
+| Frames | What to inspect |
+|---|---|
+| 0, 32, 96 | Top view, correct opposite motion, no early transfer |
+| 127, 128 | Same two dots, same contact world coordinates, no jump |
+| 160, 192, 224 | Oblique view, stationary geometry, simultaneous height, opposite dots, wall motion |
+| 255, 256 | Simultaneous upper diameter, local color pickup, identity order |
+| Visual hold after 256 | Fixed horizontal positions and captured colors during a short straight upward departure. Zero new simulated ticks. |
+| Selected matched phases near emissions 128 and 129 | The B and B2 paths share early behavior. Compare a high-bit-one seed and its XOR partner where the pulse actually becomes active. |
+
+Hide the inferred centerline and labels in the normal black-background view. Keep diagnostic overlays separate. Use a fixed mesh and camera per view, two active dots, no audio coupling and no frame-rate-derived state. Only projection may use floating point and a configurable turn-to-angle scale. Record Stevan's assessment of release position, handedness, turn count, color acquisition and departure as confirmed, corrected or unresolved. A numerical pass cannot substitute for this judgment.
+
+**If P4 remains deferred — earliest completion of 43 observations.** Minimize the last selected n separately for shifted B2/2 and B2/7. The current certified intervals are `130 ≤ n* ≤ 46,789` and `130 ≤ n* ≤ 58,704`. An impossibility result through 129 is already available. These lower ends are weak. Start with horizons 256, 512, 1,024, 2,048 and 4,096. Use equal-interval covers to rule out horizons cheaply. Require one common schedule for both branches, both parity conditions and a cross-branch test. A failed heuristic search supplies no lower bound. For larger h avoid running the cubic routine unmodified. Use sorted gaps, greedy jumps with precomputed next indices, constructive schedules and an independent verifier. Stop after a reproducible better witness or a proved stronger lower bound. Preserve the previous certificate if a search is inconclusive.
+
+**Later mathematical alternatives.** For selectable time with known seed, count distinct increasing subsequences, including repeated colors. For unknown time and seed, explicitly model the union of schedule images and count overlap. For a future field study, decide fidelity limits before optimizing latency. A full shifted diversity histogram or Candidate C surface should wait until its result could change a decision. The current evidence supports keeping both β choices.
+
+**M8 remains closed.** Only a separate explicit decision can reopen independent-data testing. If later authorized, predeclare the question, freeze held-out data before tuning, include native reachable positives and shuffled, random and already-compressed negatives, count all side information, decode with the source absent and compare byte-for-byte against independent baselines. Historical ARK sizes and generated-stream replay are excluded from claims about this mechanism.
+
+## 10. Reproduction and evidence
+
+### 10.1 Standalone proof check
+
+Run from the directory containing the supplied `k8dnz_m7i_audit.rs`. It uses the Rust standard library. The run writes into a new temporary directory. The workspace and data files are unnecessary for this mode.
+
+```bash
+(
+set -e
+set -o pipefail
+unset UPDATE_GOLDENS
+tmp=$(mktemp -d)
+rustc --edition=2021 -O k8dnz_m7i_audit.rs -o "$tmp/check"
+"$tmp/check" | tee "$tmp/standalone.log"
+shasum -a 256 "$tmp/standalone.log"
+)
+```
+
+### 10.2 Optional public API replay with the local M7h snapshot
+
+Start in the same directory. This version copies the manifests and crates, builds only the unchanged core using cached dependencies and activates the verifier's `with_core` section. The repository path matches this review. If the workspace moved, substitute its actual root. A missing local cache is an environment limitation. Keep the standalone proof result separate.
+
+```bash
+(
+set -e
+set -o pipefail
+unset UPDATE_GOLDENS
+audit="$PWD/k8dnz_m7i_audit.rs"
+repo=/Users/mymac/Desktop/K8DNZ
+tmp=$(mktemp -d)
+cd "$repo"
+shasum -a 256 -c docs/vision-evidence-m7g/protected-source-hashes.txt
+shasum -a 256 -c docs/vision-evidence-m7h/specification-sha256.txt
+(
+cd docs/vision-evidence-m7g
+shasum -a 256 -c evidence-sha256.txt
+)
+cp -R Cargo.toml Cargo.lock crates "$tmp/"
+cd "$tmp"
+cargo build --frozen -p k8dnz-core --target-dir "$tmp/target"
+d="$tmp/target/debug"
+rustc --edition=2021 -O --cfg with_core --extern "k8dnz_core=$d/libk8dnz_core.rlib" -L "dependency=$d/deps" "$audit" -o "$tmp/check"
+"$tmp/check" | tee "$tmp/core.log"
+shasum -a 256 "$tmp/core.log"
+)
+```
+
+The 12 API seeds are `00000000`, `00000001`, `00004000`, `00008000`, `12345678`, `ABCDEF01`, `FFFFFFFF`, `80008000`, `000D0008`, `000D0009`, `00110004` and `00120004`. The extra four are collision fixtures. The actual core run produced the following exact stdout. The standalone run omits only the line beginning `CORE`.
+
+
+```text
+fixed beta=2 b=0 distinct=224
+fixed beta=2 b=1 distinct=255
+deadline beta=2 min_A0_A1_Cprior=[58, 58, 57]
+B2/2 T=256 m=65 last=129 axes=[((65536, 1), (65536, 1)), ((65536, 1), (65536, 1))] spread=256
+B2/2 T=255 m=43 last=46789 axes=[((52472, 2), (65536, 1)), ((52472, 2), (65536, 1))] spread=257
+deadline B2/2 T=255 m=58 last=129 axes=[((65336, 2), (65536, 1)), ((65336, 2), (65536, 1))] spread=127
+fixed beta=7 b=0 distinct=241
+fixed beta=7 b=1 distinct=256
+odd active beta=7 side=0 distinct_mod128=40
+odd active beta=7 side=1 distinct_mod128=40
+deadline beta=7 min_A0_A1_Cprior=[57, 57, 53]
+B2/7 T=256 m=65 last=129 axes=[((65536, 1), (65536, 1)), ((65536, 1), (65536, 1))] spread=256
+B2/7 T=255 m=43 last=58704 axes=[((47944, 2), (65536, 1)), ((47944, 2), (65536, 1))] spread=257
+deadline B2/7 T=255 m=54 last=129 axes=[((62576, 2), (65536, 1)), ((62576, 2), (65536, 1))] spread=127
+control T=256 m=43 last=43 axes=[((65536, 1), (47326, 2)), ((47326, 2), (65536, 1))] spread=32512
+T=256 collision42=000D0008,000D0009 at43=[1394, 1474],[1395, 1474]
+control T=255 m=43 last=43 axes=[((65536, 1), (60412, 2)), ((60412, 2), (65536, 1))] spread=32080
+T=255 collision42=00110004,00120004 at43=[1394, 1313],[1395, 1313]
+CORE unique=72 alias_controls=72 ordered_pairs=3936 control_rgb=2064
+M7I_FINITE_CERTIFICATES=PASS
+```
+
+A failed assertion during development of the independent checker exposed a coordinate-frame mistake in the valuation test. It was analyzing offsets with the static phase constants still present. The final version subtracts 64 in units of 256 modulo 128 on both sides, exactly as in §5.1. The project source required no fix. The optimized standalone run and the build linked to the real core agree on all shared output.
+
+### 10.3 Regression after an accepted change
+
+The following guarded repeat uses a disposable snapshot. It reports actual totals and compares the reference output to the accepted bytes. Do not expect the old exact test count after adding a real integration target. The known 414 applies to the untouched M7g.6d source state.
+
+```bash
+(
+set -e
+set -o pipefail
+unset UPDATE_GOLDENS
+repo=/Users/mymac/Desktop/K8DNZ
+tmp=$(mktemp -d)
+mkdir "$tmp/source" "$tmp/empty"
+cd "$repo"
+shasum -a 256 -c docs/vision-evidence-m7g/protected-source-hashes.txt
+cp -R Cargo.toml Cargo.lock crates fixtures tests text configs "$tmp/source/"
+cd "$tmp/source"
+cargo test --workspace --frozen --target-dir "$tmp/target" 2>&1 | tee "$tmp/regression.log"
+awk '/^test result:/ {n+=1;p+=$4;f+=$6;s+=$8} END {print "targets",n,"passed",p,"failed",f,"ignored",s; if(!n || f) exit 1}' "$tmp/regression.log"
+cd "$tmp/empty"
+"$tmp/target/debug/vision" --pairs 16 --seed 0 --max-ticks 4096 --trace --raw > "$tmp/ref.bin" 2> "$tmp/trace.log"
+test "$(wc -c < "$tmp/ref.bin")" -eq 96
+cmp "$tmp/ref.bin" "$repo/docs/vision-evidence-m7g/reference-first16.bin"
+printf '%s  %s\n' e912e64067b89d53f0bd11e9c32eede2f426aae692a0d4e096401544dcec5aa6 "$tmp/ref.bin" | shasum -a 256 -c -
+cd "$repo"
+shasum -a 256 -c docs/vision-evidence-m7g/protected-source-hashes.txt
+printf 'Evidence retained in %s\n' "$tmp"
+)
+```
+
+### 10.4 Content fingerprints
+
+Hashes below are SHA-256. They identify the files checked in this review. The local full bundle and notes hashes refer to the matching local files. Only the reviewed attachment ranges were compared for those two long files. The plan and the full dossier text matched their respective local copies, with terminal newline normalization for the text comparison.
+
+| Item | SHA-256 |
+|---|---|
+| Local `codebundle.md`, 3,068,073 bytes | `6dc3a67d9e58e73013bf0f9d636d54c91f154a6fbb4bd7a07b071305e9015ec6` |
+| Local `NOTES3.MD`, 968,116 bytes | `f4ab1c722cfb4966311daeb1b430fc64b0150240be970c4704eb21d11c6b6b7c` |
+| Local `docs/UPDATED_BUILDPLAN.MD` | `273306fbb1f7019e75654cfd023e5634c86ff1459b566dcf5034a567e8cf813a` |
+| Latest dossier lines 19,163–23,583 in notes, 209,054 bytes | `ea0e23c9d24ef0c3d7d5c18e0eaf034b8f1d6cf5323baacb2d632dfcbdb3c911` |
+| Accepted `docs/vision-wave-m7h.md` | `48d10f9f654e51cb0f91381b4cdf84e74de833e86ca15c3e80c618f8c04a681f` |
+| Companion `k8dnz_m7i_audit.rs` | `6699daae7b21c7f26240053614d52d729da1c59a5118deb1a490e324b4d117b9` |
+| Standalone stdout | `ec346042584617e1edbfa5854bd990d4e44fa903e5358bc8ed56f762a93bc813` |
+| Public API replay stdout | `c70dea4eb47e1cc512ba00d05ee021b230d9e1f3930b6fc899ff2b393e332ffd` |
+
+## 11. Handoff checklist
+
+- Paste the four paragraphs in `K8DNZ_PROJECT_INSTRUCTIONS.md` into the next project's instruction area. Use §9.2, Prompt 1 as the first request.
+- Attach this plan, the verifier and the newest source bundle. Include `docs/vision-wave-m7h.md` separately if the local checkout will be unavailable. The bundle excludes Markdown documents, Cargo.lock and parts of the evidence. A bundle alone cannot reproduce the locked full workspace run.
+- Include the original build plan and visual reference if P4 or a mechanical correction is selected. The 4,421-line pasted dossier duplicates the final part of NOTES3. The older nested notes are useful for provenance and do not need to be pasted repeatedly.
+- Preserve M7h-v1 as the last accepted record until an independent review of M7i is complete. Do not count the proof executable as a production field, or successful recovery as a codec benchmark.
+- End the following session with one compact record covering the question, assumptions, equations, counterexamples, files changed, commands run, numeric evidence, unresolved limitations and the single next decision. Avoid appending another copy of the historical notes.
+
+**Bottom line.** The current system already supports exact seed recovery with fewer readings than the full 129-pair prefix. Verify that result first. The 43-consecutive construction shows how far the mathematics can go under a changed law. Whether those waves resemble the original vision is a separate, observable question.
+
+
+
+### END NOTES - DECEMBER 13 2026 - 18:05 CST
+
+### BEGIN NOTES - DECEMBER 13 2026 - 20:10 CST
+
+# K8DNZ / CADENCE ALGORITHM
+# Comprehensive Research and Development Carryover
+
+**Session:** December 13–14, 2026  
+**Project owner:** Stevan White  
+**Repository:** Y3LLOWVESTS/K8DNZ  
+**Local repository:** `/Users/mymac/Desktop/K8DNZ`  
+**Implementation language:** Rust  
+**Scripting language:** Bash  
+**Latest accepted mathematical milestone:** M7j-v1  
+**Latest full regression:** 421 passed, 0 failed, 1 intentionally ignored  
+**Visual verification:** Concluded at the direction of the project owner  
+**Next proposed major research phase:** M8 — Independent-data representation and mathematical addressability
+
+---
+
+# PART I — EXECUTIVE HANDOFF
+
+## 1. Read this first
+
+K8DNZ has completed a substantial reconstruction and mathematical investigation of the geometric mechanism originally described by Stevan.
+
+The project is no longer merely an attempt to produce a deterministic color generator. We now possess a working fixed-frustum mechanism, exact integer equations, closed-form trajectory access, multiple independently characterized color-field models, mathematically verified sequence capacities, exact inverse algorithms, minimum-observation proofs and certified temporal observation schedules.
+
+The most significant recent accomplishment is the demonstration that the B2 color-field family can uniquely distinguish all 4,294,967,296 possible 32-bit seeds through appropriately selected ordered color-pair observations.
+
+We subsequently established the minimum observation count for the investigated field and recipe combinations and examined the mathematical tradeoff between the number of observations and the time required for complete recovery.
+
+All four stages of the latest observation–deadline investigation have been reproduced from an isolated source snapshot contained within the K8DNZ repository.
+
+The actual production Rust APIs have independently corroborated the mathematical certificates through permanent integration tests.
+
+The project owner has also inspected the interactive visual reconstruction and stated that it looks approximately right. He subsequently instructed us to discontinue further visual verification because he believes the original vision is now adequately understood.
+
+**Do not restart the visual verification process.**
+
+The next major question concerns whether the mathematical properties of the reconstructed mechanism can be used to represent independently supplied information efficiently and reversibly.
+
+That question remains open.
+
+We have not yet demonstrated a fundamentally new compression capability, established scientific novelty against existing literature or shown that arbitrary external data can be compactly represented through the reconstructed mechanism.
+
+## 2. Current project status
+
+| Milestone | Description | Status |
+|---|---|---|
+| P0–P3 | Original fixed-frustum reconstruction | Verified |
+| M1 | Modular simultaneous contact mathematics | Verified |
+| M2 | Closed-form motion and emission access | Verified |
+| M3 | Field periodicity and symmetry | Verified |
+| M4 | Reference color-pair inversion | Verified |
+| M5 | Sequence capacity and representation accounting | Verified |
+| M6 | Reference regression and specification | Verified |
+| M7a–M7d | Color-field characterization | Verified |
+| M7e | Canonical sequence indexing | Verified |
+| M7f | Exact inverse constraints | Verified |
+| M7g | Alternative B/B2 color-field research | Verified |
+| M7h | Mathematical specification consolidation | Verified |
+| M7i | Minimum-observation mathematics | Verified |
+| M7j.1 | Exact circular coverage reduction | Verified |
+| M7j.2 | Coupled constructive schedules | Verified |
+| M7j.3 | Mandatory-observation lower bounds | Verified |
+| M7j.4 | Bounded combinatorial search | Completed; inconclusive refinements |
+| M7j.5 | Production API verification | Verified |
+| M7j.6 | Full mathematical reproduction and regression | Verified |
+| P4.1 | Deterministic visual data exporter | Verified |
+| P4.2 | Interactive visual laboratory | Viewed and accepted in general appearance |
+| P4.3–P4.6 | Additional visual verification | Waived by project owner |
+| M8 | Independent-data research | Proposed; authorization required |
+| Scientific novelty assessment | Literature and prior-art comparison | Pending |
+| Compression evaluation | Independent-data performance | Pending |
+
+The visual milestone is closed by user decision, not by claiming that every proposed visual acceptance test was executed.
+
+The mathematical milestone M7j-v1 is complete at its declared scope.
+
+## 3. Latest instructions from the project owner
+
+The following decisions supersede earlier recommendations:
+
+1. All project development, experimental research, generated artifacts and evidence must remain within the K8DNZ repository directory.
+2. Large regenerable outputs should be excluded from Git using targeted `.gitignore` rules.
+3. Essential research materials must remain available to independent researchers who fork the repository.
+4. Further visual verification is unnecessary.
+5. Do not use Python.
+6. Use Rust for implementation and Bash for scripting.
+7. Provide complete paste-ready files and explicit repository-relative paths.
+8. Bash code blocks must not contain comments.
+9. Preserve existing verified results and avoid destructive or unnecessary modifications.
+10. Do not perform Git operations unless explicitly authorized by the project owner.
+
+The user is particularly concerned about reproducibility if a significant discovery occurs.
+
+A discovery that cannot be independently reproduced from the repository is not an acceptable final result.
+
+## 4. Central research philosophy
+
+The original vision is the design inspiration.
+
+The mathematical implementation is an engineering reconstruction.
+
+The two must not be confused.
+
+A mathematically successful field law is not automatically a uniquely correct interpretation of the original vision. Likewise, subjective visual fidelity is not proof that a mechanism has unusual information-theoretic properties.
+
+Our methodology is:
+
+- Reconstruct the mechanism faithfully.
+- Express it through exact mathematical rules.
+- Identify its measurable properties.
+- Attempt to disprove proposed conclusions.
+- Verify mathematical results independently.
+- Corroborate them through production Rust APIs.
+- Preserve sufficient evidence for independent reproduction.
+- Evaluate novelty and practical usefulness without exaggeration.
+
+The objective is scientific discovery, not manufacturing evidence to support a predetermined conclusion.
+
+---
+
+# PART II — THE ORIGINAL VISION AND ENGINEERING RECONSTRUCTION
+
+## 5. Original mechanism
+
+The original account describes three circles, designated A, B and C, with identical circumferences.
+
+Circle B forms the small lower rim of a single upright truncated cone.
+
+The cone is stationary. Its geometry does not expand, contract, rotate or move.
+
+A dot orbits circle A counterclockwise. A second dot orbits circle C clockwise.
+
+Their free-orbit velocities are different and steady.
+
+The dots orbit independently until their positions simultaneously align along an inferred horizontal centerline.
+
+At the appropriate alignment, both dots leave their respective circles and enter the lower rim of the frustum.
+
+They then move upward in perfect tandem, spiraling on opposite sides of the surface.
+
+Their angular separation remains exactly half a revolution.
+
+Both dots reach corresponding heights simultaneously.
+
+The frustum surface carries continuously changing, orderly waves of color.
+
+Upon reaching the upper centerline together, each dot takes the color present at its local surface position.
+
+They cease spiraling and depart upward together as an ordered color pair.
+
+Incorrect timing can lead to a different color pair or no emission.
+
+The original setting included a black background and a steady high-pitched hum. No mathematical function has been established for the hum.
+
+## 6. Non-negotiable mechanical invariants
+
+Preserve the following in the accepted reference mechanism:
+
+- Equal circumferences for A, B and C.
+- B is the lower rim of the frustum.
+- Fixed, stationary geometry.
+- Exactly two active dots.
+- Opposite free-orbit directions.
+- Different free-orbit speed magnitudes.
+- Simultaneous lower contact.
+- Position-preserving transfer.
+- Shared angular velocity during ascent.
+- Equal heights during ascent.
+- Half-turn separation during ascent.
+- Exact upper-rim alignment requirement.
+- Ordered A-then-C emission.
+- No emission from invalid landings.
+- Deterministic timing independent of display rendering.
+
+Do not introduce a third dot, a moving cone, arbitrary teleportation, hidden clock adjustments or accumulated path colors without a separately justified experimental proposal.
+
+## 7. Fixed-point arithmetic
+
+The core operates using unsigned 32-bit turns.
+
+Define:
+
+    Q = 2^32
+    H = Q / 2
+    U = Q / 256
+
+A complete revolution is represented mathematically by Q.
+
+Stored angular phases wrap modulo Q.
+
+No floating-point arithmetic or π is needed for core dynamics, field sampling, inverse constraints or sequence indexing.
+
+Configurable π/tau and floating-point calculations are permitted exclusively within visualization.
+
+The tick counter is deterministic and independent of wall-clock time.
+
+Clock overflow is checked.
+
+Angular arithmetic wraps deliberately.
+
+## 8. Accepted geometry
+
+The reference calibration uses:
+
+    Base radius: 128
+    Upper radius: 256
+    Height: 640
+    Center A: -256
+    Center B: 0
+    Center C: +256
+
+The circles are tangent in this engineering reconstruction.
+
+For climb step j out of N total steps:
+
+    radius(j) = r + (R - r) * j / N
+
+    height(j) = Z * j / N
+
+In the accepted calibration:
+
+    N = 128
+    radius(j) = 128 + j
+    height(j) = 5j
+
+The core represents geometry using exact integer ratios.
+
+Geometry has no time dependence.
+
+The specific dimensions, tangency and numerical calibration remain engineering choices, not measured physical quantities from the original experience.
+
+## 9. Fixed-v1 recipe
+
+The accepted reference recipe uses:
+
+    Initial A phase = H
+    Initial C phase = 0
+
+    Free A step = +5U
+    Free C step = -7U
+
+    Shared climb step = +3U
+
+    Climb duration = 128 ticks
+
+At lower contact:
+
+    A incoming phase = 0
+    C incoming phase = H
+
+After converting to B-centered angular coordinates:
+
+    A phase = H
+    C phase = 0
+
+This conversion preserves the world-space position of each dot.
+
+The fixed-v1 reference has:
+
+    Contact tick = 128
+    Landing tick = 256
+    Cycle duration = 256 ticks
+
+During the climb, both dots travel 1.5 complete revolutions.
+
+The shifted-v1 recipe changes the initial free phases by one free-orbit step, giving:
+
+    Contact tick = 127
+    Landing tick = 255
+    Cycle duration = 255 ticks
+
+Both recipes preserve the same geometry and valid landing diameter.
+
+## 10. Reference trajectory
+
+The following phases are expressed in units of U.
+
+| Tick | Stage | A | C | Climb step |
+|---:|---|---:|---:|---:|
+| 0 | Initial | 128 | 0 | — |
+| 1 | Free | 133 | 249 | — |
+| 32 | Free | 32 | 32 | — |
+| 96 | Free | 96 | 96 | — |
+| 127 | Free | 251 | 135 | — |
+| 128 | Transfer | 128 | 0 | 0 |
+| 129 | Climb | 131 | 3 | 1 |
+| 160 | Climb | 224 | 96 | 32 |
+| 192 | Climb | 64 | 192 | 64 |
+| 224 | Climb | 160 | 32 | 96 |
+| 255 | Climb | 253 | 125 | 127 |
+| 256 | Emission | 0 | 128 | 128 |
+
+Ticks 32 and 96 are false alignments: the local angular phases agree, but the dots do not occupy the required simultaneous inward contact points.
+
+No transfer occurs on those ticks.
+
+The current machine emits one ordered RGB pair at the valid landing and retains the terminal record before internally resetting for the next cycle.
+
+The exact restart and presentation of departure remain modeling choices. The visual departure pose does not introduce additional simulated ticks.
+
+## 11. Frozen reference stream
+
+For fixed-v1 with seed zero:
+
+| Pair | Tick | A RGB | C RGB |
+|---:|---:|---|---|
+| 1 | 256 | 00A0FF | FF5F00 |
+| 2 | 512 | FF00C0 | 00FF3F |
+| 3 | 768 | E0FF00 | 1F00FF |
+| 4 | 1024 | 00FFFF | FF0000 |
+
+The first sixteen pairs occupy exactly 96 bytes.
+
+Their frozen SHA-256 fingerprint is:
+
+    e912e64067b89d53f0bd11e9c32eede2f426aae692a0d4e096401544dcec5aa6
+
+This fingerprint survived all subsequent mathematical research, permanent integration test installations and the M7j.6 reproduction.
+
+The original reference field must remain unchanged.
+
+Alternative field models must not silently replace its historical behavior.
+
+---
+
+# PART III — MATHEMATICAL FOUNDATIONS BEFORE M7i
+
+## 12. Production architecture
+
+The new fixed-frustum implementation is isolated from the historical Cadence implementation under:
+
+    crates/k8dnz-core/src/vision/
+
+Key files:
+
+| File | Responsibility |
+|---|---|
+| `mod.rs` | Public exports |
+| `recipe.rs` | Geometry and recipe definitions |
+| `dynamics.rs` | Exact state-machine evolution |
+| `field.rs` | Original reference color field |
+| `emission.rs` | Authorized ordered color sampling |
+| `wave_field.rs` | Candidate A color field |
+| `wave_b_field.rs` | B/B2 experimental fields |
+| `math/alignment.rs` | Modular contact equations |
+| `math/closed_form.rs` | Direct trajectory and emission access |
+| `math/period.rs` | Period analysis |
+| `math/inverse.rs` | Reference inverse |
+| `math/capacity.rs` | Exact capacity calculations |
+| `math/sequence.rs` | Reference sequence indexing |
+| `math/descriptor.rs` | Recipe identifiers and descriptors |
+| `math/representation.rs` | Reference representation accounting |
+| `math/wave_sequence.rs` | Candidate A sequence indexing |
+| `math/wave_inverse.rs` | Candidate A inverse |
+| `math/wave_b_sequence.rs` | B/B2 sequence indexing |
+| `math/wave_b_inverse.rs` | B/B2 inverse |
+
+The two standalone CLI binaries are:
+
+    crates/k8dnz-cli/src/bin/vision.rs
+
+    crates/k8dnz-cli/src/bin/vision_repr.rs
+
+Existing legacy modules remain intact.
+
+No new crate or dependency was required for the fixed-frustum reconstruction or the mathematical stages discussed here.
+
+## 13. Closed-form model
+
+The `ClosedForm` implementation supplies direct access to trajectory records and authorized emissions without iterating through every preceding tick.
+
+This is important for future research involving large observation indices.
+
+Use the existing implementation rather than inventing a second trajectory model.
+
+Public APIs used during recent verification include:
+
+    ClosedForm::new(recipe, seed)
+
+    model.record_at(tick)
+
+    model.cycle_ticks()
+
+    model.emission_at(nonzero_emission_index)
+
+The closed-form records were compared against the actual stepping simulator throughout the research.
+
+The visualization exporter subsequently performed another 132,349 exact record comparisons.
+
+## 14. Original reference color field
+
+The reference field is an integer hue ramp on a six-sector RGB perimeter.
+
+The hue depends on:
+
+- Angular surface phase.
+- Height.
+- Absolute simulation tick.
+- Seed.
+
+Brightness increases deterministically with height.
+
+The surface field is sampled at the two authorized landing coordinates.
+
+The original model produces complementary opposite colors.
+
+This was found to impose a significant restriction on its pointwise output alphabet.
+
+The restriction is a property of the reference formula, not a necessary feature of the physical mechanism.
+
+## 15. Candidate A
+
+Candidate A is identified as:
+
+    wave-a-v1
+
+It uses an antipodal decomposition of the seed's common and differential coordinates.
+
+The differential term varies over the angular surface.
+
+This removes the original field's forced complementary relationship while preserving a single deterministic surface function.
+
+Candidate A has implemented:
+
+- Exact surface sampling.
+- Landing adapters.
+- Pointwise alphabet characterization.
+- Canonical prefix indexing.
+- Rank and unrank.
+- Exact inverse seed constraints.
+
+Do not repeat the M7a–M7f implementation.
+
+## 16. B and B2 fields
+
+The B family introduces a triangular temporal differential.
+
+The B2 family adds a delayed common pulse controlled by the high seed bit.
+
+The pulse resolves the remaining two-to-one ambiguity in complete seed identification.
+
+The production field identifiers are:
+
+    wave-b-v1-beta2
+    wave-b-v1-beta7
+    wave-b2-v1-beta2
+    wave-b2-v1-beta7
+
+The corresponding Rust variants are:
+
+    WaveBField::Triangle2
+    WaveBField::Triangle7
+    WaveBField::Modulated2
+    WaveBField::Modulated7
+
+Both beta choices should remain available.
+
+Neither has been established as universally superior.
+
+The mathematical superiority of a field for a particular metric does not imply greater visual fidelity or greater compression capability.
+
+## 17. Exact sequence capacity results
+
+The following table preserves the mathematical capacities established before the recent observation-schedule research.
+
+All implemented fields use the same 32-bit seed domain.
+
+| Field | Pointwise pairs | Fixed maximum prefix capacity | Shifted maximum prefix capacity |
+|---|---:|---:|---:|
+| Reference | 1,530 | 12,240 | 3,133,440 |
+| Candidate A | 2,340,900 | 149,817,600 | 2,147,483,648 |
+| B/2 | 2,340,900 | 2,147,483,648 | 2,147,483,648 |
+| B/7 | 2,340,900 | 2,147,483,648 | 2,147,483,648 |
+| B2/2 | 2,340,900 | 4,294,967,296 | 4,294,967,296 |
+| B2/7 | 2,340,900 | 4,294,967,296 | 4,294,967,296 |
+
+The exact emission-sequence periods for the investigated recipes are:
+
+| Field family | Fixed-v1 | Shifted-v1 |
+|---|---:|---:|
+| Reference | 16 | 4096 |
+| Candidate A | 16 | 4096 |
+| B | 256 | 65536 |
+| B2 | 256 | 65536 |
+
+Complete consecutive-prefix capacities saturate at:
+
+| Field | Fixed-v1 readings | Shifted-v1 readings |
+|---|---:|---:|
+| Reference | 8 | 2048 |
+| Candidate A | 8 | 66 |
+| B/2 | 64 | 57 |
+| B/7 | 77 | 53 |
+| B2/2 | 129 | 129 |
+| B2/7 | 129 | 129 |
+
+A mathematical Candidate C endpoint construction also exists in the earlier research.
+
+It is not an implemented full-surface production field and must not be represented as one.
+
+## 18. Interpret capacities correctly
+
+The B2 fields distinguish all 32 bits of the existing seed.
+
+They do not produce additional independently selectable information.
+
+The total number of possible streams generated by a fixed recipe, fixed field, fixed origin and a single 32-bit seed cannot exceed 2^32.
+
+The output stream may occupy millions of bytes while remaining selected by only 32 seed bits and its shared deterministic law.
+
+The size of generated output is not a measurement of newly created information.
+
+The improvement from 12,240 distinguishable fixed reference sequences to 2^32 distinguishable B2 sequences is a cardinality improvement.
+
+It is not a compression ratio.
+
+This distinction is central to all future M8 research.
+
+## 19. Existing representation formats
+
+The earlier M5 research implemented two reference representation formats.
+
+### K8S1
+
+K8S1 compactly describes a sequence that belongs to the native reachable reference sequence family.
+
+Layout:
+
+    Four bytes: K8S1 identifier
+    One byte: recipe identifier
+    Eight bytes: pair count
+    Remaining bytes: canonical selector
+
+The header occupies 13 bytes.
+
+For sufficiently long fixed-v1 sequences, the selector requires 14 meaningful bits and the total descriptor occupies 15 bytes.
+
+For sufficiently long shifted-v1 sequences, the selector requires 22 meaningful bits and the total descriptor occupies 16 bytes.
+
+These are valid compact descriptions of native reachable sequences.
+
+They do not demonstrate that arbitrary source files belong to those sequence families.
+
+### K8T1
+
+K8T1 is an earlier reversible timing-based representation for independent bytes.
+
+The existing demonstration expands data rather than compressing it.
+
+It accounts for 12 timing-selection bits per input byte, plus header and necessary padding.
+
+For seven input bytes, the descriptor occupies 23 bytes.
+
+For 4,096 input bytes, the descriptor occupies 6,156 bytes.
+
+These are useful negative baselines.
+
+Do not reimplement them under a new name and mistake exact reconstruction for a new compression result.
+
+---
+
+# PART IV — M7i: MINIMUM OBSERVATION MATHEMATICS
+
+## 20. Research objective
+
+Before M7i, we knew that the B2 fields could uniquely identify a seed from 129 consecutive observations.
+
+We then asked:
+
+Can fewer strategically chosen observations identify the same unknown seed?
+
+This question was answered affirmatively.
+
+The investigation concerns:
+
+- One unknown shared 32-bit seed.
+- A known mechanical recipe.
+- A known field law.
+- A known time origin.
+- Known, predetermined positive observation indices.
+- Exact ordered RGB pairs.
+- No measurement noise.
+- No target-dependent choice of observation schedule.
+
+These assumptions are essential.
+
+The result does not automatically apply when the schedule itself is unknown or selected to encode external information.
+
+## 21. Mathematical endpoint model
+
+Define:
+
+    L = 65536
+    M = 32768
+    K = 1530
+
+Split a 32-bit seed s into:
+
+    u = s >> 16
+    v = s & 65535
+    b = u >> 15
+
+Define the endpoint coordinates:
+
+    X = (u + v) mod L
+    Y = (u - v) mod L
+
+X and Y necessarily have equal parity.
+
+The two seeds associated with each admissible coordinate pair are distinguished by the high branch bit b.
+
+The original alias relationship is:
+
+    s' = s XOR 0x80008000
+
+For emission index n and cycle duration T:
+
+    r = (T * n) mod L
+
+Define:
+
+    W = min(r, L - r)
+
+    J = max(0, min(r - M, L - r))
+
+For beta in {2, 7}, the endpoint offsets are:
+
+    dA = L/4 + 80*r + beta*W + b*J
+
+    dC = 3*L/4 + 80*r - beta*W + b*J
+
+The scalar color quantizer is:
+
+    q(z) = floor(K * (z mod L) / L)
+
+The ordered palette ranks are:
+
+    qA = q(X + dA)
+    qC = q(Y + dC)
+
+The palette maps each of the 1,530 ranks to a unique full-brightness RGB perimeter color.
+
+The six sectors use:
+
+    sector = rank / 255
+    up = rank mod 255
+    down = 255 - up
+
+Palette sectors:
+
+    0: [255, up, 0]
+    1: [down, 255, 0]
+    2: [0, 255, up]
+    3: [0, down, 255]
+    4: [up, 0, 255]
+    5: [255, 0, down]
+
+This provides an independent endpoint oracle for checking production RGB values.
+
+## 22. Scalar partition theorem
+
+Each selected observation introduces translated scalar quantizer boundaries.
+
+For a fixed seed branch, the selected observations partition the X and Y domains into circular intervals.
+
+The same-parity constraint produces an exact injectivity criterion:
+
+- One axis must have maximum partition width one.
+- The other axis must have maximum partition width at most two.
+
+The two axes need not both be fully resolved individually.
+
+This is an important consequence of the seed-coordinate lattice.
+
+It allows a set of observations to identify the complete seed even when one scalar coordinate retains a small ambiguity that the parity relation eliminates.
+
+## 23. Circular coverage reduction
+
+The original scalar domain has 65,536 positions.
+
+The coverage problem can be transformed exactly into a circular domain of length 32,768.
+
+For scalar offset d, define:
+
+    t = (-765 * d) mod 32768
+
+Complete scalar resolution is equivalent to covering that circular domain using intervals of width 765 beginning at the transformed starts.
+
+Maximum scalar width two is equivalent to coverage using intervals of width 1530 with starts:
+
+    (t - 765) mod 32768
+
+The reason is that the width-two condition prohibits two consecutive unresolved original boundaries.
+
+The second transformed coverage test is the union of the full-resolution coverage set and its displacement by -765.
+
+The transformation is exact.
+
+The multiplier 765 is odd and therefore invertible modulo 32,768.
+
+This reduction avoids enumerating the entire 32-bit seed domain.
+
+## 24. Minimum reading count
+
+Within the investigated additive-offset, same-parity lattice model, at least one scalar axis must be fully resolved per seed branch.
+
+Each selected observation supplies at most 765 covered positions in the reduced domain.
+
+Therefore:
+
+    Minimum readings >= ceil(32768 / 765)
+
+    Minimum readings >= 43
+
+The bound is attainable for both shifted-v1 B2 fields.
+
+The 43-reading lower bound is not a universal bound for all imaginable field laws.
+
+It belongs to the current model class.
+
+## 25. Cross-branch separation
+
+Within-branch injectivity does not alone establish complete seed recovery.
+
+The two high-bit branches must also be distinguishable.
+
+A sufficient condition established in the research is:
+
+    max(J) - min(J) > 84
+
+This follows from the maximum quantizer-cell width of 43 original coordinate units.
+
+A constant selected pulse cannot separate the two branches.
+
+A common coordinate translation can preserve the observations while maintaining the parity constraint.
+
+Pulse spreads from 1 through 84 are not completely classified by these two conditions.
+
+Do not treat a spread of 85 as a proven necessary threshold.
+
+It is sufficient, not generally necessary.
+
+## 26. Certified minimum schedules
+
+M7i established six representative schedules.
+
+| Recipe | Field | Readings | Last emission |
+|---|---|---:|---:|
+| Fixed-v1 | B2/2 | 65 | 129 |
+| Fixed-v1 | B2/7 | 65 | 129 |
+| Shifted-v1 | B2/2 | 58 | 129 |
+| Shifted-v1 | B2/7 | 54 | 129 |
+| Shifted-v1 | B2/2 | 43 | 46789 |
+| Shifted-v1 | B2/7 | 43 | 58704 |
+
+The fixed-v1 schedules prove the exact global minimum of 65 readings for both investigated fixed fields.
+
+The shifted-v1 deadline schedules establish the minimum budgets for recovery at the earliest possible deadline of emission 129.
+
+The shifted flexible schedules establish attainability of the 43-reading global lower bound.
+
+They are not necessarily optimal in their final observation time.
+
+### Fixed-v1 schedules
+
+For B2/2:
+
+    Emissions 1 through 64, followed by 129.
+
+For B2/7:
+
+    Odd emissions 1 through 127, followed by 129.
+
+### Shifted-v1 earliest-deadline schedules
+
+For B2/2:
+
+    Emissions 1 through 57, followed by 129.
+
+For B2/7:
+
+    Emissions 1 through 53, followed by 129.
+
+### Shifted-v1 flexible 43-reading schedules
+
+For i from 1 through 42:
+
+    r_i = (origin + i * stride) mod 32768
+
+    n_i = (-257 * r_i) mod 65536
+
+Interpret a zero emission index as 65536.
+
+Add emission 513 and sort the resulting indices.
+
+Parameters:
+
+| Field | Origin | Stride |
+|---|---:|---:|
+| B2/2 | 12753 | 23969 |
+| B2/7 | 9569 | 17743 |
+
+The extra pulse observation at 513 provides a spread of 257.
+
+## 27. Minimum-count proof details
+
+The fixed-v1 analysis uses the fact that the temporal offsets are multiples of 256.
+
+The reduced scalar coverage condition forces the corresponding residue starts to cover the required circular grid.
+
+The 64-reading case cannot simultaneously satisfy the required branch coverage and branch separation constraints.
+
+The associated finite combinatorial matching analysis and regression tests are preserved in the M7i test source.
+
+For shifted-v1 at deadline 129, the first active pulse occurs on the final available emission.
+
+Its magnitude is 127.
+
+The branch-dependent displacement of the relevant reduced C-axis coverage arcs has circular separation 1149, exceeding their width of 765.
+
+Consequently, simultaneous full C-axis resolution for both branches requires the preceding observations to supply the necessary coverage.
+
+This establishes the earliest-deadline minimum budgets of:
+
+    B2/2: 58 readings
+    B2/7: 54 readings
+
+Do not confuse the fixed global reading minimum, the shifted global reading minimum and the shifted reading minimum at the earliest deadline.
+
+They are different optimization problems.
+
+## 28. M7i verification
+
+The permanent M7i test suite contains five tests.
+
+Verified outcomes:
+
+- Six mathematical schedule certificates.
+- Twelve selected seeds per schedule.
+- 72 exact original seed recoveries.
+- 3,936 independent ordered RGB comparisons.
+- Alias rejection and restoration controls.
+- Observation-order and duplicate invariance.
+- 328 individual observation deletion witnesses.
+
+The deletion witnesses demonstrate that removing each selected observation from the corresponding certified schedule permits a concrete seed collision.
+
+This is stronger than simply observing successful seed recovery on sample seeds.
+
+The all-seed guarantee comes from the mathematical certificates.
+
+The production API checks corroborate those certificates.
+
+## 29. M7i permanent test path
+
+    crates/k8dnz-core/tests/vision_wave_b_observation_schedules.rs
+
+Historical evidence:
+
+    docs/vision-evidence-m7i/regression/
+
+    docs/vision-evidence-m7i/consolidation/
+
+The test was initially verified in an isolated research workspace and permanently installed during M7j.5.
+
+Its permanent installation is complete.
+
+Do not repeat the installation unnecessarily.
+
+---
+
+# PART V — M7j: OBSERVATION–DEADLINE FRONTIER
+
+## 30. Research objective
+
+After establishing the minimum observation count, we investigated the minimum time required for different observation budgets.
+
+Define:
+
+    H_min(m)
+
+as the smallest achievable last emission index among globally injective predetermined schedules containing at most m observations.
+
+The optimization must satisfy:
+
+- Full within-branch injectivity.
+- Cross-branch separation.
+- One common schedule for both branches.
+- Strictly increasing positive observation indices.
+- Known recipe and field.
+- Exact integer timing.
+- All-seed validity.
+
+A feasible schedule establishes an upper bound.
+
+A mathematical exclusion of all earlier schedules establishes a lower bound.
+
+An exact optimum requires agreement between those bounds.
+
+Failure to discover a better schedule is not an impossibility proof.
+
+## 31. M7j.1 — Exact scalar coverage mathematics
+
+The first stage implemented the circular interval covering reduction.
+
+The minimum-cover algorithm uses sorted interval starts and greedy farthest-forward selection.
+
+It examines the circular anchors necessary to obtain an exact minimum.
+
+Verified outcomes:
+
+    M7J1_BOUNDARY_CHECKS=3145728
+
+    M7J1_MODULAR_REDUCTION=PASS
+
+    M7J1_EXHAUSTIVE_COVER_CASES=3584
+
+    M7J1_GREEDY_ORACLE=PASS
+
+    M7J1_FRONTIER_ROWS=28
+
+    M7J1_SCALAR_LOWER_BOUNDS=PASS
+
+    M7J1_COMPLETE=PASS
+
+The greedy algorithm was verified against exhaustive small-domain cases.
+
+The first frontier contained 16 budget rows for B2/2 and 12 for B2/7.
+
+Its scalar lower bounds were necessary conditions, not complete solutions to the coupled problem.
+
+Canonical source:
+
+    docs/vision-evidence-m7j/m7j1/circular_coverage.rs
+
+## 32. M7j.2 — Coupled constructive schedules
+
+This stage sought improved feasible schedules rather than stronger impossibility proofs.
+
+It considered coverage simultaneously across both seed branches and both axes.
+
+Its implementation used:
+
+- Individual scalar coverage systems.
+- Intersections of branch-dependent intervals.
+- Greedy interval-cover candidates.
+- Sampled circular anchors.
+- Bounded repair of incomplete schedules.
+- Independent original-coordinate partition verification.
+- Sufficient pulse-spread verification.
+
+Verified outcomes:
+
+- 1,835,008 intersection checks.
+- 112 reduced-width controls.
+- 509,207 candidate paths considered.
+- 28 certified frontier rows.
+- 25 improved upper bounds.
+- Two previously established exact rows retained.
+
+Every accepted schedule was checked independently against the original scalar partitions.
+
+The bounded constructive search cannot establish that undiscovered schedules are impossible.
+
+Canonical source:
+
+    docs/vision-evidence-m7j/m7j2/coupled_schedules.rs
+
+## 33. M7j.3 — Mandatory-observation lower bounds
+
+This stage strengthened the necessary conditions.
+
+It considered four possible full-axis configurations across the two branches:
+
+    AA
+    AC
+    CA
+    CC
+
+For each orientation, the other axis in each branch was permitted the exact maximum-width-two condition.
+
+The algorithm:
+
+1. Starts with every observation allowed by the candidate deadline.
+2. Identifies positions covered by only one remaining observation.
+3. Marks those observations mandatory.
+4. Computes minimum cover costs under forced observation identities.
+5. Removes observations that cannot participate within the budget.
+6. Repeats until a contradiction, fixed point or safe resource limit.
+
+Forced identities must remain distinct even when two observations have the same transformed interval start.
+
+That subtlety was explicitly tested.
+
+A deadline is excluded only when every possible orientation is rigorously excluded.
+
+Verified outcomes:
+
+- 22,668 mandatory-coverage oracle checks.
+- Duplicate-anchor control passed.
+- 28 inherited witness controls passed.
+- 16 improved lower bounds.
+- Two exact frontier rows retained.
+- No production source changes.
+
+Canonical source:
+
+    docs/vision-evidence-m7j/m7j3/mandatory_coverage.rs
+
+## 34. M7j.4 — Bounded combinatorial refinement
+
+This stage attempted to resolve additional frontier rows through a bounded exact combinatorial search.
+
+The coverage problem was converted into finite hitting-set clauses.
+
+The solver used necessary-condition cuts involving:
+
+- Empty support.
+- Budget exhaustion.
+- Disjoint requirement packing.
+- Maximum observation coverage gain.
+- Pulse variation.
+- Previously established mandatory-observation propagation.
+
+Search configuration:
+
+    Maximum horizon: 1024
+
+    Maximum nodes per orientation: 6000
+
+    Maximum probes per budget: 5
+
+Verified solver controls:
+
+- 4,096 exhaustive small-domain oracle checks.
+- 32 clause-reduction checks.
+- Resource-limit behavior.
+- Constant, sufficient and unresolved pulse controls.
+- All 28 inherited schedule certificates.
+
+Actual search results:
+
+    Deadline probes: 110
+
+    Newly feasible: 0
+
+    Newly impossible: 0
+
+    Unresolved: 110
+
+    Improved lower bounds: 0
+
+    Improved upper bounds: 0
+
+    Exact rows retained: 2
+
+The mathematical and solver verification gates passed.
+
+The attempted optimization was inconclusive.
+
+This distinction must remain explicit.
+
+Do not label M7j.4 as a failed mathematical milestone, but do not claim it produced new optimality results.
+
+Further combinatorial optimization is deferred.
+
+Canonical source:
+
+    docs/vision-evidence-m7j/m7j4/frontier_refinement.rs
+
+## 35. Final certified frontier
+
+The following is the accepted final frontier of the first observation–deadline research phase.
+
+All values are emission indices.
+
+| Reading budget | B2/2 lower | B2/2 upper | B2/7 lower | B2/7 upper |
+|---:|---:|---:|---:|---:|
+| 43 | 3156 | 29650 | 8671 | 58704 |
+| 44 | 1393 | 22998 | 1338 | 10045 |
+| 45 | 879 | 2652 | 384 | 1607 |
+| 46 | 657 | 1412 | 376 | 642 |
+| 47 | 598 | 642 | 365 | 383 |
+| 48 | 537 | 639 | 359 | 374 |
+| 49 | 529 | 639 | 358 | 365 |
+| 50 | 520 | 537 | 355 | 365 |
+| 51 | 430 | 537 | 272 | 359 |
+| 52 | 385 | 536 | 261 | 355 |
+| 53 | 382 | 536 | 130 | 214 |
+| 54 | 368 | 536 | 129 | 129 |
+| 55 | 289 | 341 | — | — |
+| 56 | 279 | 340 | — | — |
+| 57 | 130 | 171 | — | — |
+| 58 | 129 | 129 | — | — |
+
+For B2/7, budgets above 54 also permit recovery at emission 129, since the budget is an upper limit rather than a required exact reading count.
+
+The 28 recorded rows contain:
+
+    Two exact optimal deadlines.
+
+    Twenty-six bounded but unresolved optimal deadlines.
+
+For shifted-v1:
+
+    tick = emission_index * 255
+
+The earliest complete recovery deadline for both fields is:
+
+    emission 129 = tick 32895
+
+Canonical frontier:
+
+    docs/vision-evidence-m7j/m7j4/frontier-bounds.csv
+
+Canonical schedule witnesses:
+
+    docs/vision-evidence-m7j/m7j4/certified-schedules.csv
+
+Canonical exact rows:
+
+    docs/vision-evidence-m7j/m7j4/exact-frontier.csv
+
+Always use the canonical CSV files for precise schedule indices.
+
+Do not reconstruct the schedules from the upper-bound table alone.
+
+## 36. Significance of the temporal tradeoff
+
+The B2/7 field provides a particularly striking example.
+
+At 43 observations, its best certified feasible deadline is emission 58,704.
+
+At 54 observations, its exact earliest achievable deadline is emission 129.
+
+This represents:
+
+    11 additional observations.
+
+    Approximately 25.6% more readings.
+
+    Approximately 455 times shorter certified feasible deadline.
+
+The comparison demonstrates a highly nonlinear observation-time tradeoff for the current field.
+
+It does not establish that the 43-reading optimal deadline is exactly 58,704.
+
+It also does not increase the information capacity beyond the seed.
+
+The scientific value lies in understanding the structure of the observation process and its exact inverse.
+
+---
+
+# PART VI — PRODUCTION VERIFICATION AND REPRODUCIBILITY
+
+## 37. M7j.5 — Permanent production API tests
+
+The mathematical schedules were tested directly against production Rust.
+
+The tests used:
+
+    RecipeId::ShiftedV1
+
+    ClosedForm
+
+    WaveBField::Modulated2
+
+    WaveBField::Modulated7
+
+    WaveObservation
+
+    wave_b_seed_constraints
+
+The public inverse was required to return exactly one seed candidate for each tested seed and certified schedule.
+
+The independent endpoint equations were also used to verify the emitted RGB values.
+
+The same twelve seeds were used throughout:
+
+    0x00000000
+    0x00000001
+    0x00004000
+    0x00008000
+    0x12345678
+    0xABCDEF01
+    0xFFFFFFFF
+    0x80008000
+    0x000D0008
+    0x000D0009
+    0x00110004
+    0x00120004
+
+Verified results:
+
+    M7J5_FRONTIER_METADATA_ROWS=28
+
+    M7J5_EXACT_FRONTIER_ROWS=2
+
+    M7J5_FRONTIER_METADATA=PASS
+
+    M7J5_SEED_RECOVERIES=336
+
+    M7J5_RGB_PAIR_CHECKS=16608
+
+    M7J5_ALIAS_REJECTIONS=336
+
+    M7J5_ORDER_DUPLICATE_CHECKS=336
+
+    M7J5_API_RECOVERY=PASS
+
+    M7J5_COMPLETE=PASS
+
+The previously verified five M7i integration tests were permanently installed and passed.
+
+Two new M7j integration tests passed.
+
+No production engine source was changed.
+
+## 38. Cumulative M7i and M7j API evidence
+
+| Verification | Total |
+|---|---:|
+| Schedule certificates, including repeated schedules across budgets | 34 |
+| Exact original seed recovery cases | 408 |
+| Independent ordered RGB comparisons | 20,544 |
+| M7i individual observation deletion witnesses | 328 |
+| Permanent new integration tests | 7 |
+| Failed new integration tests | 0 |
+
+These finite API checks corroborate all-seed mathematical certificates.
+
+Do not present the sampled API checks as exhaustive enumeration of the 32-bit seed domain.
+
+## 39. Important inverse API usage
+
+The following is the established usage pattern.
+
+    use k8dnz_core::vision::math::descriptor::RecipeId;
+    use k8dnz_core::vision::math::{
+        ClosedForm,
+        WaveObservation,
+        wave_b_seed_constraints,
+    };
+    use k8dnz_core::vision::wave_b_field::WaveBField;
+
+    let model = ClosedForm::new(recipe.recipe(), 0).unwrap();
+
+    let emission = NonZeroU64::new(n).unwrap();
+
+    let record =
+        model.emission_at(emission).unwrap().unwrap();
+
+    let pair =
+        field.sample_landing(&record, seed).unwrap().to_bytes();
+
+    let observation = WaveObservation {
+        emission,
+        pair,
+    };
+
+    let set =
+        wave_b_seed_constraints(recipe, field, &observations)
+            .unwrap();
+
+Relevant seed-set methods include:
+
+    seed_count()
+
+    representative_seed()
+
+    contains(seed)
+
+    branches()
+
+Use the actual live source or newest codebundle to confirm API signatures before extending the implementation.
+
+## 40. Permanent M7j test and script
+
+    crates/k8dnz-core/tests/vision_wave_b_frontier.rs
+
+    scripts/verify_m7j_api.sh
+
+The test includes the canonical frontier and certified-schedule CSV files from the M7j.4 evidence directory.
+
+Do not relocate those fixtures without updating the test references deliberately.
+
+Routine production verification:
+
+    bash scripts/verify_m7j_api.sh
+
+Or:
+
+    cargo test --frozen -p k8dnz-core --test vision_wave_b_frontier
+
+The M7i suite can also be executed independently:
+
+    cargo test --frozen -p k8dnz-core --test vision_wave_b_observation_schedules
+
+## 41. M7j.6 — Complete reproduction
+
+This stage is complete.
+
+The runner:
+
+1. Checks all historical evidence.
+2. Creates an isolated source snapshot inside the repository's target directory.
+3. Verifies the copied source against the original.
+4. Recompiles all four standalone M7j research programs.
+5. Reproduces and compares their reports byte-for-byte.
+6. Repeats the production API verification.
+7. Executes the full Rust workspace regression.
+8. Rebuilds and reproduces the original 96-byte reference stream.
+9. Confirms the original inputs remain unchanged.
+10. Preserves compact acceptance evidence and checksums.
+
+The runner does not depend on the previous external Desktop evidence directories.
+
+## 42. Latest full workspace result
+
+    MILESTONE=M7j-v1
+
+    M7J6_HISTORICAL_EVIDENCE=PASS
+
+    M7J6_SNAPSHOT_INTEGRITY=PASS
+
+    M7J6_RESEARCH_CHAIN=PASS
+
+    M7J6_REPRODUCED_RESEARCH_STAGES=4
+
+    M7J6_API_REPRODUCTION=PASS
+
+    M7J6_TEST_TARGETS=59
+
+    M7J6_TESTS_PASSED=421
+
+    M7J6_TESTS_FAILED=0
+
+    M7J6_TESTS_IGNORED=1
+
+    M7J6_REFERENCE_BYTES=96
+
+    M7J6_REFERENCE_SHA256=e912e64067b89d53f0bd11e9c32eede2f426aae692a0d4e096401544dcec5aa6
+
+    M7J6_REFERENCE_STREAM=PASS
+
+    M7J6_ORIGINAL_INPUTS_UNCHANGED=PASS
+
+    M7J6_PRODUCTION_SOURCE_CHANGES=0
+
+    M7J6_FRONTIER_ROWS=28
+
+    M7J6_EXACT_ROWS=2
+
+    M7J6_BOUNDED_ROWS=26
+
+    M7J6_FULL_REPRODUCTION=PASS
+
+    M7J6_COMPLETE=PASS
+
+    M8_AUTHORIZED=NO
+
+    DISTRIBUTED_CHECKOUT_VERIFICATION=PENDING
+
+These are actual observed terminal results.
+
+They are not projected acceptance criteria.
+
+The recorded successful workspace was:
+
+    target/m7j6-reproduction.HrBZuc
+
+The workspace is regenerable and should not be distributed.
+
+## 43. Reproduction runner
+
+Permanent command:
+
+    bash scripts/reproduce_m7j.sh
+
+A shorter mode exists:
+
+    bash scripts/reproduce_m7j.sh --quick
+
+Quick mode excludes the inconclusive but computationally expensive M7j.4 search.
+
+Quick mode does not constitute the full four-stage M7j.6 reproduction.
+
+Permanent mathematical specification:
+
+    docs/vision-wave-m7j.md
+
+Permanent acceptance evidence:
+
+    docs/vision-evidence-m7j/m7j6/
+
+Important files:
+
+    acceptance.txt
+    evidence-sha256.txt
+    reference-first16.bin
+    reproduction-inputs.sha256
+    toolchain.txt
+    workspace-summary.txt
+
+The last confirmed compiler and Cargo versions were 1.96.1.
+
+## 44. Historical reproduction bug
+
+The initial M7j.6 runner failed when reconstructing the M7j.1 frontier CSV.
+
+The mathematical report had already reproduced successfully.
+
+The runner incorrectly extracted the printed FRONTIER header along with the numeric data rows, after separately adding its own CSV header.
+
+The corrected extraction only accepts lines beginning with FRONTIER followed by a numeric value.
+
+The same protection was applied to SCHEDULE extraction.
+
+The correction was tested against the previous failed run and subsequently passed the complete reproduction.
+
+No mathematical result was invalidated.
+
+Do not restore the original extraction logic.
+
+## 45. Regression progression
+
+| Checkpoint | Passed | Failed | Ignored |
+|---|---:|---:|---:|
+| M6 corrected | 352 | 0 | 1 |
+| M7a | 358 | 0 | 1 |
+| M7b | 365 | 0 | 1 |
+| M7c | 372 | 0 | 1 |
+| M7d | 376 | 0 | 1 |
+| M7e | 385 | 0 | 1 |
+| M7f | 394 | 0 | 1 |
+| M7g/M7h | 414 | 0 | 1 |
+| M7i | 419 | 0 | 1 |
+| M7j.6 | 421 | 0 | 1 |
+
+The latest full regression predates the newly added visualization example.
+
+The visualization example was subsequently compiled and run successfully, but a new full workspace regression after the visualization work has not been recorded.
+
+Do not invent a later workspace test count.
+
+---
+
+# PART VII — VISUAL RECONSTRUCTION AND USER ACCEPTANCE
+
+## 46. P4.1 — Deterministic Rust exporter
+
+The exporter was implemented at:
+
+    crates/k8dnz-core/examples/vision_visual_export.rs
+
+It uses the existing geometry, trajectory and color-field APIs.
+
+It does not duplicate the production field equations.
+
+It exports:
+
+    geometry.csv
+
+    frames.csv
+
+    surface.csv
+
+The export includes:
+
+- Fixed-v1 and shifted-v1.
+- Reference field.
+- Candidate A.
+- B2/2.
+- B2/7.
+- Three selected seeds.
+- Key frames around free orbit, transfer, climb and landing.
+- Selected matched phases near emissions 128 and 129.
+
+The surface grid uses 64 angular samples and 32 vertical intervals, including both vertical endpoints.
+
+This produces 2,112 surface samples per field-specific frame.
+
+## 47. Verified P4.1 results
+
+    P4_MOTION_CHECKS=132349
+
+    P4_FRAMES=36
+
+    P4_FIELD_FRAMES=144
+
+    P4_SURFACE_POINTS=304128
+
+    P4_LANDING_CHECKS=40
+
+    P4_INTEGER_EXPORT=PASS
+
+    P4_EXPORT_DETERMINISM=PASS
+
+    P4_PRODUCTION_SOURCE_CHANGES=0
+
+    P4_1_COMPLETE=PASS
+
+Two independent exports were byte-identical.
+
+All historical reproduction input checksums remained valid.
+
+Reference export fingerprints:
+
+**geometry.csv**
+
+    10b548996fdf09710359a6d88ab137745f924f1ee91a544cf94c86252868a9b6
+
+**frames.csv**
+
+    fbfcc702cbd00f3900b963ee8e95173865d5e0ca1168035d7e96efea178cd651
+
+**surface.csv**
+
+    53df4ee4c64c608a2bac6b6b93b399718292289b42f04d3c5b0bde2b247021c7
+
+These generated CSV files are regenerable and belong in the ignored artifacts directory.
+
+The exporter source and expected fingerprints belong in the permanent repository.
+
+## 48. P4.2 — Interactive visual laboratory
+
+The supplied implementation creates:
+
+    research/vision/p4/viewer.html
+
+    scripts/render_p4.sh
+
+    docs/vision-evidence-p4/p4.1/export-sha256.txt
+
+    docs/vision-evidence-p4/p4.1/acceptance.txt
+
+The renderer is a self-contained offline browser application.
+
+It uses the Rust-exported motion and color data.
+
+Features include:
+
+- Stationary frustum.
+- Three equal lower circles.
+- Two active dots.
+- Black-background visualization.
+- Oblique and top-down views.
+- Camera rotation.
+- Configurable display tau.
+- Exact recorded tick selection.
+- Recipe, field and seed selection.
+- Diagnostic overlays.
+- Ordered landing RGB values.
+- Presentation-only departure pose.
+
+The display uses orthographic projection and approximate depth-sorted flat-colored mesh cells.
+
+These are rendering choices, not production mathematical laws.
+
+The renderer does not advance the core clock or calculate a second independent physical trajectory.
+
+Regenerate and open the viewer with:
+
+    bash scripts/render_p4.sh
+
+Generated HTML and CSV data belong under:
+
+    artifacts/runs/p4/
+
+## 49. Visual acceptance and final decision
+
+The project owner inspected the reconstruction and stated:
+
+> Thats cool and looks about right what is next
+
+He subsequently stated:
+
+> We dont need to verify the visuals anymore I think you understand my vision completely thank you.
+
+This explicitly concludes additional visual verification work.
+
+Do not proceed with the previously proposed P4.3–P4.6 implementation sequence.
+
+Do not build continuous playback merely to satisfy the older roadmap.
+
+Do not spend another session comparing camera projections, animation refinements or graphical effects.
+
+The user has accepted the general reconstruction and chosen to move forward.
+
+Important qualification:
+
+- P4.1 numerical export was fully verified.
+- The user reports viewing and accepting the P4.2 reconstruction.
+- A separate complete browser-validation terminal report was not supplied.
+- The remaining proposed visual tests were waived, not executed.
+- No individual experimental color-field law was explicitly selected as uniquely faithful to the original vision.
+
+The correct milestone interpretation is:
+
+    VISUAL_REVIEW=CONCLUDED_BY_OWNER
+
+This is a proposed status label for future consolidation, not a terminal result already recorded.
+
+Further visual research should occur only if the project owner requests it or if a concrete new mathematical question requires visual inspection.
+
+---
+
+# PART VIII — REPOSITORY AND REPRODUCIBILITY POLICY
+
+## 50. Repository-local development only
+
+An important workflow correction occurred during this session.
+
+Earlier research stages used temporary directories on the Desktop.
+
+The project owner rejected that arrangement.
+
+All future project files, research inputs, generated outputs, logs, compiled experimental programs and evidence must remain under:
+
+    /Users/mymac/Desktop/K8DNZ
+
+Historical evidence has been migrated into the repository.
+
+Do not create new independent Desktop research directories.
+
+Do not use an external temporary source tree for future reproduction.
+
+Repository-local temporary directories should be used instead.
+
+## 51. Permanent repository layout
+
+    K8DNZ/
+        crates/
+            k8dnz-core/
+                src/vision/
+                tests/
+                examples/
+            k8dnz-cli/
+            k8dnz-apextrace/
+
+        docs/
+            vision-wave-m7h.md
+            vision-wave-m7j.md
+            vision-evidence-m7g/
+            vision-evidence-m7h/
+            vision-evidence-m7i/
+                regression/
+                consolidation/
+            vision-evidence-m7j/
+                m7j1/
+                m7j2/
+                m7j3/
+                m7j4/
+                m7j5/
+                m7j6/
+            vision-evidence-p4/
+
+        research/
+            vision/
+                p4/
+
+        scripts/
+            verify_m7j_api.sh
+            reproduce_m7j.sh
+            render_p4.sh
+
+        artifacts/
+            runs/
+            logs/
+            datasets/
+            scratch/
+
+        target/
+
+This is the relevant new research layout, not an exhaustive inventory of the older repository.
+
+## 52. Gitignore policy
+
+The `.gitignore` was revised during this session.
+
+The new policy preserves essential research material while ignoring generated output directories.
+
+Examples of ignored directories include:
+
+    /target/
+    /artifacts/runs/
+    /artifacts/logs/
+    /artifacts/datasets/
+    /artifacts/scratch/
+    /artifacts/cache/
+    /artifacts/build/
+    /artifacts/intermediate/
+
+Generated research workspaces and designated generated documentation subdirectories are also ignored.
+
+The updated policy intentionally stops globally ignoring important evidence formats such as:
+
+    CSV
+    TXT
+    BIN
+    JSON
+    JSONL
+    SEED
+    TRACE
+    LOG
+    K8R
+
+Small canonical binary fixtures and exact seed files must be eligible for repository tracking.
+
+Cargo.lock is also intended to be preserved for reproducible dependency resolution.
+
+Review the actual current `.gitignore` before making additional changes.
+
+Do not overwrite it casually.
+
+## 53. What must remain permanent
+
+Preserve:
+
+- Production source.
+- Experimental source.
+- Complete reproduction scripts.
+- Mathematical proofs.
+- Canonical configuration files.
+- Fixed seeds.
+- Compact certified schedules.
+- Reference vectors.
+- Essential test fixtures.
+- Exact field and recipe identifiers.
+- Search configurations and resource limits.
+- Evidence manifests.
+- Negative results.
+- Unresolved results.
+- Acceptance records.
+- Expected output fingerprints.
+
+Do not keep only a final numerical result without the means to reconstruct it.
+
+## 54. What may be ignored
+
+Ignore large outputs when they can be regenerated from permanent inputs.
+
+Examples:
+
+- Compiled executables.
+- Cargo build output.
+- Raw repetitive run logs.
+- Large exported surface grids.
+- Generated standalone HTML packages.
+- Intermediate candidate schedules.
+- Temporary source snapshots.
+- Regenerable benchmark data.
+
+An essential dataset that cannot be regenerated must not simply disappear behind `.gitignore`.
+
+Such a dataset requires a permanent accessible source, exact acquisition instructions where appropriate, version information and a verification checksum.
+
+## 55. Historical checksums and future modifications
+
+The M7j.6 reproduction manifest hashes a substantial inventory of historical inputs, including:
+
+- Rust source.
+- Integration tests.
+- Existing documents.
+- `.gitignore`.
+- Cargo.lock.
+- Cargo.toml.
+- README.md.
+- Legacy fixtures.
+- Historical scripts.
+- Evidence files.
+
+Future intentional changes to hashed inputs will cause historical verification to fail.
+
+That does not necessarily mean the new change is incorrect.
+
+It means the frozen historical inventory no longer matches the current working tree.
+
+Do not regenerate old manifests merely to hide a mismatch.
+
+Instead:
+
+1. Identify the modified input.
+2. Establish whether the change is intentional.
+3. Preserve the historical evidence.
+4. Version the new research checkpoint appropriately.
+5. Record the exact difference and justification.
+6. Maintain a reproducible route to the previous accepted model.
+
+The safest immediate strategy for M8 is additive development in new files.
+
+Avoid unnecessary changes to the existing frozen research inputs.
+
+## 56. Published-checkout verification remains pending
+
+The isolated source-snapshot reproduction passed.
+
+However, that snapshot was constructed from the user's local filesystem, not from a newly cloned published Git repository.
+
+Therefore, we have not independently established that every necessary file is actually tracked and distributed through GitHub.
+
+Do not claim that the published repository has been verified.
+
+The remaining distribution gate is:
+
+    DISTRIBUTED_CHECKOUT_VERIFICATION=PENDING
+
+The project owner controls Git operations.
+
+When authorized, perform a fresh-checkout verification inside a repository-local ignored workspace.
+
+Do not push, commit, switch branches, discard files or inspect Git state without authorization under the current workflow rules.
+
+---
+
+# PART IX — WHAT WE HAVE ACTUALLY DISCOVERED
+
+## 57. Defensible scientific accomplishments
+
+The following are supported by the completed research:
+
+1. A deterministic fixed-frustum mechanism faithfully implementing the chosen engineering interpretation.
+2. Exact closed-form access to authorized trajectory and emission records.
+3. Exact modular simultaneous-contact mathematics.
+4. Integer-only color-field generation.
+5. Exact characterization of finite RGB-pair alphabets.
+6. Exact native sequence-capacity calculations.
+7. Canonical sequence indexing and inverse seed constraints.
+8. Removal of the original complementary-color restriction through an alternative shared field.
+9. Removal of the remaining two-to-one seed ambiguity through a delayed common pulse.
+10. Full distinguishability of the 32-bit seed domain using B2 consecutive prefixes.
+11. Exact minimum reading counts for the investigated models.
+12. A circular coverage reduction derived from quantizer boundaries.
+13. An exact within-branch parity-lattice injectivity criterion.
+14. Certified nonconsecutive observation schedules.
+15. Quantified tradeoffs between observation count and recovery deadline.
+16. Rigorous deadline lower bounds.
+17. Concrete observation-deletion collision witnesses.
+18. Independent mathematical and production API agreement.
+19. Full repository-local reproduction.
+20. User acceptance of the general visual reconstruction.
+
+These are meaningful technical accomplishments.
+
+They justify continued investigation.
+
+## 58. Claims that remain unsupported
+
+We cannot currently claim:
+
+- A new universal physical law.
+- A proven mathematical function of the original hum.
+- Creation of independent information from time.
+- Arbitrary-file compression beyond information-theoretic bounds.
+- A universal compression advantage.
+- A practical high-performance codec using the new mechanism.
+- A scientifically novel theorem relative to the complete existing literature.
+- Complete optimality of all 28 observation frontier rows.
+- Exhaustive all-domain shifted B/B2 temporal diversity statistics.
+- General validity of the current equations for arbitrary field parameters.
+- That the proposed Candidate C endpoint construction is a complete implemented surface.
+- Verification of a published GitHub checkout.
+- Independent-data representation success under M8.
+
+Do not confuse potentially novel research with established scientific novelty.
+
+The existing results are verified within their declared mathematical scope.
+
+## 59. Why the results are interesting
+
+The most interesting aspect is not that a seed can generate a long stream.
+
+That is ordinary deterministic generation.
+
+The interesting aspect is the structured inverse relationship between:
+
+- Shared seed coordinates.
+- Paired color quantization.
+- Modular time.
+- Antipodal geometry.
+- Branch-dependent temporal modulation.
+- Selected observation indices.
+- Exact recovery guarantees.
+
+The observation problem was reduced to a tractable finite circular coverage problem.
+
+We then discovered how strategically placed observations can provide markedly different recovery deadlines.
+
+This gives us a mathematically characterized mechanism rather than an opaque generator.
+
+The next question is whether this structure has useful consequences for representing information that was not originally generated by the mechanism.
+
+---
+
+# PART X — NEXT RESEARCH PHASE: M8
+
+## 60. Authorization boundary
+
+At the last completed mathematical acceptance checkpoint:
+
+    M8_AUTHORIZED=NO
+
+The project owner has now concluded visual verification.
+
+That decision removes the remaining visualization work from the active roadmap.
+
+It does not by itself establish approval of every proposed independent-data experiment.
+
+The next session should obtain or recognize explicit authorization to begin M8 before implementing independent-data fitting or compression experiments.
+
+Do not interpret the older ARK, ApexTrace or Time Experiment documentation as authorization to reopen those historical workstreams.
+
+## 61. Central M8 question
+
+Can the mathematical relationship between time, geometry and ordered paired color emissions be exploited to represent independently supplied information efficiently, reversibly and without hidden source information?
+
+This is the central unresolved question of K8DNZ.
+
+Until now, the main research problem has been:
+
+    Given a deterministic mechanism and observations,
+    determine the underlying seed.
+
+The next problem is fundamentally different:
+
+    Given external information,
+    determine whether the mechanism can represent that information
+    through a compact, independently decodable description.
+
+Do not assume that success at the first problem implies success at the second.
+
+## 62. Recommended M8 philosophy
+
+Begin with mathematical addressability.
+
+Do not immediately begin large text-fitting experiments.
+
+Before attempting compression, establish:
+
+- Which outputs are reachable.
+- Which ordered sequences are reachable.
+- How many independent sequences can be selected.
+- What information is supplied by the seed.
+- What information is supplied by observation time.
+- What information is supplied by schedule selection.
+- Whether a canonical reversible selector exists.
+- The minimum necessary selector width.
+- The actual stored cost of representing a selected sequence.
+
+The most valuable immediate work is likely an exact finite representation theorem or a rigorous restriction on what the current mechanism can encode.
+
+## 63. Three models that must remain separate
+
+### Model A — Predetermined observations, unknown seed
+
+The recipe, field, origin and observation schedule are fixed.
+
+The seed is unknown.
+
+This is the model studied in M7i and M7j.
+
+Its total native output-sequence capacity cannot exceed 2^32.
+
+### Model B — Known seed, selectable observation times
+
+The seed and generator are fixed.
+
+The encoder can choose strictly increasing emission indices within a finite horizon.
+
+This may allow many different subsequences of one generated stream.
+
+The selected indices carry information.
+
+The schedule must either be encoded explicitly or reconstructed from a compact law that is itself included in the accounting.
+
+### Model C — Unknown seed and selectable observation times
+
+The encoder can choose both seed and schedule.
+
+The reachable output set is a union over the allowed seeds and schedules.
+
+Different seed-schedule combinations can generate identical outputs.
+
+The actual output capacity may be much smaller than the raw number of parameter combinations.
+
+This model requires overlap and multiplicity analysis.
+
+Do not add capacities from Models A and B as though their outputs were automatically disjoint.
+
+## 64. Recommended M8.0 — Freeze the research contract
+
+Create a new versioned mathematical research specification.
+
+Suggested file:
+
+    docs/vision-m8-research-plan.md
+
+Define:
+
+- The exact research hypotheses.
+- Allowed recipe identifiers.
+- Allowed field identifiers.
+- Seed domain.
+- Time origin.
+- Emission horizon.
+- Observation count.
+- Whether time indices are selectable.
+- Whether seeds are selectable.
+- Whether repeated colors are distinguishable by identity.
+- Whether schedules must be strictly increasing.
+- What the decoder is assumed to know.
+- What must be stored in each artifact.
+- Exact success and failure conditions.
+- Computational limits.
+- Independent control cases.
+
+Do not change the accepted mechanical engine during M8.0.
+
+Prefer experimental work that consumes existing authorized emission records.
+
+## 65. Recommended M8.1 — Exact selectable-time addressability
+
+This is the recommended first mathematical investigation after authorization.
+
+For a known fixed seed, let the generated color-pair sequence over a finite horizon H be:
+
+    G(1), G(2), ..., G(H)
+
+For a selected schedule:
+
+    1 <= n_1 < n_2 < ... < n_m <= H
+
+The output is:
+
+    G(n_1), G(n_2), ..., G(n_m)
+
+The total number of schedules is:
+
+    binomial(H, m)
+
+However, the total number of distinct reachable output sequences may be smaller because multiple schedules can produce identical colors.
+
+The immediate objective is to compute or bound:
+
+    D(H, m)
+
+where D counts distinct ordered output subsequences of length m.
+
+Necessary research:
+
+- Exact brute-force oracle for small horizons.
+- Dynamic programming or another exact counting method.
+- Correct treatment of repeated color pairs.
+- Canonical schedule selection for a reachable output.
+- Reachability tests for an arbitrary requested pair sequence.
+- Rank and unrank where computationally reasonable.
+- Comparison between schedule count and distinct output count.
+- Necessary selector bit width.
+- Comparison against direct symbol representation.
+
+Use checked integer arithmetic.
+
+If exact counts exceed the available integer width, explicitly handle overflow, use rigorously bounded counts or justify a suitable exact-arithmetic approach. Do not silently saturate and call the result exact.
+
+Start with small, exhaustively verifiable cases.
+
+## 66. Why selectable-time research should come first
+
+The current B2 fields have established finite periods and known pointwise alphabets.
+
+Therefore, selectable-time addressability can be investigated against an existing, verified generator.
+
+It does not require changing geometry, inventing additional seed parameters or fitting Genesis.
+
+It addresses a direct question arising from the original vision:
+
+Can the position of a valid emission in time serve as a useful reversible address?
+
+The central challenge is to distinguish:
+
+- The time required to find an address.
+- The information required to specify that address.
+- The information contained in the selected color.
+- The total number of distinguishable reachable sequences.
+
+An emission that occurs far in the future may have a short description.
+
+Conversely, a nearby emission may require an expensive selector.
+
+Time and storage must be measured separately.
+
+## 67. Recommended M8.2 — Canonical reversible representation
+
+After exact selectable-time counting, investigate whether reachable sequences admit an efficient canonical representation.
+
+Possible research questions:
+
+- Can a requested reachable output be mapped to its lexicographic selector?
+- Can the selector be inverted without access to the source?
+- Can the earliest valid schedule be generated directly?
+- Can the schedule be inferred from a shorter canonical index?
+- Can the number of distinct outputs be exploited without retaining duplicate schedule representations?
+
+The first implementation should be deliberately small.
+
+It must support exact decoding.
+
+It must reject unreachable outputs rather than pretending they are representable.
+
+Do not equate the existence of a reachable subsequence with successful compression.
+
+## 68. Recommended M8.3 — Seed and time union model
+
+Once the known-seed case is understood, extend the mathematics to selectable seeds and selectable times.
+
+Define the set of all reachable sequences over a specified seed domain and finite schedule family.
+
+Investigate:
+
+- Exact union cardinality for reduced models.
+- Overlap between seed families.
+- Alias relationships.
+- Canonical representative selection.
+- Upper and lower bounds.
+- Information supplied by additional parameters.
+- Computational cost of forward and inverse access.
+
+Use small-domain exhaustive controls first.
+
+Do not attempt an unstructured enumeration of all 2^32 seeds multiplied by all possible schedules.
+
+The current parity-lattice and field symmetries may provide substantial reductions.
+
+Such reductions must be derived and verified rather than assumed.
+
+## 69. Recommended M8.4 — Independent-data experiments
+
+Only after establishing the representation rules should independent external targets enter the investigation.
+
+Required controls:
+
+### Native positive controls
+
+Sequences generated directly by the accepted mechanism.
+
+These must be representable.
+
+They verify that the encoder and decoder implement the stated native representation correctly.
+
+### Structured independent controls
+
+Externally specified repetitive or mathematically simple sequences.
+
+These test whether the mechanism can describe structure that was not generated as a native positive.
+
+### Held-out independent text
+
+Use a frozen input selected before tuning.
+
+Do not optimize parameters on the complete held-out corpus and then describe the result as generalization.
+
+### Shuffled controls
+
+Preserve simple symbol frequencies while disrupting meaningful sequence structure.
+
+These help distinguish genuine temporal structure from marginal symbol bias.
+
+### Random controls
+
+Use reproducibly specified independent pseudorandom test data.
+
+The random generator and seed are for benchmark construction, not hidden decoder access to the target.
+
+### Already-compressed controls
+
+These provide an important negative baseline for further compression.
+
+Do not expect universal reduction.
+
+## 70. Recommended M8.5 — Honest byte accounting
+
+Every decoder-essential bit must be counted.
+
+Include:
+
+    Header
+    Version
+    Recipe identifier
+    Explicit recipe parameters
+    Field identifier
+    Explicit field parameters
+    Seed
+    Start time
+    End time or output length
+    Observation selector
+    Schedule
+    Schedule-generating law
+    Auxiliary seeds
+    Mapping tables
+    Block metadata
+    Corrections
+    Residuals
+    Required checksums
+    Padding
+
+A fixed shared decoder or versioned shared mathematical law must be disclosed.
+
+Source-specific knowledge embedded inside the decoder counts as side information and must not be disguised as a universal model.
+
+The total artifact size is the primary storage metric.
+
+The number of generated bytes is a separate output metric.
+
+The runtime needed to search or decode is a separate computational metric.
+
+A valid comparison must not combine them into a misleading single number.
+
+## 71. Required standalone decoding
+
+The decoder must operate with the original target absent.
+
+It must reconstruct the complete original bytes.
+
+Verification must compare the entire reconstructed output against the frozen source.
+
+A checksum comparison is useful, but byte-for-byte comparison should remain part of local acceptance testing.
+
+Do not pass a target file to the decoder merely to assist replay.
+
+Do not permit an output corpus lookup.
+
+Do not hide retained source fragments in generated executables.
+
+## 72. Information-theoretic constraints
+
+A fixed deterministic generator with p independently selectable bits has at most 2^p independently selectable outputs.
+
+If the generator produces a million-byte stream from a 32-bit seed, it still describes at most 2^32 possible fixed-length streams.
+
+Increasing the number of ticks does not independently increase the information supplied by the seed.
+
+If observation times are chosen, their selection contributes information.
+
+If a field law is chosen, its selection contributes information.
+
+If additional seed parameters are fitted, their stored descriptions contribute information.
+
+A finite lossless code cannot shorten every possible input of a given length.
+
+The goal should be to identify exploitable structure in specific classes of independent data, not to violate counting constraints.
+
+These constraints do not make K8DNZ uninteresting.
+
+They define what a genuine success would need to demonstrate.
+
+## 73. Recommended M8.6 — Scientific novelty assessment
+
+After identifying the next exact theorem or representation result, compare the work with existing mathematics and coding literature.
+
+Relevant research areas may include:
+
+- Modular dynamical systems.
+- Observability of quantized systems.
+- Identifiability from sparse observations.
+- Quantized inverse problems.
+- Circular interval covering.
+- Finite group actions.
+- Lattice-based reconstruction.
+- Distinct subsequence counting.
+- Enumerative coding.
+- Constrained coding.
+- State-machine coding.
+- Temporal encoding.
+- Algorithmic information theory.
+- Model-based and grammar-based compression.
+
+These are proposed literature directions.
+
+No comprehensive prior-art search was completed in this session.
+
+Do not assert novelty based solely on unfamiliarity with existing work.
+
+A novelty review should identify precisely which theorem, construction or empirical result is being claimed.
+
+A visually unusual mechanism is not automatically a novel mathematical primitive.
+
+## 74. Recommended milestone structure
+
+| Milestone | Objective |
+|---|---|
+| M8.0 | Freeze independent-data research contract |
+| M8.1 | Exact known-seed selectable-time capacity |
+| M8.2 | Canonical reachable-sequence representation |
+| M8.3 | Joint seed-and-schedule addressability |
+| M8.4 | Independent-data positive and negative controls |
+| M8.5 | Complete byte accounting and standalone decoding |
+| M8.6 | Scientific novelty and baseline comparison |
+| M8.7 | Consolidation, reproducibility and decision gate |
+
+These are recommended future milestone names, not implemented or approved work.
+
+The next researcher may refine their order if a stronger mathematical argument warrants it.
+
+Do not turn them into a large speculative software framework.
+
+---
+
+# PART XI — OPEN MATHEMATICAL QUESTIONS
+
+## 75. Unresolved observation frontier
+
+Twenty-six of the 28 M7j frontier rows remain bounded rather than exact.
+
+The two most interesting unresolved minimum-reading deadlines are:
+
+    B2/2:
+
+    3156 <= H_min(43) <= 29650
+
+    B2/7:
+
+    8671 <= H_min(43) <= 58704
+
+Do not restart this expensive optimization automatically.
+
+The first observation-time study is complete at its declared scope.
+
+Return to it only if the result would materially advance M8 or a new mathematical technique permits a substantial improvement.
+
+## 76. Small-pulse branch separation
+
+The condition of pulse spread greater than 84 is sufficient for branch separation.
+
+The full classification of schedules with pulse spreads between 1 and 84 remains open.
+
+A more exact cross-branch intersection theorem could potentially strengthen future lower and upper bounds.
+
+This is an interesting mathematical research direction.
+
+It is not a prerequisite for using already certified schedules.
+
+## 77. Global temporal diversity
+
+Exact fixed-v1 temporal diversity results can be derived from the integer offset structure.
+
+The earlier research recorded:
+
+| Field | Distinct pairs per period |
+|---|---:|
+| B/2 | 224 |
+| B/7 | 241 |
+| B2/2, branch zero | 224 |
+| B2/2, branch one | 255 |
+| B2/7, branch zero | 241 |
+| B2/7, branch one | 256 |
+
+For fixed-v1, offsets differ by multiples of 256, which exceed the maximum quantizer cell width.
+
+The argument permits seed-independent offset enumeration within each branch.
+
+The shifted-v1 all-seed temporal diversity histogram remains unresolved.
+
+Do not extrapolate sampled shifted diversity results to the complete seed domain.
+
+This question may become valuable when investigating selectable-time subsequences.
+
+## 78. Earlier complete seed separation
+
+The current B2 pulse was deliberately delayed to preserve prior mathematical structure.
+
+It is possible that alternative pulse laws or endpoint transformations could yield complete seed separation earlier.
+
+That is a separate field-design research question.
+
+Do not silently replace B2 with an optimized field.
+
+Any alternative must be versioned and tested against:
+
+- Surface consistency.
+- Mechanical invariants.
+- Exact capacity.
+- Cross-branch injectivity.
+- Periodicity.
+- Reproducibility.
+- Original-vision constraints.
+
+A more expressive field could still be less useful for independent-data representation.
+
+## 79. Candidate C
+
+Candidate C exists as a mathematical endpoint control.
+
+Its previously established endpoint capacity is not evidence of a complete working color surface.
+
+Do not promote it into production without a separately defined full-surface law and independent verification.
+
+Candidate C may be useful as a comparison for pointwise addressability, but the accepted reference and B2 fields should remain the primary baseline.
+
+## 80. Timing perturbation and invalid landings
+
+Future research may consider whether different timing outcomes carry useful information.
+
+However:
+
+- A failed landing is not a successful RGB emission.
+- Absence of an emission is not automatically a zero-valued symbol.
+- Skipped emissions and selected observations are different operations.
+- A modified recipe may change the reachable state space.
+- Any timing choices controlled by the encoder require accounting.
+
+Do not introduce null symbols, hidden schedule state or intentional misses without a precisely defined experimental model.
+
+Historical Time Experiment concepts may be consulted as background, but their previous assumptions and results must not automatically be imported into the new fixed-frustum mechanism.
+
+---
+
+# PART XII — DEVELOPMENT PROTOCOL FOR THE NEXT SESSION
+
+## 81. Start with the latest repository state
+
+The previous codebundle predates some of the newest integration tests and visualization additions.
+
+Do not assume that the older bundle contains M7i, M7j and P4 files.
+
+The next session should receive a freshly generated codebundle.
+
+The live repository is the ultimate source authority.
+
+The newest bundle should include:
+
+- Current production vision source.
+- Permanent M7i tests.
+- Permanent M7j tests.
+- Standalone mathematical research sources.
+- Canonical CSV evidence.
+- Reproduction scripts.
+- Visual exporter.
+- Viewer template.
+- Updated `.gitignore`.
+
+If the existing codebundle script omits examples, HTML, CSV or research evidence, attach those essential files separately.
+
+Do not modify the bundle generator without inspecting its actual behavior.
+
+## 82. Recommended preflight
+
+Before beginning new implementation, verify the relevant accepted fingerprints.
+
+From the repository root:
+
+    shasum -a 256 -c docs/vision-evidence-m7g/protected-source-hashes.txt
+
+    shasum -a 256 -c docs/vision-evidence-m7h/specification-sha256.txt
+
+    shasum -a 256 -c docs/vision-evidence-m7j/m7j5/repository-sha256.txt
+
+    shasum -a 256 -c docs/vision-evidence-m7j/m7j6/reproduction-inputs.sha256
+
+Verify the M7j.6 compact acceptance manifest from its own evidence directory.
+
+Use the permanent API verification runner when appropriate.
+
+Do not blindly repeat the expensive M7j.4 search before every small patch.
+
+The previously accepted full reproduction is evidence that the historical baseline works.
+
+Use focused preflight and regression checks for routine additions.
+
+## 83. New research layout
+
+Prefer a small isolated structure such as:
+
+    research/vision/m8/
+
+    docs/vision-evidence-m8/
+
+    artifacts/runs/m8/
+
+    scripts/
+
+If a new mathematical prototype requires production Rust integration later, add a narrowly scoped module under the existing vision namespace.
+
+Do not immediately introduce a new crate.
+
+Do not create a new container format before establishing mathematical requirements.
+
+Do not activate legacy optimizer pathways.
+
+The recommended first M8 implementation can be a standalone Rust research program or example with exhaustive reduced-domain tests.
+
+## 84. Acceptance protocol for every new experiment
+
+Before implementation, define:
+
+    Research question
+
+    Model scope
+
+    Mathematical assumptions
+
+    Required controls
+
+    Expected invariants
+
+    Resource limits
+
+    Success condition
+
+    Failure condition
+
+After execution, record:
+
+    Actual results
+
+    Actual commands
+
+    Input fingerprints
+
+    Output fingerprints
+
+    Test counts
+
+    Failed cases
+
+    Unresolved cases
+
+    Computational limitations
+
+    Files added or changed
+
+    Independent verification method
+
+Never substitute anticipated results for observed results.
+
+A result that remains inconclusive should be recorded as inconclusive.
+
+A failed hypothesis may be a valuable discovery.
+
+## 85. Avoid these recurring failure modes
+
+Do not:
+
+- Reimplement completed milestones.
+- Generate enormous brute-force datasets without a reduction strategy.
+- Fit a source before freezing its evaluation protocol.
+- Treat a compact seed as proof of arbitrary-file compression.
+- Count generated output length as new information.
+- Ignore observation schedule costs.
+- Hide target-specific parameters in shared code.
+- Treat an inconclusive search as an optimality theorem.
+- Modify historical reference vectors to pass a new test.
+- Regenerate accepted manifests merely because a checksum differs.
+- Claim fresh-checkout reproduction from a local filesystem snapshot.
+- Spend more development time on visual verification.
+- Introduce unnecessary dependencies or framework complexity.
+- Use Python.
+- Perform unauthorized Git operations.
+
+## 86. Resource considerations
+
+The project owner uses an Intel MacBook Pro.
+
+The earlier full-workspace and mathematical verification processes succeeded on that machine.
+
+Prefer:
+
+- Integer reductions.
+- Closed-form access.
+- Bounded searches.
+- Exhaustive small-domain controls.
+- Streaming evaluation.
+- Compact summaries.
+- Reusable certificates.
+- Deterministic algorithms.
+
+Avoid excessive persistent data generation.
+
+Avoid full enumeration of the 32-bit seed domain when symbolic, modular or lattice reductions are available.
+
+The objective is maximum scientific value per experiment, not maximum computation.
+
+---
+
+# PART XIII — FILES TO PROVIDE TO THE NEXT SESSION
+
+## 87. Essential handoff materials
+
+Provide the next session with:
+
+1. This comprehensive carryover document.
+2. A fresh current codebundle.
+3. The latest NOTES3.MD containing earlier mathematical handoffs.
+4. UPDATED_BUILDPLAN.MD.
+5. `docs/vision-wave-m7h.md`.
+6. `docs/vision-wave-m7j.md`.
+7. The M7i consolidation acceptance and test source.
+8. The final M7j.4 frontier and certified-schedule CSV files.
+9. The M7j.5 acceptance record.
+10. The M7j.6 acceptance record.
+11. Relevant evidence manifests.
+12. The successful P4.1 export summary and fingerprints.
+13. The current `.gitignore`.
+
+The original visual reference can remain available privately for context, but further visual investigation is not required.
+
+If the original visual reference is personal material, do not assume that reproducibility requires publishing it.
+
+The mathematical reconstruction, geometry specification and source code are independently reproducible without that private image.
+
+## 88. Historical documents
+
+The older files remain valuable as historical context:
+
+    BLUEPRINT.MD
+    README.md
+    NOTES.MD
+    NOTES2.MD
+    TODO2.MD
+
+They describe earlier ARK, ApexTrace, timemap, lane and compression experiments.
+
+Those historical approaches are not the active development plan.
+
+Where an old README or blueprint conflicts with the current fixed-frustum research direction, the current handoff governs the next development action.
+
+Do not erase earlier work.
+
+Do not let it override the new research contract.
+
+## 89. Evidence source priority
+
+When sources disagree, prioritize:
+
+1. The project owner's latest explicit instructions.
+2. Actual accepted terminal evidence.
+3. The current live source tree.
+4. Frozen mathematical specifications and evidence manifests.
+5. The newest generated source bundle.
+6. Earlier carryover notes.
+7. Historical proposals and brainstorming.
+
+A proposed test count is not evidence of an executed test.
+
+A historical milestone description may have been superseded.
+
+Check the latest acceptance record before making implementation decisions.
+
+---
+
+# PART XIV — RESTART PROMPT
+
+## 90. Paste the following into the next development session
+
+Resume development of K8DNZ / Cadence Algorithm using the attached comprehensive December 13–14 carryover notes, latest codebundle, updated build plan and preserved mathematical evidence.
+
+The fixed-frustum reconstruction is implemented and mathematically verified. M7i established exact minimum observation counts and certified sparse observation schedules. M7j investigated the observation–deadline frontier, producing 28 certified budget rows, two exact optimal deadlines, 25 improved upper bounds and 16 improved lower bounds. M7j.6 completed full repository-local reproduction of all four standalone research stages, production API verification and the entire workspace regression, with 421 passing tests, zero failures and one intentionally ignored test. The original 96-byte reference stream remains unchanged.
+
+P4.1 also passed, producing 132,349 exact motion checks and 304,128 deterministic Rust surface samples. I have personally inspected the interactive visual reconstruction and am satisfied that the original vision is sufficiently understood. Do not spend more time on visual verification.
+
+Our next major research direction is M8: determine whether the mathematically characterized relationship between time, paired color emissions and seed coordinates can represent independently supplied information efficiently and reversibly.
+
+Begin by reviewing the current implementation and evidence. Establish the exact M8 research contract, then investigate finite selectable-time addressability, distinct reachable subsequence counts, canonical reversible selectors and honest information accounting. Do not confuse native generated sequence recovery with independent-data compression. Do not begin large corpus fitting or optimization until the representation mathematics is understood.
+
+Preserve all verified production behavior. Use additive, modular Rust development, exact integer arithmetic, deterministic experiments, independent mathematical oracles and complete paste-ready source files. Use Bash without comments for scripting. Never use Python. Keep all work, generated artifacts and evidence inside the K8DNZ repository. Preserve essential reproducibility inputs and ignore only appropriately designated generated outputs. Do not perform Git operations without my authorization.
+
+If I explicitly authorize M8 in this session, proceed with the agreed first experimental milestone. Otherwise, finalize the research contract for approval without beginning independent-data fitting.
+
+Prioritize scientific rigor, meaningful mathematical progress and reproducible discoveries over the quantity of new software.
+
+---
+
+# PART XV — FINAL STATE OF THE PROJECT
+
+## 91. Accepted conclusion
+
+The original reconstruction phase is effectively complete at its accepted engineering scope.
+
+The first major mathematical research phase is complete.
+
+The visual review has been concluded by the project owner.
+
+We have established deterministic geometry, exact trajectory access, finite color alphabets, exact native sequence capacities, complete seed inversion for B2, minimum observation counts and certified temporal recovery tradeoffs.
+
+All major recent mathematical results have been independently reproduced within the repository.
+
+The remaining research concerns the capabilities and limitations of the mechanism as an independently driven information representation system.
+
+That is the next major scientific question.
+
+## 92. Current acceptance ledger
+
+    FIXED_FRUSTUM_REFERENCE=VERIFIED
+
+    INTEGER_DYNAMICS=VERIFIED
+
+    CLOSED_FORM_ACCESS=VERIFIED
+
+    REFERENCE_STREAM=UNCHANGED
+
+    B2_FULL_SEED_DISTINGUISHABILITY=VERIFIED
+
+    M7I_MINIMUM_OBSERVATIONS=VERIFIED
+
+    M7J_FRONTIER_ROWS=28
+
+    M7J_EXACT_ROWS=2
+
+    M7J_BOUNDED_ROWS=26
+
+    M7J5_API_RECOVERY=PASS
+
+    M7J6_FULL_REPRODUCTION=PASS
+
+    M7J6_TESTS_PASSED=421
+
+    M7J6_TESTS_FAILED=0
+
+    M7J6_TESTS_IGNORED=1
+
+    P4_1_COMPLETE=PASS
+
+    VISUAL_REVIEW=CONCLUDED_BY_OWNER
+
+    FURTHER_VISUAL_VERIFICATION=WAIVED
+
+    DISTRIBUTED_CHECKOUT_VERIFICATION=PENDING
+
+    SCIENTIFIC_NOVELTY=NOT_YET_ESTABLISHED
+
+    INDEPENDENT_DATA_ADVANTAGE=NOT_YET_ESTABLISHED
+
+    M8_AUTHORIZATION=REQUIRED
+
+    NEXT_PROPOSED_MILESTONE=M8.0
+
+This ledger combines previously executed acceptance results with explicitly labeled project status decisions. It is not itself a new terminal-generated acceptance report.
+
+## 93. Closing principle
+
+K8DNZ has reached a point where its next discoveries must be evaluated through mathematics and independently reproducible evidence rather than visual interpretation or intuition alone.
+
+Preserve what has been established.
+
+Investigate what remains unknown.
+
+Do not assume the desired breakthrough.
+
+Create experiments capable of determining whether it exists.
+
+**END OF CARRYOVER NOTES**
+
+### END NOTES - DECEMBER 13 2026 - 20:10 CST

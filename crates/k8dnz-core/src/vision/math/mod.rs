@@ -39,3 +39,14 @@ pub use wave_inverse::{
     WaveInverseError, WaveObservation, WaveSeedSet,
     WaveTimingMatches,
 };
+
+mod wave_b_sequence;
+
+pub use wave_b_sequence::WaveBSequenceIndex;
+
+mod wave_b_inverse;
+
+pub use wave_b_inverse::{
+    inverse_wave_b_emissions, wave_b_seed_constraints,
+    WaveBSeedBranch, WaveBSeedSet,
+};

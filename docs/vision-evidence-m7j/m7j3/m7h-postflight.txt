@@ -1,0 +1,5 @@
+docs/vision-wave-m7h.md: OK
+docs/vision-evidence-m7h/acceptance.txt: OK
+docs/vision-evidence-m7g/protected-source-hashes.txt: OK
+docs/vision-evidence-m7g/evidence-sha256.txt: OK
+docs/vision-evidence-m7d/temporal-distribution.csv: OK

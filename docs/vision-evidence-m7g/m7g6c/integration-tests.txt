@@ -1,0 +1,39 @@
+   Compiling k8dnz-core v0.1.0 (/Users/mymac/Desktop/K8DNZ/crates/k8dnz-core)
+warning: unused imports: `same_free`, `same_lock`, and `same_quant`
+ --> crates/k8dnz-core/src/recipe/format.rs:7:83
+  |
+7 |     default_recipe, recipe_matches_default_profile, same_field, same_field_clamp, same_free,
+  |                                                                                   ^^^^^^^^^
+8 |     same_lock, same_quant, same_rgb, DEFAULT_PROFILE_ID_TUNED_V4,
+  |     ^^^^^^^^^  ^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `gen_pred_stream_with_omega` is never used
+   --> crates/k8dnz-core/src/lane/mod.rs:635:4
+    |
+635 | fn gen_pred_stream_with_omega(eng: &mut Engine, symbols: u64, max_ticks: u64, omega: LaneOmega) -> Result<Vec<u8>> {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `k8dnz-core` (lib) generated 2 warnings (run `cargo fix --lib -p k8dnz-core` to apply 1 suggestion)
+    Finished `release` profile [optimized] target(s) in 7.91s
+     Running tests/vision_wave_b_inverse.rs (target/release/deps/vision_wave_b_inverse-c4b16a4814f323a3)
+
+running 5 tests
+M7G6C_EMPTY_CAPACITY=4294967296
+test vision_m7g6c_empty_constraints ... ok
+M7G6C_WRAP_AND_VALIDATION=PASS
+test vision_m7g6c_wrap_conflicts_and_validation ... ok
+M7G6C_SATURATED_RECOVERY_CASES=40
+test vision_m7g6c_saturated_seed_recovery ... ok
+M7G6C_TEMPORAL_ORACLE_PAIRS=1315840
+M7G6C_TEMPORAL_QUERIES=200
+test vision_m7g6c_temporal_inverse_oracle ... ok
+M7G6C_SPARSE_ORACLE_CASES=120
+M7G6C_SINGLE_PAIR_WITNESSES=221378
+test vision_m7g6c_single_and_sparse_oracle ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.19s
+
