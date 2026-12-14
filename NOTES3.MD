@@ -29181,3 +29181,19234 @@ The nine-seed example gives roughly 5.19 times as many distinct outputs as the o
 
 
 ### END NOTES - DECEMBER 14 2026 - 00:05 CST
+
+### BEGIN NOTES - DECEMBER 14 2026 - 12:20 CST
+
+# K8DNZ / The Cadence Algorithm
+## Comprehensive continuation record — December 14, 2026
+
+**Project:** K8DNZ (Rust)
+
+**Owner:** Stevan White
+
+**Development branch:** `vision/fixed-frustum-v1`
+
+**Local checkout:** `/Users/mymac/Desktop/K8DNZ`
+
+**Repository:** https://github.com/Y3LLOWVESTS/K8DNZ
+
+**Latest demonstrated experiment:** 5,160 native bytes to 770 stored bytes, exact reconstruction.
+
+**Latest formally accepted mathematical milestone:** M8.3a.
+
+**M8.3b:** installed, focused and matrix verification passed, formal acceptance incomplete.
+
+**M8.3c and M8.3d:** successful focused research demonstrations, not a new formal acceptance campaign.
+
+**Purpose:** resume immediately without losing mathematical results, implementation context, limitations or the owner's operating preferences.
+
+---
+
+# Part I — Current authority and immediate continuation
+
+## 1. Read this before any earlier document
+
+This is the latest handoff and supersedes earlier *next-action* instructions.
+
+It does not overwrite the original vision, accepted specifications, code or archived evidence.
+
+The historical appendices are included for technical continuity, not as instructions to rerun old installers, change branches or repeat tests.
+
+The previous notes end around the transition from M8.3a to M8.3b.
+
+Since then, the candidate joint automaton has been installed and exercised, seed symmetry has been investigated, and the experimental binary packet has been demonstrated on native samples of 96, 1,032 and 5,160 bytes.
+
+The owner's terminal outputs establish the latest round trips; this handoff does not claim a new execution or independent third-party audit.
+
+Use the actual checkout as the source of truth for exact current implementation details.
+
+Do not assume the older codebundle includes the post-M8.3a examples.
+
+Do not replace working files with older copies merely because they are present in the appendix.
+
+## 2. Paste this opening message into the next session
+
+> Continue K8DNZ / Cadence Algorithm on `vision/fixed-frustum-v1` in the existing Rust repository at `/Users/mymac/Desktop/K8DNZ`. Read the December 14 carryover first; its current-state sections override older proposed next steps. Use the live source or a new codebundle for implementation details. The fixed-frustum reconstruction and M1–M8.3a results are already established. M8.3b was installed; compilation, focused controls, 272-row matrix, matrix reproduction and parent matrix passed. The full workspace run was interrupted deliberately, and the independent external review CSV is still missing. Do not call this formal acceptance or restart the expensive verifier automatically.
+>
+> M8.3c verified seed overlap and the B2 emission-129 symmetry boundary. M8.3d demonstrated a K8J1 packet with explicit context and a 16-byte integrity digest. Verified native round trips are 96→70 bytes, 1,032→153 bytes and 5,160→770 bytes; exact byte comparisons passed. The latest 5 KB result is 85.077519% complete-packet reduction, 97.093023% selector-only reduction, and 6.7013:1. These are generated binary RGB-pair samples, not externally sourced text or arbitrary files. Do not inflate these claims.
+>
+> Prioritize a small M8.4 independent-data reachability experiment and held-out native controls before making claims of general compression. A focused shared-context packet experiment is also worthwhile, particularly if I ask for further native-size improvements, but treat it as a separately versioned representation experiment. Preserve K8J1. Investigate whether the mechanism's time and field structure gives an advantage beyond ordinary enumerative coding; do not assume that it does. Account for every stored bit and all decoder-side assumptions. Keep legacy ARK/ApexTrace/timemap and optimization sweeps parked.
+>
+> Provide complete paste-ready Rust files with paths and concise comment-free Bash. Do not use Python. Avoid excessive logs, regression suites, redundant testing, installers, branch setup and administration. Do not perform destructive Git operations or publish without my instruction. Prefer one meaningful experiment at a time and a small visible result. Report blockers, decisions and actual verification status separately from projections.
+
+## 3. Status at a glance
+
+| Area | State | Next action |
+|---|---|---|
+| Original geometry and visual review | Established, visual review closed by owner | Preserve |
+| M1–M4 | Exact motion, timing, inverse math verified | Reuse |
+| M5–M6 | Capacity, representation, reference/benchmark work | Preserve old evidence |
+| M7 | Field, seed and observation mathematics | Reuse; no new visual work |
+| M8.1 | Selectable-time addressability accepted | Reuse |
+| M8.2a | Combinatorial schedule indexing accepted | Reuse |
+| M8.2b | Distinct output indexing accepted | Reuse |
+| M8.2c | Canonical binary selector accepted | Reuse |
+| M8.3a | Bounded exhaustive joint oracle formally accepted | Keep frozen |
+| M8.3b | Scalable automaton candidate, focused/matrix pass | No automatic full rerun; acceptance pending |
+| M8.3c.1 | Seed overlap example ran successfully | Preserve observed table |
+| M8.3c.2 | Seed symmetry example ran successfully | Preserve boundary |
+| M8.3d | K8J1 native full-packet proof | Keep compatible |
+| Native 1 KB | 1,032→153, exact | Documented in updated README |
+| Native 5 KB | 5,160→770, exact | Preserve source and reproduction |
+| M8.4 | Held-out and external-data tests not executed | Recommended next scientific gate |
+| Shared context | Byte budgets only | Optional next native packet milestone |
+| M8.5 | Broader accounting and baselines pending | After reachability |
+| M8.6 | Novelty assessment pending | Compare known enumerative approaches |
+
+## 4. Non-negotiable operating instructions
+
+- Rust for the algorithm and new examples.
+- Bash for local scripts.
+- No Python.
+- No shell comments inside paste-ready Bash blocks.
+- Fixed-point integer turns and exact ticks in core.
+- No floating point or π in core motion, field, ranking or decoding.
+- Visualization may use configurable π/tau but cannot influence core outputs.
+- Keep original geometry, accepted fields and existing reference bytes stable.
+- Avoid unnecessary full-suite runs; choose focused controls that test the changed surface.
+- Avoid unnecessary logs, installers, administrative wrappers and repeated matrices.
+- No blanket cleanup, force checkout, reset, deleting unknown files or overwriting uncommitted work.
+- No Git operations unless needed and authorized by the owner.
+- No target file lookup or expected-answer lookup by the decoder.
+- Count all per-artifact required metadata and correction bytes.
+- Never imply arbitrary external data compression from native round trips.
+- Do not promise work later or pretend the owner's live repository is accessible.
+
+The owner explicitly interrupted the long regression run because redundant tests and logs were slowing development.
+
+This is not an instruction to remove already accepted tests or evidence.
+
+It is an instruction to avoid running expensive unrelated suites for every incremental research change.
+
+A useful next experiment should compile once and print a compact summary; one byte comparison and one targeted negative control are often enough at the exploratory stage.
+
+## 5. Git and filesystem checkpoint
+
+The reviewed parent before M8.3b was:
+
+```
+0eb5da4c83029f358fa82467315ba88d5dd61149
+```
+
+The owner later executed `git add .` and committed the new research and README on the development branch:
+
+```
+9bf82fc updated readme + how to reproduce result + 85% complete total compression on 1kb sample
+91a4d69 updated readme - added animation
+```
+
+The first commit reported 15 files changed, 4,651 insertions, 434 deletions.
+
+The second commit added the GIF and four README lines (two changed files).
+
+At that point the owner showed:
+
+```
+On branch vision/fixed-frustum-v1
+nothing to commit, working tree clean
+```
+
+The owner accidentally pushed `main` twice; both responses were `Everything up-to-date`.
+
+This did not remove the local development commits.
+
+The assistant recommended pushing the development branch; no subsequent successful push output is present in the supplied conversation.
+
+Do not claim the new branch was published, merged into main or selected as the GitHub default branch.
+
+The 5 KB example was created and run after those commits; its Git status is not confirmed.
+
+The current HEAD may be later than `91a4d69` if the owner made changes outside the recorded session.
+
+If needed, use only read-only inspection first:
+
+```bash
+cd /Users/mymac/Desktop/K8DNZ
+git status --short --branch
+git log -3 --oneline
+```
+
+Do not ask the owner to repeat this if they have supplied a fresh status or bundle.
+
+A duplicate root `UPDATED_BUILDPLAN.MD` was copied from the docs location to satisfy the earlier installer. It was included in `9bf82fc`.
+
+Its recorded SHA-256 was `273306fbb1f7019e75654cfd023e5634c86ff1459b566dcf5034a567e8cf813a`.
+
+Do not delete either plan copy as part of unrelated research.
+
+On interactive macOS zsh, avoid using `path` as a loop variable: it is tied to PATH.
+
+An earlier script accidentally broke command discovery this way. The issue was corrected.
+
+## 6. Environment and evidence locations
+
+The recorded development machine is an Intel 2019 MacBook Pro.
+
+The updated README records Rust/Cargo 1.96.1; confirm only if a toolchain difference is relevant.
+
+The workspace consists of core, CLI and ApexTrace packages.
+
+Existing warnings (not new experiment failures):
+
+- `unused imports: same_free, same_lock, same_quant` in `crates/k8dnz-core/src/recipe/format.rs`.
+- `gen_pred_stream_with_omega is never used` in `crates/k8dnz-core/src/lane/mod.rs`.
+
+Do not modify legacy code merely to remove these warnings.
+
+Accepted evidence directories:
+
+| Milestone | Directory |
+|---|---|
+| M8.1 | `artifacts/logs/m8.1/run.1DE9uh` |
+| M8.2a | `artifacts/logs/m8.2a/run.NsXV8w` |
+| M8.2b | `artifacts/logs/m8.2b/run.d7TED6` |
+| M8.2c | `artifacts/logs/m8.2c/run.o53jwn` |
+| M8.3a | `artifacts/logs/m8.3a/run.B4L19M` |
+| M8.3b candidate | `artifacts/logs/m8.3b/run.jRUEit` |
+
+Verified external protective snapshot:
+
+```
+/Users/mymac/Documents/K8DNZ-checkpoints/m83a-before-m83b.Zm6uo5
+```
+
+The snapshot was taken before the candidate installation and must be preserved.
+
+The 96-byte packet proof directory was:
+
+```
+/var/folders/nw/36byqj_s4_v5bz8zd_w52_680000gn/T/tmp.aeBZR1Z076
+```
+
+The 5 KB proof directory was:
+
+```
+/var/folders/nw/36byqj_s4_v5bz8zd_w52_680000gn/T/tmp.in2o4wWR7j
+```
+
+Temporary directories may disappear; the paths are provenance, not a durable dependency.
+
+Do not make future reproduction require the temporary proof directory.
+
+The old Astra review kit files `joint_counts.csv`, `protect_checkpoint.sh` and `verify_review.sh` were referenced but not supplied in the current handoff materials.
+
+The M8.3b candidate source ZIP and installer are available in the conversation materials, but the installed files are already present in the owner's checkout according to successful terminal runs.
+
+## 7. Source provenance and priority
+
+The newest available earlier bundle in this session was `codebundle(20261214-062655).md`, still the pre-M8.3b source snapshot (306 file sections).
+
+`NOTES3(7).MD` contains the later Astra review and earlier accepted M8.3a evidence.
+
+`UPDATED_BUILDPLAN(10).MD` describes the fixed-frustum baseline and original modeling decisions.
+
+`Pasted text(20261214-060702).txt` contains the independent Astra review with the proposed joint automaton tests.
+
+`k8dnz_m83b_candidate_sources.zip` contains the four candidate source files; its exact code is not necessarily identical to any post-install local edits.
+
+The updated README in the earlier conversation is a 1 KB checkpoint README, not a verified 5 KB README.
+
+The current conversation contains the later 5 KB generator, round-trip commands and full output.
+
+In a fresh session prefer a new codebundle from the actual branch if implementing against post-M8.3a source.
+
+Read only the relevant file sections rather than asking to re-upload all historical notes every turn.
+
+Where an old handoff says M8.3b was never installed, that is historical and superseded by section 13 below.
+
+Where the old README prioritizes Genesis1 92–95% and production artifacts, that is historical and superseded by the current fixed-frustum research plan.
+
+---
+
+# Part II — Mechanism and mathematics that must remain intact
+
+## 8. Original account versus engineering model
+
+Original account, as established during the reconstruction:
+
+- Three circles A, B and C have equal circumferences.
+- B is the small lower rim of a stationary upright truncated cone.
+- A and C dots move in opposite directions at different steady speeds.
+- Simultaneous arrival along an inferred horizontal centerline triggers transfer.
+- Both dots spiral up in tandem on opposite sides.
+- Both reach the upper centerline simultaneously.
+- The local changing color field determines each dot's departing color.
+- Incorrect timing may produce a different pair or no pair.
+- A black background and steady high-frequency hum were reported; no computational role for the hum has been established.
+
+Engineering assumptions, explicitly separable:
+
+- Tangent ring layout and exact inward contact points.
+- Numerical radii, height, starting phases, angular velocities and climb duration.
+- Integer ticks as time coordinates.
+- Exact rather than approximate contact gate in the public recipe.
+- Instantaneous velocity change at transfer but no positional discontinuity.
+- Field formulas, sampling and reset rule.
+- Optional departure animation after emission consumes no core ticks.
+
+Do not assert that a chosen field equation was literally specified in the original vision.
+
+The owner reviewed the visualization and decided further visual verification was unnecessary.
+
+Preserve the latest animation as explanatory media, not independent mathematical evidence.
+
+## 9. Reference fixed-v1 equations
+
+Define Q = 2^32, Hturn = Q/2, U = Q/256.
+
+Use `H` elsewhere for an emission horizon, so do not confuse Hturn with H.
+
+A initial phase Hturn; C initial phase 0.
+
+A advances 5U per free tick.
+
+C retreats 7U per free tick.
+
+The inward contact phases are A=0 and C=Hturn.
+
+Both equations reduce to odd-multiplier congruences modulo 256:
+
+```
+5n ≡ 128 (mod 256)
+7n ≡ 128 (mod 256)
+```
+
+The earliest positive simultaneous contact is tick 128.
+
+At tick 32 and 96 the local phase values match, but these are false contacts.
+
+At transfer A changes local angular coordinate from 0 to Hturn, C from Hturn to 0.
+
+Their world-space positions do not change.
+
+With base radius 128, upper radius 256 and height 640, the section radius at climb step j is 128+j and height is 5j.
+
+The climb has N=128 ticks, shared increment 3U and a fixed half-turn separation.
+
+A travels 1.5 revolutions, reaches phase 0; C reaches Hturn.
+
+The first authorized emission is tick 256.
+
+The reference cycle length is 256 ticks.
+
+Shifted-v1 cycle length is 255 ticks.
+
+Absolute time survives reset.
+
+The two positions must both satisfy their corresponding upper-rim diameter condition before emission.
+
+There is no snapping, silent missed-contact rescue, extra tick or forced emission.
+
+The original reference field and later Wave-B / Wave-B2 research fields are distinct.
+
+The original 16-emission fixed-frustum reference SHA-256 is:
+
+```
+e912e64067b89d53f0bd11e9c32eede2f426aae692a0d4e096401544dcec5aa6
+```
+
+Do not confuse this with the selected Wave-B demo SHA-256:
+
+```
+dca06a67a65564b9846329b53a4dbf200727b7a746977144b896918a88edc1cb
+```
+
+## 10. Established mathematical layers
+
+M1: solve simultaneous modular contacts, including existence and failure.
+
+M2: direct closed-form trajectory and emission access, independent of iterating every tick.
+
+M3: periodicity, resonance and symmetries.
+
+M4: inverse constraints for color pairs and seeds.
+
+M5: exact sequence capacities, timing representation, canonical sequence selectors and byte accounting.
+
+M6: reference specification and performance characterization.
+
+M7: field families, seed observability, exact sequence inversion, minimum observations and observation/deadline tradeoffs.
+
+The M7 B2 work establishes full 32-bit seed identifiability for appropriately chosen ordered observations at declared schedules, not arbitrary-data representability.
+
+The M8 work treats real authorized emissions as the selectable symbols.
+
+The old timemap experiment used a different generator and search; it is not interchangeable with the new index.
+
+## 11. Exact finite-domain indexing
+
+Define a generated source for seed s as `G_s(1), ..., G_s(H)`.
+
+Each element is an ordered six-byte RGB pair (A first, C second).
+
+A legal schedule is a strictly increasing sequence of one-based emission indices:
+
+```
+1 <= n_1 < ... < n_m <= H
+```
+
+The resulting output is the concatenation of the selected pairs.
+
+With one seed the total number of schedules is C(H,m).
+
+The number of *distinct output sequences* is at most C(H,m).
+
+Equality holds if all H symbols in the source are distinct.
+
+Repeated symbols can collapse multiple schedules to one output.
+
+The colex schedule rank is:
+
+```
+R = sum over i=1..m of C(n_i-1,i)
+```
+
+Lexicographic output rank is a different ordering and must not be silently substituted for colex.
+
+For a union of seed domains, count the distinct outputs once rather than counting every seed-tagged witness.
+
+With a finite seed set S, define:
+
+```
+D_s(H,m) = number of distinct length-m outputs under seed s
+D_joint(H,m) = cardinality of union over s in S of reachable outputs
+D_joint <= sum_s D_s <= |S| C(H,m)
+```
+
+One seed must support the entire output. Do not splice per-symbol across different seeds unless declaring a completely new model with separate accounting.
+
+The empty output is a singleton domain regardless of seed aliases.
+
+A fixed-width binary rank uses the bit length of D-1, or zero if D=1.
+
+Stored bytes = ceil(bits/8), with unsigned big-endian bytes and canonical zero leading padding.
+
+Rank must be strictly less than D.
+
+A rank outside its domain, malformed payload or incorrect padding must be rejected.
+
+The decoder needs a versioned interpretation of the context, not merely the integer rank.
+
+The original 96-byte Wave-B demonstration used seed 0, 128 available emissions and every eighth emission.
+
+The single-seed schedule capacity is exactly 93,343,021,201,262,177,400.
+
+Colex selector: `04A9FCC60446D0E770`.
+
+Lex selector: `02EA1A2CA1059D6310`.
+
+Both use 67 meaningful bits and nine stored bytes.
+
+Wrong seed 1 with the old lex selector returned 96 bytes but two bytes differed (one-based positions 24 and 72).
+
+Encoding that target under seed 1 correctly rejected it as unreachable.
+
+This control motivated binding context to the packet integrity check.
+
+---
+
+# Part III — M8.3 exact joint index and subsequent experiments
+
+## 12. Accepted M8.3a foundation
+
+Specification: `vision-m8-joint-union-oracle-v1`.
+
+M8.3a is the deliberately small exhaustive oracle.
+
+Maximum horizon 16, seed count 16, tagged schedule budget 205,920, checked u128 counts.
+
+It is not the scalability limit of the full Cadence mechanism.
+
+Formal result: 446 passing workspace tests, zero failures, one ignored release benchmark.
+
+1,593 reduced domains and 9,021 target checks passed.
+
+72 production rows were accepted and reproduced.
+
+The independent earlier review reproduced 2,088 M8.2c rows and 72 M8.3a rows byte for byte.
+
+Across 64 nonempty M8.3a rows:
+
+```
+tagged_schedules=18360
+joint_distinct=7400
+shared_outputs=4336
+cross_seed_redundancy=10960
+aggregate_redundancy_percent=59.694989
+```
+
+This is cross-seed representation redundancy in the declared probe domains, not compression of an external file or an estimate for all 2^32 seeds.
+
+The actual tested seed family, in increasing unsigned order:
+
+```
+00000000
+00000001
+0000FFFF
+00010000
+12345678
+7FFFFFFF
+80000000
+80008000
+FFFFFFFF
+```
+
+These are selected probes, not a random statistical sample.
+
+For H=8, m>0, the exact patterns are:
+
+| Recipe and beta | D_joint |
+|---|---|
+| Fixed beta2 | 4 C(8,m) - C(7,m) |
+| Fixed beta7 | 3 C(8,m) |
+| Shifted beta2 | 4 C(8,m) - C(7,m) |
+| Shifted beta7 | 6 C(8,m) - 3 C(7,m) |
+
+B and B2 agree at these horizons; the review identified actual shared prefixes and overlaps rather than just matching numbers.
+
+Higher-order intersections matter. Pairwise counts alone do not determine the union of three or more sets.
+
+## 13. M8.3b — installed candidate and exact acceptance boundary
+
+Candidate specification: `vision-m8-joint-automaton-v1`.
+
+Installed files:
+
+- `docs/vision-m8.3b.md`
+- `docs/vision-evidence-m8/m8.3b/joint_automaton.rs`
+- `crates/k8dnz-core/tests/vision_m8_joint_automaton.rs`
+- `scripts/verify_m8_joint_automaton.sh`
+
+Earlier install attempts stopped on branch and build-plan path requirements.
+
+The branch issue was resolved, and a compatibility build-plan copy was created at repository root.
+
+The installer subsequently created the verified external snapshot and installed the four files.
+
+Observed verifier stages passed in `run.jRUEit`:
+
+- preflight
+- snapshot-preflight
+- compile
+- focused
+- matrix
+- matrix-reproduced
+- parent-matrix
+- reference-build
+
+The owner interrupted the workspace-regression stage deliberately.
+
+The verifier script places the original reference stream length, digest and byte comparisons between the reference build and the workspace-regression call. Reaching workspace regression is consistent with those checks having passed, but the final acceptance marker and complete evidence manifest were not produced. Inspect the saved run if formal proof is needed; do not fabricate a final marker.
+
+The external review CSV was not available for comparison.
+
+The candidate's local 272-row production matrix uses a second exact support-count method and reproduced byte-for-byte in a second run.
+
+The test plan included 3,850 binary domains, 17,174 targets and 2,048 independent ordered intersection controls.
+
+The candidate script expects 452 passed, zero failed, one ignored in its frozen full workspace suite; this number is an expectation, not an observed full-suite result for M8.3b.
+
+Do not call M8.3b formally accepted simply because the later packet examples worked.
+
+Do not rerun the complete candidate verifier automatically. If formal acceptance becomes necessary, reconcile the existing run and missing fixture first, then obtain explicit approval for the costly remaining work.
+
+## 14. Joint automaton implementation model
+
+`JointAutomaton<T>` is generic over copyable, ordered symbols.
+
+Production symbols are `[u8; 6]`.
+
+For each original seed, store the earliest next unread cursor after greedily matching the current prefix.
+
+A dead seed receives sentinel 255 and never becomes live again.
+
+Store remaining selected length r in the state.
+
+The cursor can legitimately equal H, so it must not be confused with the dead sentinel.
+
+At a state with r symbols remaining, a next symbol can appear at a position no later than H-r (zero-based).
+
+Collect the sorted union of feasible next symbols across live cursors.
+
+For each candidate symbol, advance every supporting seed to the first occurrence plus one and mark the others inactive.
+
+Greedy prefix matching is sufficient: it ends at or before any other embedding of the same prefix in each stream, leaving a superset of possible suffixes.
+
+Terminal r=0 with at least one live seed contributes one distinct output.
+
+A terminal with two or more live original seeds contributes one shared output as well.
+
+All dead contributes zero.
+
+Sum branch counts once for each different next symbol, even if several different symbols lead to the same next state.
+
+Memoize exact suffix counts, not complete output sets.
+
+For ranking, add continuation counts of all lexicographically earlier branches and follow the target symbol.
+
+For unranking, subtract whole branches until the residual rank lies within one branch.
+
+Recover all supporting seed IDs and earliest one-based schedules by independent greedy rescans.
+
+Canonical witness is the smallest unsigned supporting seed, not the first seed the encoder happened to use.
+
+The fixed domain permits 1–16 seeds, H≤128, 0≤m≤H.
+
+Default resource limits: 250,000 newly evaluated nonterminal states and 30,000,000 inspected positions per construction.
+
+Rank and unrank each have separate position budgets. Witness scanning is charged to unrank.
+
+All counts use checked u128. Resource failure and arithmetic overflow are not `Unreachable` results.
+
+A 14-seed disjoint unique-stream H128/m64 case fits u128; 15 disjoint such streams overflow.
+
+Sixteen identical streams can have a representable distinct union even when the nominal seed-tagged schedule count overflows.
+
+Do not reject a valid union merely because a diagnostic tagged product overflows.
+
+The source archive appendix includes the actual candidate automaton and specification for inspection.
+
+## 15. Verified joint demo
+
+Nine-seed tagged schedule count: `840087190811359596600`.
+
+Distinct joint length-16 count: `484140640736051727985`.
+
+The domain is approximately 5.1867 times the single-seed domain.
+
+Exact rank of the selected Wave-B beta2 target: `287025560065507305718`.
+
+Selector: `0F8F47A2272A1BA8F6`.
+
+Meaningful bits: 69.
+
+Stored bytes: 9.
+
+Supporting seeds: `00000000`, `00010000`, `80008000`.
+
+Canonical seed: `00000000`.
+
+Canonical schedule:
+
+```
+8,16,24,32,40,48,56,64,72,80,88,96,104,112,120,128
+```
+
+The expected rank was independently computed during the earlier review and subsequently matched the actual example.
+
+This expands the represented domain without expanding the selector's byte width for this specific target.
+
+It does not make a single 9-byte selector sufficient for every conceivable 96-byte sequence.
+
+## 16. M8.3c.1 — ordered seed overlap
+
+New example: `crates/k8dnz-core/examples/vision_m8_seed_overlap.rs`.
+
+Command already executed successfully:
+
+```bash
+cargo run -q -p k8dnz-core --example vision_m8_seed_overlap
+```
+
+The example generated the nine fixed-v1 Wave-B beta2 prefixes of length 128 and used the positions of common unique symbols to count common ordered subsequences.
+
+Across 36 unordered seed pairs:
+
+| Classification | Count |
+|---|---:|
+| Identical ordered prefix | 1 |
+| Same alphabet, reordered | 3 |
+| Partial overlap | 24 |
+| Disjoint | 8 |
+
+Seed `12345678` is disjoint from all eight other probe streams in this context.
+
+Seed 0 and `80008000` have identical first 128 ordered pairs.
+
+Seed 0 and `80000000` have two 64-symbol halves in opposite order (X,Y versus Y,X).
+
+The exact common ordered-subsequence count for the latter pair is 2 C(64,m) for 1≤m≤64 and zero for m>64.
+
+At m=0, the empty sequence is shared once, not twice.
+
+| m | Common outputs (seed 0 and 80000000) |
+|---:|---:|
+| 1 | 128 |
+| 2 | 4032 |
+| 16 | 977053874159160 |
+| 64 | 2 |
+| 65 | 0 |
+
+Seed 0 and `00010000`: 124 common symbols and 54,343,522,959,994,671,601 common length-16 outputs (about 58.22% of the single-seed domain).
+
+Seed 0 and `00000001`: 122 common symbols and 41,174,518,182,907,056,453 common length-16 outputs (about 44.11%).
+
+Same alphabet does not imply same ordered output domain. For the half-rotation the common length-16 count is only about 0.001047% of C(128,16).
+
+The example's unique-symbol position algorithm is not a general repeated-symbol intersection oracle.
+
+Do not extend its proof to repeated streams without adapting the mathematics.
+
+## 17. M8.3c.2 — temporal symmetry boundary
+
+New example: `crates/k8dnz-core/examples/vision_m8_seed_symmetry.rs`.
+
+Command already executed successfully:
+
+```bash
+cargo run -q -p k8dnz-core --example vision_m8_seed_symmetry
+```
+
+The example used `ClosedForm::emission_at(NonZeroU64)` and `WaveBField::sample_landing`, not a raised Context horizon.
+
+This preserves the Context H≤128 limit while probing emission 129 directly.
+
+Observed boundary:
+
+| Recipe | Cycle ticks | Tick 128 | Tick 129 | Pulse 128 | Pulse 129 |
+|---|---:|---:|---:|---:|---:|
+| fixed-v1 | 256 | 32768 | 33024 | 0 | 256 |
+| shifted-v1 | 255 | 32640 | 32895 | 0 | 127 |
+
+Here Tick 128 means the absolute tick of emission 128, not simulator tick 128.
+
+Plain Wave-B beta2 and beta7 each had eight distinct probe prefixes at both 128 and 129.
+
+The probe alias `00000000` versus `80008000` persisted at that boundary for plain B.
+
+Modulated B2 beta2 and beta7 each changed from eight to nine distinct prefixes at emission 129.
+
+The alias's first observed difference was emission 129 in all four tested recipe/beta combinations.
+
+Exact B2 pair values at emission 129:
+
+| Recipe | Beta | Seed 0 | Seed 80008000 |
+|---|---:|---|---|
+| fixed-v1 | 2 | 00ACFFFF6B00 | 00A6FFFF7100 |
+| fixed-v1 | 7 | FF35000076FF | FF3B000070FF |
+| shifted-v1 | 2 | 00FF67FF008C | 00FF6AFF0089 |
+| shifted-v1 | 7 | FF00A700FF82 | FF00A400FF85 |
+
+The effective seed transformation cancels the two relevant phase displacements for that alias in plain B; the B2 pulse breaks the cancellation at the observed threshold.
+
+The older M7 full-seed observation proofs and this nine-probe boundary experiment have different scopes.
+
+Do not infer universal H129 injectivity from nine probes.
+
+Do not silently substitute B2 for B in existing packet fixtures even when the first 128 outputs match.
+
+## 18. M8.3d — binary packet example
+
+New file: `crates/k8dnz-core/examples/vision_m8_joint_packet.rs`.
+
+Its implementation compiled and completed independent encoder and decoder processes on the owner's machine.
+
+The example imports the existing Context and SelectorLayout modules and the candidate JointAutomaton by repository-relative paths.
+
+No new dependency was required; existing BLAKE3 support is used.
+
+The CLI interface is:
+
+```
+vision_m8_joint_packet demo OUT
+vision_m8_joint_packet encode IN OUT
+vision_m8_joint_packet decode IN OUT
+```
+
+The current encoder chooses fixed-v1, Wave-B beta2, H128, and the explicit nine-seed family.
+
+It rejects empty inputs, inputs not divisible by six, lengths over 768 bytes and unreachable targets.
+
+The decoder accepts the serialized allowed recipe and field identifiers, validates dimensions and sorted distinct seeds, reconstructs from the rank, checks the integrity digest and only then writes the output.
+
+The exact current implementation should be checked in the live source before altering the format. The following layout is recorded from the successful implementation conversation, not a fresh inspection of the later source file.
+
+K8J1 body:
+
+| Offset | Field | Bytes |
+|---:|---|---:|
+| 0 | ASCII K8J1 | 4 |
+| 4 | Recipe ID | 1 |
+| 5 | Field ID | 1 |
+| 6 | Horizon | 1 |
+| 7 | Selected pair count | 1 |
+| 8 | Seed count | 1 |
+| 9 | Sorted big-endian u32 seeds | 4×seed count |
+| 9+4S | Canonical selector | determined by D |
+| After selector | Truncated BLAKE3 digest | 16 |
+
+Recipe IDs: fixed=0, shifted=1.
+
+Field IDs: Triangle2=0, Triangle7=1, Modulated2=2, Modulated7=3.
+
+Digest domain string: `K8DNZ-JOINT-PACKET-V1`.
+
+The hash covers the domain string, the body preceding the digest and the reconstructed raw bytes.
+
+The digest binds the packet context and decoded content, but is unkeyed and is not cryptographic authentication against someone who can rewrite and rehash the artifact.
+
+The current context uses 9+4×9 = 45 bytes.
+
+No target file is supplied to decode.
+
+The decoder does require a compatible version of the Cadence implementation; its executable size is outside the packet size calculation.
+
+All context bytes serialized in K8J1 count toward complete-packet size.
+
+For a one-block native demonstration, the digest rejection test altered byte 5 from field ID 0 to 2. These fields agree through H128 for the tested context, so merely comparing reconstructed data could miss that context change. The unchanged digest rejected the altered body.
+
+Observed `REJECTED: context or integrity mismatch` and `WRONG_CONTEXT_REJECTION=PASS`.
+
+The packet decoder did not write the rejected output.
+
+This is a successful wrong-context integrity control, not a full security audit.
+
+## 19. Native packet results — 96 bytes
+
+```
+demo_bytes=96
+distinct_outputs=484140640736051727985
+rank=287025560065507305718
+selector=0F8F47A2272A1BA8F6
+selector_bits=69
+selector_bytes=9
+context_bytes=45
+integrity_bytes=16
+source_bytes=96
+packet_bytes=70
+ENCODE=PASS
+canonical_seed=00000000
+schedule=[8,16,24,32,40,48,56,64,72,80,88,96,104,112,120,128]
+supporting_seeds=3
+decoded_bytes=96
+DECODE=PASS
+EXACT_ROUNDTRIP=PASS
+REJECTED: context or integrity mismatch
+WRONG_CONTEXT_REJECTION=PASS
+```
+
+Complete size reduction = 27.083333%.
+
+Selector-only reduction = 90.625000%.
+
+The selector occupies 9 bytes; total overhead is 61 bytes.
+
+This proof is no longer merely a shared-context selector experiment: the explicit finite seed context and integrity tag are counted.
+
+It remains a native reachable target.
+
+## 20. Native packet results — 1,032 bytes
+
+New file: `crates/k8dnz-core/examples/vision_m8_large_sample.rs`.
+
+Two independently generated 516-byte blocks, 86 ordered color pairs per block.
+
+Seed 0 schedule keeps i mod 3 ≠ 0 for 1≤i≤128.
+
+Seed `12345678` schedule keeps i=1 or i mod 3 ≠ 1.
+
+Both have exactly 86 indices.
+
+Both use fixed-v1, Wave-B beta2, H128.
+
+Distinct joint length-86 outputs:
+
+```
+90329032070790438934785099419636400
+```
+
+Both blocks have 117 meaningful rank bits and 15 stored selector bytes.
+
+| Block | Rank | Selector |
+|---:|---:|---|
+| 1 | 14435425102391469203686131096836305 | 02C7B8AE22A8D6CF588F2FC04758D1 |
+| 2 | 55846206234921176438774536511068288 | 0AC16E388A2A311FE9ECFC1D9A9880 |
+
+Canonical seed 0 supports block 1 (two supporting seeds).
+
+Canonical seed `12345678` supports block 2 (one supporting seed).
+
+Each K8J1 packet is 76 bytes = 45 context + 15 selector + 16 integrity.
+
+Combined framing uses one byte for the first packet length, followed by the two packets. The second consumes the rest of the file.
+
+Observed:
+
+```
+EXACT_ROUNDTRIP=PASS
+SOURCE_BYTES=1032
+COMPRESSED_BYTES=153
+COMPRESSION=85.174419%
+COMPRESSION_RATIO=6.7451:1
+```
+
+30 selector bytes, 90 context bytes, 32 digest bytes, one framing byte.
+
+Selector-only reduction: 97.093023%.
+
+Total saved bytes: 879.
+
+The 96-byte and 1 KB trials changed selection density, not just input size.
+
+Do not claim the difference in reduction is a pure size-scaling effect.
+
+## 21. Native packet results — 5,160 bytes
+
+New file: `crates/k8dnz-core/examples/vision_m8_sample_5kb.rs`.
+
+Ten 516-byte blocks generated from the nine declared probe seeds, with seed 0 used again for the tenth block.
+
+For block index b=0..9, keep each emission i=1..128 satisfying:
+
+```
+(3*i + 17*b) mod 128 >= 42
+```
+
+Since gcd(3,128)=1, this visits all residues exactly once for every b and selects precisely 86 of them.
+
+This is a deterministic native fixture, not randomly generated text and not a random binary benchmark.
+
+The schedules differ by block; the test does not simply concatenate ten copies of the same byte sequence.
+
+The field and recipe are unchanged.
+
+The capacity is the same as the 1 KB length-86 block capacity, and each block uses 117 bits, 15 stored selector bytes and 76 total K8J1 bytes.
+
+The exact observed ranks and selectors:
+
+| Block | Input seed | Canonical seed | Supporting seeds | Rank | Selector |
+|---:|---|---|---:|---:|---|
+| 1 | 00000000 | 00000000 | 2 | 49453257255375111397651228919176607 | 09863BDC4D3E5F819BCCB3CBF59D9F |
+| 2 | 00000001 | 00000001 | 1 | 90326895626090165278000012890713807 | 116575B4D600AE451AECB9619BAECF |
+| 3 | 0000FFFF | 0000FFFF | 1 | 51040253822881853563172696333079478 | 09D47A92C612CBEC7FA3F182F5D3B6 |
+| 4 | 00010000 | 00010000 | 1 | 24520454142883634096535054589425676 | 04B8F3A475FD292E9AB51F12B4F80C |
+| 5 | 12345678 | 12345678 | 1 | 57746429739538526037268745850546992 | 0B1F1E69D4B3AC983E0892EC5D6B30 |
+| 6 | 7FFFFFFF | 7FFFFFFF | 1 | 80223655882638790535194781700717410 | 0F7354E48E3E94B8BE1F10EC41FB62 |
+| 7 | 80000000 | 80000000 | 1 | 80671775095114370071460201250665020 | 0F896CF3D2EAB28E6FA3208FE7B23C |
+| 8 | 80008000 | 00000000 | 2 | 18339394617790634964500399810395996 | 038833B3F9CBB6AF060BE74CD3BF5C |
+| 9 | FFFFFFFF | FFFFFFFF | 1 | 90325642992155139653893140843835132 | 116565E55B7F3A13DA40277B3BAEFC |
+| 10 | 00000000 | 00000000 | 2 | 53671461773373565293916907359866722 | 0A5635163250C8324CC8F1347E8F62 |
+
+All ten `ENCODE=PASS` and `DECODE=PASS` markers were present.
+
+Every decoded block contained 516 bytes.
+
+Block 8 canonical seed differs from its generating seed because the two streams are identical through the declared horizon.
+
+This is correct canonicalization, not a decoding error.
+
+The outer framing is one length byte per packet, including the last packet.
+
+Each length is 76 decimal = 0x4C.
+
+The framed total is ten times (1+76)=770 bytes.
+
+All ten reconstructed blocks were concatenated in order and `cmp` confirmed exact equality with the original binary.
+
+Observed terminal summary:
+
+```
+EXACT_ROUNDTRIP=PASS
+SOURCE_BYTES=5160
+COMPRESSED_BYTES=770
+COMPRESSION=85.077519%
+COMPRESSION_RATIO=6.7013:1
+```
+
+Complete reduction: 85.077519%.
+
+Selector-only reduction: 97.093023%.
+
+Bytes saved: 4,390.
+
+Selector bytes: 150.
+
+Context bytes: 450.
+
+Integrity bytes: 160.
+
+Framing bytes: 10.
+
+Only 19.480519% of the complete artifact consists of selectors; 80.519481% is other stored material.
+
+The 1 KB test used one length byte across two blocks; the 5 KB test used one for every block. This explains the slight reduction in measured efficiency as the file grew.
+
+At unchanged block density and framing, the complete ratio is constant with block count. There is no automatic improvement from merely concatenating more blocks.
+
+No larger measured sample or external-file result is present as of this handoff.
+
+---
+
+# Part IV — Reproduction without expensive setup
+
+## 22. Current file map
+
+| Path | Purpose |
+|---|---|
+| `crates/k8dnz-core/src/vision/` | Fixed-frustum engine, fields and emission rules |
+| `crates/k8dnz-core/src/vision/math/` | Timing, closed form, capacity and inverse math |
+| `docs/vision-evidence-m8/m8.2c/context.rs` | Native source regeneration and replay |
+| `docs/vision-evidence-m8/m8.2c/selector.rs` | Canonical rank packing |
+| `docs/vision-evidence-m8/m8.3a/joint_union.rs` | Small exhaustive union oracle |
+| `docs/vision-evidence-m8/m8.3b/joint_automaton.rs` | Scalable exact joint automaton |
+| `crates/k8dnz-core/examples/vision_m8_selector.rs` | Earlier single-seed selector executable |
+| `crates/k8dnz-core/examples/vision_m8_seed_overlap.rs` | Pairwise ordered overlap |
+| `crates/k8dnz-core/examples/vision_m8_seed_symmetry.rs` | Emission-129 boundary |
+| `crates/k8dnz-core/examples/vision_m8_joint_packet.rs` | K8J1 binary packet |
+| `crates/k8dnz-core/examples/vision_m8_large_sample.rs` | 1,032-byte native generator |
+| `crates/k8dnz-core/examples/vision_m8_sample_5kb.rs` | 5,160-byte native generator |
+| `assets/K8DNZ_ANIMATION.gif` | Public explanatory animation |
+| `README.md` | Public status and quick reproduction |
+
+Inspect the actual file before relying on any exact API not shown in this record.
+
+The context adapter imports `RecipeId`, `ClosedForm`, `WaveBField` and `NonZeroU64`.
+
+Known working API usage:
+
+```rust
+let pairs = Context::new(RecipeId::FixedV1, WaveBField::Triangle2, seed, 128)
+    .unwrap()
+    .replay(&schedule)
+    .unwrap();
+```
+
+`generate()` replays all indices 1..=H.
+
+`Context::new` rejects horizons above 128.
+
+`Context::replay` rejects zero, decreasing, repeated or out-of-horizon indices.
+
+For direct boundary probes above 128 use `ClosedForm::new(recipe.recipe(), seed)`, `emission_at(NonZeroU64::new(n).unwrap())` and `field.sample_landing` as in the seed symmetry example.
+
+Do not raise the production index limit to investigate a field at emission 129.
+
+## 23. Restore the 5 KB generator only if absent
+
+This is the successful generator supplied in the previous session. Do not overwrite an existing live file without comparison.
+
+Repository-relative path: `crates/k8dnz-core/examples/vision_m8_sample_5kb.rs`.
+
+```rust
+#[allow(dead_code)]
+#[path = "../../../docs/vision-evidence-m8/m8.2c/context.rs"]
+mod context;
+
+use context::Context;
+use k8dnz_core::vision::math::descriptor::RecipeId;
+use k8dnz_core::vision::wave_b_field::WaveBField;
+use std::io::{self, Write};
+
+fn main() {
+    let seeds: [u32; 10] = [
+        0,
+        1,
+        0x0000ffff,
+        0x00010000,
+        0x12345678,
+        0x7fffffff,
+        0x80000000,
+        0x80008000,
+        0xffffffff,
+        0,
+    ];
+
+    let mut output = Vec::new();
+
+    for (block, &seed) in seeds.iter().enumerate() {
+        let schedule: Vec<usize> = (1..=128)
+            .filter(|&i| (i * 3 + block * 17) % 128 >= 42)
+            .collect();
+
+        assert_eq!(schedule.len(), 86);
+
+        let pairs = Context::new(
+            RecipeId::FixedV1,
+            WaveBField::Triangle2,
+            seed,
+            128,
+        )
+        .unwrap()
+        .replay(&schedule)
+        .unwrap();
+
+        output.extend(pairs.iter().flatten().copied());
+    }
+
+    assert_eq!(output.len(), 5160);
+    io::stdout().write_all(&output).unwrap();
+}
+```
+
+This reformats the previously run source without changing the generator logic. The exact live file, not this reformat, is authoritative.
+
+## 24. Reproduce the 5 KB proof on request
+
+The following is the successful workflow with explicit expected-byte assertions and a standard target directory fallback added for clarity. It has not been rerun as part of authoring this handoff.
+
+It requires the two existing Rust examples, Cargo, standard shell tools, and `xxd`.
+
+It builds once, encodes ten blocks, extracts packets by reading their lengths from the stored container, and decodes without the original file being passed to the decoder.
+
+It does not run a regression suite or create persistent logs.
+
+```bash
+(
+set -eu
+cargo build -q -p k8dnz-core --example vision_m8_sample_5kb --example vision_m8_joint_packet
+proof=$(mktemp -d)
+bin="${CARGO_TARGET_DIR:-target}/debug/examples"
+exe="$bin/vision_m8_joint_packet"
+"$bin/vision_m8_sample_5kb" > "$proof/source.bin"
+split -b 516 "$proof/source.bin" "$proof/block-"
+: > "$proof/combined.k8j"
+block=0
+for part in "$proof"/block-*; do
+    block=$((block + 1))
+    "$exe" encode "$part" "$proof/packet.k8j"
+    packet_bytes=$(wc -c < "$proof/packet.k8j" | tr -d '[:space:]')
+    test "$packet_bytes" -eq 76
+    printf '%02x' "$packet_bytes" | xxd -r -p >> "$proof/combined.k8j"
+    cat "$proof/packet.k8j" >> "$proof/combined.k8j"
+done
+test "$block" -eq 10
+source_bytes=$(wc -c < "$proof/source.bin" | tr -d '[:space:]')
+compressed_bytes=$(wc -c < "$proof/combined.k8j" | tr -d '[:space:]')
+test "$source_bytes" -eq 5160
+test "$compressed_bytes" -eq 770
+: > "$proof/decoded.bin"
+offset=0
+block=0
+while [ "$offset" -lt "$compressed_bytes" ]; do
+    packet_bytes=$(od -An -tu1 -j "$offset" -N1 "$proof/combined.k8j" | tr -d '[:space:]')
+    offset=$((offset + 1))
+    block=$((block + 1))
+    test "$packet_bytes" -eq 76
+    test "$((offset + packet_bytes))" -le "$compressed_bytes"
+    dd if="$proof/combined.k8j" of="$proof/decode.k8j" bs=1 skip="$offset" count="$packet_bytes" 2>/dev/null
+    "$exe" decode "$proof/decode.k8j" "$proof/output.bin"
+    cat "$proof/output.bin" >> "$proof/decoded.bin"
+    offset=$((offset + packet_bytes))
+done
+test "$block" -eq 10
+test "$offset" -eq "$compressed_bytes"
+cmp "$proof/source.bin" "$proof/decoded.bin"
+printf '\nEXACT_ROUNDTRIP=PASS\nSOURCE_BYTES=%s\nCOMPRESSED_BYTES=%s\n' "$source_bytes" "$compressed_bytes"
+awk -v s="$source_bytes" -v c="$compressed_bytes" 'BEGIN { printf "COMPRESSION=%.6f%%\nCOMPRESSION_RATIO=%.4f:1\n", 100*(s-c)/s, s/c }'
+printf 'Proof directory: %s\n' "$proof"
+)
+```
+
+Run from the repository root, using the existing branch checkout.
+
+The default Cargo target directory is assumed; if a custom target triple relocates examples, adapt the executable path rather than changing the algorithm.
+
+The output of the previous actual run is recorded in section 21.
+
+No need to run this again simply to start M8.4.
+
+## 25. Reproduce the small packet only if needed
+
+```bash
+(
+set -eu
+cargo build -q -p k8dnz-core --example vision_m8_joint_packet
+proof=$(mktemp -d)
+exe="${CARGO_TARGET_DIR:-target}/debug/examples/vision_m8_joint_packet"
+"$exe" demo "$proof/source.bin"
+"$exe" encode "$proof/source.bin" "$proof/encoded.k8j"
+"$exe" decode "$proof/encoded.k8j" "$proof/decoded.bin"
+cmp "$proof/source.bin" "$proof/decoded.bin"
+test "$(wc -c < "$proof/source.bin" | tr -d '[:space:]')" -eq 96
+test "$(wc -c < "$proof/encoded.k8j" | tr -d '[:space:]')" -eq 70
+printf 'EXACT_ROUNDTRIP=PASS\n'
+)
+```
+
+The 1 KB reproduction is in the archived updated README (Appendix D) and does not need to be duplicated here.
+
+All of these commands are optional reproducibility references, not instructions to rerun three experiments at the start of the next session.
+
+---
+
+# Part V — The next scientific and engineering work
+
+## 26. Recommended next-session order
+
+The following is a recommendation, not an already accepted experimental result.
+
+The most important question is whether the mechanism offers efficient representation of independently sourced information.
+
+A large native fixture is already easy to represent because it was chosen from the generator's reachable set.
+
+A further native round trip alone cannot answer the independent-data question.
+
+Do not spend the next session on repeated 10 KB, 100 KB and 1 MB versions of the same 516-byte-block experiment unless the owner specifically requests a throughput or resource-scaling measurement.
+
+Under unchanged K8J1 framing the expected reduction is already known analytically.
+
+Recommended sequence:
+
+1. Establish the precise independent-data question and freeze a small set of controls.
+2. Implement one inexpensive reachability probe using the existing source generator.
+3. Record whether native held-outs, external text and negative controls are reachable without transformation.
+4. Investigate a reversible representation only after understanding the reachability outcome.
+5. If the owner prioritizes a higher complete-packet native result, build the shared-context experiment described below as a separate format.
+6. Preserve K8J1 and all previous observed results.
+7. Compare against simple enumerative and conventional compression baselines before claiming a Cadence-specific advantage.
+
+The M8.4 and shared-context investigations can be independent. Neither requires a change to the accepted dynamics or field.
+
+Do not attempt both substantial implementations in the first response if the owner asks for one focused step.
+
+## 27. Why external data is a separate problem
+
+For a fixed context with m=86, there are exactly:
+
+```
+D = 90329032070790438934785099419636400
+```
+
+reachable ordered outputs of 516 bytes.
+
+The number of all possible byte sequences of length 516 is 2^(8×516) = 2^4128.
+
+The fixed-width selector has 117 meaningful bits, so D≤2^117.
+
+The fraction of uniformly random 516-byte strings that lie in this domain is at most 2^(-4011).
+
+For the length-16 domain of 96 bytes, there are D=484140640736051727985 outputs and a 69-bit selector.
+
+The corresponding uniform coverage is at most 2^(69-768)=2^(-699).
+
+These are counting bounds for the declared context, not measured frequencies for text or images.
+
+They show why direct exact matching of arbitrary raw six-byte groups is unlikely to succeed under the current finite seed family.
+
+They do not rule out compression of structured external data by a well-chosen reversible representation or probabilistic model.
+
+They do rule out a claim that a 117-bit selector can encode every possible 4,128-bit input in this fixed context.
+
+Changing or searching more seeds, recipes, horizons or transforms enlarges the domain only if the decoder can reproduce the selection and the additional information is counted.
+
+A reversible transform on all inputs cannot shrink their total cardinality.
+
+A transformation that maps an input to a tiny reachable subset must either exploit source structure, restrict its domain, or retain enough additional state to distinguish all originals.
+
+A very short program may produce a very large deterministic sequence without violating information theory.
+
+The distinction between generated output length and independently supplied information content is central.
+
+## 28. M8.4a — direct reachability control
+
+Proposed milestone name: M8.4a — Native holdouts and direct external reachability.
+
+Keep the accepted field, recipe, seed set, horizon and pair ordering fixed before viewing target results.
+
+Use `RecipeId::FixedV1`, `WaveBField::Triangle2`, nine probes and H128 for the first pass.
+
+Do not run the joint count recurrence for every negative target. Membership can be checked by greedy matching in each of the nine generated source streams.
+
+One greedy scan per seed is sufficient.
+
+A successful match returns the earliest strictly increasing schedule.
+
+A failure at one symbol means that seed does not support the full output.
+
+The target is reachable if and only if at least one seed supports the whole sequence.
+
+This is independent of lexicographic ranking and does not require enumeration of all reachable strings.
+
+For each target collect:
+
+- Input label and source provenance.
+- Exact target byte length and pair count.
+- Number of fully supporting seeds.
+- Best prefix matched in any single seed, in units of complete six-byte pairs.
+- Number of requested pairs present somewhere in the combined alphabet (optional diagnostic, not a reachability criterion).
+- Classification: reachable, unreachable, unsupported length or I/O failure.
+
+Use a small, prespecified case set:
+
+| Control | Input construction | Expected role |
+|---|---|---|
+| Known native | 96-byte existing demo | Existing positive anchor |
+| Held-out native A | New fixed 16-index schedule from seed 1 | Positive, different target |
+| Held-out native B | New fixed 86-index schedule from seed 12345678 | Positive, different length |
+| Explicit impossible pair | Choose first six-byte value absent from the nine-prefix alphabet | Negative by construction |
+| External text 96 | First 96 raw bytes of `text/Genesis1.txt` if available | External, outcome to measure |
+| External text 516 | First 516 raw bytes of the same file if available | External, outcome to measure |
+| Zero bytes 96 | 96 zero-valued bytes | Structured independent control |
+| Digest-derived 96 | BLAKE3 counter stream with fixed domain label | Reproducible random-like control |
+
+Do not silently replace missing text with generated Cadence data.
+
+If the fixture is missing, print `SKIPPED_MISSING_EXTERNAL_FILE`; run the other controls.
+
+Preserve exact external bytes. Do not strip newlines, normalize Unicode or truncate a file without reporting the selected slice.
+
+The two external slices overlap; they are intentionally small preliminary controls, not independent statistical replicates.
+
+For broader validation later, add disjoint held-out samples or files and freeze selection before tuning.
+
+For the first pass, no large random sweep is needed.
+
+## 29. Suggested minimal Rust experiment design
+
+Suggested new file: `crates/k8dnz-core/examples/vision_m8_reachability.rs`.
+
+This is a proposed new file, not an installed or verified implementation.
+
+Reuse `Context::generate()` once for each seed.
+
+Do not import legacy time maps or ApexTrace.
+
+Do not introduce another crate or dependency.
+
+A small independent greedy witness helper can be implemented as follows:
+
+```rust
+fn greedy_witness<T: Eq>(source: &[T], target: &[T]) -> (usize, Option<Vec<usize>>) {
+    let mut matched = 0usize;
+    let mut schedule = Vec::with_capacity(target.len());
+    for (i, symbol) in source.iter().enumerate() {
+        if matched == target.len() {
+            break;
+        }
+        if symbol == &target[matched] {
+            matched += 1;
+            schedule.push(i + 1);
+        }
+    }
+    if matched == target.len() {
+        (matched, Some(schedule))
+    } else {
+        (matched, None)
+    }
+}
+```
+
+This helper handles repeated symbols correctly because each source position is consumed at most once.
+
+It also treats an empty target as reachable with an empty schedule; the packet CLI currently excludes empty input, so keep those two contracts distinct.
+
+Before converting bytes into pair symbols, reject lengths not divisible by six and lengths greater than 6H.
+
+Use `chunks_exact(6)` only after verifying no remainder.
+
+A positive witness should be independently replayed with `Context::replay` and compared with the original target bytes.
+
+A deliberately absent pair can be found deterministically by testing consecutive small unsigned integers serialized as six bytes against the union alphabet.
+
+At most 9×128=1,152 distinct pair values can be present in the union, so among 1,153 distinct candidates at least one is absent.
+
+This avoids an unbounded search and does not assume all-zero is absent.
+
+A reproducible digest-derived control can concatenate the 32-byte outputs of BLAKE3 over a fixed domain label and a big-endian counter from 0 through 2.
+
+It is random-like, not sampled uniformly from physical randomness; describe it accordingly.
+
+The digest-derived bytes are generated independently of the Cadence generator.
+
+For held-out native schedules choose indices before running the tests; no search for especially compressible cases.
+
+Example positive schedule of 16 indices: `3,11,19,27,35,43,51,59,67,75,83,91,99,107,115,123`.
+
+Example 86-index schedule: keep residues `(5*i + 29) mod 128 >= 42`.
+
+These differ from the verified earlier fixtures and are proposed controls only.
+
+Useful concise output:
+
+```
+case=... bytes=... pairs=... supporting_seeds=... best_prefix=... status=...
+```
+
+Print one row per case, one final control summary, and errors only as needed.
+
+Do not print whole trajectories, 128 RGB pairs or all schedules by default.
+
+Do not report a compression percentage for an unreachable target.
+
+If native controls pass and external samples fail, that is a useful scientific result, not a software failure.
+
+If an external target is reachable, independently replay it and then rank/encode/decode that one case.
+
+Do not infer general external reachability from a single surprising success.
+
+## 30. M8.4b — reversible representations after direct reachability
+
+This is exploratory work, contingent on the first controls.
+
+The current native format treats an RGB pair as a six-byte atomic symbol.
+
+The field may impose strong channel and temporal relations on those pairs.
+
+A possible next direction is to characterize the information actually carried by the pair and define a reversible source representation whose alphabet matches that structure.
+
+A smaller alphabet can improve reachability but increases the number of emissions needed to carry a given external byte sequence.
+
+All inverse mappings, escape symbols and residuals must be counted.
+
+Candidate experiments, ordered from simplest to more speculative:
+
+- Map the pair stream to a finite alphabet through a declared deterministic projection; measure collisions and capacity rather than assuming a projection is invertible.
+- Study exact color-pair classes and ordering constraints; use them as a model of likely symbols in a source domain.
+- Evaluate short external structured lanes with a reversible transform, retaining the lane structure and metadata needed for reconstruction.
+- Compare a simple conditional code or enumerative rank with the Cadence-driven representation on identical targets.
+- If the time-index path carries a useful model of structure, test a small residual or escape mechanism in a new isolated research surface.
+
+Do not equate a lossy projection with a lossless external-data codec.
+
+A projected symbol stream can identify a target only if the original can be recovered uniquely from all stored information.
+
+A bijection from arbitrary bytes to generator ranks that stores the original information in the ranks is a representation, not automatically compression.
+
+Encoding a large external number as a time coordinate does not reduce its information content if the time coordinate must be stored in equally many bits.
+
+Unbounded search for a matching output can hide cost in astronomical computation, and cannot guarantee a compact description for every input.
+
+Any increase in horizon must consider exact count overflow, field periods and algorithm resources.
+
+Do not relax H≤128 or replace u128 solely to make a large target appear reachable without first specifying the new domain.
+
+## 31. M8.3e candidate — shared-context multi-block format
+
+This is a proposed optional native representation experiment, not yet implemented or verified.
+
+The current K8J1 format serializes the same 45-byte context and a 16-byte digest in every block.
+
+The latest 5 KB proof spends 610 bytes on repeated context and integrity fields, plus ten framing bytes.
+
+With a shared context and fixed selected length, the selector width is known for all blocks.
+
+Therefore individual length prefixes are unnecessary for a homogeneous block container.
+
+A single exact block count determines the full expected artifact length.
+
+A single integrity digest can protect the complete artifact against accidental corruption, but sacrifices individual-block integrity verification and changes failure granularity.
+
+Preserve K8J1 as the independently protected per-block representation.
+
+Do not silently change its magic or semantics.
+
+An illustrative new magic is `K8J2`; check the live repository for conflicts before choosing it.
+
+Possible version-2 homogeneous layout:
+
+| Field | Bytes |
+|---|---:|
+| Magic | 4 |
+| Recipe, field, H, m, seed count | 5 |
+| Sorted seed IDs | 4S |
+| Block count (big-endian u32) | 4 |
+| Consecutive fixed-width canonical selectors | N×B |
+| Global truncated BLAKE3 integrity digest | 16 |
+
+For nine seeds, H128, m86, B15, this yields 65+15N bytes.
+
+The selected length applies to every block, so the raw length is 6×m×N.
+
+No per-block framing is needed in this proposal.
+
+An arbitrary final partial block is unsupported in the first version; reject it rather than silently padding or losing data.
+
+If a later mixed-length container is needed, version and account for that additional metadata separately.
+
+The block count is explicitly serialized even for a zero-byte selector layout, because length cannot recover N in that case.
+
+A simple first prototype may reject m=0, N=0, D=0 and N above a declared resource cap.
+
+A provisional cap of 4,096 blocks could be sufficient for initial research; choose the actual cap after inspecting runtime and memory behavior.
+
+All length arithmetic must use checked operations before allocation or iteration.
+
+Validate sorted unique seeds, known recipe and field IDs, bounds and exact total length before reconstructing.
+
+Build the source streams and joint automaton once per shared context.
+
+Use the same canonical SelectorLayout for each block.
+
+Ranking and unranking retain their per-operation budgets.
+
+Also bound total container work; reusing an index does not make arbitrarily many blocks free.
+
+Use a new digest domain, for example `K8DNZ-JOINT-BATCH-V1`, distinct from the old packet domain.
+
+Bind the header, block count, ordered selectors and reconstructed byte stream.
+
+Specify exact hash order and truncation in the implementation documentation.
+
+For the small bounded prototype, buffer the reconstructed output until the final digest succeeds or use a temporary file and publish only on success.
+
+Never leave an apparently successful partially decoded output after a failed integrity check.
+
+## 32. Shared-context byte budgets
+
+Existing measured fixed-block layout:
+
+```
+raw_bytes = 516*N
+K8J1_per_block = 45+15+16 = 76
+5KB_style_framing = N
+stored_bytes = 77*N
+```
+
+Illustrative shared context with one byte of framing per block from the earlier conversation:
+
+```
+stored_bytes = 61 + 16*N
+```
+
+That is only a preliminary ledger, not a fully specified format. The earlier projected 221 bytes at N=10 omitted a distinct explicit block count and assumed one framing byte per block.
+
+The new homogeneous layout in section 31 instead includes a 4-byte count and no per-block framing:
+
+```
+stored_bytes = 65 + 15*N
+```
+
+Do not confuse these two projections.
+
+| Blocks | Raw | Current 5KB-style framing | Illustrative homogeneous proposal |
+|---:|---:|---:|---:|
+| 1 | 516 | 77 | 80 |
+| 2 | 1032 | 154 | 95 |
+| 10 | 5160 | 770 | 215 |
+| 100 | 51600 | 7700 | 1565 |
+| 1000 | 516000 | 77000 | 15065 |
+
+The actual historical 1 KB representation is 153 bytes, not 154, because it used different framing.
+
+At ten blocks, 215 bytes would give exactly 95.833333% size reduction.
+
+At two blocks, 95 bytes would give approximately 90.794574% reduction.
+
+These are unverified projections based on the proposed byte layout.
+
+The large-N limit of 65+15N over 516N is 15/516, corresponding to 97.093023% reduction.
+
+A 95% target is plausible for the native fixture under this accounting; it is not a 95% arbitrary-file compression claim.
+
+The 117 meaningful bits of each selector leave three padding bits per 15-byte slot.
+
+Cross-block bit packing could save some padding bits, but it complicates parsing and is not needed for the first shared-context test.
+
+Do not pursue that optimization until the simple format passes its exact round trip and comparison.
+
+## 33. Shared-context minimal acceptance controls
+
+If the owner chooses this next step, keep the scope to one new example and a short command sequence.
+
+Use the existing 5 KB generator without changing its fixture.
+
+Verify:
+
+- Encode the full native file into the new container.
+- Decode in a separate process without providing the source file.
+- `cmp` original and decoded bytes.
+- Report exact artifact bytes, including header, count, selectors and digest.
+- Alter one byte in context or selector and require rejection with no successful output.
+
+An optional targeted length control is appropriate if parsing code changes materially.
+
+No full regression suite is necessary for this initial additive example.
+
+Do not overwrite or reinterpret the original 770-byte proof.
+
+If the measured artifact size differs from the projected 215 bytes, inspect the actual ledger and report the difference. Never change the reported size to match the projection.
+
+The homogeneous batch format loses individual packet boundaries as separately verifiable integrity units.
+
+Any random-access or partial recovery claim requires a separate design.
+
+## 34. M8.5 — fair byte accounting and comparison
+
+Record both the native result and its correct baseline.
+
+For a known finite ordered source of unique symbols, conventional combinatorial ranking can encode an increasing schedule in approximately log2 C(H,m) bits.
+
+The joint automaton extends that indexing to a union with collisions and exact ordered support.
+
+That mathematical achievement is real, but combinatorial indexing is not uniquely invented by Cadence.
+
+A fair evaluation must separate gains arising from the deterministic color/timing mechanism from gains due to generic enumerative coding and from gains due to omitting predictable metadata.
+
+Suggested future comparison surfaces:
+
+| Baseline | Question answered |
+|---|---|
+| Raw six-byte pairs | Exact stored-byte reference |
+| Raw increasing indices | Gain from mathematical schedule packing |
+| 128-bit selection mask plus seed ID | Simple native-set selection comparison |
+| Single-seed combinatorial rank plus explicit seed | Value of joint union ranking |
+| Generic ordered source enumeration | Whether the geometry changes the useful coding problem |
+| gzip -n or an already installed standard compressor | Conventional storage comparison on identical input |
+| Shared-context K8J2 candidate | Metadata amortization, separate from domain capacity |
+
+Do not install a suite of compressors merely for one exploratory comparison.
+
+Use what is already available, specify the actual version/settings when results matter and compare complete output files.
+
+For a gzip baseline use `gzip -n -c` to avoid filename/time metadata variability, if appropriate.
+
+Do not claim superiority to a baseline that has not been run.
+
+When comparing model-dependent codecs, specify the shared decoder model and whether an extra dictionary, trained state or target-specific configuration is required.
+
+If the generator is shared code, disclose that fact as with other codecs.
+
+If the encoder chooses target-specific recipes or a custom codebook, count its serialized description.
+
+Avoid target lookup in the decoder even if a fixture is present in the repository.
+
+A fresh process does not alone prove corpus independence; inspect what data the decoder actually consumes.
+
+## 35. Performance and scaling
+
+The 5 KB test exercised ten independent encode processes and ten independent decode processes.
+
+Each process reconstructs the same nine-seed context and joint index for its block.
+
+It demonstrates correctness of repeated use, not optimal speed or memory scaling.
+
+A shared-context container could reuse the index, which may reduce repeated computation as well as stored metadata.
+
+This is a plausible performance benefit, not a measured speedup.
+
+If timing is needed later, measure one focused run using a declared debug or release profile.
+
+Do not confuse compilation time with encode/decode time.
+
+Do not reuse the historical five-minute-per-4KB legacy law-program measurement as the current packet performance.
+
+A useful measurement includes input bytes, total encoded bytes, elapsed encode time, elapsed decode time, and a resource cap or peak measurement if available.
+
+Keep output concise.
+
+The current resource limits bound each operation, not automatically every aggregate workload.
+
+Large multi-block formats should specify a total block cap and checked aggregate allocation sizes.
+
+Do not raise limits just because a resource error occurs; first characterize the cause.
+
+## 36. Scientific novelty and public communication
+
+The current mechanism is distinctive as a design inspiration and implemented geometric model.
+
+The current exact indexing uses known mathematical ideas including ordered subsequences, greedy embedding, dynamic programming and enumerative coding.
+
+The novel question is whether the particular deterministic motion and field structure yields an independently useful coding advantage or a new tractable representation of externally supplied structured data.
+
+That has not yet been established.
+
+Do not claim the project has broken information-theoretic limits or discovered universal compression.
+
+Do not claim an independent third-party replication from the owner's local `cmp` results alone.
+
+The verified public summary is:
+
+> K8DNZ reconstructed a 5,160-byte native Cadence-generated binary sample from a 770-byte framed representation, including explicit per-block context and integrity bytes. The 85.077519% reduction was verified by byte-for-byte comparison. The selectors occupy 150 bytes (97.093023% selector-only reduction). The next research question is external data representation.
+
+The public README was updated to reflect active development and the 1,032-byte experiment, with the GIF subsequently added under `assets/K8DNZ_ANIMATION.gif`.
+
+The paused-development warning was removed; the experimental-software disclaimer remains.
+
+Update the public README with the 5 KB result only when the owner requests it or as part of a clearly scoped documentation task.
+
+The 5 KB example should be included in any public reproducibility claim.
+
+Do not assert that it is currently on GitHub; the successful development-branch push was not shown.
+
+A suitable public README addition would report both 1 KB and 5 KB measurements, disclose their different framing, and note that the 5 KB sample is native binary data.
+
+If the owner requests a 95% future-target statement, make it conditional on the shared-context native experiment and keep external performance open.
+
+## 37. Risks, open questions and decisions still needed
+
+| ID | Issue | Status / action |
+|---|---|---|
+| R01 | External data reachability | Untested; M8.4a |
+| R02 | Reversible external representation | Open; depends on R01 |
+| R03 | Shared context packet | Proposed only; no K8J2 evidence |
+| R04 | Formal M8.3b acceptance | Incomplete, missing fixture and final regression/manifest |
+| R05 | Live post-M8.3a source snapshot | Obtain latest relevant files when editing |
+| R06 | Development branch publication | Not confirmed |
+| R07 | 5 KB generator committed | Not confirmed |
+| R08 | Current speed/memory | Not measured in latest experiments |
+| R09 | Baseline compressor comparison | Not yet performed on current fixtures |
+| R10 | Full finite seed-space union at general horizon | Not established by nine-probe work |
+| R11 | General repeated-symbol intersection | Joint automaton handles repeats; unique-position shortcut does not |
+| R12 | Large-H indexing | Existing declared limit H128; future design required |
+| R13 | Integrity vs authentication | Unkeyed digest only; no security audit |
+| R14 | Scientific novelty | Pending comparison to existing techniques |
+| R15 | Corrupt multi-block recovery | Not established; global digest tradeoff |
+
+Do not allow R04 to block focused experiments unless a formal milestone certification is explicitly required.
+
+Do not allow R03 to replace R01 as the main scientific question.
+
+## 38. Next-session stopping criteria
+
+If executing M8.4a, a good checkpoint is a small control table with verified positive and negative controls and actual external reachability outcomes.
+
+If executing the shared-context experiment, a good checkpoint is one complete native 5 KB encode/decode with exact comparison and one corruption rejection.
+
+Do not insist on resolving all scientific questions in a single session.
+
+Do not automatically generate extensive logs, a new installer, a full workspace test run or a new codebundle unless needed by the owner.
+
+When recording the next handoff, preserve:
+
+- Exact new or changed files.
+- Declared context and fixture source.
+- Actual commands and terminal summary.
+- Complete byte ledger if a packet is produced.
+- Whether the decoder required any external state.
+- Any failed tests, unsupported cases or resource errors.
+- The next unanswered question.
+
+The ultimate goal is a deterministic, mathematically grounded, reproducible codec that remains faithful to the original Cadence vision, with usefulness demonstrated rather than assumed.
+
+---
+
+# Part VI — Technical archival appendices
+
+The appendices below preserve selected original historical records and candidate source text rather than inventing new evidence. They are included so a future session can inspect the exact earlier mathematical terminology and expected values without reconstructing them from memory.
+
+**Authority rule:** all historical next-action, installation, branch, regression and status instructions are superseded by Parts I–V. In particular, M8.3b is now installed; formal acceptance remains pending; do not automatically run old verification workflows.
+
+
+## Appendix A — M7j mathematical frontier and production API evidence
+
+Source: NOTES3(7).MD, December 13 20:10 CST handoff, lines 25012–25485. Historical record, not current execution instructions.
+
+## 31. M7j.1 — Exact scalar coverage mathematics
+
+The first stage implemented the circular interval covering reduction.
+
+The minimum-cover algorithm uses sorted interval starts and greedy farthest-forward selection.
+
+It examines the circular anchors necessary to obtain an exact minimum.
+
+Verified outcomes:
+
+    M7J1_BOUNDARY_CHECKS=3145728
+
+    M7J1_MODULAR_REDUCTION=PASS
+
+    M7J1_EXHAUSTIVE_COVER_CASES=3584
+
+    M7J1_GREEDY_ORACLE=PASS
+
+    M7J1_FRONTIER_ROWS=28
+
+    M7J1_SCALAR_LOWER_BOUNDS=PASS
+
+    M7J1_COMPLETE=PASS
+
+The greedy algorithm was verified against exhaustive small-domain cases.
+
+The first frontier contained 16 budget rows for B2/2 and 12 for B2/7.
+
+Its scalar lower bounds were necessary conditions, not complete solutions to the coupled problem.
+
+Canonical source:
+
+    docs/vision-evidence-m7j/m7j1/circular_coverage.rs
+
+## 32. M7j.2 — Coupled constructive schedules
+
+This stage sought improved feasible schedules rather than stronger impossibility proofs.
+
+It considered coverage simultaneously across both seed branches and both axes.
+
+Its implementation used:
+
+- Individual scalar coverage systems.
+- Intersections of branch-dependent intervals.
+- Greedy interval-cover candidates.
+- Sampled circular anchors.
+- Bounded repair of incomplete schedules.
+- Independent original-coordinate partition verification.
+- Sufficient pulse-spread verification.
+
+Verified outcomes:
+
+- 1,835,008 intersection checks.
+- 112 reduced-width controls.
+- 509,207 candidate paths considered.
+- 28 certified frontier rows.
+- 25 improved upper bounds.
+- Two previously established exact rows retained.
+
+Every accepted schedule was checked independently against the original scalar partitions.
+
+The bounded constructive search cannot establish that undiscovered schedules are impossible.
+
+Canonical source:
+
+    docs/vision-evidence-m7j/m7j2/coupled_schedules.rs
+
+## 33. M7j.3 — Mandatory-observation lower bounds
+
+This stage strengthened the necessary conditions.
+
+It considered four possible full-axis configurations across the two branches:
+
+    AA
+    AC
+    CA
+    CC
+
+For each orientation, the other axis in each branch was permitted the exact maximum-width-two condition.
+
+The algorithm:
+
+1. Starts with every observation allowed by the candidate deadline.
+2. Identifies positions covered by only one remaining observation.
+3. Marks those observations mandatory.
+4. Computes minimum cover costs under forced observation identities.
+5. Removes observations that cannot participate within the budget.
+6. Repeats until a contradiction, fixed point or safe resource limit.
+
+Forced identities must remain distinct even when two observations have the same transformed interval start.
+
+That subtlety was explicitly tested.
+
+A deadline is excluded only when every possible orientation is rigorously excluded.
+
+Verified outcomes:
+
+- 22,668 mandatory-coverage oracle checks.
+- Duplicate-anchor control passed.
+- 28 inherited witness controls passed.
+- 16 improved lower bounds.
+- Two exact frontier rows retained.
+- No production source changes.
+
+Canonical source:
+
+    docs/vision-evidence-m7j/m7j3/mandatory_coverage.rs
+
+## 34. M7j.4 — Bounded combinatorial refinement
+
+This stage attempted to resolve additional frontier rows through a bounded exact combinatorial search.
+
+The coverage problem was converted into finite hitting-set clauses.
+
+The solver used necessary-condition cuts involving:
+
+- Empty support.
+- Budget exhaustion.
+- Disjoint requirement packing.
+- Maximum observation coverage gain.
+- Pulse variation.
+- Previously established mandatory-observation propagation.
+
+Search configuration:
+
+    Maximum horizon: 1024
+
+    Maximum nodes per orientation: 6000
+
+    Maximum probes per budget: 5
+
+Verified solver controls:
+
+- 4,096 exhaustive small-domain oracle checks.
+- 32 clause-reduction checks.
+- Resource-limit behavior.
+- Constant, sufficient and unresolved pulse controls.
+- All 28 inherited schedule certificates.
+
+Actual search results:
+
+    Deadline probes: 110
+
+    Newly feasible: 0
+
+    Newly impossible: 0
+
+    Unresolved: 110
+
+    Improved lower bounds: 0
+
+    Improved upper bounds: 0
+
+    Exact rows retained: 2
+
+The mathematical and solver verification gates passed.
+
+The attempted optimization was inconclusive.
+
+This distinction must remain explicit.
+
+Do not label M7j.4 as a failed mathematical milestone, but do not claim it produced new optimality results.
+
+Further combinatorial optimization is deferred.
+
+Canonical source:
+
+    docs/vision-evidence-m7j/m7j4/frontier_refinement.rs
+
+## 35. Final certified frontier
+
+The following is the accepted final frontier of the first observation–deadline research phase.
+
+All values are emission indices.
+
+| Reading budget | B2/2 lower | B2/2 upper | B2/7 lower | B2/7 upper |
+|---:|---:|---:|---:|---:|
+| 43 | 3156 | 29650 | 8671 | 58704 |
+| 44 | 1393 | 22998 | 1338 | 10045 |
+| 45 | 879 | 2652 | 384 | 1607 |
+| 46 | 657 | 1412 | 376 | 642 |
+| 47 | 598 | 642 | 365 | 383 |
+| 48 | 537 | 639 | 359 | 374 |
+| 49 | 529 | 639 | 358 | 365 |
+| 50 | 520 | 537 | 355 | 365 |
+| 51 | 430 | 537 | 272 | 359 |
+| 52 | 385 | 536 | 261 | 355 |
+| 53 | 382 | 536 | 130 | 214 |
+| 54 | 368 | 536 | 129 | 129 |
+| 55 | 289 | 341 | — | — |
+| 56 | 279 | 340 | — | — |
+| 57 | 130 | 171 | — | — |
+| 58 | 129 | 129 | — | — |
+
+For B2/7, budgets above 54 also permit recovery at emission 129, since the budget is an upper limit rather than a required exact reading count.
+
+The 28 recorded rows contain:
+
+    Two exact optimal deadlines.
+
+    Twenty-six bounded but unresolved optimal deadlines.
+
+For shifted-v1:
+
+    tick = emission_index * 255
+
+The earliest complete recovery deadline for both fields is:
+
+    emission 129 = tick 32895
+
+Canonical frontier:
+
+    docs/vision-evidence-m7j/m7j4/frontier-bounds.csv
+
+Canonical schedule witnesses:
+
+    docs/vision-evidence-m7j/m7j4/certified-schedules.csv
+
+Canonical exact rows:
+
+    docs/vision-evidence-m7j/m7j4/exact-frontier.csv
+
+Always use the canonical CSV files for precise schedule indices.
+
+Do not reconstruct the schedules from the upper-bound table alone.
+
+## 36. Significance of the temporal tradeoff
+
+The B2/7 field provides a particularly striking example.
+
+At 43 observations, its best certified feasible deadline is emission 58,704.
+
+At 54 observations, its exact earliest achievable deadline is emission 129.
+
+This represents:
+
+    11 additional observations.
+
+    Approximately 25.6% more readings.
+
+    Approximately 455 times shorter certified feasible deadline.
+
+The comparison demonstrates a highly nonlinear observation-time tradeoff for the current field.
+
+It does not establish that the 43-reading optimal deadline is exactly 58,704.
+
+It also does not increase the information capacity beyond the seed.
+
+The scientific value lies in understanding the structure of the observation process and its exact inverse.
+
+---
+
+# PART VI — PRODUCTION VERIFICATION AND REPRODUCIBILITY
+
+## 37. M7j.5 — Permanent production API tests
+
+The mathematical schedules were tested directly against production Rust.
+
+The tests used:
+
+    RecipeId::ShiftedV1
+
+    ClosedForm
+
+    WaveBField::Modulated2
+
+    WaveBField::Modulated7
+
+    WaveObservation
+
+    wave_b_seed_constraints
+
+The public inverse was required to return exactly one seed candidate for each tested seed and certified schedule.
+
+The independent endpoint equations were also used to verify the emitted RGB values.
+
+The same twelve seeds were used throughout:
+
+    0x00000000
+    0x00000001
+    0x00004000
+    0x00008000
+    0x12345678
+    0xABCDEF01
+    0xFFFFFFFF
+    0x80008000
+    0x000D0008
+    0x000D0009
+    0x00110004
+    0x00120004
+
+Verified results:
+
+    M7J5_FRONTIER_METADATA_ROWS=28
+
+    M7J5_EXACT_FRONTIER_ROWS=2
+
+    M7J5_FRONTIER_METADATA=PASS
+
+    M7J5_SEED_RECOVERIES=336
+
+    M7J5_RGB_PAIR_CHECKS=16608
+
+    M7J5_ALIAS_REJECTIONS=336
+
+    M7J5_ORDER_DUPLICATE_CHECKS=336
+
+    M7J5_API_RECOVERY=PASS
+
+    M7J5_COMPLETE=PASS
+
+The previously verified five M7i integration tests were permanently installed and passed.
+
+Two new M7j integration tests passed.
+
+No production engine source was changed.
+
+## 38. Cumulative M7i and M7j API evidence
+
+| Verification | Total |
+|---|---:|
+| Schedule certificates, including repeated schedules across budgets | 34 |
+| Exact original seed recovery cases | 408 |
+| Independent ordered RGB comparisons | 20,544 |
+| M7i individual observation deletion witnesses | 328 |
+| Permanent new integration tests | 7 |
+| Failed new integration tests | 0 |
+
+These finite API checks corroborate all-seed mathematical certificates.
+
+Do not present the sampled API checks as exhaustive enumeration of the 32-bit seed domain.
+
+## 39. Important inverse API usage
+
+The following is the established usage pattern.
+
+    use k8dnz_core::vision::math::descriptor::RecipeId;
+    use k8dnz_core::vision::math::{
+        ClosedForm,
+        WaveObservation,
+        wave_b_seed_constraints,
+    };
+    use k8dnz_core::vision::wave_b_field::WaveBField;
+
+    let model = ClosedForm::new(recipe.recipe(), 0).unwrap();
+
+    let emission = NonZeroU64::new(n).unwrap();
+
+    let record =
+        model.emission_at(emission).unwrap().unwrap();
+
+    let pair =
+        field.sample_landing(&record, seed).unwrap().to_bytes();
+
+    let observation = WaveObservation {
+        emission,
+        pair,
+    };
+
+    let set =
+        wave_b_seed_constraints(recipe, field, &observations)
+            .unwrap();
+
+Relevant seed-set methods include:
+
+    seed_count()
+
+    representative_seed()
+
+    contains(seed)
+
+    branches()
+
+Use the actual live source or newest codebundle to confirm API signatures before extending the implementation.
+
+## 40. Permanent M7j test and script
+
+    crates/k8dnz-core/tests/vision_wave_b_frontier.rs
+
+    scripts/verify_m7j_api.sh
+
+The test includes the canonical frontier and certified-schedule CSV files from the M7j.4 evidence directory.
+
+Do not relocate those fixtures without updating the test references deliberately.
+
+Routine production verification:
+
+    bash scripts/verify_m7j_api.sh
+
+Or:
+
+    cargo test --frozen -p k8dnz-core --test vision_wave_b_frontier
+
+The M7i suite can also be executed independently:
+
+    cargo test --frozen -p k8dnz-core --test vision_wave_b_observation_schedules
+
+## 41. M7j.6 — Complete reproduction
+
+This stage is complete.
+
+The runner:
+
+1. Checks all historical evidence.
+2. Creates an isolated source snapshot inside the repository's target directory.
+3. Verifies the copied source against the original.
+4. Recompiles all four standalone M7j research programs.
+5. Reproduces and compares their reports byte-for-byte.
+6. Repeats the production API verification.
+7. Executes the full Rust workspace regression.
+8. Rebuilds and reproduces the original 96-byte reference stream.
+9. Confirms the original inputs remain unchanged.
+10. Preserves compact acceptance evidence and checksums.
+
+The runner does not depend on the previous external Desktop evidence directories.
+
+## 42. Latest full workspace result
+
+    MILESTONE=M7j-v1
+
+    M7J6_HISTORICAL_EVIDENCE=PASS
+
+    M7J6_SNAPSHOT_INTEGRITY=PASS
+
+    M7J6_RESEARCH_CHAIN=PASS
+
+    M7J6_REPRODUCED_RESEARCH_STAGES=4
+
+    M7J6_API_REPRODUCTION=PASS
+
+    M7J6_TEST_TARGETS=59
+
+    M7J6_TESTS_PASSED=421
+
+    M7J6_TESTS_FAILED=0
+
+    M7J6_TESTS_IGNORED=1
+
+    M7J6_REFERENCE_BYTES=96
+
+    M7J6_REFERENCE_SHA256=e912e64067b89d53f0bd11e9c32eede2f426aae692a0d4e096401544dcec5aa6
+
+    M7J6_REFERENCE_STREAM=PASS
+
+    M7J6_ORIGINAL_INPUTS_UNCHANGED=PASS
+
+    M7J6_PRODUCTION_SOURCE_CHANGES=0
+
+    M7J6_FRONTIER_ROWS=28
+
+    M7J6_EXACT_ROWS=2
+
+    M7J6_BOUNDED_ROWS=26
+
+    M7J6_FULL_REPRODUCTION=PASS
+
+    M7J6_COMPLETE=PASS
+
+    M8_AUTHORIZED=NO
+
+    DISTRIBUTED_CHECKOUT_VERIFICATION=PENDING
+
+These are actual observed terminal results.
+
+They are not projected acceptance criteria.
+
+The recorded successful workspace was:
+
+    target/m7j6-reproduction.HrBZuc
+
+The workspace is regenerable and should not be distributed.
+
+## 43. Reproduction runner
+
+
+---
+
+## Appendix B — M8.2 exact selector evidence
+
+Source: NOTES3(7).MD, December 13 22:45 CST handoff, lines 27036–27340. Historical record.
+
+## **M8.1 — Exact temporal addressability**
+
+We established how many different ordered outputs can be constructed by selecting authorized emissions from a deterministic source stream.
+
+For a horizon of \\(H\\) emissions and a selection of \\(m\\) emissions, the number of possible increasing schedules is:
+
+\\[ S(H,m)=\binom{H}{m} \\]
+
+The number of genuinely distinct reachable outputs satisfies:
+
+\\[ D(H,m)\leq S(H,m) \\]
+
+Equality holds when the source prefix contains no repeated emissions.
+
+This gives us an exact foundation for measuring how much information can be represented through temporal selection.
+
+## **M8.2a — Combinatorial temporal indexing**
+
+We established reversible indexing of strictly increasing schedules using the combinatorial number system:
+
+\\[ R(n_1,\ldots,n_m)= \sum\_{i=1}^{m}\binom{n_i-1}{i} \\]
+
+Rather than storing every emission index individually, the entire schedule can be represented by one integer.
+
+## **M8.2b — Generalized distinct-output indexing**
+
+We successfully extended the representation to handle repeated emissions and collisions.
+
+Different schedules may generate identical output sequences. Our generalized algorithm assigns ranks to distinct reachable outputs rather than counting those redundant schedules separately.
+
+This established exact output ranking, unranking, canonical schedule recovery and rejection of unreachable targets.
+
+## **M8.2c — Canonical binary representation**
+
+We converted the integer ranks into actual binary payloads using:
+
+\\[ b=\lceil\log_2D\rceil \\]
+
+\\[ B=\left\lceil\frac{b}{8}\right\rceil \\]
+
+The representation uses unsigned big-endian integers, exact byte lengths and zero-filled leading padding.
+
+Every valid rank has exactly one canonical binary representation within its domain.
+
+No floating-point arithmetic, π, additional dependencies or randomized searches were required.
+
+# **4. Consolidated verification results**
+
+## **Exhaustive mathematical testing**
+
+| Measurement                           | Verified result |
+| ------------------------------------- | --------------- |
+| Exhaustive synthetic source streams   | 511             |
+| Exact capacity checks                 | 4,608           |
+| Exhaustive target checks              | 349,013         |
+| Reachable targets verified            | 19,171          |
+| Unreachable targets rejected          | 329,842         |
+| Collision-containing domains          | 3,062           |
+| Combinatorial oracle schedule checks  | 131,071         |
+| Synthetic schedule binary round trips | 87,381          |
+| Synthetic output binary round trips   | 19,171          |
+
+## **Binary representation testing**
+
+| Measurement                                          | Verified result |
+| ---------------------------------------------------- | --------------- |
+| Exhaustive encoding domains                          | 256             |
+| Valid encodings verified                             | 32,896          |
+| Invalid encodings rejected                           | 32,385          |
+| Total exhaustive encoding candidates                 | **65,281**      |
+| Integer widths verified                              | 128             |
+| Maximum tested selector width in the schedule domain | 125 bits        |
+| Maximum tested schedule selector payload             | 16 bytes        |
+| Malformed process-level rejections                   | 8               |
+
+## **Production Cadence testing**
+
+| Measurement                                       | Verified result |
+| ------------------------------------------------- | --------------- |
+| Recipe variants                                   | 2               |
+| Color field variants                              | 4               |
+| Seed test values                                  | 9               |
+| Total configurations                              | 72              |
+| Production matrix rows                            | 2,088           |
+| Production prefix rank checks                     | 18,432          |
+| Primary binary round trips                        | 4,176           |
+| Additional binary probes                          | 16,848          |
+| Combined production binary round trips and probes | **21,024**      |
+| Zero-byte selector rows                           | 504             |
+| Invalid payload length rows                       | 0               |
+| Production collision rows                         | 0               |
+
+The latest M8.2c measurements match our planned acceptance targets exactly.&#x20;
+
+Pasted text(20261214-044432).txt
+
+
+
+These counts describe different verification categories and should not all be added together as independent experiments.
+
+# **5. Important scientific observations**
+
+## **Finding A — Temporal addressability is mathematically real**
+
+The deterministic emission stream supports a precisely measurable representation space. We can calculate its capacity, identify reachable sequences and reconstruct them through integer selectors.
+
+This is now experimentally established within the tested domains.
+
+## **Finding B — Collision handling is essential**
+
+### **Exhaustive source/selection domains**
+
+# **66.45%**
+
+contained schedule collisions
+
+Collision-containing domains
+
+**3,062**
+
+Collision-free domains
+
+**1,546**
+
+The generalized output index is therefore a substantive mathematical improvement over treating all schedules as distinguishable outputs.
+
+## **Finding C — Production prefixes demonstrated strong distinctness**
+
+Across the 72 tested configurations, the first 128 authorized emissions were distinct within each configuration.
+
+Consequently, all 2,088 production matrix rows had:
+
+\\[ D(H,m)=S(H,m) \\]
+
+That is encouraging for finite temporal addressability, although it does not establish uniqueness across every possible seed, longer horizons or different configurations.
+
+## **Finding D — The two ranking conventions are genuinely different**
+
+We observed differing example ranks in 1,534 of 2,088 production matrix rows.
+
+### **Ranking convention comparison**
+
+Different ranks
+
+**1,534 (73.47%)**
+
+Identical ranks
+
+**554 (26.53%)**
+
+Despite these differences, both ranking methods required exactly 4,320 payload bytes when summing their example selectors over the complete production matrix.
+
+Neither currently demonstrates a production payload-size advantage over the other.
+
+## **Finding E — Zero-byte selectors are functional**
+
+We also independently reconstructed 48 bytes from a zero-byte selector file.
+
+Selector payload
+
+# **0 bytes**
+
+**Shared deterministic context**
+
+Recipe + field + seed + horizon + selection length + ranking convention
+
+# **48 bytes**
+
+Exactly reconstructed
+
+This worked because selecting all eight available emissions leaves only one possible ordered output. No additional selection information is needed.
+
+It is an important deterministic reconstruction control, not information creation from nothing. The shared context determines the output.&#x20;
+
+Pasted text(20261214-044432).txt
+
+
+
+# **6. The mathematical representation surface**
+
+The following table illustrates what our now-verified binary representation provides for collision-free prefixes with a horizon of 128 emissions.
+
+| Selected emissions | Raw RGB bytes | Selector bits | Stored bytes | Payload reduction |
+| ------------------ | ------------- | ------------- | ------------ | ----------------- |
+| 1                  | 6             | 7             | 1            | 83.33%            |
+| 2                  | 12            | 13            | 2            | 83.33%            |
+| 4                  | 24            | 24            | 3            | 87.50%            |
+| 8                  | 48            | 41            | 6            | 87.50%            |
+| 16                 | 96            | 67            | 9            | 90.63%            |
+| 32                 | 192           | 101           | 13           | 93.23%            |
+| 64                 | 384           | 125           | 16           | 95.83%            |
+| 128                | 768           | 0             | 0            | 100.00%           |
+
+### **Raw RGB versus binary selector size**
+
+128-emission horizon · Shared context excluded
+
+1 emissions
+
+6 B → 1 B
+
+2 emissions
+
+12 B → 2 B
+
+4 emissions
+
+24 B → 3 B
+
+8 emissions
+
+48 B → 6 B
+
+16 emissions
+
+96 B → 9 B
+
+32 emissions
+
+192 B → 13 B
+
+64 emissions
+
+384 B → 16 B
+
+128 emissions
+
+768 B → 0 B
+
+Raw RGB
+
+Selector payload
+
+The 32-, 64- and 128-emission rows are calculated extensions of the verified representation, rather than separate measured process-level payload experiments.
+
+The important qualification is that increasing the selected length also restricts the proportion of arbitrary RGB sequences that can be represented. A small selector is valuable only when the desired output belongs to its reachable domain.
+
+# **7. Repository preservation and engineering integrity**
+
+We successfully completed this session without modifying the accepted mechanical engine, existing color fields or suspended legacy systems.
+
+The original 96-byte mechanical reference stream continues to produce the exact established SHA-256:
+
+```
+e912e64067b89d53f0bd11e9c32eede2f426aae692a0d4e096401544dcec5aa6
+```
+
+The final protected source preflight, postflight, source hashes and evidence hashes all passed.&#x20;
+
+Pasted text(20261214-044432).txt
+
+
+
+### **Workspace regression progression**
+
+416424432440448M7jM8.1M8.2aM8.2bM8.2c
+
+We added 20 passing tests beyond the accepted M7j foundation.
+
+## **Problems encountered and resolved**
+
+| Problem                                  | Resolution                    |
+| ---------------------------------------- | ----------------------------- |
+| Intermittent legacy ApexTrace regression | Serial test execution         |
+| Incorrect Rust `Option` handling         | Corrected context adapter     |
+| Incorrect one-bit boundary expectation   | Corrected test assertion      |
+| macOS BSD AWK incompatibility            | Portable R2 corrective script |
+
+The last three issues originated in my implementation and corrective scripting. All were resolved without weakening acceptance criteria.
+
+The suspected concurrency-related cause of the legacy regression remains unconfirmed, but serial execution successfully passed every workspace test required by our gates.
+
+The two existing core compiler warnings remain intentionally untouched.
+
+# **8. Accepted evidence locations**
+
+These directories are important and should be preserved for subsequent sessions.
+
+| Milestone | Accepted evidence directory       |
+| --------- | --------------------------------- |
+| M8.1      | `artifacts/logs/m8.1/run.1DE9uh`  |
+| M8.2a     | `artifacts/logs/m8.2a/run.NsXV8w` |
+| M8.2b     | `artifacts/logs/m8.2b/run.d7TED6` |
+| M8.2c     | `artifacts/logs/m8.2c/run.o53jwn` |
+
+**Latest corrective patch backup:**
+
+```
+artifacts/backups/m8.2c/repair-r2.F6EYSo
+```
+
+**Latest accepted specification:**
+
+```
+vision-m8-selector-be-v1
+```
+
+**Latest acceptance file:**
+
+```
+artifacts/logs/m8.2c/run.o53jwn/acceptance.txt
+```
+
+The final terminal output also confirms successful regeneration of `codebundle.md`.
+
+
+---
+
+## Appendix C — M8.3a formal acceptance and union mathematics
+
+Source: NOTES3(7).MD, December 13 23:40 CST handoff, lines 27821–28160. Historical accepted evidence.
+
+# 8. M8.3a — Accepted implementation
+
+The first joint-domain implementation was deliberately exhaustive and bounded.
+
+It enumerates increasing schedules for each supplied seed, reconstructs their outputs, and consolidates identical outputs into one exact joint domain.
+
+## Established canonical convention
+
+- Outputs are ordered lexicographically.
+- The zero-based output position is its joint rank.
+- The canonical seed is the smallest unsigned seed capable of producing the output.
+- The canonical schedule is that seed's lexicographically earliest valid one-based schedule.
+- All supporting seeds and their earliest schedules are retained in the research oracle.
+
+The oracle also uses the accepted M8.2c selector representation to verify canonical binary rank encoding.
+
+## Established research bounds
+
+| Parameter | Limit |
+|---|---:|
+| Maximum seeds | 16 |
+| Maximum source horizon | 16 |
+| Maximum tagged schedules | 205,920 |
+| Capacity arithmetic | u128 |
+
+These are deliberately small oracle limits, not inherent limitations of the Cadence mechanism.
+
+## Files successfully installed
+
+    docs/vision-m8.3a.md
+
+    docs/vision-evidence-m8/m8.3a/joint_union.rs
+
+    crates/k8dnz-core/tests/vision_m8_joint_union.rs
+
+    scripts/verify_m8_joint_union.sh
+
+The accepted specification identifier is:
+
+    vision-m8-joint-union-oracle-v1
+
+All four files passed their recorded source hash checks.
+
+---
+
+# 9. M8.3a — Formal acceptance evidence
+
+The accepted evidence directory is:
+
+    artifacts/logs/m8.3a/run.B4L19M
+
+The acceptance file is:
+
+    artifacts/logs/m8.3a/run.B4L19M/acceptance.txt
+
+The complete final acceptance output included:
+
+    MILESTONE=M8.3a
+    SPECIFICATION=vision-m8-joint-union-oracle-v1
+    M83_BOUNDARY_CONTROLS=PASS
+    M83_CANONICAL_ALIASES=PASS
+    M83_HIGHER_ORDER_OVERLAP=PASS
+    M83_PRODUCTION_CONFIGURATIONS=8
+    M83_PRODUCTION_MATRIX=PASS
+    M83_PRODUCTION_ROWS=72
+    M83_REDUCED_DOMAINS=1593
+    M83_REDUCED_ORACLE=PASS
+    M83_REDUCED_TARGETS=9021
+    M83_MATRIX_ROWS=72
+    M83_MATRIX_INVALID_ROWS=0
+    M83_CROSS_SEED_COLLISION_ROWS=72
+    M83_WITHIN_SEED_COLLISION_ROWS=0
+    M83_SEED_EQUIVALENCE_ROWS=72
+    M83_JOINT_BIT_SAVINGS_ROWS=68
+    M83_WORKSPACE_PASSED=446
+    M83_WORKSPACE_FAILED=0
+    M83_WORKSPACE_IGNORED=1
+    M83_MATRIX_REPRODUCTION=PASS
+    M83_REFERENCE_STREAM_SHA256=e912e64067b89d53f0bd11e9c32eede2f426aae692a0d4e096401544dcec5aa6
+    M83_REFERENCE_STREAM=PASS
+    M83_PARENT_SOURCE_INTEGRITY=PASS
+    M83_PROTECTED_SOURCE_INTEGRITY=PASS
+    M83_WORKSPACE_EXECUTION=SERIAL
+    M83_WORKSPACE_REGRESSION=PASS
+    M83_FULL_SEED_SPACE=NOT_ESTABLISHED
+    M83_INDEPENDENT_DATA_ADVANTAGE=NOT_ESTABLISHED
+    M83A_ACCEPTANCE=PASS
+
+The entire workspace regression completed successfully.
+
+All protected source and parent evidence integrity checks passed.
+
+M8.3a is formally accepted and should not be reopened merely because M8.3b encountered an installation problem.
+
+---
+
+# 10. Most significant discovery — Cross-seed redundancy
+
+A subsequent read-only analysis of the accepted production matrix produced:
+
+    nonempty_rows=64
+    tagged_schedules=18360
+    tagged_distinct=18360
+    joint_distinct=7400
+    shared_outputs=4336
+    cross_seed_redundancy=10960
+    equivalent_seed_pairs_total=624
+    all_nine_seeds_equivalent_rows=0
+    tagged_selector_bits=496
+    joint_selector_bits=410
+    total_selector_bits_saved=86
+    selector_savings_rows=60
+    aggregate_redundancy_percent=59.694989
+
+These results exclude the eight trivial empty-selection domains.
+
+## Interpretation
+
+| Measurement | Value |
+|---|---:|
+| Seed-tagged representations | 18,360 |
+| Actual distinct joint outputs | 7,400 |
+| Redundant representations | 10,960 |
+| Aggregate redundancy | 59.694989% |
+| Distinct-output proportion | 40.305011% |
+| Shared outputs | 4,336 |
+| Within-seed schedule redundancy | 0 |
+
+The nominal seed-tagged capacity considerably exceeds the true joint capacity.
+
+However, this does not establish that approximately 60% of the complete 32-bit seed space is redundant.
+
+The experiment covers nine specifically selected seeds, eight configurations, and an eight-emission horizon.
+
+The tested seed values were:
+
+    0x00000000
+    0x00000001
+    0x0000FFFF
+    0x00010000
+    0x12345678
+    0x7FFFFFFF
+    0x80000000
+    0x80008000
+    0xFFFFFFFF
+
+These values were intentionally selected boundary and representative probes, not a statistically representative random sample.
+
+No extrapolation to the complete seed space is justified yet.
+
+---
+
+# 11. Selector-size implications
+
+Across the 64 nonempty production domains:
+
+| Measurement | Seed-tagged | Joint distinct |
+|---|---:|---:|
+| Aggregate fixed-width selector bits | 496 | 410 |
+| Aggregate byte-aligned selector bytes | 88 | 68 |
+
+Calculated reduction:
+
+- 86 selector bits saved.
+- Approximately 17.34% aggregate bit-width reduction.
+- 20 byte-aligned selector bytes saved.
+- Approximately 22.73% aggregate byte-aligned payload reduction.
+
+The byte totals were derived from the supplied matrix by applying the canonical fixed-width byte representation to one selector per domain.
+
+They are calculated storage totals, not measurements of a newly serialized joint artifact.
+
+These measurements exclude the cost of describing the shared context, seed set and artifact metadata.
+
+They are not standalone file compression results.
+
+Another important distinction is that eliminating duplicate representations makes the selector more efficient but does not create new distinct outputs.
+
+---
+
+# 12. Effective seed diversity
+
+When selecting all eight available emissions, each seed contributes exactly one complete ordered stream.
+
+The experiment established the following:
+
+| Recipe | Field family | Tested seeds | Distinct streams | Equivalent seed pairs |
+|---|---|---:|---:|---:|
+| fixed-v1 | Wave-B Beta2 | 9 | 4 | 11 |
+| fixed-v1 | Wave-B Beta7 | 9 | 3 | 16 |
+| fixed-v1 | Wave-B2 Beta2 | 9 | 4 | 11 |
+| fixed-v1 | Wave-B2 Beta7 | 9 | 3 | 16 |
+| shifted-v1 | Wave-B Beta2 | 9 | 4 | 8 |
+| shifted-v1 | Wave-B Beta7 | 9 | 6 | 4 |
+| shifted-v1 | Wave-B2 Beta2 | 9 | 4 | 8 |
+| shifted-v1 | Wave-B2 Beta7 | 9 | 6 | 4 |
+
+The shifted Beta7 configurations demonstrated the greatest full-prefix diversity among these particular tests.
+
+The fixed Beta7 configurations demonstrated the least.
+
+Wave-B and Wave-B2 produced identical reported capacity statistics for corresponding recipe and beta settings.
+
+This equality of capacity statistics does not establish equality of actual emitted RGB sequences.
+
+Future work should investigate whether the equality arises from a mathematical transformation, field symmetry, common quantization behavior or another cause.
+
+---
+
+# 13. Equivalent seed-pair distribution
+
+Across the 64 nonempty matrix rows:
+
+    equivalent_pairs=4 rows=16
+    equivalent_pairs=8 rows=16
+    equivalent_pairs=11 rows=16
+    equivalent_pairs=16 rows=16
+
+The counts remained constant across nonempty selection lengths within each particular recipe/field configuration.
+
+Because the full-length selection row has exactly one output per seed, equivalence at that row proves equality of the corresponding complete eight-emission prefixes.
+
+Byte-identical prefixes necessarily define identical reachable subsequence domains at every selection length within that horizon.
+
+The identities of the equivalent seed pairs were not exported during this session.
+
+Their exact equivalence classes, mathematical causes, longer-horizon persistence and complete seed-space implications remain open research questions.
+
+A useful future measurement is the partition of actual seed identifiers into equivalent-prefix classes.
+
+Do not infer class membership from aggregate pair counts alone.
+
+---
+
+# 14. Joint selector savings distribution
+
+For the 64 nonempty domains:
+
+    bits_saved=0 rows=4
+    bits_saved=1 rows=34
+    bits_saved=2 rows=26
+
+Therefore:
+
+- 60 of 64 nonempty domains demonstrated selector bit savings.
+- 93.75% of nonempty domains benefited from joint distinct-output indexing.
+- Four domains had reduced output capacity without crossing a fixed-width selector bit boundary.
+
+Including empty selections, 68 of 72 rows demonstrated bit savings.
+
+The empty selection is a trivial singleton domain and should generally be reported separately.
+
+---
+
+# 15. Mathematical patterns discovered in the production matrix
+
+The measured joint capacities exactly matched simple binomial expressions for every tested nonempty selection length.
+
+For H = 8 and 1 ≤ m ≤ 8:
+
+| Configuration | Observed exact capacity expression |
+|---|---|
+| Fixed Beta2 | 4C(8,m) − C(7,m) |
+| Fixed Beta7 | 3C(8,m) |
+| Shifted Beta2 | 4C(8,m) − C(7,m) |
+| Shifted Beta7 | 6C(8,m) − 3C(7,m) |
+
+These expressions also match the corresponding Wave-B2 configurations.
+
+Use the convention C(n,m) = 0 when m exceeds n.
+
+The expressions do not apply to the empty selection. Its joint capacity is always exactly one.
+
+## Complete capacity matrix by configuration family
+
+| Selected m | Nine-seed upper bound | Fixed/Shifted Beta2 | Fixed Beta7 | Shifted Beta7 |
+|---:|---:|---:|---:|---:|
+| 0 | 1 | 1 | 1 | 1 |
+| 1 | 72 | 25 | 24 | 27 |
+| 2 | 252 | 91 | 84 | 105 |
+| 3 | 504 | 189 | 168 | 231 |
+| 4 | 630 | 245 | 210 | 315 |
+| 5 | 504 | 203 | 168 | 273 |
+| 6 | 252 | 105 | 84 | 147 |
+| 7 | 72 | 31 | 24 | 45 |
+| 8 | 9 | 4 | 3 | 6 |
+
+## Potential mathematical significance
+
+The subtraction terms involving C(7,m) suggest that some distinct complete streams may share long ordered subsequences.
+
+For example, two collision-free streams sharing seven common symbols in the same relative order can produce an intersection containing C(7,m) distinct outputs.
+
+This is a plausible explanation of the observed pattern, not a proven characterization of the actual seed overlaps.
+
+Different higher-order intersection structures could produce identical aggregate capacities.
+
+The next research stage should investigate the actual source sequences and determine whether these expressions arise naturally from field and timing symmetries.
+
+Do not automatically generalize these equations to arbitrary horizons.
+
+---
+
+# 16. Higher-order intersection result
+
+M8.3a formally verified that pairwise intersections alone cannot determine the cardinality of a union involving three or more seed domains.
+
+Example:
+
+Family A:
+
+    {0,1}
+    {1,2}
+    {0,2}
+
+Family B:
+
+    {0,1}
+    {0,2}
+    {0,3}
+
+Both families have:
+
+- Three sets.
+- Two elements per set.
+- One element in every pairwise intersection.
+
+But:
+
+- Family A has a union cardinality of three.
+- Family B has a union cardinality of four.
+
+The difference comes from the triple intersection.
+
+Consequently, future joint capacity algorithms must correctly account for higher-order overlaps.
+
+Subtracting pairwise intersections without handling higher-order effects is insufficient.
+
+---
+
+
+---
+
+## Appendix D — Updated README at the 1 KB checkpoint
+
+Source: the replacement README delivered in this session, before the owner added the animation and ran the 5 KB experiment. The earlier README status is superseded by Part III. Reproduction commands remain useful.
+
+# K8DNZ / The Cadence Project (Rust)
+
+**Active development · Experimental deterministic codec research**
+
+K8DNZ investigates whether compact mathematical descriptions of timing, geometry and color can reconstruct structured binary data exactly. The current research returns to the original Cadence mechanism: two counter-rotating dots, a fixed frustum, synchronized motion and deterministic color-pair emissions.
+
+**Latest verified result — December 14, 2026: 1,032 bytes → 153 bytes, an 85.174419% reduction in complete experimental packet size, with byte-perfect reconstruction.** The mathematical selectors alone occupy 30 bytes, a 97.093023% reduction under a shared decoder context.
+
+These results apply to native Cadence-generated samples, not arbitrary external files.
+
+## Verified results
+
+| Experiment | Original | Complete packet | Selector only | Complete-packet reduction | Selector-only reduction |
+|---|---:|---:|---:|---:|---:|
+| M8.3d — 16 color pairs | 96 B | 70 B | 9 B | 27.083333% | 90.625000% |
+| M8.3d — 172 color pairs, two blocks | 1,032 B | 153 B | 30 B | **85.174419%** | **97.093023%** |
+
+Both experiments encoded and decoded through separate executable processes and verified every reconstructed byte with `cmp`. The 96-byte experiment also rejected a packet with an altered field identifier. The larger experiment includes both complete packets and a one-byte framing field; its compression ratio is **6.7451:1**.
+
+| Component of the 153-byte representation | Bytes |
+|---|---:|
+| Explicit context | 90 |
+| Integrity digests | 32 |
+| Mathematical selectors | 30 |
+| Block framing | 1 |
+| Total | 153 |
+
+The decoder is not supplied with the original source file. The compatible Cadence implementation is required; its executable size is not included in the packet measurements. Compression reduction is `100 × (original_bytes − stored_bytes) / original_bytes`. Selector-only measurements exclude context, framing and integrity overhead.
+
+## The Cadence mechanism
+
+1. Circles A, B and C have identical circumferences. B is the lower rim of a stationary truncated cone (frustum).
+2. During `FREE_ORBIT`, the dots on A and C travel in opposite directions at unequal steady speeds.
+3. Simultaneous arrival at the modeled inward contact points on the horizontal centerline authorizes transfer to the frustum.
+4. During `LOCKSTEP`, both dots spiral upward together, maintaining equal height and an exact half-turn separation.
+5. At a valid upper-rim landing, each dot assumes its local color from the deterministic, time-varying field. The ordered RGB pair is emitted as six bytes.
+6. Incorrect timing may produce a different pair or no emission. The geometry remains fixed throughout the cycle.
+
+Core logic uses integer fixed-point turns, deterministic ticks and modular arithmetic. No floating point or π is required; configurable π/tau belongs only to visualization. Identical recipes and seeds reproduce identical trajectories and emissions. Exact timing constants and field formulas are explicit, testable modeling choices.
+
+## Current research direction
+
+The active development branch is `vision/fixed-frustum-v1`. Earlier ARK, ApexTrace, timemap, residual and Genesis-fitting experiments remain preserved but are not the active research path.
+
+The current approach generates authorized color-pair streams, selects increasing emission indices, counts distinct ordered outputs across a finite seed family and uses a reversible mathematical rank to represent each reachable output. The decoder regenerates the streams and inverts the rank without the original target file.
+
+For the fixed recipe, Wave-B β2 field, nine-seed family and 128-emission horizon:
+
+- Exactly `484140640736051727985` distinct ordered 16-pair outputs are addressable.
+- The demonstrated 96-byte output has rank `287025560065507305718`, stored in 69 meaningful bits (9 bytes): `0F8F47A2272A1BA8F6`.
+- The joint domain is approximately 5.19 times the single-seed domain without increasing the selector byte width in this case.
+- Seed overlap experiments distinguish identical ordered prefixes, reordered alphabets, partial overlaps and disjoint alphabets.
+- Wave-B2's time-dependent modulation distinguishes probe seeds `00000000` and `80008000` at emission 129 for both established timing recipes and both tested beta values.
+
+The joint automaton's focused mathematical checks, production matrix and matrix reproduction passed. Its full workspace regression was interrupted and external review fixture comparison remains pending; formal M8.3b acceptance is not claimed. Subsequent native binary round trips completed successfully.
+
+## Quick verification: reproduce the 1,032-byte experiment
+
+Use a checkout containing the current fixed-frustum sources, including `crates/k8dnz-core/examples/vision_m8_large_sample.rs`, `crates/k8dnz-core/examples/vision_m8_joint_packet.rs` and their evidence modules. Rust/Cargo and standard macOS/Linux shell tools (`split`, `dd`, `xxd`, `od`, `cmp`, `awk`) are required. The recorded test environment used Rust/Cargo 1.96.1 on an Intel MacBook Pro.
+
+From the repository root, paste the following into a Bash-compatible terminal. It builds only the two examples, generates the deterministic sample, encodes two 516-byte blocks, assembles the framed packet, extracts its blocks for decoding and checks every reconstructed byte. No full regression suite is needed.
+
+```bash
+(
+set -eu
+cargo build -q -p k8dnz-core --example vision_m8_large_sample --example vision_m8_joint_packet
+
+proof=$(mktemp -d)
+bin="${CARGO_TARGET_DIR:-target}/debug/examples"
+exe="$bin/vision_m8_joint_packet"
+
+"$bin/vision_m8_large_sample" > "$proof/source.bin"
+split -b 516 "$proof/source.bin" "$proof/block-"
+
+"$exe" encode "$proof/block-aa" "$proof/a.k8j"
+"$exe" encode "$proof/block-ab" "$proof/b.k8j"
+
+first_size=$(wc -c < "$proof/a.k8j" | tr -d '[:space:]')
+test "$first_size" -gt 0
+test "$first_size" -lt 256
+printf '%02x' "$first_size" | xxd -r -p > "$proof/combined.k8j"
+cat "$proof/a.k8j" "$proof/b.k8j" >> "$proof/combined.k8j"
+
+first_size=$(od -An -tu1 -N1 "$proof/combined.k8j" | tr -d '[:space:]')
+dd if="$proof/combined.k8j" of="$proof/decode-a.k8j" bs=1 skip=1 count="$first_size" 2>/dev/null
+dd if="$proof/combined.k8j" of="$proof/decode-b.k8j" bs=1 skip=$((first_size + 1)) 2>/dev/null
+
+"$exe" decode "$proof/decode-a.k8j" "$proof/a.bin"
+"$exe" decode "$proof/decode-b.k8j" "$proof/b.bin"
+cat "$proof/a.bin" "$proof/b.bin" > "$proof/decoded.bin"
+cmp "$proof/source.bin" "$proof/decoded.bin"
+
+source_bytes=$(wc -c < "$proof/source.bin" | tr -d '[:space:]')
+compressed_bytes=$(wc -c < "$proof/combined.k8j" | tr -d '[:space:]')
+test "$source_bytes" -eq 1032
+test "$compressed_bytes" -eq 153
+
+printf '\nEXACT_ROUNDTRIP=PASS\nSOURCE_BYTES=%s\nCOMPRESSED_BYTES=%s\n' "$source_bytes" "$compressed_bytes"
+awk -v s="$source_bytes" -v c="$compressed_bytes" 'BEGIN { printf "COMPRESSION=%.6f%%\nCOMPRESSION_RATIO=%.4f:1\n", 100*(s-c)/s, s/c }'
+printf 'Proof directory: %s\n' "$proof"
+)
+```
+
+Expected final results:
+
+```text
+EXACT_ROUNDTRIP=PASS
+SOURCE_BYTES=1032
+COMPRESSED_BYTES=153
+COMPRESSION=85.174419%
+COMPRESSION_RATIO=6.7451:1
+```
+
+Each block encodes to 76 bytes, including a 15-byte selector, 45-byte context and 16-byte integrity digest. The combined file adds one framing byte. The two input blocks use seeds `00000000` and `12345678`, respectively, with 86 selected emissions per block. The temporary directory retains the source, compressed and reconstructed binaries for independent inspection.
+
+The sample is deliberately native and reachable, not a random or external corpus benchmark. The two experiments also differ in emission density, so they do not isolate the effect of size alone. The combined framing is experimental and decoded by the shell procedure, not a dedicated production container decoder.
+
+## Roadmap
+
+- **M8.3 — Native representation:** refine the joint seed/schedule model, context binding and shared-context packet formats while preserving verified behavior.
+- **M8.4 — Independent controls:** measure reachability on held-out native samples, external data and appropriate negative controls. Compare conventional encodings and compressors under equal accounting.
+- **M8.5 — Complete accounting:** include all required recipe, seed, schedule, framing, correction and integrity bytes; characterize runtime and memory costs. Do not report unreachable inputs as successful compression.
+- **Later research:** investigate broader structured inputs and recursive composition only where genuine measured savings exist.
+
+Development prioritizes exact reconstruction, mathematical rigor, deterministic reproducibility and small modular implementations. Use focused tests and concise terminal results rather than unnecessary logging, repeated full regression suites or elaborate verification infrastructure.
+
+## Repository layout
+
+| Path | Purpose |
+|---|---|
+| `crates/k8dnz-core/src/vision/` | Fixed-frustum dynamics, geometry and deterministic fields |
+| `crates/k8dnz-core/src/vision/math/` | Closed-form timing, sequence and inverse calculations |
+| `crates/k8dnz-core/examples/` | Reproducible mathematical and binary representation experiments |
+| `crates/k8dnz-core/tests/` | Invariants and mathematical verification |
+| `crates/k8dnz-cli/` | Simulator and command-line tools |
+| `docs/vision-evidence-m8/` | Addressability, ranking, selector and joint automaton research |
+| `crates/k8dnz-apextrace/` | Preserved earlier structural experiments |
+
+## Historical research
+
+Earlier work reported a 701-byte artifact for a 4,201-byte Genesis1 probe (about 83.3% reduction), alongside law-program, bridge, timemap and Merkle-style replay experiments. Those results belong to a different experimental architecture and accounting model. They remain historical research, not proof of the current fixed-frustum codec's ability to compress arbitrary text. The older Genesis compression targets are not active milestone gates.
+
+## Research limitations
+
+K8DNZ is an experimental research prototype, not a production-ready or independently security-audited archival format. Compression, decompression, compatibility, integrity, performance and resource use are not guaranteed for every input or configuration. The experimental packet uses a truncated BLAKE3 digest for integrity checking, not authentication. No claim is made of universal lossless compression, unlimited capacity or superiority to established compressors on arbitrary data. Keep independent backups of important data and verify reconstructed output before relying on it.
+
+## License
+
+MIT OR Apache-2.0
+
+---
+
+## Appendix E — Astra independent review of the M8.3b design
+
+Source: Pasted text(20261214-060702).txt. Historical review, including old proposed next actions; not an instruction to reinstall or repeat the workspace suite. External review kit itself was not supplied.
+
+# K8DNZ | Next session instructions for M8.3b
+
+**Recommended next milestone · December 13, 2026 · Central time**  
+Protect M8.3a first. Then build an exact joint index for a declared, finite set of seeds. Make the existing 96-byte example the first end-to-end regression. Keep the accepted mechanism fixed. Stop after verifying M8.3b.
+
+## Paste this into the next implementation session
+
+> Continue K8DNZ on the existing `vision/fixed-frustum-v1` branch at `/Users/mymac/Desktop/K8DNZ`. Treat M8.3a as the accepted parent. Read the current checkout, the December 13 23:40 CST carryover, the build plan and this review. The last installer stopped before installation. Check for later files before writing. Preserve the untracked M8.3a files, modified notes and ignored evidence in a verified external snapshot. Do not switch branches, clean, reset, overwrite, stage, commit, merge or publish.
+>
+> Implement only M8.3b, an additive, research-only Rust index that counts distinct ordered RGB-pair subsequences across the declared finite seed set, ranks a reachable target, inverts a rank, and recovers every supporting seed and its earliest one-based schedule. Choose the smallest supporting unsigned seed as canonical. Keep one seed for the entire output. Use the accepted landing generator and selector layout. Keep the old exhaustive index unchanged as the small-domain oracle. Never read expected results in the algorithm or decoder.
+>
+> Build and verify the small cases first. Then check the 72 accepted rows, the proposed 192 extended rows and eight additional H = 128, m = 16 rows. Test the half-stream rotation, the original 96-byte payload, and the emission-129 field boundary separately. Use checked Rust integers, deterministic traversal, explicit resource errors, and a second counting method. Compare the known outputs, ranks, witnesses and bytes as well as counts. Run the frozen serial workspace suite and recheck protected files before accepting anything.
+>
+> Deliver complete additive files with paths and one macOS Bash installation and verification workflow. No Python or comments inside Bash blocks. Do not change mechanics, fields, old evidence, legacy code, Cargo dependencies or goldens. Do not resume optimization, ARK, ApexTrace, timemap, corpus fitting or visual work. Report observed results, failures, resource limits and hypotheses separately. Proceed through verification where possible. Never lower an expected result to make a run pass.
+
+## 1. What is protected
+
+| Item | Reviewed state |
+|---|---|
+| Git | `vision/fixed-frustum-v1` at `0eb5da4c83029f358fa82467315ba88d5dd61149` |
+| Working tree | Modified `NOTES3.MD` and four untracked M8.3a files. The run logs live under ignored `artifacts/logs/`. A fresh checkout of HEAD alone would omit this work. |
+| Last accepted run | `artifacts/logs/m8.3a/run.B4L19M`, specification `vision-m8-joint-union-oracle-v1` |
+| Reproduced workspace | 446 passed, zero failed, one ignored. The ignored test is `vision_m6_benchmark`, an explicit release benchmark. Existing compiler warnings remain. |
+| Reproduced matrices | All 2,088 M8.2c rows and 72 M8.3a rows matched the saved CSV files byte for byte. |
+| M8.3b | No installed implementation or accepted run at review time. The review kit checks counts and one rank. It does not implement a general joint decoder. |
+
+**What I checked.** I reviewed the supplied build plan, running notes, pasted carryover and relevant Rust and Bash sections of the 306-file codebundle. The pasted carryover repeats the latest notes. The local bundle includes the M8.3a oracle, tests and verifier. I matched all 306 sections of that local bundle to the source files, checked the M7 and M8 manifests and reran the tests in a disposable copy with the local fixtures. The original checkout and evidence stayed unchanged.
+
+### First action before any new code
+
+Run the optional snapshot command from the extracted review kit, or perform the same checks and verified copy in the installer. A current, verified equivalent backup is sufficient.
+
+```bash
+bash protect_checkpoint.sh /Users/mymac/Desktop/K8DNZ "$HOME/Documents/K8DNZ-checkpoints"
+```
+
+The script checks the branch, prints the actual HEAD and status, verifies parent evidence, and copies the listed M8 sources, five run directories, notes and plan to a new directory outside the repository. Keep the printed snapshot path and the original Git history. The test of this script used a temporary destination. No permanent backup of the checkout was made during the review.
+
+Preserve these four untracked paths verbatim.
+
+- `docs/vision-m8.3a.md`
+- `docs/vision-evidence-m8/m8.3a/joint_union.rs`
+- `crates/k8dnz-core/tests/vision_m8_joint_union.rs`
+- `scripts/verify_m8_joint_union.sh`
+
+The five accepted directories under `artifacts/logs/` are `m8.1/run.1DE9uh`, `m8.2a/run.NsXV8w`, `m8.2b/run.d7TED6`, `m8.2c/run.o53jwn` and `m8.3a/run.B4L19M`. Retain all older evidence too. Never pick a run solely by modification time. Check acceptance and hashes.
+
+If a hash changes, identify the exact file and compare it with the verified snapshot. Preserve both versions before investigating. Do not recreate the manifest from a changed tree. If M8.3b paths already exist, compare and reconcile them. Never run an installer over unknown files.
+
+## 2. What the compression result establishes
+
+The earlier demonstration is reproducible. The encoder sampled the 16 authorized emissions `8,16,…,128` from `fixed-v1`, `wave-b-v1-beta2`, seed zero. It generated a native 96-byte target. I regenerated the target and both selectors, copied the selectors to a separate decoder directory, decoded in fresh processes and compared the results byte for byte.
+
+| Method | Meaningful bits | Stored bytes | Exact selector in hex |
+|---|---:|---:|---|
+| M8.2c colex, known seed | 67 | 9 | `04 A9 FC C6 04 46 D0 E7 70` |
+| M8.2c lex, known seed | 67 | 9 | `02 EA 1A 2C A1 05 9D 63 10` |
+| Proposed joint lex, nine seeds | 69 | 9 | `0F 8F 47 A2 27 2A 1B A8 F6` |
+
+The first two rows are real encoder and decoder results. The third is an independently calculated expected rank encoding for the next implementation. Joint decoding is still pending.
+
+**The 90.625% reduction applies to selector payload under shared context.** Both processes already know the model, recipe, field, seed, horizon, selected length and ranking convention. A known seed with 128 distinct emissions has exactly `C(128,16) = 93,343,021,201,262,177,400` possible schedules. Any ordered list of 128 distinct symbols has that same schedule count. Compact indexing alone cannot isolate a benefit unique to the color law.
+
+**A wrong-context test caught a silent mismatch.** I decoded the old lex selector with seed 1 instead of 0. The decoder succeeded and returned 96 bytes. Exactly two bytes differed, at one-based offsets 24 and 72. Encoding the original target under seed 1 correctly returned `UnreachableTarget`. A bare selector has no way to authenticate the supplied context. Preserve that negative control. Later, bind the context to the artifact and count the required metadata and integrity checks.
+
+Keep the two 96-byte fingerprints separate.
+
+| Data | SHA-256 |
+|---|---|
+| Original fixed-frustum reference, first 16 emissions | `e912e64067b89d53f0bd11e9c32eede2f426aae692a0d4e096401544dcec5aa6` |
+| Wave-B β2 selected demo, every eighth emission | `dca06a67a65564b9846329b53a4dbf200727b7a746977144b896918a88edc1cb` |
+
+## 3. New review results to turn into regression tests
+
+Use the original nine unsigned seeds in hexadecimal. The letter labels below only shorten the tables.
+
+| A | B | C | D | E | F | G | H | I |
+|---|---|---|---|---|---|---|---|---|
+| `00000000` | `00000001` | `0000FFFF` | `00010000` | `12345678` | `7FFFFFFF` | `80000000` | `80008000` | `FFFFFFFF` |
+
+### The eight-emission patterns have a concrete explanation
+
+Across the 64 nonempty M8.3a rows, 18,360 seed-tagged schedules yielded 7,400 distinct outputs summed within their own domains. The 10,960 duplicates are **59.694989%** of the tagged count. There were 4,336 outputs with two or more supporting seeds. These measures answer different questions. Sixty rows saved bits and 20 saved a whole byte. Counting one selector per row gives 496 to 410 bits or 88 to 68 byte-aligned bytes. These are calculated widths. Neither percentage measures compression of an external file.
+
+I compared the emitted bytes directly. Each group in the table contains identical complete eight-emission prefixes. Both B and B2 give the same groups at this horizon.
+
+| Recipe and β | Prefix groups | Exact joint count for 1 ≤ m ≤ 8 |
+|---|---|---|
+| Fixed, 2 | ACDHI · B · E · FG | `4 C(8,m) − C(7,m)` |
+| Fixed, 7 | ABCDHI · E · FG | `3 C(8,m)` |
+| Shifted, 2 | ACHI · BD · E · FG | `4 C(8,m) − C(7,m)` |
+| Shifted, 7 | ADH · B · CI · E · F · G | `6 C(8,m) − 3 C(7,m)` |
+
+For either β2 case, only the first two groups overlap, and they differ at position 3. Fixed β7 has disjoint alphabets after grouping. In shifted β7, ADH and B share seven positions, ADH and CI share seven, and F and G share seven. B and CI share six, exactly the same six shared by the triple ADH, B and CI. The extra pairwise subtraction cancels the triple addition. This explains the coefficients and supplies a real higher-order test. For m = 0 there is always one output.
+
+### Same colors in a different order break a tempting shortcut
+
+For fixed β2 at horizon 128, seeds A and G produce 128 distinct pairs each. One stream is an exact 64-place rotation of the other. If one is `XY`, the other is `YX`, with disjoint 64-pair halves. During the first 128 emissions the two hue offsets advance by `82 × 256` and `78 × 256` per emission in 65,536 units. Multiplying either by 64 gives 32,768 modulo 65,536. Flipping the high seed bit adds exactly that common half-turn before the pulse is active.
+
+For m > 0 a common subsequence must stay wholly in X or wholly in Y. The intersection is `2 C(64,m)`. At m = 2 it is **4,032**, although both alphabets contain the same 128 symbols. At m = 64 it is two. At m = 65 it is zero. Test all three. Collapsing equal alphabets, subtracting pairwise overlaps alone or counting common colors without checking order will fail.
+
+### The field boundary is already known
+
+The B2 pulse uses `r = tick mod 65,536` and `J = max(0, min(r − 32,768, 65,536 − r))`, multiplied by the seed's high bit. For fixed and shifted recipes, emission 128 lands at ticks 32,768 and 32,640. Both pulses are zero. At emission 129 the respective ticks are 33,024 and 32,895, giving pulses 256 and 127. B and B2 therefore agree byte for byte through 128 at each matching β. I checked all 72 streams against the sequential engine through 129 and the accepted context generator through 128.
+
+At 128 the nine probes yield eight distinct complete prefixes in every configuration. A and H still coincide. At 129 the plain fields retain eight and B2 gives nine. This agrees with the earlier M7 prefix results. The full-seed, fixed-schedule prefix question is separate from the joint selectable-schedule union. Test 129 with `VisionMachine`, `WaveBField::sample_landing` and `WaveBSequenceIndex`. Leave the existing M8.2c context cap of 128 untouched.
+
+## 4. Build the smallest exact joint index
+
+**Use the proposed earliest-occurrence automaton.** Keep the exhaustive M8.3a implementation as an independent reference. Use a separate subset calculation for large collision-free streams in tests. Avoid extending the exhaustive oracle to a larger horizon by changing a constant.
+
+### Additive file plan
+
+| New path | Responsibility |
+|---|---|
+| `docs/vision-m8.3b.md` | Declare `vision-m8-joint-automaton-v1`, bounds, order, invariants, proofs, budgets and errors. |
+| `docs/vision-evidence-m8/m8.3b/joint_automaton.rs` | Generic checked counting, rank, unrank and witness recovery. No file access, field equations or corpus. |
+| `crates/k8dnz-core/tests/vision_m8_joint_automaton.rs` | Import the new module and existing oracles by path. Keep independent checks and matrix generation on the test side. |
+| `scripts/verify_m8_joint_automaton.sh` | Check baseline integrity, run tests, compare matrices, preserve logs, verify the reference stream and issue a scoped verdict. |
+
+Start with these four paths. Split out a test-only oracle if necessary. Preserve `Cargo.toml`, `Cargo.lock`, production modules and every parent verifier. Generate files in a staging directory. Validate path conflicts and Bash syntax before installation. Identical existing files are safe to reuse. Report conflicting files without replacing them.
+
+### Semantics and proof obligations
+
+1. **Validate the domain.** Use one through 16 distinct unsigned seed IDs and equal-length streams, with `0 ≤ m ≤ H ≤ 128`. Reject duplicate IDs and malformed lengths. Repeated streams and repeated symbols are valid. Keep each ordered A-then-C six-byte pair as one symbol. Sort using ordinary unsigned byte-array order.
+2. **Keep one seed throughout.** A candidate output must be an increasing subsequence of at least one whole stream. For streams `[a,b]` and `[c,d]`, reject `[a,d]`. A seed which stops supporting a prefix can never return. Cross-seed splicing would implement a different model.
+3. **Represent the residual problem.** Key the memo table by the vector of next unread zero-based positions and remaining length r. Use an explicit inactive value distinct from H. All cursors start at 0. An optional optimization can group only byte-identical complete prefixes at the current H. Retain every original ID for witness recovery. First verify the ungrouped version.
+4. **Branch once per symbol.** At each live cursor find the earliest position j for the next symbol x satisfying `cursor ≤ j ≤ H − r`. Advance that seed to `j + 1`. Otherwise mark it inactive. Take the sorted union of feasible next symbols across all live seeds. Reject an all-inactive successor, including on the last symbol.
+5. **Count exactly.** A live state with zero symbols remaining contributes one. A dead state contributes zero. For positive r, sum the child counts once per distinct x. Greedy matching ends no later than any alternative embedding of that prefix in each stream. It therefore retains every continuation. Different x values partition the outputs by first symbol. Distinct symbols that lead to the same successor must each contribute their branch count. Cache suffix counts, never whole output sets.
+6. **Rank and invert.** Add the counts of smaller feasible symbols before following the desired one. Reject an absent branch or an input of the wrong length. To unrank, reject `rank ≥ D`, subtract complete branches in lexicographic order, and select the first branch whose count exceeds the remainder. Require a zero final remainder. Count and branch order must agree in both directions.
+7. **Recover witnesses independently.** Greedily rescan every original stream for the reconstructed output. Return all supporting IDs and their earliest one-based schedules. Choose the smallest unsigned supporting seed. Regenerate from actual authorized events via `Context::replay` and compare every byte. A sequence-index representative need not be the minimum supplied seed.
+8. **Reuse M8.2c.** Pass exact D to `SelectorLayout`. For D = 1 only rank zero and an empty payload are valid. For D > 1 use the bit width of D − 1, big-endian bytes and zero high padding. Test truncated, extended, nonzero-padding and out-of-range inputs. Do not change the meanings of the existing colex and lex modes.
+
+**Separate arithmetic limits from reachability.** Use checked `u128` for counts and ranks, checked counters for work, and checked Pascal addition for binomials. The small M8.3a multiply-before-divide helper is safe at its own limits. Copying it to larger horizons risks intermediate overflow. For H = 128 and m = 64, 14 streams with disjoint alphabets and no repeated symbols fit in `u128`. Fifteen overflow. Sixteen copies of one stream with 128 distinct symbols still have only `C(128,64)` joint outputs even though the tagged product overflows. Keep an unavailable diagnostic product separate from an exact union. Never substitute zero, a saturated value or an estimate. Never evaluate `1u128 << 128`.
+
+**Bound cost without weakening the result.** Start with the proposed 250,000 nonterminal states and 30 million inspected source positions per declared operation as provisional limits. Define what is charged, including preprocessing and witness scans. Report states, cache hits, candidate positions, branches, peak live storage and maximum depth. Keep timing and memory diagnostics separate from deterministic CSVs. The review's forward pass visited 70,609–83,799 nonterminal states for the H = 128 midpoint cases. A memoized implementation can use different amounts of memory. Avoid retaining millions of edges unless measurements justify it. Use typed failures and keep partial logs. A resource limit does not mean an output is unreachable.
+
+## 5. Verify in this order
+
+### A. Exhaustive controls before scale
+
+- Compare against `JointIndex` from M8.3a for every ordered pair of binary streams at H = 0…4 and every ordered triple at H = 0…3. Use distinct, unsorted seed IDs, every m from zero through H, and every binary target of length m. This yields exactly **3,850 domains and 17,174 target checks**, including unreachable targets. Check every rank, output, witness map, canonical schedule, selector and inverse. Reverse seed order and verify invariance.
+- For the independent intersection method, take every ordered triple with replacement from `abc, bcd, cda, dab, cba, dcb, adc, bad` and m = 0…3. This gives `8³ × 4 = 2,048` comparisons. Reject repeated symbols within a stream in this specialized checker. The general algorithm must handle them.
+- Add explicit tests for empty seed sets, H = 0, singleton domains, repeated IDs, duplicate streams, unequal lengths, m > H, all-equal symbols, reversed order, three-way overlap, forbidden splicing, boundary ranks, budget exhaustion, invalid selector bytes and the overflow cases above. Verify a failed computation cannot leave a partial count in the cache.
+- For each production context with one seed, check the M8.2b `OutputIndex`. For small joint domains, match M8.3a entry by entry. Exercise the half-stream rotation and pulse boundary from section 3.
+
+### B. The historical target is the first large end-to-end test
+
+Use fixed β2, H = 128, m = 16 and the nine declared seeds. The two review methods independently counted the outputs smaller than the historical target. Require the new joint index to recover the following values without reading this table.
+
+| Quantity | Expected value |
+|---|---|
+| Seed-tagged schedules | `840087190811359596600` |
+| Distinct joint outputs D | `484140640736051727985` |
+| Zero-based joint lex rank | `287025560065507305718` |
+| Big-endian nine-byte selector | `0F8F47A2272A1BA8F6` |
+| Exact supporting IDs | `00000000`, `00010000`, `80008000` |
+| Canonical seed and schedule | `00000000` and `8,16,24,32,40,48,56,64,72,80,88,96,104,112,120,128` |
+| Replayed output | 96 bytes, with the selected demo digest in section 2 |
+
+The current single-seed CLI independently accepted exactly those three seeds for this target. Each of the other six returned `UnreachableTarget`. Require the new index to pass `target → rank → bytes → rank → output → witness → replay`. Check rank order against the independent result. A rank and inverse with the same ordering bug can still round-trip.
+
+### C. Reproduce the count matrix and test inversion
+
+Run both recipes and all four fields with the nine probes. H counts authorized emissions, never ticks.
+
+| Horizon | Selection lengths | Rows |
+|---|---|---:|
+| 8 | All from 0 through 8 | 72 |
+| 16, 32, 64, 128 | `0, 1, 2, H/2, H−1, H` | 192 |
+| 128 | `16`, added in this review to cover the original demo | 8 |
+| **Total** | **264 proposed rows plus 8 regression rows** | **272** |
+
+Use `joint_counts.csv` from the review kit as a test fixture outside the decoder. Parse large decimal counts in Rust. AWK, JavaScript Number and spreadsheets can silently round these integers. Compare by the full row key and reject duplicates or omissions. Check complete prefixes, capacity, bit widths and byte widths. Cross-check the shared-output column using seed support counts. Reproduce the original 72 rows with their original schema separately. Compare two independent executions of the new deterministic matrix byte for byte.
+
+For every large row check ranks 0, floor(D/2), D−1 and the invalid rank D. Use known subsequences from each seed, verify all witnesses, try a missing symbol, and verify strict ordering of neighboring decoded ranks. Use exhaustive checks wherever feasible. Reconstruct with freshly initialized state. Do not treat a valid selector in a different context as proof that contexts match.
+
+**How to reproduce the independent numbers.** From the extracted kit run `bash verify_review.sh`. The Rust program regenerates the landing samples from the integer equations. Its forward pass counts distinct prefixes by accumulated multiplicity. Its second method counts common ordered chains in every nonempty subset of the nine streams, then removes strict supersets one seed bit at a time. If I(S) counts the outputs shared by all seeds in S, initialize E(S) = I(S). For each seed bit b and every nonempty S missing b, subtract E(S ∪ {b}) from E(S). The result counts outputs with exactly that support. Sum once for the union, or over supports of size at least two for shared outputs. This avoids large alternating intermediate sums. It needs distinct symbols within each stream for the position-chain step. All 72 production streams met that condition through H = 128.
+
+Both methods agreed on every joint capacity. The 200 rows beyond M8.3a are review expectations. A passing review script cannot promote M8.3b. The actual project implementation must reproduce the results, invert ranks and pass the regression suite.
+
+### D. Acceptance and rollback
+
+Use a new `artifacts/logs/m8.3b/run.XXXXXX` for every attempt. Keep absolute run paths and timings out of deterministic data. Unset `UPDATE_GOLDENS`. After adding the test target, run from the repository root.
+
+```bash
+(
+set -euo pipefail
+unset UPDATE_GOLDENS
+cargo test --frozen -p k8dnz-core --test vision_m8_joint_automaton --no-run
+cargo test --frozen -p k8dnz-core --test vision_m8_joint_automaton -- --nocapture --test-threads=1
+cargo test --frozen --workspace -- --test-threads=1
+)
+```
+
+Run the full suite once after focused checks and matrix reproduction. The new verifier should automate the sequence. **Do not run the historical M8.3a verifier as the final workspace gate.** It requires exactly 446 passes and will reject a healthy workspace after tests are added. Keep that script unchanged. Compare the actual baseline test inventory and ignored benchmark with the new run. Five new tests would imply 451 passes. The names and behaviors preserved matter more than that illustrative count.
+
+Require both reference hashes, direct byte comparisons, unchanged protected source and evidence, deterministic reproduction, zero failed tests and no newly skipped checks. Store the exact branch, commit, worktree status, toolchain, bounds, test names, logs, source hashes and evidence manifest. Include the new verifier, acceptance record and full workspace log in the sealed evidence. Write the final pass marker only when checks have succeeded. A failed or limited mandatory row blocks full acceptance. Keep all completed rows and diagnostics, isolate the first failing case and leave M8.3a authoritative. Never overwrite the parent or silently relax the experiment.
+
+## 6. What to do after acceptance
+
+**M8.3c** should distinguish persistent seed aliases, finite quantization coincidences and order changes. Reuse M7's established complete-prefix results. Focus on the extra question of which subsequences remain common when observation times can vary.
+
+**M8.3d** should test a versioned joint selector in independent processes, including wrong-context controls. Keep context identification and integrity costs visible. **M8.4** can then freeze native positives, independent structured targets, held-out text, shuffled, pseudorandom and already-compressed controls before tuning. Report reachability, rejections and any fallback for every input. **M8.5** should measure total decoder-essential bytes against raw storage, a simple schedule index and conventional baselines on the same inputs. Count headers, transforms, residuals, seed-set descriptions and any shared setup explicitly.
+
+The nine-seed example gives roughly 5.19 times as many distinct outputs as the one-seed example in the same nine-byte storage width. That is the strongest practical reason to continue. A 69-bit selector still covers fewer than `2^69` of the `2^768` possible 96-byte strings in this context. Demonstrating useful coverage of independently chosen data remains a separate experiment.
+
+## Review trail
+
+- `UPDATED_BUILDPLAN(9).MD`, sections 4–8 and 12–15, supplies the mechanical invariants, reference bytes and the boundary on compression claims. The tangent contacts, speeds, discrete reset and wave law remain model assumptions. The role of the hum is unresolved.
+- `NOTES3(6).MD`, lines 24,545–24,618, 26,070–26,320 and 27,563–28,959, records the earlier seed results, research sequence and latest checkpoint. `Pasted markdown.md` repeats the final handoff. The later acceptance records supersede older pending-status text.
+- `codebundle(20261214-054129).md` contains the selector example near line 67,413, dynamics at 74,322, Wave-B sequence and field logic at 80,091 and 81,484, joint tests at 85,939, M8.2b/c and M8.3a research sources at 99,506–100,219 and the two verifiers at 103,627 and 104,304.
+- The local `docs/vision-m8-research-plan.md`, `docs/vision-m8.3a.md`, M7j.6 manifest and five accepted M8 runs supplied the verification baseline. The companion kit contains new review calculations only. The project's accepted source and run logs stay in the original checkout.
+
+---
+
+## Appendix F — Candidate M8.3b specification and exact automaton source
+
+Source: k8dnz_m83b_candidate_sources.zip. These are the archived candidate bytes, not a fresh reading of the live installed files. Do not overwrite the live implementation without comparison.
+
+# M8.3b — exact finite joint automaton
+
+Specification: `vision-m8-joint-automaton-v1` (candidate, not accepted).
+
+The accepted M8.3a exhaustive oracle and M8.2c Context/SelectorLayout remain unchanged. The new research-only index is generic over ordered copyable symbols; the production experiment supplies the accepted six-byte A-then-C landing pairs. It permits 1–16 distinct unsigned seed IDs, equal source lengths H <= 128, and 0 <= m <= H. A seed is fixed across the entire output. The empty sequence has one rank and every seed supports it.
+
+For a prefix, each seed cursor is the earliest position immediately after its greedy embedding, or inactive (255). With r symbols left, only positions through H-r are feasible. A branch for a symbol updates every supporting cursor to its earliest occurrence and marks the rest inactive. Greedy embedding ends no later than any alternative embedding, so pruning loses no feasible suffix. Branches partition the output set by the first symbol, even when multiple symbols lead to one state. A surviving terminal contributes one distinct output and one shared output if at least two original seeds survive. Memoization stores exact suffix counts, not output sets.
+
+Lexicographic ranking adds preceding child counts; inversion subtracts them. Independent greedy rescans return all original supporting IDs and earliest one-based schedules. Canonical means smallest unsigned supporting seed, not the representative of a complete-prefix equivalence class. SelectorLayout is unchanged; D=1 yields zero bytes. All arithmetic affecting counts is checked u128. The tagged schedule product is a diagnostic, not a substitute for the union. A failed construction publishes no index or partial memo.
+
+Limits: 250,000 newly evaluated nonterminal states and 30,000,000 inspected positions during construction; rank and unrank each have a separate 30,000,000-position budget, with witness scanning charged to unrank. Input validation and bounded source copying are not charged as generator-position inspections. Branch counts include distinct candidate symbols per expansion; cache hits count repeated nonterminal states. Peak cached states is not a heap-byte estimate; recursion depth is measured during construction. Source lengths and seed count bound input size. Resource failures are not reachability failures. No floating point, corpus, file access, or change to the engine in the index.
+
+Verification candidate: 3850 binary domains, 17174 targets, 2048 independent ordered intersection controls, malformed and arithmetic cases, historical 96-byte demo, rotation and pulse boundary, 272 production rows with independent exact support-count method. The independent method is restricted to unique symbols within each stream; it counts ordered common chains and removes strict supersets. Matrix values are checked as Rust u128. Existing M8.3a matrix is reproduced separately. The joint matrix is reproduced in a second execution.
+
+The external Astra `joint_counts.csv` was not supplied with the chat attachments. This candidate does not claim to have compared against it, nor to have reproduced the prior review's complete independent rank computation beyond the fixed historical expected rank. The verifier emits a candidate checkpoint only, never formal M8.3b acceptance. Compare the external CSV by complete key and exact integer columns and inspect resource reports before promotion. The source bundle is not a live checkout; compilation and results must be obtained on the actual Mac. No automatic commit or promotion.
+
+The 90.625% size reduction describes the nine-byte selector under shared context, not an independently chosen file or a self-contained compression format. No claims about the full 32-bit seed space or independent-data advantage follow.
+
+### Candidate source: docs/vision-evidence-m8/m8.3b/joint_automaton.rs
+
+```rust
+use std::collections::BTreeMap;
+
+const DEAD: u8 = u8::MAX;
+pub const MAX_SEEDS: usize = 16;
+pub const MAX_HORIZON: usize = 128;
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Error {
+    EmptySeeds, TooManySeeds, DuplicateSeed, Horizon, UnequalHorizons,
+    Selection, Overflow, StateLimit, PositionLimit, Unreachable, RankOutOfRange,
+    Invariant,
+}
+
+#[derive(Clone, Copy, Debug)]
+pub struct Limits {
+    pub states: u64,
+    pub positions: u64,
+}
+impl Default for Limits {
+    fn default() -> Self { Self { states: 250_000, positions: 30_000_000 } }
+}
+
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct Counts {
+    pub distinct: u128,
+    pub shared: u128,
+}
+impl Counts {
+    fn add(self, other: Self) -> Result<Self, Error> {
+        Ok(Self {
+            distinct: self.distinct.checked_add(other.distinct).ok_or(Error::Overflow)?,
+            shared: self.shared.checked_add(other.shared).ok_or(Error::Overflow)?,
+        })
+    }
+}
+
+#[derive(Clone, Copy, Debug, Default)]
+pub struct Work {
+    pub states: u64,
+    pub positions: u64,
+    pub cache_hits: u64,
+    pub branches: u64,
+    pub peak_cached_states: usize,
+    pub max_depth: usize,
+}
+impl Work {
+    fn position(&mut self, limits: Limits) -> Result<(), Error> {
+        self.positions = self.positions.checked_add(1).ok_or(Error::Overflow)?;
+        if self.positions > limits.positions { return Err(Error::PositionLimit); }
+        Ok(())
+    }
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+struct State { next: [u8; MAX_SEEDS], remaining: u8 }
+impl State {
+    fn support(self) -> usize { self.next.iter().filter(|&&p| p != DEAD).count() }
+    fn terminal(self) -> Option<Counts> {
+        let n = self.support();
+        if n == 0 { Some(Counts::default()) }
+        else if self.remaining == 0 { Some(Counts { distinct: 1, shared: u128::from(n > 1) }) }
+        else { None }
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Decoded<T> {
+    pub output: Vec<T>,
+    pub witnesses: BTreeMap<u32, Vec<usize>>,
+}
+impl<T> Decoded<T> {
+    pub fn canonical(&self) -> Option<(u32, &[usize])> {
+        self.witnesses.iter().next().map(|(&s, p)| (s, p.as_slice()))
+    }
+}
+
+#[derive(Debug)]
+pub struct JointAutomaton<T> {
+    sources: Vec<(u32, Vec<T>)>,
+    horizon: usize,
+    root: State,
+    limits: Limits,
+    counts: Counts,
+    memo: BTreeMap<State, Counts>,
+    build_work: Work,
+}
+
+impl<T: Copy + Ord> JointAutomaton<T> {
+    pub fn new(sources: &[(u32, Vec<T>)], selected: usize, limits: Limits) -> Result<Self, Error> {
+        if sources.is_empty() { return Err(Error::EmptySeeds); }
+        if sources.len() > MAX_SEEDS { return Err(Error::TooManySeeds); }
+        let horizon = sources[0].1.len();
+        if horizon > MAX_HORIZON { return Err(Error::Horizon); }
+        if sources.iter().any(|(_, s)| s.len() != horizon) { return Err(Error::UnequalHorizons); }
+        if selected > horizon { return Err(Error::Selection); }
+        let mut sources = sources.to_vec();
+        sources.sort_by_key(|(seed, _)| *seed);
+        if sources.windows(2).any(|w| w[0].0 == w[1].0) { return Err(Error::DuplicateSeed); }
+        let mut next = [DEAD; MAX_SEEDS];
+        next[..sources.len()].fill(0);
+        let root = State { next, remaining: selected as u8 };
+        let mut index = Self { sources, horizon, root, limits, counts: Counts::default(), memo: BTreeMap::new(), build_work: Work::default() };
+        let mut work = Work::default();
+        // The index is published only after a complete successful count.
+        index.counts = index.count(root, &mut work, 0)?;
+        index.build_work = work;
+        Ok(index)
+    }
+
+    pub fn counts(&self) -> Counts { self.counts }
+    pub fn work(&self) -> Work { self.build_work }
+
+    fn branches(&self, state: State, work: &mut Work) -> Result<BTreeMap<T, State>, Error> {
+        let r = state.remaining as usize;
+        if r == 0 { return Ok(BTreeMap::new()); }
+        let last = self.horizon.checked_sub(r).ok_or(Error::Invariant)?;
+        let mut out = BTreeMap::<T, State>::new();
+        for (i, (_, stream)) in self.sources.iter().enumerate() {
+            if state.next[i] == DEAD { continue; }
+            let start = state.next[i] as usize;
+            if start > last { continue; }
+            for j in start..=last {
+                work.position(self.limits)?;
+                let child = out.entry(stream[j]).or_insert(State { next: [DEAD; MAX_SEEDS], remaining: state.remaining - 1 });
+                if child.next[i] == DEAD { child.next[i] = (j + 1) as u8; }
+            }
+        }
+        work.branches = work.branches.checked_add(out.len() as u64).ok_or(Error::Overflow)?;
+        Ok(out)
+    }
+
+    fn count(&mut self, state: State, work: &mut Work, depth: usize) -> Result<Counts, Error> {
+        work.max_depth = work.max_depth.max(depth);
+        if let Some(c) = state.terminal() { return Ok(c); }
+        if let Some(&c) = self.memo.get(&state) {
+            work.cache_hits = work.cache_hits.checked_add(1).ok_or(Error::Overflow)?;
+            return Ok(c);
+        }
+        work.states = work.states.checked_add(1).ok_or(Error::Overflow)?;
+        if work.states > self.limits.states { return Err(Error::StateLimit); }
+        let mut result = Counts::default();
+        for child in self.branches(state, work)?.into_values() {
+            result = result.add(self.count(child, work, depth + 1)?)?;
+        }
+        self.memo.insert(state, result);
+        work.peak_cached_states = work.peak_cached_states.max(self.memo.len());
+        Ok(result)
+    }
+
+    fn cached(&self, state: State) -> Result<Counts, Error> {
+        state.terminal().or_else(|| self.memo.get(&state).copied()).ok_or(Error::Invariant)
+    }
+
+    pub fn rank(&self, target: &[T]) -> Result<u128, Error> {
+        if target.len() != self.root.remaining as usize { return Err(Error::Unreachable); }
+        let mut state = self.root;
+        let mut work = Work::default();
+        let mut rank = 0u128;
+        for wanted in target {
+            let mut found = None;
+            for (symbol, child) in self.branches(state, &mut work)? {
+                let count = self.cached(child)?.distinct;
+                match symbol.cmp(wanted) {
+                    std::cmp::Ordering::Less => rank = rank.checked_add(count).ok_or(Error::Overflow)?,
+                    std::cmp::Ordering::Equal => { if count != 0 { found = Some(child); } break; }
+                    std::cmp::Ordering::Greater => break,
+                }
+            }
+            state = found.ok_or(Error::Unreachable)?;
+        }
+        if rank >= self.counts.distinct || state.support() == 0 { return Err(Error::Invariant); }
+        Ok(rank)
+    }
+
+    pub fn unrank(&self, mut rank: u128) -> Result<Decoded<T>, Error> {
+        if rank >= self.counts.distinct { return Err(Error::RankOutOfRange); }
+        let mut state = self.root;
+        let mut work = Work::default();
+        let mut output = Vec::with_capacity(state.remaining as usize);
+        while state.remaining != 0 {
+            let mut found = None;
+            for (symbol, child) in self.branches(state, &mut work)? {
+                let count = self.cached(child)?.distinct;
+                if rank < count { found = Some((symbol, child)); break; }
+                rank -= count;
+            }
+            let (symbol, child) = found.ok_or(Error::Invariant)?;
+            output.push(symbol);
+            state = child;
+        }
+        if rank != 0 || state.support() == 0 { return Err(Error::Invariant); }
+        let witnesses = self.witnesses(&output, &mut work)?;
+        if witnesses.len() != state.support() { return Err(Error::Invariant); }
+        Ok(Decoded { output, witnesses })
+    }
+
+    fn witnesses(&self, output: &[T], work: &mut Work) -> Result<BTreeMap<u32, Vec<usize>>, Error> {
+        let mut result = BTreeMap::new();
+        for (seed, stream) in &self.sources {
+            let mut schedule = Vec::with_capacity(output.len());
+            let mut cursor = 0;
+            for wanted in output {
+                while cursor < stream.len() {
+                    work.position(self.limits)?;
+                    cursor += 1;
+                    if stream[cursor - 1] == *wanted { schedule.push(cursor); break; }
+                }
+                if schedule.len() == output.len() { break; }
+            }
+            if schedule.len() == output.len() { result.insert(*seed, schedule); }
+        }
+        Ok(result)
+    }
+}
+
+pub fn choose(n: usize, k: usize) -> Result<u128, Error> {
+    if n > MAX_HORIZON { return Err(Error::Horizon); }
+    if k > n { return Ok(0); }
+    let k = k.min(n-k);
+    let mut row = vec![0u128; k+1];
+    row[0] = 1;
+    for i in 1..=n {
+        for j in (1..=i.min(k)).rev() {
+            row[j] = row[j].checked_add(row[j-1]).ok_or(Error::Overflow)?;
+        }
+    }
+    Ok(row[k])
+}
+
+```
+
+---
+
+## Appendix G — Original fixed-frustum build plan
+
+Source: UPDATED_BUILDPLAN(10).MD. The original mechanical model remains authoritative at its declared scope. Historical build steps are already completed and are not to be rerun automatically.
+
+# K8DNZ | Fixed frustum build plan
+
+**Vision v1 · Rust · Design for implementation · December 11, 2026**
+
+**Build one complete, inspectable cycle.** Two dots orbit independently, meet the lower centerline together, spiral in tandem on opposite sides of a fixed frustum, reach the upper centerline and leave as a pair of colors. The cone keeps the same shape, dimensions and position throughout.
+
+### Recommended approach
+
+Use a local `vision/fixed-frustum-v1` branch in the existing K8DNZ repository. Add a small `vision` module to `k8dnz-core` and a `vision` binary to `k8dnz-cli`. Reuse the existing fixed-point turns, circular distance and RGB types. Preserve the existing simulator, tests and experiments unchanged.
+
+### What the first working version must demonstrate
+
+- In the test case, the dots pass two false alignments before reaching both contact points together.
+- The transfer preserves position. The dots share one angular motion and remain exactly half a turn apart through the climb.
+- At the top, each dot takes its own local surface color. A mistimed arrival produces no pair. One valid arrival produces exactly one ordered pair.
+- The same recipe and seed give identical event times and bytes with no target file.
+
+**First deliverable**  
+A one-cycle trace you can check by hand, a six-byte color pair and two tests for missed alignment. Verify the motion and the colors before resuming compression research.
+
+### Reading order
+
+Sections 1–3 establish the evidence. Sections 4–8 specify the mechanics and numerical example. Sections 9–13 give the implementation, tests and commands. Sections 14–15 cover visual review and the handoff to later research.
+
+## 01 | What the model must preserve
+
+Your latest clarification governs the geometry. The surface is stationary. A dot at a greater height travels around a larger cross-section that was there all along. Time changes the dots and the surface colors.
+
+### What came from the account
+
+| Feature | Requirement for the reconstruction |
+|---|---|
+| Setting | Use a black background. The hum was steady, loud and high-pitched. Its role is unknown. |
+| Arrangement | A is left, B is central, C is right. Their circumferences match. B is the small lower rim of a single upright truncated cone. |
+| Free orbit | A travels counterclockwise and C clockwise at unequal steady rates. Both circle several times before release in the demonstration. |
+| Lower alignment | A horizontal centerline was inferred from the motion. The two dots must reach the relevant positions together. Keep that line invisible in the normal view. |
+| Tandem motion | Travel upward along the surface with the same angular speed, height and fixed half-turn separation. Keep the identity of each dot. |
+| Color | The surface has changing, orderly waves of color. The two places reached at the same time determine the pair. |
+| Top and departure | Both dots reach the upper centerline, stop spiraling, take the local colors and float upward together. |
+| Timing | A small change can change the pair or prevent an emission. Test each possibility separately. |
+
+### What the first model supplies
+
+The account and image support the ring layout and opposite dots. Tangency, the exact release endpoints, starting phases, spin direction in tandem, number of turns, pitch, field formula, reset rule and the conversion of time to ticks are modeling choices. They remain open to correction.
+
+The hum remains part of the description. Its use as a timing signal is unconfirmed. The tick counter belongs to the simulation. Leave audio, clicks and any coupling between sound and movement out of v1.
+
+**Priority when sources disagree**  
+Use your explicit corrections first, then your own descriptions, then the reference image for spatial context. Treat old code and notes as evidence of what we tried. The image compresses several moments into one picture.
+
+## 02 | What the existing engine actually does
+
+The supplied `codebundle.md` was generated April 3, 2026 at 19:30:51 UTC. It contains 232 file sections, including 202 Rust files. This review targets that snapshot. Confirm the checked-out commit before implementation.
+
+### The useful parts and the gaps
+
+Paths in this table start at `crates/k8dnz-core/src/`.
+
+| Source | Finding and decision |
+|---|---|
+| `fixed/turn32.rs` and `fixed/math.rs` | Wrapping turns, half-turn and shortest circular distance are already available. Reuse them unchanged. |
+| `dynamics/free_orbit.rs` | A advances and C retreats. The alignment check compares their phases to each other. It can succeed anywhere around a ring. Require separate world-space targets. |
+| `dynamics/engine.rs` | Entry uses A’s phase as the shared phase. The step and statistics paths duplicate the transition logic. The new path gets one step function and passive observers. |
+| `dynamics/lockstep.rs` | Progress saturates. Completion tests only maximum progress. Keep the single angular state, derive height from the integer step count and check the actual final angle. |
+| `recipe/defaults.rs` | The default climb advances 1/256 turn for 128 ticks. This is exactly half a turn. It preserves the entry diameter but does not select the correct diameter. |
+| `dynamics/reset.rs` | The default reset reuses the exit angles. Freeze the legacy behavior. Make the new restart explicit and independent of color. |
+
+### A concrete counterexample
+
+Recalculating the old default schedule gives its first lock at tick **1,576**. The free phases are `0x94AB7FD0` and `0x94B6D47C`. Their distance is 742,572 units, inside the legacy tolerance of 1,048,576. Neither is at a horizontal endpoint.
+
+At tick **1,704** the legacy path emits at angles `0x14AB7FD0` and `0x94AB7FD0`. They are opposite, but the diameter is tilted. This is the first behavior worth changing in the new model.
+
+**Correction to the earlier description**  
+The bundled engine tracks traversal progress. I found no evidence that it resizes the cone with time. The phrase “expanding cone” was a description error. The new model makes fixed geometry explicit and testable.
+
+## 03 | What to reuse and what to set aside
+
+Reuse the small pieces that directly represent the motion or its output. The other experiments can still serve as comparisons.
+
+| Existing area | What the files establish | Action |
+|---|---|---|
+| `signal/token.rs` | `RgbPairToken` already preserves A then C, with three bytes each. | Reuse the type and its `to_bytes` method. |
+| `field/tri_wave.rs` | The private triangle folds a 16-bit ramp before subtracting 32,768. Its actual range is −32,768 through −1. | Keep old streams stable. Test the new color field directly at known coordinates. |
+| `signal/rgb_emit.rs` and `cmd/sim.rs` | The simulator offers palette mapping or a shared modulation derived from both readings, with drift and optional alternation. | Read each dot’s color separately from one surface function. |
+| `orbexp` | The modular experiment studies equality of phases. The new question has two specific targets. | Retain its arithmetic ideas for tests only. |
+| `timeexp` | The bundled generator mixes the tick and seed into a symbol on each tick. Its tests include file-existence checks. | Leave it intact. A future adapter can consume real emission events. |
+| ApexTrace, lanes, ARK, Merkle | These examine data representation, packing, fitting or reconstruction. | No imports, target files, fitted parameters or compressed objects in the new path. |
+
+### Why the old size figures stay separate
+
+The README records a 701-byte Genesis probe. Later `NOTES.MD` records a 1,529-byte standalone ARK1 result with 1,407 override bytes. These are different experiments. The bundle’s compact replay function reads a compressed materialization blob, beyond the older note describing an immediate failure. None establishes the new machine’s compression performance.
+
+The Time Experiment replay command reads a target file into an unused symbol variable in this snapshot. Replayed symbols come from ticks. Remove even that input dependency in any future standalone proof. The snapshot also declares the `timeexp` command module without exposing it in the main command enum. A dedicated binary avoids relying on that wiring.
+
+**Boundary for this build**  
+No new crate, second repository, dependency, recipe file format, optimizer or compression target. Existing commands and the old recipe version keep their current meanings.
+
+## 04 | Geometry and contact points
+
+Use a right-handed frame. Looking down from above, zero turns points right, a quarter turn points up the plan view, and positive motion is counterclockwise. The centerline is the x-axis in the base plane. At the upper rim it is the parallel diameter at full height.
+
+### A concrete spatial convention
+
+Use one base radius `r` for A, B and C. Place their centers at `(−2r,0)`, `(0,0)` and `(+2r,0)`. The circles are tangent and their interiors do not overlap. Set the upper radius `R = 2r` and height `Z = 5r` for the first model. These proportions are illustrative.
+
+| Dot | Free-orbit release | Same world point on B | World x at transfer |
+|---|---|---|---|
+| A | A’s right edge, 0 turns | B’s left edge, ½ turn | −r |
+| C | C’s left edge, ½ turn | B’s right edge, 0 turns | +r |
+
+**Why the angles change at transfer**  
+The center used to measure the angle changes. At A’s right edge, `−2r + r = −r`. At C’s left edge, `2r − r = r`. The new local angles preserve both physical positions. The change of speed and direction is instantaneous in this first model. It makes no claim about forces or smooth velocity through the handoff.
+
+### Surface rule
+
+For completed climb steps `j` out of `N`, the height is `Z × j/N` and the section radius is `r + (R − r) × j/N`. Keep the ratio exact until display. There is no time argument in the radius function. Revisiting a given height always gives the same radius.
+
+In the worked example, `r = 128`, `R = 256`, `Z = 640` and `N = 128`. The section radius is exactly `128 + j` and the height is `5j`. No trigonometry is needed to test these values.
+
+## 05 | Decide exactly when release occurs
+
+Work in unsigned 32-bit turns. For the equations, `Q = 2³²` is a full turn, `H = Q/2` and `U = Q/256`. Store phases as `Turn32`. Use a wider integer for Q itself. Every phase update wraps modulo Q.
+
+### Two simultaneous tests
+
+At the nth free tick use `A(n) = A₀ + n × vA` and `C(n) = C₀ − n × vC` modulo Q. Use the existing shortest circular distance `d`.
+
+**Both conditions must hold on the same tick for release.**
+
+`d(A(n), 0) ≤ ε` and `d(C(n), H) ≤ ε`.
+
+Use `ε = 0` for the reference run. The helper accepts a window smaller than a quarter turn for diagnostic tests. Keep nonzero windows out of the first user-facing recipe. A future tolerance policy must explain what happens to the physical gap at transfer. Do not move a near miss to a contact point silently.
+
+### A small solvable example
+
+Begin on the outer edges with `A₀ = H`, `C₀ = 0`. Give A a step of `5U` and C a step of `7U`, with C’s direction supplied by subtraction. The conditions reduce to `5n ≡ 128` and `7n ≡ 128` modulo 256. Both multipliers are odd, hence invertible modulo 256. Each equation first holds at **n = 128**. A travels 2½ turns and C travels 3½.
+
+At ticks 32 and 96 the two phases agree, respectively at `32U` and `96U`. Neither tick authorizes transfer. At tick zero both dots lie on the diameter but face outward. This is why a line test alone is insufficient under the contact hypothesis.
+
+### Why the old defaults cannot simply be copied
+
+The stored A step is 4,307,890, whose greatest common divisor with Q is 2. From zero, A reaches zero only at multiples of 2³¹ ticks. At those times the odd C step shifts its initial 613,566,756 by either zero or H modulo Q. Neither result is H. Exact simultaneous contact is impossible for those inputs.
+
+With the old tolerance of 1/4096 turn applied separately to the two proposed contact points, the first qualifying sample is tick 3,970,055 by independent enumeration. That is a different experiment. The small example keeps the first run easy to inspect.
+
+## 06 | Specify one tick at a time
+
+Use two active modes, `Free` and `Climb`. Transfer and emission are events. A failed landing terminates the attempt. There is no hidden wait, third orbit or extra tick for transfer, output or reset.
+
+### One call to step
+
+1. **Advance time once.** Tick zero describes the initial state. A request for a step increments a checked `u64` clock. Only angular arithmetic wraps.
+2. **If free, advance both dots.** Check the lower gate on the updated phases. A failed test leaves the machine free. A successful test records both pre-transfer angles and initializes `j = 0`, `L = H` on B. End this tick immediately.
+3. **If climbing, advance once.** Increment `j` and update `L = L + vL` modulo Q. A has phase L and C always has `L + H`. Both share the same height. There is no separate C integrator.
+4. **At j = N, test the actual endpoint.** Accept only `L = 0` or `L = H`. C then occupies the other endpoint. If this fails, return `RimMiss` with the phase and tick, emit zero bytes for the attempt and stop. Never rotate in place to rescue it.
+5. **On a valid landing, sample and emit once.** Capture the terminal positions and both RGB readings before resetting. Keep A first even if it is now on the right.
+6. **Start the next cycle.** Restore the initial free phases for the next tick. Preserve the global clock, seed and emission count. A one-pair request returns immediately after the emission event.
+
+### Guarantee the intended landing by construction
+
+Set `vL = 3U` counterclockwise and `N = 128` for the example. The turn count is `128 × 3/256 = 1½`. Starting at H, A reaches zero and C reaches H. In general, a turn step that satisfies `N × vL ≡ 0 (mod H)` lands on the required diameter. Use this as an independent test of the loop. Keep the runtime check too.
+
+**No unbounded runs**  
+Consume at most the requested tick budget. Process the last permitted tick before deciding whether the request succeeded. Return a distinct limit outcome if the pair count is still short. The limit alone cannot establish that a later alignment is impossible.
+
+## 07 | Make the moving color field observable
+
+Start with a single traveling spectrum on the fixed surface. A pure function takes an angle, height, global tick and seed and returns RGB. Call it at each dot’s position at landing. A viewer can ask for the color at any other point or time without advancing the engine.
+
+### One proposed field, fully specified
+
+Treat the seed `s` as an unsigned 32-bit starting hue in turns. Use the integer definitions from section 5. Let `p` be a surface phase, `j/N` the height fraction and `t` the absolute tick.
+
+```text
+height_shift = floor(Q × j / (4 × N))
+time_shift   = (t mod 4096) × 5 × (Q / 4096)
+hue          = (p + height_shift + time_shift + s) mod Q
+brightness   = 128 + floor(127 × j / N)
+sector       = floor(6 × hue / Q)
+fraction     = (6 × hue) mod Q
+up           = floor(brightness × fraction / Q)
+down         = brightness − up
+```
+
+Write `b` for brightness. Use the row selected by the sector. This produces a sequence of adjoining color ramps, sampled with integer rounding.
+
+| Sector | Red | Green | Blue | Starts at |
+|---|---|---|---|---|
+| 0 | b | up | 0 | Red |
+| 1 | down | b | 0 | Yellow |
+| 2 | 0 | b | up | Green |
+| 3 | 0 | down | b | Cyan |
+| 4 | up | 0 | b | Blue |
+| 5 | b | 0 | down | Magenta |
+
+Use widened unsigned arithmetic for products and divisions, with explicit floor rounding. A `u128` intermediate suffices. Construct phases with raw integer units, keep `j ≤ N` and reject `N = 0`. Clock overflow is an error. No platform colorspace conversion, random lookup, π, floating point or wall time enters the calculation.
+
+**Deliberate simplification**  
+The quarter-turn shift with height and increase in brightness are candidate interpretations of the moving colors. Only the two landing samples affect output. The path does not accumulate color. Opposite samples in this field are complementary, which limits the variety of pairs. That property belongs to the example formula.
+
+## 08 | A cycle you can check by hand
+
+Use recipe `fixed-v1` with seed zero. Each phase in the table is measured in 256ths of a turn. Radius and height use the coordinates in section 4. At transfer the free and climb rows refer to the same instant.
+
+| Tick | Observation | A | C | Radius | Height | Result |
+|---|---|---|---|---|---|---|
+| 0 | Initial | 128 | 0 | 128 | 0 | Facing outward |
+| 32 | Free | 32 | 32 | 128 | 0 | No transfer |
+| 96 | Free | 96 | 96 | 128 | 0 | No transfer |
+| 127 | Free | 251 | 135 | 128 | 0 | No transfer |
+| 128 | Contact | 0 | 128 | 128 | 0 | Both at B |
+| 128 | Enter B | 128 | 0 | 128 | 0 | Climb step 0 |
+| 160 | Climb | 224 | 96 | 160 | 160 | Step 32 |
+| 192 | Climb | 64 | 192 | 192 | 320 | Step 64 |
+| 224 | Climb | 160 | 32 | 224 | 480 | Step 96 |
+| 255 | Climb | 253 | 125 | 255 | 635 | No emission |
+| 256 | Upper rim | 0 | 128 | 256 | 640 | One pair |
+
+### Byte-level checks
+
+| Pair | Tick | A, then C in RGB hex |
+|---|---|---|
+| 1 | 256 | `00 A0 FF` · `FF 5F 00` |
+| 2 | 512 | `FF 00 C0` · `00 FF 3F` |
+| 3 | 768 | `E0 FF 00` · `1F 00 FF` |
+| 4 | 1,024 | `00 FF FF` · `FF 00 00` |
+
+The 16-pair binary is 96 bytes long. Compare its SHA-256 against this value.
+
+```text
+e912e64067b89d53f0bd11e9c32eede2f426aae692a0d4e096401544dcec5aa6
+```
+
+These are calculated reference values for the proposed recipe, independent of a future Rust implementation. The geometry and bytes can be tested separately. A change to the field must leave the geometry trace intact.
+
+## 09 | A small Rust change set
+
+Keep all new behavior under one namespace. A separate CLI binary needs no new workspace member or changes to the old command enum in the supplied layout. Confirm auto-discovery in the actual checkout.
+
+### Production files
+
+Core paths below are relative to `crates/k8dnz-core/src/`.
+
+| Path | Responsibility |
+|---|---|
+| `lib.rs` | Add only `pub mod vision;`. Keep the legacy exports and engine untouched. |
+| `vision/mod.rs` | Export the public recipe, machine and event types. Keep internal helpers private. |
+| `vision/recipe.rs` | Define `VisionRecipe::fixed_v1()`, immutable geometry, a name for the model version and validation. The seed is separate. |
+| `vision/dynamics.rs` | Own both modes, clock, lower contact, transfer, shared rotation, height, upper test, reset and snapshots. Include the two-endpoint predicate here. |
+| `vision/field.rs` | Pure `color_at` using the six ramps. Its inputs describe one surface location. It has no access to dot identity or output history. |
+| `vision/emission.rs` | Sample two coordinates at one tick. Return the existing `RgbPairToken`. Keep it a small function with no mutable state. |
+| `crates/k8dnz-cli/src/bin/vision.rs` | From repository root. Parse arguments with existing Clap, drive one loop, stream output, report errors. No separate physics or color formulas. |
+
+### Runtime contract
+
+- `VisionMachine::new(recipe, seed)` validates the fixed geometry and parameters. A read-only snapshot exposes the initial state.
+- `step()` returns a tick record with its mode, positions and event. Capture the locked state at landing before the internal reset. The caller may observe records without changing the trajectory.
+- Model the events as ordinary motion, transfer, successful emission or terminal miss. Represent an absent color as absence, never as black or zero bytes.
+- Pass the same record to logging, tests and output. A callback, iterator or simple caller loop is sufficient. Retain only the current state and counters.
+
+Keep the first recipe in Rust. Its name fixes all choices except the seed. The CLI needs no arbitrary recipe parser or flags for individual velocities. Unit tests can construct controlled variants internally. Preserve the old `.k8r` format and all existing hashes.
+
+## 10 | Simulator command and output
+
+The following is the **proposed CLI contract**. These commands become available after the implementation patches. Run them from the repository root.
+
+```bash
+cargo run -q -p k8dnz-cli --bin vision -- --pairs 1 --trace
+cargo run -q -p k8dnz-cli --bin vision -- --pairs 2 --seed 0
+```
+
+| Option | Default and behavior |
+|---|---|
+| `--pairs` | Positive decimal count, default 1. Stop as soon as the requested count is met. |
+| `--seed` | Decimal `u32`, default 0. Changes initial hue only. |
+| `--max-ticks` | Positive decimal `u64`, default 65,536. Budget applies to the entire invocation. |
+| `--trace` | Write initial, transfer and terminal records plus each intervening step to stderr. Trace is off by default. |
+| `--raw` | Write six bytes per completed pair to stdout. The default is one human-readable line per pair. |
+
+### Expected first line
+
+```text
+pair=1 tick=256 a=00A0FF c=FF5F00
+```
+
+Use uppercase two-digit hex per RGB byte, A followed by C. Send the model identifier, seed, total ticks, transfers, emissions and final status to stderr. Do not include filenames, local times or timing benchmarks in deterministic output.
+
+### Trace details
+
+Use stable integer fields for tick, cycle, stage, A phase, C phase, climb step, total climb steps and event. Print raw unsigned turn units. On transfer include the two free phases and the two B phases in a **single** tick record. On emission include both RGB values and both terminal phases. Use fixed geometry plus `j/N` to reconstruct the view. A complete one-pair trace has 257 state records including tick zero, excluding the summary.
+
+### Exit behavior
+
+Exit 0 only for the exact requested count. Use 2 for argument or validation errors, 3 for budget exhaustion, 4 for a terminal rim miss and 1 for I/O or internal failure. Reject invalid inputs before writing output. Check flush errors. A failed multi-pair stream may contain complete earlier pairs. Treat all output from a failing invocation as incomplete. Never invent a missing pair or silently return success after a short run.
+
+## 11 | Implementation sequence
+
+### Patch 0 · Protect the old work
+
+Review the current branch and tracked changes. Record the commit and toolchain. Capture the existing workspace test results before editing. Use a separate worktree for the proposed branch to leave the local working directory alone. The new worktree starts at the committed HEAD. It excludes any uncommitted or untracked files.
+
+```bash
+git status --short --branch
+git rev-parse HEAD
+git worktree list
+rustc --version
+cargo --version
+git worktree add -b vision/fixed-frustum-v1 ../K8DNZ-vision HEAD && cd ../K8DNZ-vision
+cargo metadata --no-deps --format-version 1
+unset UPDATE_GOLDENS
+cargo test -p k8dnz-core --test cadence_ticks_stable --test golden_stream
+```
+
+Check for an existing branch or worktree first. Reuse an existing matching worktree if present. Never force a checkout or discard edits. Record any baseline failure before changing code. The file-dependent tests may need a local `text/Genesis1.txt` fixture. Keep the vision tests independent of it.
+
+### Patch 1 · Get the motion right
+
+Add the module export, recipe and dynamics. Internally separate the motion step from its eventual color readout. Write the two false-alignment tests, the positive transfer, and the exact landing test first. Implement a single cycle through a terminal landing record.
+
+**Stop here for the first inspection.** A test should show ticks 0, 32, 96, 128, 192 and 256 with the positions from section 8. Perturb one velocity and prove a pair cannot be authorized at a tilted rim diameter. No color work is needed to make this decision.
+
+### Patch 2 · Add the surface and pair
+
+Implement the pure field and emission functions, connect them to valid landings, then add the reset. Prove that the first two pairs differ and that the global clock survives reset. Verify the bytes independently of the trace text.
+
+### Patch 3 · Make it inspectable
+
+Add the binary and focused integration tests. Verify seed zero, nonzero seed, exact budget, short budget, trace equivalence, clean-directory operation and the 16-pair checksum. Document the commands in `docs/vision-v1.md`. This completes the minimal Rust build.
+
+### Patch 4 · Review visually
+
+Use a read-only view of a captured trace. Compare it with the remembered motion and revise only the smallest assumption that fails. Leave compression and parameter tuning outside this patch.
+
+## 12 | Tests that can disprove the model
+
+Put private helper tests beside the Rust functions. Use `crates/k8dnz-core/tests/vision_cycle.rs` for the public trajectory and `crates/k8dnz-cli/tests/vision_cli.rs` for process behavior. Assertions must check positions, events and bytes.
+
+| Test | Specific failure it must catch |
+|---|---|
+| Geometry remains fixed | Compare geometry at start, transfer, every climb tick and reset. Verify both endpoint radii and the same radius on repeat visits to a height. |
+| Free direction and speed | First phases are `133U` and `249U`. Verify the constant signed modular changes on every free tick, including wraps. |
+| Wrong point or time | Reject the outward start, equal phases at ticks 32 and 96, and contacts on adjacent ticks. Confirm exact simultaneous release at 128. |
+| Circular tolerance | For a diagnostic window of 1 raw unit, accept `Q−1` near zero and `H+1` near H together. Reject either distance 2. Zero tolerance accepts only exact hits. |
+| Handoff and climb | Compare physical contact points before and after transfer. Assert no climb step at the transfer tick, identical heights and exact half-turn separation for all 129 climb states. |
+| Early or false landing | At 255 no pair exists. With `vL = 3U + 1` raw unit, the final A phase is 128 raw units past zero. Require a terminal miss with no output. |
+| Shift both starts one tick | Use `A₀ = H + 5U`, `C₀ = 0 − 7U` modulo Q. Release at 127 and emit at 255. Expect `00A2FF` and `FF5D00`. |
+| Shift only A | Keep C at zero. A needs tick 127 modulo 256 and C needs 128. Observe a complete 256-tick period with no transfer. |
+| Field and identity | Check the six sectors, wrap, brightness endpoints, height and time dependence. Change seed by H to swap the example colors while leaving times unchanged. |
+| Determinism and reset | Check 17 cycles, verify pair 17 equals pair 1. Compare debug and release builds. Verify trace on and off yields the same raw stream. |
+| Malformed or partial runs | Reject zero speeds, equal free speeds, zero climb duration, invalid geometry and bad arguments. Test last-tick success, short budget, checked clock overflow and write failure. |
+
+On a 16-position circle, enumerate every starting pair and all ordered, unequal step sizes 1–7. Scale positions and steps by Q/16. Compare the first contact over ticks 1–16 with the direct modular equations. Independent enumeration gives **624 hits and 10,128 misses across 10,752 cases**. Assert each tick or miss individually.
+
+## 13 | Verification in a clean directory
+
+Run the following after the new files exist. These are Bash commands for the Mac development workflow. They use a fresh temporary directory and leave the original files untouched.
+
+```bash
+(
+set -euo pipefail
+unset UPDATE_GOLDENS
+cargo test -p k8dnz-core --lib vision
+cargo test -p k8dnz-core --test vision_cycle
+cargo test -p k8dnz-cli --test vision_cli
+cargo test -p k8dnz-core --test cadence_ticks_stable --test golden_stream
+cargo build -p k8dnz-cli --bin vision
+cargo build --release -p k8dnz-cli --bin vision
+target_dir=${CARGO_TARGET_DIR:-target}
+proof_dir=$(mktemp -d)
+mkdir "$proof_dir/dbg" "$proof_dir/opt"
+cp "$target_dir/debug/vision" "$proof_dir/dbg/"
+cp "$target_dir/release/vision" "$proof_dir/opt/"
+cd "$proof_dir"
+(cd dbg && ./vision --pairs 16 --seed 0 --raw) > a.bin
+(cd opt && ./vision --pairs 16 --seed 0 --raw --trace) > b.bin 2> trace.txt
+cmp a.bin b.bin
+test "$(wc -c < a.bin)" -eq 96
+expected=e912e64067b89d53f0bd11e9c32eede2f426aae692a0d4e096401544dcec5aa6
+test "$(shasum -a 256 a.bin | cut -d ' ' -f 1)" = "$expected"
+code=0
+(cd opt && ./vision --pairs 1 --max-ticks 255 --raw) > short.bin || code=$?
+test "$code" -eq 3
+test ! -s short.bin
+(cd opt && ./vision --pairs 1 --max-ticks 256 --raw) > one.bin
+test "$(wc -c < one.bin)" -eq 6
+cmp one.bin <(head -c 6 a.bin)
+printf 'Verified in %s\n' "$proof_dir"
+)
+```
+
+These commands assume the usual host layout. If Cargo relocates the binaries, use the target directory reported by `cargo metadata`. Each binary runs in a separate folder with no data files. The comparison happens outside both folders.
+
+### Before merging
+
+Run `cargo test --workspace` with the usual fixtures, compare against baseline failures and inspect `git diff --stat` plus `git status --short`. Check formatting on changed files. Keep old golden values intact. Record command results, model version, seed, commit and checksum.
+
+The legacy checks expect 993,399 ticks for 256 pairs and 16,335,504 ticks for 4,201 pairs. Those values belong to the old engine only.
+
+## 14 | Review the motion before adding complexity
+
+A short read-only viewer is the best way to catch a mathematically consistent misunderstanding of the account. Begin with still frames from the approved trace. Add playback only when the still frames make sense.
+
+### What to show
+
+| Frame | What to inspect |
+|---|---|
+| 0, 32 and 96 | Use a top view for the individual orbits. The dots travel in opposite directions. A matching angular phase away from the contact points does nothing. |
+| 127 and 128 | Freeze immediately before and at release. Show the same two dots touching B with no position jump. A diagnostic overlay may identify their original circles. |
+| 160, 192 and 224 | Use an oblique view. Show the two points going around the same stationary surface, always opposite, with the color bands moving underneath. |
+| 255 and 256 | Check that both dots arrive on the upper diameter together. Stop their angular motion and show the exact two sampled colors. |
+| After 256 | In single-cycle playback, lift the pair straight upward with horizontal positions and captured RGB values held fixed. End the shot. |
+
+### Representation rules
+
+- Default to a black background, a stationary camera and a fixed mesh. Omit labels and the inferred centerline in the normal view. Allow a separate diagnostic view with labels, axes and tick numbers.
+- Draw only two active dots. The reference image depicts both starting and finishing positions. Avoid suggesting that four dots are active simultaneously.
+- Use the captured trajectory. For wall shading, export a sampled grid from the same Rust field function at selected ticks. A renderer has no authority over the alignment, clock or emitted colors.
+- Render-only floating-point projection may use a configurable turn-to-angle scale. Keep π and trigonometry outside the engine. The optional rise and any visual hold consume zero simulation ticks.
+
+### Questions for visual review
+
+1. Which positions on A and C best match the instant they came free?
+2. Which direction and how many turns best match the shared climb?
+3. Did the color stay on the wall until landing, or did each dot visibly gather color on the way up?
+4. What was visible after the pair floated away?
+
+Record each answer as a correction, a confirmed detail or an open question. Preserve uncertainty when the original memory does not settle it. A replay demonstrates the chosen interpretation.
+
+## 15 | Completion and the next experiment
+
+### Accept the reconstruction when
+
+- The first cycle follows the reference geometry, all contact and miss controls pass, and the fixed mesh stays unchanged at every tick.
+- Seed and clock reproduce the expected bytes in an empty directory. The new simulator has no target input or implicit file lookup.
+- The original simulator and its existing reference streams are preserved. Every intentionally revised assumption is documented with its test consequences.
+- A visual comparison records the points of agreement and any remaining discrepancies. Keep numerical verification distinct from personal confirmation.
+
+### The limit we can already predict
+
+The reference cycle lasts 256 ticks. The moving field advances `5/16` of a turn between landings. Since 5 and 16 are coprime, the phase recurs after 16 cycles. The example produces **16 distinct pairs** and then repeats. Each dot’s channels complement the other’s at the rim.
+
+This makes a useful calibration sequence. It also rules out treating the six output bytes as six independent bytes of information. A one-tick shift can change a pair, but this smooth field cannot guarantee a dramatic change on every tick. No compression ratio follows from this build.
+
+### First research question after visual review
+
+Measure how many genuinely different pairs the confirmed mechanism can produce, and at what times. Change one supported assumption at a time. If the observed field needs richer movement, compare the single traveling wave with one additional wave. Compare their periods, repeated pairs and timing sensitivity before discussing data fitting.
+
+If the Sequential Rim Timemap experiment resumes, index actual emissions separately from clock ticks. Keep empty ticks empty. Count every recipe, seed, index, correction and header byte. Decode in a fresh directory with the original file absent and verify exact byte equality outside the decoder. A short stored schedule alone cannot establish compression.
+
+### Evidence and scope
+
+The review used `VISUAL.jpeg`, `NOTES.MD`, `NOTES2.MD`, `TODO2.MD`, `BLUEPRINT.MD`, `README.md` and `codebundle.md`. The personal accounts are dated November 18, 2023 and February 10, 2026. The fixed-shape clarification takes precedence over all earlier wording.
+
+Independent integer calculations checked the old timing counts and the proposed test vectors. No Rust build, repository change or branch creation was performed for this plan.
+
+**Start with Patch 0 and Patch 1.** Get the two false alignments, the exact handoff and the upper-centerline landing right before adding color or compression.
+
+---
+
+
+## Appendix H — Earlier M1–M6 exact mathematics, descriptor formats and benchmarks
+
+Source: NOTES3(7).MD, December 13 13:15 CST handoff, lines 6023–6986 (through the M6 checkpoint). Historical evidence; old timing figures and descriptor formats are not K8J1 results. Any commands here are archival references, not next-session instructions.
+
+## 09. M1–M4 mathematical bridge
+
+M1 solves simultaneous contact by two linear congruences.
+
+For `a*n=b mod Q`, let d=gcd(a,Q).
+
+No solution exists unless d divides b.
+
+Divide a,b,Q by d; the reduced coefficient is invertible modulo Q/d.
+
+Solve for the residue using the modular inverse.
+
+The two moduli are powers of two.
+
+Their congruences are compatible precisely when residues agree modulo the smaller modulus.
+
+If compatible, use the larger modulus and its residue; zero residue means the first positive solution is that modulus, not tick zero.
+
+M2 computes direct records and emission ticks, using checked multiplication of cycle length and one-based index.
+
+The sequential machine is retained as an independent motion oracle.
+
+A valid recipe can be non-emitting: unreachable contact and an invalid rim landing are different cases.
+
+M3 gives `P=4096/gcd(4096,T)` for sampled hue.
+
+For fixed-v1 P=16; for shifted P=4096.
+
+Each per-seed fixed sequence has 16 distinct pairs; shifted visits all 1,530 ranks with multiplicity 2 or 3.
+
+For supported power-of-two P>1, moving P/2 emission positions shifts hue by H and swaps the ordered pair.
+
+Distinguish recurrence of the hue from recurrence of quantized samples; the code checks RGB period and collisions.
+
+M4 characterizes a canonical upper-rim rank:
+
+`k=floor(K*h/Q)` where K=1530.
+
+The rank interval is `[ceil(kQ/K),ceil((k+1)Q/K))`.
+
+Each rank interval is nonempty and has width 2,807,168 or 2,807,169 raw hues.
+
+There is a bijection between ranks 0..1529 and valid ordered complementary upper-rim RGB pairs.
+
+Invalid color pairs cannot be represented by this field and must not be silently projected to nearest ranks.
+
+At one known emission index, the inverse seed set is the rank interval shifted by the negative of that index's base hue.
+
+The shifted interval may wrap across zero; its raw length remains unchanged.
+
+At a known seed, solve for the emission indices whose sampled lattice points lie in the interval, using modular arithmetic.
+
+M4 returns all matches in one period; repeat by adding periods, subject to absolute clock limits.
+
+Further details, reference vectors, exact public contracts and early verification are in Part IX (archived M4 reference).
+
+---
+
+# Part III — M5 completed mathematical and codec work
+
+## 10. M5a: joint inversion and exact sequence capacity
+
+### Question
+
+For a fixed recipe, is there a single seed that explains an entire set of observed emission pairs?
+
+This is stronger than finding a different seed for each color.
+
+### Exact joint inversion
+
+For each observation (one-based index i, ordered pair y), compute the individual inverse seed interval.
+
+Start with the full raw seed domain `[0,Q)` for an emitting recipe.
+
+Convert a wrapping modular interval to one or two ordinary half-open linear spans.
+
+Intersect those spans with the accumulated feasible set.
+
+An invalid pair clears the feasible set.
+
+Even after the set becomes empty, continue validating later indices so a clock-overflow error is not suppressed by an earlier impossible target.
+
+The final set is empty or one circular arc, represented by at most two sorted linear spans.
+
+The total count of compatible seeds is the sum of span lengths, not the count of grid probes.
+
+The result can return a witness seed without enumerating all seeds.
+
+### Why the intersection has this structure
+
+Every individual color-rank seed interval is strictly shorter than H.
+
+If a nonempty intersection exists, choose a point common to all constraints and unwrap around that point.
+
+Each short interval has a unique connected representation through that point.
+
+The common intersection in that representation is one interval.
+
+The modular image is therefore connected, with at most two spans when split at raw seed zero.
+
+This is a deduction from the interval law, not a universal theorem for arbitrary future fields.
+
+### Exact family capacity
+
+For a nonempty consecutive prefix of length m and sampled period P:
+
+```text
+B(m,P) = 1530 * min(m,max(1,P/2))
+B(0,P) = 1
+```
+
+For an arbitrary finite selection of indices, replace the prefix count with the number of distinct index classes modulo `max(1,P/2)`.
+
+The theorem applies to the fixed-v1 field with the supported power-of-two periods.
+
+Do not automatically generalize it to experimental waves.
+
+### Proof sketch
+
+Let `b_k=ceil(kQ/K)` denote the boundary for rank k.
+
+For emission i with base hue a_i, the seed-domain boundaries are `(b_k-a_i) mod Q`.
+
+The ordered vector of colors changes at these boundaries.
+
+Since K=1530 is even, translating the rank boundary set by H yields the same set.
+
+The sampled hue offsets traverse a P-point uniform lattice.
+
+For P>1, offsets i and i+P/2 translate by H and have the same boundary set.
+
+Other offset classes yield disjoint sets of boundaries.
+
+To see this, write `b_k=kQ/K+e_k` with 0<=e_k<1.
+
+For a collision of translated boundaries, compare the unrounded difference with a lattice multiple g=Q/P.
+
+The nonzero rational discrepancy is at least g/K, which is greater than one raw unit for P<=4096.
+
+The difference of rounding errors has absolute value less than one.
+
+Consequently a collision requires the unrounded difference itself to be a lattice multiple.
+
+Since gcd(K,P)=2 for P>=2 (K has one factor of two), the only such classes are equality or a half-turn shift.
+
+For P=1, there is one class.
+
+Counting distinct translated boundaries gives the stated capacity.
+
+Distinct cells produce distinct ordered observation vectors: the inverse set for each such vector is an intersection of short circular intervals and is connected if nonempty.
+
+A vector cannot reappear in a separated cell with a different vector between them.
+
+This proof avoids enumerating 2^32 seeds.
+
+### Capacity table
+
+| Prefix m | Fixed P=16 | Shifted P=4096 |
+|---:|---:|---:|
+| 0 | 1 | 1 |
+| 1 | 1,530 | 1,530 |
+| 2 | 3,060 | 3,060 |
+| 3 | 4,590 | 4,590 |
+| 4 | 6,120 | 6,120 |
+| 5 | 7,650 | 7,650 |
+| 6 | 9,180 | 9,180 |
+| 7 | 10,710 | 10,710 |
+| 8 | 12,240 | 12,240 |
+| 16 | 12,240 | 24,480 |
+| 128 | 12,240 | 195,840 |
+| 1024 | 12,240 | 1,566,720 |
+| 2048 | 12,240 | 3,133,440 |
+| 4096 | 12,240 | 3,133,440 |
+
+One rank has log2(1530) approximately 10.58 bits of selection capacity; it requires 11 bits in a fixed-width index.
+
+The fixed sequence family saturates at 8 observations: 12,240 possibilities, about 13.58 bits, 14 fixed selector bits.
+
+The shifted sequence family saturates at 2,048 observations: 3,133,440 possibilities, about 21.58 bits, 22 fixed selector bits.
+
+These are distinct output families across all seeds, not serialized lengths or input entropy estimates.
+
+A single seed has only 16 or 4,096 emissions per respective cycle of the sampled hue.
+
+The complete family is far smaller than an unrestricted product of 1,530 possibilities per observation.
+
+### Seed-42 control
+
+Fixed-v1 seed 42, first 16 observed pairs, joint feasible seed span `[0,350897)`.
+
+350,897 raw seeds generate the same observed fixed sequence.
+
+This is not a failure of inversion; it is the exact ambiguity due to quantization.
+
+Canonicalization removes this redundant choice rather than serializing a full seed.
+
+The separate release benchmark uses seed `0x12345678`, which yielded a 350,896-seed fixed cell; this differs by one and is not a contradiction.
+
+### Public API record
+
+Path: `crates/k8dnz-core/src/vision/math/capacity.rs`.
+
+Names below were supplied in the implemented M5a patch; verify exact visibility and method signatures in the updated bundle before editing.
+
+- `SeedConstraint { pub index: NonZeroU64, pub pair: [u8; 6] }`.
+- `SeedSpan { pub lo: u64, pub hi: u64 }`.
+- `JointSeedReport` exposes `cycle_ticks`, `period`, and a private span vector.
+- Report accessors: `spans`, `total_seeds`, `is_reachable`, `contains`, `witness_seed`.
+- `joint_seed_intervals(recipe, constraints) -> Result<Option<JointSeedReport>, VisionError>`.
+- `prefix_sequence_count(period: NonZeroU64, length: u64) -> Option<u64>`.
+- `selected_sequence_count(period, indices: &[NonZeroU64]) -> Option<u64>`.
+- `selection_bits(count: u64) -> Option<u32>`.
+
+`None` for joint inversion indicates a non-emitting model; an emitting model with no matching seeds returns a report with empty spans.
+
+Use exact integer bit count: zero possibilities is invalid, one requires zero selection bits, otherwise ceil(log2(count)).
+
+A non-power-of-two or unsupported P>4096 is rejected by capacity helpers.
+
+### Verification
+
+M5a new isolated tests: 14 passed, zero failed.
+
+Vision library targeted tests after patch: 70 passed, one unrelated test filtered.
+
+Reference seed cell and boundary-oracle calculations matched.
+
+The workspace and all later milestones also passed this module's tests.
+
+## 11. M5b: reversible timing representation and its negative result
+
+### Byte alphabet
+
+Define byte b (0..255) as canonical upper pair rank b.
+
+This is one chosen reversible mapping into the 1,530-rank alphabet, not a unique natural interpretation of RGB.
+
+Ranks 256..1529 are not byte symbols in this mode.
+
+Use shifted diagnostic recipe, fixed seed zero and P=4096.
+
+For each byte, compute the earliest matching one-based emission index in one period using the inverse.
+
+Store its zero-based address in [0,4095].
+
+Decode by direct indexed sampling, recover rank, reject non-byte ranks.
+
+All 256 bytes are reachable in this model.
+
+In one complete period there are 686 addresses whose rank belongs to the byte subset; choose the earliest for canonical encoding.
+
+The decoder accepts other valid addresses that yield the same byte; the encoder produces canonical ones.
+
+The schedule is independent random access per byte, not a strictly increasing physical timeline.
+
+Repeated addresses and addresses in decreasing order are valid in this representation.
+
+Do not conflate this with the older first-future-hit SRTM experiment.
+
+### K8T1 timing descriptor
+
+The fixed recipe, seed, schedule mode and mapping are part of the decoder's shared format law.
+
+Layout:
+
+```text
+0..4   ASCII K8T1
+4..12  input byte count, unsigned u64 little endian
+12..   12-bit addresses, packed high-first
+```
+
+Pack two addresses a,b as:
+
+```text
+byte0 = a >> 4
+byte1 = ((a & 15) << 4) | (b >> 8)
+byte2 = b & 255
+```
+
+For an odd number of addresses, the last low nibble is zero padding.
+
+Reject nonzero padding, invalid header, invalid exact length, integer overflow and invalid decoded symbol.
+
+Stored payload bytes = ceil(12*m/8).
+
+Total bytes = 12 + ceil(12*m/8).
+
+No checksum is stored.
+
+Every nonempty input expands by at least 50% before header cost (and odd-address padding).
+
+An empty input still requires the 12-byte header.
+
+### Crucial negative result: consecutive shared-seed bytes
+
+Could we avoid storing an address for each byte by asking one common seed to generate consecutive byte ranks?
+
+For fixed and shifted recipe with this specific mapping, no ordered two-byte input is reachable in consecutive emissions using one shared seed.
+
+Why: the rank arc 0..255 occupies only 256 of 1,530 ranks.
+
+Between fixed landings the hue shift is 5/16 turns, about 478 rank positions.
+
+Between shifted landings the shift is 1275/4096 turns, about 476 rank positions.
+
+The corresponding circular displacement cannot fit within the byte arc; the wraparound alternative is even farther away.
+
+The exact quantized displacement is one of the neighboring integers, and neither fits the 255-step span.
+
+This rules out this mapping plus consecutive shared seed under these two recipes, not all possible data mappings or future field laws.
+
+Exhaustive verification covered all 65,536 ordered two-byte messages for each of two recipes: 131,072 cases, zero reachable.
+
+This is a useful falsification, not a reason to hide the result.
+
+### Implemented interface
+
+Path: `math/representation.rs` under vision.
+
+Constants:
+
+```text
+TIMING_PERIOD = 4096
+TIMING_CYCLE_TICKS = 255
+TIMING_SEED = 0
+TIMING_ADDRESS_BITS = 12
+TIMING_HEADER_BYTES = 12
+```
+
+`RepresentationError` variants supplied in the patch:
+
+- `Model(VisionError)`
+- `ModelMismatch`
+- `MissingAddress(u8)`
+- `InvalidAddress(u16)`
+- `NonBytePair`
+- `InvalidHeader`
+- `InvalidLength`
+- `InvalidPadding`
+- `LengthOverflow`
+
+`TimingCodec` contains a direct model and a canonical `[u16;256]` address table.
+
+Methods: `new`, `address_for_byte`, `pair_at_address`, `byte_at_address`, `encode`, `decode`.
+
+Helpers: `byte_to_pair`, `pair_to_byte`, `timing_recipe`, `timing_payload_bytes`, `timing_encoded_bytes`, `fit_shared_seed_bytes`.
+
+`fit_shared_seed_bytes(recipe,input)` returns a joint report or model error rather than pretending every input is reachable.
+
+### Verification and limits
+
+Eight isolated tests passed in 0.56 s.
+
+78 vision library tests then passed.
+
+All 65,536 two-byte messages round-tripped through the timing codec.
+
+131,072 shared-seed consecutive-byte cases had zero reachable sequences.
+
+This proves lossless representability, not compression.
+
+No data-independent argument can make the stored 12-bit addresses smaller than the original bytes without exploiting additional structure or an alternative encoding.
+
+## 12. M5c: canonical sequence selector
+
+### Problem
+
+A seed is not a unique output identifier.
+
+Millions of different raw seeds can share a quantization cell for a single emission.
+
+Many seeds still share a cell for a complete periodic sequence.
+
+We want a compact bijective index over the distinct output sequences of a given recipe and length.
+
+### Index construction
+
+For m>0 use the first min(m,max(1,P/2)) representative indices.
+
+For each representative compute its rank-zero inverse seed interval start.
+
+The negative of this start is the base hue shift for its translated boundary set.
+
+Store only these u32 bases.
+
+Do not allocate all 3,133,440 boundaries in production.
+
+Each base describes 1,530 boundaries analytically.
+
+The maximum logical base storage is 2,048*4=8,192 bytes.
+
+For fixed-v1 m>=8, the base vector uses 8*4=32 logical bytes.
+
+The benchmark reported 96 inline bytes for the index struct on the tested architecture, separate from base vector heap storage.
+
+Do not interpret these logical numbers as precise allocator or cross-platform memory measurements.
+
+### Counting boundaries
+
+For x in [0,Q], the unshifted number of boundaries strictly below x is:
+
+```text
+C(x)=0 if x=0
+C(x)=1+floor(K*(x-1)/Q) otherwise
+```
+
+This follows from `ceil(kQ/K)<x` iff `kQ/K<=x-1`.
+
+For a translated boundary set, count the boundaries in the circular interval from base through base+seed inclusive.
+
+Split the interval at Q if necessary.
+
+Sum the translated counts for all representative bases.
+
+The result counts boundaries at or below the raw seed in sorted seed order.
+
+### Rank and unrank
+
+If m=0 there is exactly one sequence, selector zero and canonical seed zero.
+
+Otherwise if cumulative count is positive, rank=count-1.
+
+If count is zero, the seed is in the wrapped final cell, rank=B-1.
+
+Unrank r by binary search for the smallest seed whose cumulative count exceeds r.
+
+There are at most 32 decisions across the raw u32 domain.
+
+That boundary is the canonical representative of the cell.
+
+A canonical seed need not be the numerically smallest member of a wrapping interval: the choice is the cell's starting boundary, consistently ordered by boundaries.
+
+Recovering a selector from target pairs uses joint seed inversion, then ranks a witness seed.
+
+Out-of-range selectors and unreachable sequences are not accepted.
+
+The exact sequence length participates in the model; count multiplication must fit the supported clock domain.
+
+### Independent boundary-oracle controls
+
+| Recipe/length | Boundaries | First | Last | Seed42 rank | Seed42 canonical |
+|---|---:|---:|---:|---:|---:|
+| Fixed m=1 | 1,530 | 1,052,689 | 4,293,212,816 | 1,529 | 4,293,212,816 |
+| Fixed m=8 | 12,240 | 0 | 4,294,616,400 | 0 | 0 |
+| Shifted m=2048 | 3,133,440 | 0 | 4,294,965,926 | 0 | 0 |
+
+An earlier independent integer JavaScript calculation formed and sorted the complete boundary arrays; no Python was used.
+
+The production code uses analytical counting, not this large oracle array.
+
+### Interface record
+
+Path `math/sequence.rs`.
+
+`SequenceError`: `Model(VisionError)`, `ModelMismatch`, `OutputTooLarge`.
+
+`SequenceIndex` owns recipe, length, cycle_ticks, period, sequence_count and a vector of u32 bases.
+
+Important methods (check live signatures):
+
+```text
+new(recipe,length)
+length()
+cycle_ticks()
+period()
+sequence_count()
+boundary_class_count()
+selector_bits()
+boundary_count_at_or_below(seed)
+rank_for_seed(seed)
+seed_for_rank(selector)
+canonical_seed(seed)
+rank_for_pairs(pairs)
+model_for_rank(selector)
+decode_prefix(selector)
+```
+
+`new` returns `Result<Option<Self>,SequenceError>`; no emitting model => None.
+
+`rank_for_pairs` returns `Result<Option<u64>,SequenceError>`; unreachable => None.
+
+`seed_for_rank` returns `Option<u32>`; selector outside family => None.
+
+The other model/decode methods respect these errors and optional values.
+
+### Verification
+
+Nine isolated tests passed.
+
+87 vision library tests passed.
+
+Canonicalization verified for all 13 sampled power-of-two periods.
+
+All 12,240 fixed sequence selectors round-tripped.
+
+The shifted oracle enumerated 3,133,440 distinct boundaries, with 266 selector checks.
+
+Do not say that every shifted selector was independently fully decoded; the exact boundary set and sampled rank/unrank checks plus proof are the evidence.
+
+The largest index build remains bounded to 2,048 stored bases.
+
+## 13. M5d: standalone descriptors and byte ledger
+
+### Purpose
+
+Move from in-memory proofs to actual file encode/decode and exact accounting.
+
+Ensure decoding works without the original input file present in the decoder's working directory.
+
+Do not use the historical ARK formats for the new proof.
+
+Two descriptor formats are recognized by the new CLI.
+
+K8T1 is the timing format already described.
+
+K8S1 stores a canonical native sequence selector.
+
+### K8S1 binary layout
+
+```text
+0..4    ASCII K8S1
+4       recipe ID: 0 fixed, 1 shifted
+5..13   number of RGB pairs, u64 little endian
+13..    canonical selector, little endian, ceil(selector_bits/8) bytes
+```
+
+The source is interpreted as ordered six-byte RGB pairs; an invalid input length is rejected.
+
+The exact allowed selector width is derived from recipe period and count.
+
+Unused high bits of the selector payload are zero.
+
+The selector must be in range.
+
+Count and clock multiplication are checked.
+
+The count is part of the descriptor, so very long periodic sources cannot be reconstructed from selector alone without a length.
+
+Header size is 13 bytes.
+
+Empty sequences need no selector payload, thus 13 bytes.
+
+Fixed m>=8 uses 14 selection bits plus 2 padding bits, total 15 bytes.
+
+Shifted m>=2048 uses 22 selection bits plus 2 padding bits, total 16 bytes.
+
+At one pair, 11 selector bits require two bytes, thus 15 bytes for either recipe.
+
+The header overhead is not optimized yet; this was a clarity and verification milestone.
+
+No checksum, explicit seed, residual or target corpus is embedded in these descriptors.
+
+The shared recipe law, field, mapping and decoder must be available to both sides.
+
+They are not universal standalone executable programs.
+
+### Exact byte ledger
+
+The ledger separates:
+
+- format identifier bits
+- recipe identifier bits
+- count bits
+- selection bits
+- padding bits
+- recipe parameter bits (zero for these named built-ins)
+- explicit seed bits (zero)
+- start position bits (zero)
+- mapping parameter bits (zero)
+- schedule mode parameter bits (zero)
+- block table bits (zero)
+- residual bits (zero)
+- checksum bits (zero)
+
+A zero in a category means that category is fixed by the versioned shared model or absent, not that the associated information is magically unnecessary.
+
+For fixed 16 pairs: 32+8+64+14+2=120 bits.
+
+For shifted 4,096 pairs: 32+8+64+22+2=128 bits.
+
+For timing seven bytes: 32+64+84+4=184 bits.
+
+For timing 4,096 bytes: 32+64+49152=49248 bits.
+
+`accounted_bits` must equal `actual_bits` and `unaccounted_bits` must be zero.
+
+Output bytes and output bits are reported separately from stored descriptor bits.
+
+`shared_model_required=true` is explicitly printed.
+
+### CLI contract
+
+Binary: `vision_repr`.
+
+```bash
+cargo build -p k8dnz-cli --bin vision_repr
+cargo build --release -p k8dnz-cli --bin vision_repr
+target/release/vision_repr encode-timing INPUT OUTPUT
+target/release/vision_repr encode-sequence fixed INPUT OUTPUT
+target/release/vision_repr encode-sequence shifted INPUT OUTPUT
+target/release/vision_repr decode DESCRIPTOR OUTPUT MAX_OUTPUT_BYTES
+target/release/vision_repr inspect DESCRIPTOR
+```
+
+Use actual filenames and an explicit numeric output limit when invoking.
+
+The CLI uses create-new output semantics so an existing output file is not overwritten.
+
+It reads the whole input/descriptor into memory; streaming is a possible future improvement, not implemented here.
+
+A failed write can leave a partial output file; atomic temporary-file rename is not established.
+
+Decoder checks maximum reconstructed bytes before allocation.
+
+Malformed descriptors, lengths, padding, selectors, non-byte addresses and excessive output sizes are rejected.
+
+The inspect path validates framing and ledger; it does not establish that every timing address maps to a byte. Semantic validation happens in decode.
+
+### Interface record
+
+Path `math/descriptor.rs`.
+
+`RecipeId { FixedV1, ShiftedV1 }`, methods `to_byte`, `from_byte`, `recipe`.
+
+`DescriptorMode { Timing, Sequence(RecipeId) }`.
+
+`DescriptorError` variants supplied:
+
+```text
+Representation(RepresentationError)
+Sequence(SequenceError)
+InvalidHeader
+InvalidRecipe
+InvalidLength
+InvalidPadding
+InvalidSelector
+UnreachableSequence
+LengthOverflow
+OutputLimitExceeded
+AllocationFailed
+ModelMismatch
+```
+
+`BitLedger` fields include mode, item_count, output_bytes, format_bits, recipe_id_bits, count_bits, selection_bits, padding_bits.
+
+Methods include total_bits, total_bytes, output_bits.
+
+```text
+inspect_descriptor(bytes: &[u8]) -> Result<BitLedger, DescriptorError>
+encode_timing(input: &[u8]) -> Result<Vec<u8>, DescriptorError>
+encode_sequence(recipe: RecipeId, input: &[u8]) -> Result<Vec<u8>, DescriptorError>
+decode_descriptor(bytes: &[u8], max_output_bytes: u64) -> Result<Vec<u8>, DescriptorError>
+```
+
+### Actual standalone proof
+
+Proof directory: `/tmp/k8dnz-m5d.yP8MrD`.
+
+The encoder and decoder ran in separate temporary directories and with a clean explicit environment.
+
+The input source remained in the encoder directory; the decoder was supplied its binary, descriptor and output limit.
+
+The equality/hash comparison was done outside the decoder.
+
+This is practical standalone evidence, not OS-enforced sandbox isolation or a proof that no filesystem read was possible at all.
+
+Fixed RGB input 96 bytes => K8S1 15 bytes => 96 bytes, exact.
+
+Seven-byte binary `K8DNZ\0\xff` => K8T1 23 bytes => 7 bytes, exact.
+
+Debug and release encoder outputs matched.
+
+The expected too-small-output-limit failure was printed as `vision_repr: OutputLimitExceeded`.
+
+No false success was reported for that deliberately failing command.
+
+Fixed descriptor hex:
+
+```text
+4b 38 53 31 00 10 00 00 00 00 00 00 00 00 00
+```
+
+Binary timing descriptor hex:
+
+```text
+4b 38 54 31 07 00 00 00 00 00 00 00 20 a2 47 27 40 08 03 50 65 44 30
+```
+
+RGB source and reconstruction SHA-256:
+
+```text
+e912e64067b89d53f0bd11e9c32eede2f426aae692a0d4e096401544dcec5aa6
+```
+
+Seven-byte source and reconstruction SHA-256:
+
+```text
+07d33db9f36409c99e3e4c048b39cedccd016fa3bdaaf952b030635a89649967
+```
+
+### Verification totals
+
+Eight isolated descriptor tests passed.
+
+95 targeted vision library tests passed.
+
+Eight vision cycle integration tests passed.
+
+Two vision binary unit tests passed.
+
+Nine vision CLI integration tests passed.
+
+Three selected legacy cadence/golden tests passed.
+
+117 targeted test executions in the combined suite; 125 including the repeated isolated eight.
+
+Debug and release builds succeeded.
+
+The native descriptors encode reachable native sequences only; invalid complementary relationships and incompatible sequences are rejected.
+
+---
+
+# Part IV — M6 evidence and published checkpoint
+
+## 14. Benchmark methodology and release verification
+
+M6a added `crates/k8dnz-core/tests/vision_bench.rs`.
+
+The benchmark is intentionally ignored in default test runs.
+
+Use `cargo test --release -p k8dnz-core --test vision_bench -- --ignored --nocapture --test-threads=1` for explicit measurement.
+
+The test requires release mode.
+
+It uses a warm-up plus five repetitions, with median timing and min/max reporting.
+
+`Instant` is for measurement only, not simulation.
+
+`black_box` discourages optimization away of the workload.
+
+Assertions check exact equality of output; no timing threshold is an acceptance assertion.
+
+Benchmark seed: decimal 305419896 = hex 0x12345678.
+
+Fixed and shifted recipes are both exercised.
+
+Generation uses 10,000 emissions in each case.
+
+Distant query workload uses 4,096 indices beginning at one billion with stride 1,000,003.
+
+Individual inverse comparison uses 128 target pairs and uncached scans over one period.
+
+Joint inverse comparison uses 4,100 grid seeds and 8 or 16 constraints.
+
+Canonical rank/unrank compares exact selector roundtrips.
+
+Descriptor tests compare byte equality and exact bit ledgers.
+
+Benchmark system recorded:
+
+```text
+rustc 1.96.1 (31fca3adb 2026-06-26)
+cargo 1.96.1 (356927216 2026-06-26)
+Darwin x86_64
+Intel(R) Core(TM) i5-8257U CPU @ 1.40GHz
+8589934592 bytes RAM
+```
+
+These are reported system/toolchain values, not assumed current in every next session.
+
+### Release regression before benchmark
+
+95 vision library tests passed in release.
+
+8 core vision integration tests passed.
+
+2 vision binary unit tests passed.
+
+9 CLI integration tests passed.
+
+114 targeted release test executions, zero failures.
+
+### Generation performance
+
+| Recipe | Emissions | Ticks stepped | State machine median ns | Direct median ns | Speedup |
+|---|---:|---:|---:|---:|---:|
+| Fixed | 10000 | 2560000 | 41255897 | 581701 | 70.922x |
+| Shifted | 10000 | 2550000 | 41187333 | 583334 | 70.606x |
+
+Distant fixed direct queries: 249,784 ns for 4,096 (~60 ns/op as printed).
+
+Distant shifted direct queries: 246,310 ns for 4,096 (~60 ns/op).
+
+No iterative scan to a billionth emission is needed.
+
+The benchmark establishes speed relative to the specific reference iterative engine, not the fastest possible implementation of other generators.
+
+### Individual inverse performance
+
+| Recipe | Queries | Scan candidates | Scan median ns | Modular median ns | Speedup |
+|---|---:|---:|---:|---:|---:|
+| Fixed | 128 | 2048 | 117620 | 12350 | 9.523x |
+| Shifted | 128 | 524288 | 28891418 | 28627 | 1009.236x |
+
+Fixed: one reachable target, one matching index across the workload.
+
+Shifted: 128 reachable targets, 342 matching indices.
+
+Baseline preconstructs a model; modular inverse includes its own model construction.
+
+The scan is uncached. A precomputed rank->index table could be faster for repeated fixed-period queries; it was not the compared algorithm.
+
+### Joint inverse performance
+
+| Recipe | Grid seeds | Constraints | Scan median ns | Intersection+grid median ns | Speedup |
+|---|---:|---:|---:|---:|---:|
+| Fixed | 4100 | 8 | 383069 | 18006 | 21.274x |
+| Shifted | 4100 | 16 | 388786 | 26622 | 14.603x |
+
+Both grids had three matching sampled seeds.
+
+The exact domain counts are 350,896 fixed and 475,628 shifted.
+
+Both exact solutions had one span.
+
+The full domain counts come from the mathematical interval solver; do not claim a full-domain brute-force scan was performed.
+
+The baseline constructs a model per grid seed and may exit early on mismatch; the mathematical path constructs one report then checks grid membership.
+
+### Canonical indexing performance
+
+| Recipe | Prefix | Selectors | Bits | Build median ns | Queries | Unrank median ns total | Rank median ns total |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Fixed | 8 | 12240 | 14 | 1354 | 4096 | 2841298 | 276789 |
+| Shifted | 2048 | 3133440 | 22 | 277470 | 256 | 52834979 | 1618001 |
+
+Fixed unrank ~693 ns/op, rank ~67 ns/op.
+
+Shifted unrank ~206,386 ns/op, rank ~6,320 ns/op.
+
+Shifted unrank total min 37,193,460 ns and max 99,109,149 ns; note timing variability.
+
+The shift in rank/unrank cost is explained by the larger number of representative boundary bases.
+
+Fixed logical base storage 32 bytes; shifted 8,192 bytes.
+
+Inline struct size on measured host 96 bytes in both cases.
+
+### Descriptor performance and exact size
+
+| Mode | Input bytes | Artifact bytes | Encode median ns | Decode median ns | Ledger bits |
+|---|---:|---:|---:|---:|---:|
+| Native fixed | 24576 | 15 | 1635920 | 227181 | 120 |
+| Native shifted | 24576 | 16 | 1789431 | 604233 | 128 |
+| Timing binary | 4096 | 6156 | 60840 | 312290 | 49248 |
+
+All reconstructed exactly.
+
+Fixed/shifted sources each contain 4,096 six-byte pairs.
+
+Timing source is a deterministic xorshift-generated 4,096-byte test fixture, not a natural-text compression result.
+
+No original text or binary file is used by the mathematical generator during decode.
+
+### Resource measurement
+
+Benchmark test itself completed in 1.08 s.
+
+`/usr/bin/time -l` reported 1.50 s real.
+
+Maximum resident set size 2,244,608 bytes (~2.14 MiB).
+
+Peak memory footprint 1,622,016 bytes (~1.55 MiB).
+
+These are process measurements, not isolated per-index allocation measurements.
+
+The benchmark summary was printed again at the end of the command; it is not a second independent benchmark execution.
+
+Full actual benchmark record is appended in Part X.
+
+## 15. M6a.1: doctest issue and corrected baseline
+
+The initial full workspace run after M6a executed all 352 ordinary passing tests and one intentionally ignored benchmark, but failed one Rust doctest.
+
+The failure was in a documentation formula in `math/capacity.rs`:
+
+```text
+///     (boundary - base) mod Q
+```
+
+The indented doc text was interpreted as Rust code.
+
+The minimal repair changed it to inline code:
+
+```text
+/// `(boundary - base) mod Q`
+```
+
+This was a documentation-only correction, not an algorithm change.
+
+The follow-up doctest command had zero discovered doctests and zero failures.
+
+The full corrected workspace run then ended:
+
+```text
+TOTAL passed=352 failed=0 ignored=1
+Evidence directory: /tmp/k8dnz-m6-final.FpTE4I
+```
+
+The old log's doctest failure must not be ignored or treated as the final state.
+
+The corrected M6a.1 run supersedes it.
+
+## 16. M6b: consolidation and published state
+
+`docs/vision-math-v1.md` was supplied as the consolidated mathematical specification and evidence summary.
+
+It documents the reference model, math, descriptor formats, benchmark results and limitations.
+
+The user preserved the M6 evidence under `docs/vision-evidence-v1/`.
+
+The copies succeeded and the following SHA-256 hashes were printed by the user's Mac:
+
+```text
+dbf96c8fd4514c74e3b6780509238606f98e05a12da37b76ad5fddd92afa92c2  docs/vision-math-v1.md
+a2843c6d29a85714624b28ef83982fcbd3fd7cbc81b54a9ea5ba971008594a3e  docs/vision-evidence-v1/benchmark.txt
+3f18f0eb9488b24847d0fb31e26e34b7e13659fb907a09eaabbc206a14098479  docs/vision-evidence-v1/environment.txt
+9fc8842404763a582a0d716c7289ef3981ad54105d11f143979010298150b5c4  docs/vision-evidence-v1/workspace-tests.txt
+```
+
+Evidence filenames and sizes as displayed: benchmark 5.9K, environment 138B, workspace 113K.
+
+The original evidence directories were:
+
+```text
+/tmp/k8dnz-m6.5pKWy6/environment.txt
+/tmp/k8dnz-m6-final.FpTE4I/workspace-tests.txt
+/tmp/k8dnz-m6-bench.VHFdwt/benchmark.txt
+```
+
+Those copies are already reported successful; do not redo them unless needed.
+
+The user chose to commit and push to main manually.
+
+Reported commit: `c984b5a`.
+
+Parent transition shown by push: `ab870f8..c984b5a main -> main`.
+
+Repository: `github.com:Y3LLOWVESTS/K8DNZ.git`.
+
+Commit summary: 26 files changed, 11,231 insertions, 1 deletion.
+
+The line count includes documentation and evidence logs, not just Rust source.
+
+The user used the following commit description:
+
+> Reconstructed and mathematically verified the original Cadence mechanism, implementing fixed-frustum dynamics, deterministic color emissions, closed-form evaluation, modular inversion, exact sequence capacity analysis, and standalone reversible encoding, with 352 workspace tests passing.
+
+This is an important reproducible checkpoint, not proof that the original experience has one unique physical mathematical explanation.
+
+No Git commands are needed from the assistant to preserve this known checkpoint.
+
+---
+
+
+---
+
+## Appendix I — M7 field models and minimum-observation proofs
+
+Source: NOTES3(7).MD, December 13 20:10 CST handoff, lines 24438–24982. Historical mathematical context. The proof of seed identifiability is distinct from the later arbitrary-data representation question.
+
+## 12. Production architecture
+
+The new fixed-frustum implementation is isolated from the historical Cadence implementation under:
+
+    crates/k8dnz-core/src/vision/
+
+Key files:
+
+| File | Responsibility |
+|---|---|
+| `mod.rs` | Public exports |
+| `recipe.rs` | Geometry and recipe definitions |
+| `dynamics.rs` | Exact state-machine evolution |
+| `field.rs` | Original reference color field |
+| `emission.rs` | Authorized ordered color sampling |
+| `wave_field.rs` | Candidate A color field |
+| `wave_b_field.rs` | B/B2 experimental fields |
+| `math/alignment.rs` | Modular contact equations |
+| `math/closed_form.rs` | Direct trajectory and emission access |
+| `math/period.rs` | Period analysis |
+| `math/inverse.rs` | Reference inverse |
+| `math/capacity.rs` | Exact capacity calculations |
+| `math/sequence.rs` | Reference sequence indexing |
+| `math/descriptor.rs` | Recipe identifiers and descriptors |
+| `math/representation.rs` | Reference representation accounting |
+| `math/wave_sequence.rs` | Candidate A sequence indexing |
+| `math/wave_inverse.rs` | Candidate A inverse |
+| `math/wave_b_sequence.rs` | B/B2 sequence indexing |
+| `math/wave_b_inverse.rs` | B/B2 inverse |
+
+The two standalone CLI binaries are:
+
+    crates/k8dnz-cli/src/bin/vision.rs
+
+    crates/k8dnz-cli/src/bin/vision_repr.rs
+
+Existing legacy modules remain intact.
+
+No new crate or dependency was required for the fixed-frustum reconstruction or the mathematical stages discussed here.
+
+## 13. Closed-form model
+
+The `ClosedForm` implementation supplies direct access to trajectory records and authorized emissions without iterating through every preceding tick.
+
+This is important for future research involving large observation indices.
+
+Use the existing implementation rather than inventing a second trajectory model.
+
+Public APIs used during recent verification include:
+
+    ClosedForm::new(recipe, seed)
+
+    model.record_at(tick)
+
+    model.cycle_ticks()
+
+    model.emission_at(nonzero_emission_index)
+
+The closed-form records were compared against the actual stepping simulator throughout the research.
+
+The visualization exporter subsequently performed another 132,349 exact record comparisons.
+
+## 14. Original reference color field
+
+The reference field is an integer hue ramp on a six-sector RGB perimeter.
+
+The hue depends on:
+
+- Angular surface phase.
+- Height.
+- Absolute simulation tick.
+- Seed.
+
+Brightness increases deterministically with height.
+
+The surface field is sampled at the two authorized landing coordinates.
+
+The original model produces complementary opposite colors.
+
+This was found to impose a significant restriction on its pointwise output alphabet.
+
+The restriction is a property of the reference formula, not a necessary feature of the physical mechanism.
+
+## 15. Candidate A
+
+Candidate A is identified as:
+
+    wave-a-v1
+
+It uses an antipodal decomposition of the seed's common and differential coordinates.
+
+The differential term varies over the angular surface.
+
+This removes the original field's forced complementary relationship while preserving a single deterministic surface function.
+
+Candidate A has implemented:
+
+- Exact surface sampling.
+- Landing adapters.
+- Pointwise alphabet characterization.
+- Canonical prefix indexing.
+- Rank and unrank.
+- Exact inverse seed constraints.
+
+Do not repeat the M7a–M7f implementation.
+
+## 16. B and B2 fields
+
+The B family introduces a triangular temporal differential.
+
+The B2 family adds a delayed common pulse controlled by the high seed bit.
+
+The pulse resolves the remaining two-to-one ambiguity in complete seed identification.
+
+The production field identifiers are:
+
+    wave-b-v1-beta2
+    wave-b-v1-beta7
+    wave-b2-v1-beta2
+    wave-b2-v1-beta7
+
+The corresponding Rust variants are:
+
+    WaveBField::Triangle2
+    WaveBField::Triangle7
+    WaveBField::Modulated2
+    WaveBField::Modulated7
+
+Both beta choices should remain available.
+
+Neither has been established as universally superior.
+
+The mathematical superiority of a field for a particular metric does not imply greater visual fidelity or greater compression capability.
+
+## 17. Exact sequence capacity results
+
+The following table preserves the mathematical capacities established before the recent observation-schedule research.
+
+All implemented fields use the same 32-bit seed domain.
+
+| Field | Pointwise pairs | Fixed maximum prefix capacity | Shifted maximum prefix capacity |
+|---|---:|---:|---:|
+| Reference | 1,530 | 12,240 | 3,133,440 |
+| Candidate A | 2,340,900 | 149,817,600 | 2,147,483,648 |
+| B/2 | 2,340,900 | 2,147,483,648 | 2,147,483,648 |
+| B/7 | 2,340,900 | 2,147,483,648 | 2,147,483,648 |
+| B2/2 | 2,340,900 | 4,294,967,296 | 4,294,967,296 |
+| B2/7 | 2,340,900 | 4,294,967,296 | 4,294,967,296 |
+
+The exact emission-sequence periods for the investigated recipes are:
+
+| Field family | Fixed-v1 | Shifted-v1 |
+|---|---:|---:|
+| Reference | 16 | 4096 |
+| Candidate A | 16 | 4096 |
+| B | 256 | 65536 |
+| B2 | 256 | 65536 |
+
+Complete consecutive-prefix capacities saturate at:
+
+| Field | Fixed-v1 readings | Shifted-v1 readings |
+|---|---:|---:|
+| Reference | 8 | 2048 |
+| Candidate A | 8 | 66 |
+| B/2 | 64 | 57 |
+| B/7 | 77 | 53 |
+| B2/2 | 129 | 129 |
+| B2/7 | 129 | 129 |
+
+A mathematical Candidate C endpoint construction also exists in the earlier research.
+
+It is not an implemented full-surface production field and must not be represented as one.
+
+## 18. Interpret capacities correctly
+
+The B2 fields distinguish all 32 bits of the existing seed.
+
+They do not produce additional independently selectable information.
+
+The total number of possible streams generated by a fixed recipe, fixed field, fixed origin and a single 32-bit seed cannot exceed 2^32.
+
+The output stream may occupy millions of bytes while remaining selected by only 32 seed bits and its shared deterministic law.
+
+The size of generated output is not a measurement of newly created information.
+
+The improvement from 12,240 distinguishable fixed reference sequences to 2^32 distinguishable B2 sequences is a cardinality improvement.
+
+It is not a compression ratio.
+
+This distinction is central to all future M8 research.
+
+## 19. Existing representation formats
+
+The earlier M5 research implemented two reference representation formats.
+
+### K8S1
+
+K8S1 compactly describes a sequence that belongs to the native reachable reference sequence family.
+
+Layout:
+
+    Four bytes: K8S1 identifier
+    One byte: recipe identifier
+    Eight bytes: pair count
+    Remaining bytes: canonical selector
+
+The header occupies 13 bytes.
+
+For sufficiently long fixed-v1 sequences, the selector requires 14 meaningful bits and the total descriptor occupies 15 bytes.
+
+For sufficiently long shifted-v1 sequences, the selector requires 22 meaningful bits and the total descriptor occupies 16 bytes.
+
+These are valid compact descriptions of native reachable sequences.
+
+They do not demonstrate that arbitrary source files belong to those sequence families.
+
+### K8T1
+
+K8T1 is an earlier reversible timing-based representation for independent bytes.
+
+The existing demonstration expands data rather than compressing it.
+
+It accounts for 12 timing-selection bits per input byte, plus header and necessary padding.
+
+For seven input bytes, the descriptor occupies 23 bytes.
+
+For 4,096 input bytes, the descriptor occupies 6,156 bytes.
+
+These are useful negative baselines.
+
+Do not reimplement them under a new name and mistake exact reconstruction for a new compression result.
+
+---
+
+# PART IV — M7i: MINIMUM OBSERVATION MATHEMATICS
+
+## 20. Research objective
+
+Before M7i, we knew that the B2 fields could uniquely identify a seed from 129 consecutive observations.
+
+We then asked:
+
+Can fewer strategically chosen observations identify the same unknown seed?
+
+This question was answered affirmatively.
+
+The investigation concerns:
+
+- One unknown shared 32-bit seed.
+- A known mechanical recipe.
+- A known field law.
+- A known time origin.
+- Known, predetermined positive observation indices.
+- Exact ordered RGB pairs.
+- No measurement noise.
+- No target-dependent choice of observation schedule.
+
+These assumptions are essential.
+
+The result does not automatically apply when the schedule itself is unknown or selected to encode external information.
+
+## 21. Mathematical endpoint model
+
+Define:
+
+    L = 65536
+    M = 32768
+    K = 1530
+
+Split a 32-bit seed s into:
+
+    u = s >> 16
+    v = s & 65535
+    b = u >> 15
+
+Define the endpoint coordinates:
+
+    X = (u + v) mod L
+    Y = (u - v) mod L
+
+X and Y necessarily have equal parity.
+
+The two seeds associated with each admissible coordinate pair are distinguished by the high branch bit b.
+
+The original alias relationship is:
+
+    s' = s XOR 0x80008000
+
+For emission index n and cycle duration T:
+
+    r = (T * n) mod L
+
+Define:
+
+    W = min(r, L - r)
+
+    J = max(0, min(r - M, L - r))
+
+For beta in {2, 7}, the endpoint offsets are:
+
+    dA = L/4 + 80*r + beta*W + b*J
+
+    dC = 3*L/4 + 80*r - beta*W + b*J
+
+The scalar color quantizer is:
+
+    q(z) = floor(K * (z mod L) / L)
+
+The ordered palette ranks are:
+
+    qA = q(X + dA)
+    qC = q(Y + dC)
+
+The palette maps each of the 1,530 ranks to a unique full-brightness RGB perimeter color.
+
+The six sectors use:
+
+    sector = rank / 255
+    up = rank mod 255
+    down = 255 - up
+
+Palette sectors:
+
+    0: [255, up, 0]
+    1: [down, 255, 0]
+    2: [0, 255, up]
+    3: [0, down, 255]
+    4: [up, 0, 255]
+    5: [255, 0, down]
+
+This provides an independent endpoint oracle for checking production RGB values.
+
+## 22. Scalar partition theorem
+
+Each selected observation introduces translated scalar quantizer boundaries.
+
+For a fixed seed branch, the selected observations partition the X and Y domains into circular intervals.
+
+The same-parity constraint produces an exact injectivity criterion:
+
+- One axis must have maximum partition width one.
+- The other axis must have maximum partition width at most two.
+
+The two axes need not both be fully resolved individually.
+
+This is an important consequence of the seed-coordinate lattice.
+
+It allows a set of observations to identify the complete seed even when one scalar coordinate retains a small ambiguity that the parity relation eliminates.
+
+## 23. Circular coverage reduction
+
+The original scalar domain has 65,536 positions.
+
+The coverage problem can be transformed exactly into a circular domain of length 32,768.
+
+For scalar offset d, define:
+
+    t = (-765 * d) mod 32768
+
+Complete scalar resolution is equivalent to covering that circular domain using intervals of width 765 beginning at the transformed starts.
+
+Maximum scalar width two is equivalent to coverage using intervals of width 1530 with starts:
+
+    (t - 765) mod 32768
+
+The reason is that the width-two condition prohibits two consecutive unresolved original boundaries.
+
+The second transformed coverage test is the union of the full-resolution coverage set and its displacement by -765.
+
+The transformation is exact.
+
+The multiplier 765 is odd and therefore invertible modulo 32,768.
+
+This reduction avoids enumerating the entire 32-bit seed domain.
+
+## 24. Minimum reading count
+
+Within the investigated additive-offset, same-parity lattice model, at least one scalar axis must be fully resolved per seed branch.
+
+Each selected observation supplies at most 765 covered positions in the reduced domain.
+
+Therefore:
+
+    Minimum readings >= ceil(32768 / 765)
+
+    Minimum readings >= 43
+
+The bound is attainable for both shifted-v1 B2 fields.
+
+The 43-reading lower bound is not a universal bound for all imaginable field laws.
+
+It belongs to the current model class.
+
+## 25. Cross-branch separation
+
+Within-branch injectivity does not alone establish complete seed recovery.
+
+The two high-bit branches must also be distinguishable.
+
+A sufficient condition established in the research is:
+
+    max(J) - min(J) > 84
+
+This follows from the maximum quantizer-cell width of 43 original coordinate units.
+
+A constant selected pulse cannot separate the two branches.
+
+A common coordinate translation can preserve the observations while maintaining the parity constraint.
+
+Pulse spreads from 1 through 84 are not completely classified by these two conditions.
+
+Do not treat a spread of 85 as a proven necessary threshold.
+
+It is sufficient, not generally necessary.
+
+## 26. Certified minimum schedules
+
+M7i established six representative schedules.
+
+| Recipe | Field | Readings | Last emission |
+|---|---|---:|---:|
+| Fixed-v1 | B2/2 | 65 | 129 |
+| Fixed-v1 | B2/7 | 65 | 129 |
+| Shifted-v1 | B2/2 | 58 | 129 |
+| Shifted-v1 | B2/7 | 54 | 129 |
+| Shifted-v1 | B2/2 | 43 | 46789 |
+| Shifted-v1 | B2/7 | 43 | 58704 |
+
+The fixed-v1 schedules prove the exact global minimum of 65 readings for both investigated fixed fields.
+
+The shifted-v1 deadline schedules establish the minimum budgets for recovery at the earliest possible deadline of emission 129.
+
+The shifted flexible schedules establish attainability of the 43-reading global lower bound.
+
+They are not necessarily optimal in their final observation time.
+
+### Fixed-v1 schedules
+
+For B2/2:
+
+    Emissions 1 through 64, followed by 129.
+
+For B2/7:
+
+    Odd emissions 1 through 127, followed by 129.
+
+### Shifted-v1 earliest-deadline schedules
+
+For B2/2:
+
+    Emissions 1 through 57, followed by 129.
+
+For B2/7:
+
+    Emissions 1 through 53, followed by 129.
+
+### Shifted-v1 flexible 43-reading schedules
+
+For i from 1 through 42:
+
+    r_i = (origin + i * stride) mod 32768
+
+    n_i = (-257 * r_i) mod 65536
+
+Interpret a zero emission index as 65536.
+
+Add emission 513 and sort the resulting indices.
+
+Parameters:
+
+| Field | Origin | Stride |
+|---|---:|---:|
+| B2/2 | 12753 | 23969 |
+| B2/7 | 9569 | 17743 |
+
+The extra pulse observation at 513 provides a spread of 257.
+
+## 27. Minimum-count proof details
+
+The fixed-v1 analysis uses the fact that the temporal offsets are multiples of 256.
+
+The reduced scalar coverage condition forces the corresponding residue starts to cover the required circular grid.
+
+The 64-reading case cannot simultaneously satisfy the required branch coverage and branch separation constraints.
+
+The associated finite combinatorial matching analysis and regression tests are preserved in the M7i test source.
+
+For shifted-v1 at deadline 129, the first active pulse occurs on the final available emission.
+
+Its magnitude is 127.
+
+The branch-dependent displacement of the relevant reduced C-axis coverage arcs has circular separation 1149, exceeding their width of 765.
+
+Consequently, simultaneous full C-axis resolution for both branches requires the preceding observations to supply the necessary coverage.
+
+This establishes the earliest-deadline minimum budgets of:
+
+    B2/2: 58 readings
+    B2/7: 54 readings
+
+Do not confuse the fixed global reading minimum, the shifted global reading minimum and the shifted reading minimum at the earliest deadline.
+
+They are different optimization problems.
+
+## 28. M7i verification
+
+The permanent M7i test suite contains five tests.
+
+Verified outcomes:
+
+- Six mathematical schedule certificates.
+- Twelve selected seeds per schedule.
+- 72 exact original seed recoveries.
+- 3,936 independent ordered RGB comparisons.
+- Alias rejection and restoration controls.
+- Observation-order and duplicate invariance.
+- 328 individual observation deletion witnesses.
+
+The deletion witnesses demonstrate that removing each selected observation from the corresponding certified schedule permits a concrete seed collision.
+
+This is stronger than simply observing successful seed recovery on sample seeds.
+
+The all-seed guarantee comes from the mathematical certificates.
+
+The production API checks corroborate those certificates.
+
+## 29. M7i permanent test path
+
+    crates/k8dnz-core/tests/vision_wave_b_observation_schedules.rs
+
+Historical evidence:
+
+    docs/vision-evidence-m7i/regression/
+
+    docs/vision-evidence-m7i/consolidation/
+
+The test was initially verified in an isolated research workspace and permanently installed during M7j.5.
+
+Its permanent installation is complete.
+
+Do not repeat the installation unnecessarily.
+
+---
+
+# PART V — M7j: OBSERVATION–DEADLINE FRONTIER
+
+---
+
+# End of carryover
+
+Resume from Part I and the recommended next gate in Part V, not from the archival build instructions.
+
+The recorded last native experiment remains 5,160 bytes to 770 bytes, exact round trip; the external-data question is open.
+
+
+### END NOTES - DECEMBER 14 2026 - 12:20 CST
+
+
+### BEGIN NOTES - DECEMBER 14 2026 - 12:50 CST
+
+# K8DNZ / Cadence Algorithm — Astra deep research handoff
+
+**Date:** December 14, 2026  
+**Project owner:** Stevan White  
+**Repository:** https://github.com/Y3LLOWVESTS/K8DNZ  
+**Development branch:** `vision/fixed-frustum-v1`  
+**Recorded local checkout:** `/Users/mymac/Desktop/K8DNZ`  
+**Language:** Rust; Bash for shell workflows  
+**Current research checkpoint:** M8.4e demonstrated; M8.3a last formally accepted mathematical milestone  
+**Audience:** GPT-6.3 Astra Work session (as requested by the owner)  
+**Document role:** Current continuation instructions, analytical review brief, exact result ledger, and curated historical evidence.  
+**Authority:** The new Parts 0–XI override the old next-action instructions included in the historical appendices.  
+**Important:** This is a handoff for deep review, not a claim that a new implementation or independent verification has already been performed.
+
+---
+
+# Part 0 — Start here: the assignment to Astra
+
+## 0.1 Opening prompt for the new Work session
+
+> Continue the K8DNZ / Cadence Algorithm project on the existing `vision/fixed-frustum-v1` branch. Thoroughly review this handoff and the accompanying latest repository codebundle, NOTES3, and UPDATED_BUILDPLAN. Treat the current handoff as the authority on research status. Preserve the existing project and all accepted evidence. Do not restart old milestones, change the original fixed-frustum geometry, or run expensive regression campaigns without a specific reason.
+>
+> Our strongest native experiment reconstructed 5,160 bytes of generated binary RGB-pair data from 770 complete stored bytes (85.077519% reduction, 6.7013:1), including all serialized contexts, selectors, digests, and framing. The selector-only payload was 150 bytes (97.093023% reduction versus raw RGB bytes). The earlier 1,032-byte native experiment achieved 153 complete bytes (85.174419%). These results are exact, but the data was deliberately generated from the supported Cadence domain; do not confuse native redundancy with arbitrary-file compression.
+>
+> M8.4a–e then established exact external-data representation, distinct-output indexing, and predictive compression. The latest K8T1 temporal experiment encoded three consecutive 516-byte Genesis1 text slices, 1,548 original bytes total, into 1,082 bytes across three complete packets (30.103359% reduction). A matched conventional adaptive control achieved 1,081 bytes, and scrambled temporal ordering achieved 1,085 bytes. The temporal model won against both controls in zero of six text comparisons. This is a negative finding for the tested predictive model, not a failure of the mathematical mechanism. Park that approach unless a genuinely new, falsifiable hypothesis warrants reopening it.
+>
+> I want a deeply reasoned updated strategy, not another superficial increase in sample size or a sequence of speculative optimizations. Analyze the native byte ledger, exact combinatorial capacities, seed symmetry, cross-seed overlap, temporal schedule structure, and information-theoretic limits. Determine which native gains are simply generated-data redundancy, which are standard enumerative coding, and whether the specific Cadence mechanism enables a defensible improvement. Investigate shared-context K8J2 and compact temporal selector programs as separately versioned experiments. Evaluate simple competing models, including encoding the known synthetic schedules directly, before recommending a new mechanism.
+>
+> Establish which claims can be proven, which can only be measured, and which must be rejected. Produce a ranked and staged development strategy with exact acceptance criteria, complete byte ledgers, inexpensive focused tests, resource bounds, and failure/stop conditions. Distinguish native, generator-derived transformed data, independently sourced data, and cross-corpus generalization. Investigate alternative directions and actively attempt to falsify them. Preserve K8J1, K8E1, K8E2, K8P1, and K8T1. No target lookup, hidden model state, corpus hardcoding, destructive Git, Python, excessive logs, or redundant regression suites. Do not publish or modify the live repository unless the owner explicitly requests implementation.
+
+## 0.2 Deliverables requested from Astra
+
+1. An executive recommendation with the most promising immediate experiment.
+2. A source-level audit of the current relevant implementations and actual checkout status.
+3. A clear separation of observed, formally accepted, derived, projected, and unknown claims.
+4. A mathematical explanation of where the native savings come from.
+5. A complete-packet optimization plan with compatibility and integrity considerations.
+6. An investigation of temporal program descriptions and genuine selector compressibility.
+7. A matched native baseline strategy, including simple seed-and-schedule encoding.
+8. A realistic external-data research strategy, or a clear reason to defer it.
+9. A proposed order of implementation with explicit gates and stopping rules.
+10. A compact reproducibility procedure for each suggested proof.
+11. An updated development plan that does not reintroduce historical dead ends.
+12. A list of decisions requiring owner approval and an explanation of why.
+
+Astra should be encouraged to challenge every proposed solution in this document.
+
+The goal is a better strategy, not confirmation of an existing preferred conclusion.
+
+## 0.3 Immediate conclusion from the current session
+
+- Native packet compaction has a well-defined and comparatively low-risk opportunity.
+- 620 of 770 stored bytes in the 5 KB proof are not selectors.
+- The existing 150 selector bytes are not necessarily the minimum description of the specific synthetic schedules.
+- The known fixture uses a very short modular schedule rule, and this must be included as a strong competing baseline.
+- A generic rank representation gives strong native-domain coverage, while a short schedule program may give even smaller descriptions for a subset.
+- A successful fixture-specific program is not a proof of general native compression improvement.
+- The external arithmetic-coding experiments did not demonstrate a Cadence-specific text-compression advantage.
+- More seeds or a larger time horizon are not automatically beneficial because decoder-essential choices and search complexity have costs.
+- No need to change the field to investigate these questions.
+- No need to restart ARK, ApexTrace, or old timemap projects.
+
+---
+
+# Part I — Source authority and preservation
+
+## 1.1 Input materials reviewed
+
+The source snapshot predates M8.4a–e. The latest experimental results and source snippets for those examples came from the subsequent conversation, not from the 18:22 UTC bundle.
+
+| File | Role | Lines (newline count) |
+|---|---|---:|
+| `codebundle(20261214-182405).md` | 314-file repository snapshot generated 2026-12-14T18:22:21Z | 106254 |
+| `NOTES3(8).MD` | Historical Vision v1 through M8 carryover and evidence | 34660 |
+| `UPDATED_BUILDPLAN(20261214-182402).MD` | Fixed-frustum design authority and original modeling choices | 457 |
+| `Pasted text(20261214-182403).txt` | Prior comprehensive December 14 continuation through native 5 KB proof | 5472 |
+| Current conversation | M8.4a–e additive examples and successful terminal outputs | Not a repository snapshot |
+
+SHA-256 identities of the attached files (computed during handoff creation):
+
+```text
+d312545a854c5653278494c19bebe79d026b2d53f4a51a39d565742428556fa9  codebundle(20261214-182405).md
+6456a98cc41b6cf2af10452a71e6c2b422bdff9410de9bddb6d8987445ce1dab  NOTES3(8).MD
+273306fbb1f7019e75654cfd023e5634c86ff1459b566dcf5034a567e8cf813a  UPDATED_BUILDPLAN(20261214-182402).MD
+312eea700d35fcbd7284afe391b2bedd608b3c76f040288a6de911769791d1e0  Pasted text(20261214-182403).txt
+```
+
+Older root project attachments are historical context, not current task instructions.
+
+The 701-byte Genesis experiment in the older README and the 1,529-byte standalone ARK1 result are different historical experiments; they must not be combined with the present results.
+
+The new handoff includes selected verbatim excerpts from the previous continuation document and current bundle, so that essential mathematical evidence remains available even if the new session does not have all earlier conversation turns.
+
+The appendices are not a replacement for the live checkout. In particular, the newer five M8.4 example files must be inspected from a fresh codebundle or live source if exact implementation details are needed.
+
+## 1.2 Evidence status vocabulary
+
+| Status | Meaning |
+|---|---|
+| Accepted | Formal milestone acceptance was recorded with its defined verification procedure. |
+| Demonstrated | Owner's terminal shows a successful experimental run; not necessarily a formal acceptance campaign. |
+| Derived | Arithmetic or mathematical implication of a stated model or measured value. |
+| Projected | Proposed serialized layout or algorithm with no measured artifact yet. |
+| Hypothesis | A candidate mechanism requiring a falsifiable test. |
+| Unknown | Not verified in the supplied materials. |
+| Historical | Evidence from an earlier project phase, not a current instruction. |
+
+Do not promote a demonstrated example to formally accepted status without the defined acceptance evidence.
+
+Do not equate a passing roundtrip with a positive compression result.
+
+Do not equate a positive compression result with novelty.
+
+Do not equate a compact native-domain description with a universal compressor.
+
+## 1.3 Repository status and practical constraints
+
+- Existing branch: `vision/fixed-frustum-v1`.
+- Last recorded historical commits include `9bf82fc` and `91a4d69`; current HEAD is unknown after later examples.
+- The 5 KB source generator is present in the latest supplied codebundle.
+- All five M8.4 examples compiled and ran on the owner's machine after that bundle was made.
+- Their current Git status is not supplied.
+- There is no confirmed publication or merge into `main`.
+- The machine is an Intel 2019 MacBook Pro; avoid needless CPU work.
+- Do not use Python.
+- Use Rust for new algorithms and Bash for paste-ready shell commands.
+- Do not place comments inside Bash snippets intended for the user's terminal.
+- No branch resets, destructive cleanup, force checkout, or rewriting existing golden hashes.
+- Avoid using `path` as a shell variable in interactive zsh because it is tied to PATH.
+- The owner deliberately stopped a long full-suite run; do not restart it as routine administration.
+- Keep accepted tests even if they are not routinely executed.
+- Do not remove old evidence to simplify the worktree.
+- Existing warnings about `same_free`, `same_lock`, `same_quant` and `gen_pred_stream_with_omega` are unrelated to the recent examples.
+
+If live access is available, a minimal read-only starting check is:
+
+```bash
+cd /Users/mymac/Desktop/K8DNZ
+git status --short --branch
+git log -3 --oneline
+ls crates/k8dnz-core/examples/vision_m8*.rs
+```
+
+Do not ask for a new branch or a fresh checkout solely for this analysis.
+
+If Work cannot access the live checkout, use the new bundle and document the limitation.
+
+## 1.4 Milestone status
+
+| Milestone | Status | Meaning |
+|---|---|---|
+| Fixed-frustum reconstruction | Established; visual review closed | Preserve physical constraints |
+| M1–M4 | Established | Alignment, closed form, periodicity, inverse mathematics |
+| M5–M6 | Established | Capacity and representation foundations |
+| M7 / M7i / M7j | Established | Field, seed observability and deadline frontier |
+| M8.1 | Accepted | Temporal addressability |
+| M8.2a | Accepted | Combinatorial schedule ranking |
+| M8.2b | Accepted | Distinct-output ranking |
+| M8.2c | Accepted | Canonical binary selector layout |
+| M8.3a | Accepted | Bounded exact joint union oracle |
+| M8.3b | Candidate; focused and matrix verification passed | Formal acceptance incomplete |
+| M8.3c | Demonstrated | Seed overlap and symmetry boundary |
+| M8.3d | Demonstrated | K8J1 native packet, 96 B, 1 KB, 5 KB |
+| M8.4a | Demonstrated | Direct native and external reachability controls |
+| M8.4b | Demonstrated | K8E1 reversible projection and schedule ranking |
+| M8.4c | Demonstrated | K8E2 distinct-output ranks and optimal byte-cost partition |
+| M8.4d | Demonstrated | K8P1 static Cadence prior vs controls |
+| M8.4e | Demonstrated | K8T1 stateful temporal prior vs controls |
+| K8J2 | Projected only | Shared-context native batch |
+| Temporal selector program | Hypothesis | Generate selectors from short general laws |
+| M8.5 | Pending | Matched comparisons and fair accounting |
+| M8.6 | Pending | Novelty assessment |
+
+---
+
+# Part II — Native compression: exact facts and interpretation
+
+## 2.1 Current measured headline results
+
+| Source | Complete stored size | Complete reduction | Ratio | Selector-only size | Selector-only reduction |
+|---:|---:|---:|---:|---:|---:|
+| 96 | 70 | 27.083333% | 1.3714:1 | 9 | 90.625000% |
+| 1032 | 153 | 85.174419% | 6.7451:1 | 30 | 97.093023% |
+| 5160 | 770 | 85.077519% | 6.7013:1 | 150 | 97.093023% |
+
+The largest observed native sample is 5,160 bytes, not 5,120 bytes.
+
+The best percentage among the complete native results above is the 1,032-byte case (85.174419%).
+
+The largest sample case is the useful primary native benchmark (85.077519%).
+
+The selector-only reduction is not a standalone complete-packet compression percentage.
+
+There is no verified K8J2 or temporal-program result yet.
+
+## 2.2 What the native sample actually is
+
+It is binary data, consisting of ordered RGB pairs generated by the K8DNZ mechanism.
+
+One pair contains six bytes: A.red, A.green, A.blue, C.red, C.green, C.blue.
+
+Each 516-byte block contains 86 pairs.
+
+Each pair is selected from a horizon of 128 authorized emissions of one seed.
+
+The fixture has ten blocks, so it contains 860 selected pairs.
+
+The recipe is FixedV1.
+
+The field is `WaveBField::Triangle2`, called Wave-B beta2 in the example output. Do not confuse this name with the distinct modulated B2 field, `Modulated2`.
+
+The ordered nine-seed family is:
+
+```text
+00000000
+00000001
+0000FFFF
+00010000
+12345678
+7FFFFFFF
+80000000
+80008000
+FFFFFFFF
+```
+
+Block ten repeats seed zero as its source seed, but not its schedule.
+
+The fixture's exact schedule law, with zero-based block index b and one-based emission index i, is:
+
+```text
+include i iff (3*i + 17*b) mod 128 >= 42
+```
+
+Because 3 is coprime to 128, the affine map visits all 128 residues in each block.
+
+Exactly 86 residues meet the threshold.
+
+The generator therefore always produces 86 pairs per block and 516 bytes per block.
+
+This sample was intentionally chosen from the reachable native domain.
+
+It is not uniformly random binary data.
+
+It is not independently sourced text, a photograph, a video, or a generic compressed file.
+
+The source can be regenerated by a small program because it is a deterministic fixture.
+
+That fact is central to our next research step, not something to conceal.
+
+## 2.3 Complete 5 KB byte ledger
+
+| Field | Per block | Ten blocks |
+|---|---:|---:|
+| K8J1 magic | 4 | 40 |
+| Recipe, field, horizon, selected count, seed count | 5 | 50 |
+| Nine explicit u32 seeds | 36 | 360 |
+| Context subtotal | 45 | 450 |
+| Selector (117 meaningful bits, 120 stored bits) | 15 | 150 |
+| Truncated BLAKE3 tag | 16 | 160 |
+| Outer length prefix | 1 | 10 |
+| Total | 77 | 770 |
+
+Original bytes: 5160.
+
+Saved bytes: 4390.
+
+Selector fraction of stored artifact: 150/770 = 19.480519%.
+
+Other stored bytes: 620 = 80.519481% of stored artifact.
+
+Context alone: 450 = 58.441558% of the artifact.
+
+Integrity alone: 160 = 20.779221%.
+
+Outer framing: 10 = 1.298701%.
+
+At unchanged density and fixed per-block framing, adding more blocks does not improve the complete compression ratio.
+
+The 1 KB case differs slightly because it used one outer prefix across two packets instead of one per packet.
+
+## 2.4 Reproduction status and integrity
+
+The native packet example performs separate encode and decode commands.
+
+The decoder does not receive the target source file.
+
+The original source is used for an external `cmp` after reconstruction.
+
+The 5 KB proof reconstructs ten blocks and concatenates them in order.
+
+Every byte compared equal in the observed run.
+
+K8J1 binds context and decoded content through an unkeyed truncated BLAKE3 digest.
+
+This is an integrity mechanism, not authentication against an adversary who can change the body and recompute the hash.
+
+The one-block context-mutation control was rejected even when the two selected field variants agree within H128.
+
+The decoder's executable and general algorithms are not counted in the packet, as is customary for format-level compression comparisons.
+
+Any new per-file decoder model, dictionary, codebook, or choice of law must nevertheless be accounted for if it is not an agreed fixed format rule.
+
+## 2.5 What the selector represents
+
+For a fixed context and selected count m, the selector ranks a distinct output in the union of all supported single-seed output domains.
+
+A single seed supports every symbol in one block.
+
+Seed aliases and repeated schedules do not generate separate output ranks.
+
+A canonical witness is recoverable, but the canonical seed need not equal the generating seed.
+
+For example, the eighth native 5 KB block was generated using `80008000` and decoded canonically under seed zero.
+
+This is legitimate because those streams agree through the declared horizon for the chosen context.
+
+The selector is not a cryptographic hash and is not a guess or lookup of the raw file.
+
+It is an invertible rank in an exactly defined finite domain.
+
+The 117 bits are the width of a fixed-width rank for m=86 and the nine-seed family.
+
+The 15 stored bytes include three unused padding bits.
+
+## 2.6 Native mathematical capacity
+
+For one unique-symbol stream of length H, selecting m ordered distinct positions gives `C(H,m)` outputs.
+
+For H=128, m=86:
+
+```text
+D_joint = 90329032070790438934785099419636400
+log2(C(128,86)) ≈ 113.125539048
+log2(D_joint) ≈ 116.120744976
+D_joint / C(128,86) ≈ 7.973460139
+joint rank width = 117 bits
+```
+
+The logarithmic numbers above are analytical approximations for discussion, not floating-point arithmetic in the codec.
+
+Raw bits in one block: 516×8 = 4128.
+
+Maximum number of distinct reachable blocks: D_joint, not 2^4128.
+
+Uniform random coverage at most 2^(117−4128) = 2^(−4011).
+
+For a uniform source over this native domain the ideal average information is approximately 116.12 bits per block.
+
+A fixed-width 117-bit index is already within one bit of that uniform-domain ideal before rounding to a byte boundary.
+
+The excellent native selector ratio is therefore primarily a result of the restricted domain relative to the six-byte RGB representation.
+
+A new strategy must distinguish a smaller representation for the same entire domain from a smaller representation for a nonuniform subset.
+
+It cannot promise a shorter fixed-width index for all D_joint outputs without increasing the domain of decoder-visible information elsewhere.
+
+## 2.7 Strong immediate baselines
+
+The following comparisons are necessary before claiming a Cadence-specific compression improvement.
+
+### Baseline N0 — Raw RGB
+
+Count all 516 bytes per block.
+
+This is the existing percentage denominator.
+
+It is appropriate for a claim about stored RGB data, but not sufficient for a claim about underlying information content.
+
+### Baseline N1 — Single-seed tag plus combination rank
+
+One of nine seed IDs requires four fixed-width bits (unused tags must be rejected).
+
+A 128-choose-86 combination rank requires 114 bits.
+
+A simple fixed-width witness needs 118 bits before byte padding.
+
+This is only one bit above the existing 117-bit joint rank and uses the same 15-byte width.
+
+The exact union does offer a real domain/canonicalization benefit, but the benefit is small for this dense selected length.
+
+For other m, the overlap profile and width difference may be different.
+
+Compare actual serialized rank cost, index construction time, and decode time, not just the number of domain aliases.
+
+### Baseline N2 — Seed and bitmask
+
+Store the seed index plus a 128-bit inclusion mask.
+
+This needs 132 meaningful bits, or 17 bytes when packed together and padded.
+
+It is a simple implementation reference that needs no large joint automaton.
+
+The mask must have exactly 86 set bits in the declared homogeneous format.
+
+### Baseline N3 — Direct modular schedule program
+
+The fixture's rule is already known and has a short description.
+
+An encoder that detects such a law from independently supplied native bytes could store the law parameters and seed selection instead of general ranks.
+
+The law must be a generic registered family, not a special case for this particular fixture or filename.
+
+Do not hardcode `3`, `17`, `42`, or the ten-seed order as a free decoder assumption unless defining a deliberately restricted fixture-only format and labeling it as such.
+
+### Baseline N4 — Conventional compressors
+
+Measure zstd and gzip on the identical raw fixture and on the stored selector sequence.
+
+Include the full output size and state the version/level.
+
+A standard compressor may exploit repeated RGB channels, correlated colors, and repeated fixture patterns.
+
+Do not compare a bare selector with an entire conventional file format.
+
+### Baseline N5 — Matched non-Cadence generator
+
+Construct a deterministic non-Cadence family with the same alphabet and horizon, then test the same kind of selection and indexing.
+
+Use matched capacities or report the differences.
+
+A shuffled native stream can be a useful order control, but its reachable output set differs, so comparing only membership may confound coverage with compression.
+
+Do not interpret an in-domain advantage over an unrelated generator as a universal advantage.
+
+---
+
+# Part III — M8.4a–e: exact external-data experimental evidence
+
+## 3.1 Scope and common source identity
+
+The canonical external fixture is `text/Genesis1.txt` from the owner's checkout.
+
+No text normalization is applied by the new examples.
+
+The examples read raw bytes directly.
+
+The first 96 bytes are a prefix of the first 516-byte slice, not a separate independent corpus.
+
+The final temporal trial uses three nonoverlapping consecutive slices of 516 bytes:
+
+| Sample | Zero-based half-open byte range | BLAKE3 |
+|---|---|---|
+| First 96 | [0,96) | `00c68b1a252d7ea4b949e053e5ea87a99f2f2d38cd6505e094ce5e94243f8269` |
+| Genesis first section | [0,516) | `26f6f0019b35ad2dc94a68d9294ebe063d7a9283afffadc142a6b66a40edf235` |
+| Previous holdout | [516,1032) | `0ea386a669f3529f859050002dc9fece567e17d836cde2a2ff81703b27bb3c90` |
+| New section | [1032,1548) | `e04bfe25c3f1769844a67d77de5b2639835899da53637c1499026b52c69a8316` |
+
+These hashes were printed by the owner's experiments; the raw fixture is not supplied as a separate attachment in this session.
+
+The zero-byte control contains exactly 96 zero bytes.
+
+The digest control contains 96 bytes derived by concatenating three BLAKE3 outputs, each hashing the domain `K8DNZ-M8.4A-INDEPENDENT-CONTROL` followed by a big-endian u32 counter 0, 1, or 2.
+
+The digest control is deterministic and random-like, not a proof of true randomness or incompressibility.
+
+The native calibration in M8.4e is separate from the 5 KB RGB fixture. It is formed by projecting the entire 128-emission seed-zero stream to symbols and packing them into bytes.
+
+At 2 bits per symbol it contains 32 bytes; at 4 bits per symbol it contains 64 bytes.
+
+## 3.2 M8.4a — direct reachability
+
+File added: `crates/k8dnz-core/examples/vision_m8_reachability.rs`.
+
+The example generated nine streams of 128 RGB pairs, giving 1,152 positions and a union alphabet of 270 distinct pairs.
+
+It used a greedy earliest-future-match scan per seed.
+
+This is an exact subsequence membership test for the finite stream because the earliest witness leaves at least as many available positions as any other witness.
+
+The example reported per-symbol union membership separately from ordered full-output membership.
+
+It also checked a structural RGB condition: each three-byte color must contain both 0 and 255.
+
+At the upper rim the reference color constructor has brightness 255 and one channel on a ramp, with another channel zero and one full intensity.
+
+The current Wave-B family uses that constructor, so ordinary ASCII RGB groups fail this structural requirement regardless of seed and horizon within that field model.
+
+There are at most 1530 individual RGB colors on the six-edge saturated rim path, not 16,777,216 full 24-bit colors.
+
+Do not extrapolate this constraint to a future field with different color construction.
+
+Observed output, reproduced identically in two owner runs:
+
+```text
+MILESTONE=M8.4a
+recipe=fixed-v1 field=wave-b-beta2 horizon=128 seeds=9
+union_alphabet=270
+case=native_known bytes=96 pairs=16 supporting_seeds=3 best_prefix=16 alphabet_hits=16 rim_hits=16 status=REACHABLE
+case=native_holdout_a bytes=96 pairs=16 supporting_seeds=1 best_prefix=16 alphabet_hits=16 rim_hits=16 status=REACHABLE
+case=native_holdout_b bytes=516 pairs=86 supporting_seeds=1 best_prefix=86 alphabet_hits=86 rim_hits=86 status=REACHABLE
+case=impossible_final_pair bytes=96 pairs=16 supporting_seeds=0 best_prefix=15 alphabet_hits=15 rim_hits=15 status=UNREACHABLE
+case=zero_bytes bytes=96 pairs=16 supporting_seeds=0 best_prefix=0 alphabet_hits=0 rim_hits=0 status=UNREACHABLE
+case=digest_control bytes=96 pairs=16 supporting_seeds=0 best_prefix=0 alphabet_hits=0 rim_hits=0 status=UNREACHABLE
+external_source=text/Genesis1.txt
+external_96_blake3=00c68b1a252d7ea4b949e053e5ea87a99f2f2d38cd6505e094ce5e94243f8269
+case=external_96 bytes=96 pairs=16 supporting_seeds=0 best_prefix=0 alphabet_hits=0 rim_hits=0 status=UNREACHABLE
+external_516_blake3=26f6f0019b35ad2dc94a68d9294ebe063d7a9283afffadc142a6b66a40edf235
+case=external_516 bytes=516 pairs=86 supporting_seeds=0 best_prefix=0 alphabet_hits=0 rim_hits=0 status=UNREACHABLE
+NATIVE_CONTROLS=PASS
+NEGATIVE_CONTROLS=PASS
+EXTERNAL_CASES_EXECUTED=2
+M8.4a_PROBE=PASS
+```
+
+The known native schedule is every eighth emission, 16 selected pairs.
+
+Holdout A uses seed 1 and positions 3,11,...,123.
+
+Holdout B uses seed `12345678` and the law `(5*i+29) mod 128 >= 42`.
+
+The impossible-final-pair case retains 15 legitimate pairs and substitutes a pair absent from the union.
+
+This is a stronger control than an entirely impossible target because it checks partial reachability.
+
+M8.4a did not encode external data. It established why direct matching fails and why a reversible representation is required.
+
+## 3.3 M8.4b — K8E1 schedule ranking
+
+File added: `crates/k8dnz-core/examples/vision_m8_external_repr.rs`.
+
+The alphabet is generated by sorting the union of 270 RGB pairs lexicographically.
+
+Every rank is projected to its low b bits, where b is 1, 2, 4, or 8.
+
+This is a deterministic, target-independent, many-to-one symbol mapping.
+
+It covers all byte values across the nine streams in 8-bit mode because ranks 0 through 255 are present.
+
+It does not guarantee every arbitrary multi-symbol sequence is present under a single seed in a single window.
+
+The encoder splits the target into blocks. For each block, it chooses the seed matching the longest prefix, then stores its earliest witness schedule rank.
+
+It can switch seeds between blocks, with the seed index explicitly stored.
+
+The decoder uses the packet and the fixed format context, not the original text.
+
+The format header contains magic (4), plurality (1), original length (4), and raw-content digest (16), total 25 bytes.
+
+Every block stores seed index (1), selected symbol count (1), and a little-endian combinatorial colex schedule rank of derived width.
+
+The combinatorial rank uses 0-based selected positions and `sum C(position,i+1)`.
+
+The encoder/decoder use a u128 Pascal table for H128; the largest binomial coefficient at H128 fits u128.
+
+No rank payload is needed for a singleton schedule domain.
+
+Actual packet sizes and breakdowns (bytes):
+
+| Mode | Sample | Raw | Packet | Blocks | Header | Metadata | Rank |
+|---:|---|---:|---:|---:|---:|---:|---:|
+| 1 | Genesis 96 | 96 | 211 | 11 | 25 | 22 | 164 |
+| 1 | Genesis 516 | 516 | 1003 | 55 | 25 | 110 | 868 |
+| 1 | Zero 96 | 96 | 241 | 12 | 25 | 24 | 192 |
+| 1 | Digest 96 | 96 | 216 | 11 | 25 | 22 | 169 |
+| 2 | Genesis 96 | 96 | 185 | 10 | 25 | 20 | 140 |
+| 2 | Genesis 516 | 516 | 872 | 52 | 25 | 104 | 743 |
+| 2 | Zero 96 | 96 | 202 | 12 | 25 | 24 | 153 |
+| 2 | Digest 96 | 96 | 185 | 10 | 25 | 20 | 140 |
+| 4 | Genesis 96 | 96 | 164 | 14 | 25 | 28 | 111 |
+| 4 | Genesis 516 | 516 | 770 | 75 | 25 | 150 | 595 |
+| 4 | Zero 96 | 96 | 217 | 24 | 25 | 48 | 144 |
+| 4 | Digest 96 | 96 | 168 | 15 | 25 | 30 | 113 |
+| 8 | Genesis 96 | 96 | 249 | 65 | 25 | 130 | 94 |
+| 8 | Genesis 516 | 516 | 1251 | 356 | 25 | 712 | 514 |
+| 8 | Zero 96 | 96 | 217 | 48 | 25 | 96 | 96 |
+| 8 | Digest 96 | 96 | 246 | 63 | 25 | 126 | 95 |
+
+All 16 exact roundtrips passed.
+
+The integrity control passed by changing a digest byte.
+
+No packet was smaller than its independent source.
+
+The best Genesis 516 packet was 770 bytes in 4-bit mode, an expansion of 254 bytes.
+
+Even after discarding every metadata and header byte, its 595 rank bytes exceed 516 raw bytes.
+
+The zero control cost more than the digest control in three of four modes, showing that the schedule representation is not a good measure of source predictability.
+
+These are serialized in-memory packet vectors, not separately saved external files with independent process decode.
+
+## 3.4 M8.4c — K8E2 distinct-output ranks
+
+File added: `crates/k8dnz-core/examples/vision_m8_distinct_repr.rs`.
+
+The fixed seed context and symbol projection are unchanged from K8E1.
+
+K8E2 ranks distinct projected output strings for a single seed instead of ranking all emission schedules.
+
+Let `ways[p][k]` count distinct length-k subsequences of the suffix starting at position p.
+
+Let `q` be the next occurrence of the symbol at p after p, or absent.
+
+The exact recurrence used is:
+
+```text
+ways[n][0] = 1
+ways[p][0] = 1
+ways[p][k] = ways[p+1][k] + ways[p+1][k-1] - ways[q+1][k-1]
+```
+
+The subtraction is zero if q does not exist.
+
+The recurrence avoids counting duplicate subsequences beginning with the same symbol.
+
+Lexicographic rank uses the earliest occurrence of every possible smaller symbol and its remaining-suffix count.
+
+Lexicographic unrank walks the same branches, subtracting continuation counts until the desired branch is found.
+
+For the synthetic stream [0,1,0], distinct length-2 outputs are [0,0], [0,1], [1,0].
+
+The mathematical control checked exactly those ranks and rejected rank 3.
+
+The encoder also computes an exact minimum byte-cost segmentation over all reachable prefixes, given the fixed seed family, fixed symbol mapping, and additive per-block format.
+
+For target position i:
+
+```text
+C(i) = min_{seed, reachable k>0} (2 + rank_width(seed,k) + C(i+k))
+C(end) = 0
+```
+
+The two bytes are seed and count.
+
+The optimal schedule budget is calculated by the same dynamic program with ordinary combination rank widths; it is not separately serialized.
+
+The K8E2 packet itself is serialized and decoded.
+
+Exact observed table (bytes):
+
+| Mode | Sample | Raw | Optimal schedule budget | K8E2 | Blocks | Metadata | Rank | Rank advantage |
+|---:|---|---:|---:|---:|---:|---:|---:|---:|
+| 1 | Genesis 96 | 96 | 204 | 141 | 11 | 22 | 94 | 63 |
+| 1 | Genesis 516 | 516 | 976 | 640 | 56 | 112 | 503 | 336 |
+| 1 | Zero 96 | 96 | 241 | 109 | 12 | 24 | 60 | 132 |
+| 1 | Digest 96 | 96 | 204 | 141 | 11 | 22 | 94 | 63 |
+| 2 | Genesis 96 | 96 | 181 | 139 | 10 | 20 | 94 | 42 |
+| 2 | Genesis 516 | 516 | 847 | 633 | 52 | 104 | 504 | 214 |
+| 2 | Zero 96 | 96 | 202 | 138 | 13 | 26 | 87 | 64 |
+| 2 | Digest 96 | 96 | 182 | 140 | 11 | 22 | 93 | 42 |
+| 4 | Genesis 96 | 96 | 158 | 147 | 14 | 28 | 94 | 11 |
+| 4 | Genesis 516 | 516 | 750 | 682 | 76 | 152 | 505 | 68 |
+| 4 | Zero 96 | 96 | 217 | 169 | 24 | 48 | 96 | 48 |
+| 4 | Digest 96 | 96 | 162 | 150 | 15 | 30 | 95 | 12 |
+| 8 | Genesis 96 | 96 | 249 | 249 | 65 | 130 | 94 | 0 |
+| 8 | Genesis 516 | 516 | 1251 | 1251 | 356 | 712 | 514 | 0 |
+| 8 | Zero 96 | 96 | 217 | 217 | 48 | 96 | 96 | 0 |
+| 8 | Digest 96 | 96 | 246 | 246 | 63 | 126 | 95 | 0 |
+
+All packets have a 25-byte fixed header.
+
+All 16 exact roundtrips and the integrity control passed.
+
+Best Genesis packet: 633 bytes, 2-bit mode.
+
+Compared with the best K8E1 packet (770 bytes), this is a 137-byte or 17.792208% stored-size improvement.
+
+Compared with K8E1 in the same 2-bit mode (872 bytes), the new 633-byte packet saves 239 bytes.
+
+Of that same-mode improvement, 25 bytes arise in the optimal-schedule budget and 214 bytes in the optimized distinct-output comparison.
+
+The best zero control drops from 241 to 109 bytes in 1-bit mode; still 13 bytes larger than raw.
+
+This is a meaningful reduction in representation redundancy, not yet net compression on the tested independent sources.
+
+The 8-bit rows show no benefit from distinct output counts in these tested domains.
+
+This observation must not be elevated to a theorem about all fields, horizons, mappings, or seed sets.
+
+K8E2 still assigns uniform cost to every distinct output of a given seed and selected length.
+
+## 3.5 M8.4d — K8P1 static predictive prior
+
+File added: `crates/k8dnz-core/examples/vision_m8_predictive.rs`.
+
+This is a different codec family from K8E1/K8E2; arithmetic coding, not stored schedule ranks.
+
+The experiment compared three models using one matched integer arithmetic coder:
+
+- Plain adaptive first-order model with a uniform prior.
+- Cadence static prior derived from generated projected symbol counts and adjacent transitions.
+- Scrambled control using a deterministic affine permutation of positions `(37*i+11) mod 128`.
+
+The model uses a per-previous-symbol row, adaptive transition counts, global symbol counts, and a fixed prior mass.
+
+Its integer frequency construction in the supplied example is:
+
+```text
+f(s) = 1 + prior[prev][s] + 4*local[prev][s] + floor(32*global[s]/global_total)
+```
+
+The coder uses a 32-bit inclusive interval represented in u64 arithmetic, E1/E2/E3 renormalization, and explicit termination.
+
+There is no floating-point core coding logic.
+
+The 25-byte K8P1 header includes the model and plurality in one byte, raw length and a 16-byte raw-content digest.
+
+The decoder checks the digest and re-encodes the body to enforce the example's canonical arithmetic payload.
+
+Observed exact packet sizes:
+
+| Mode | Case | Raw | Plain | Cadence | Scrambled |
+|---:|---|---:|---:|---:|---:|
+| 1 | Genesis 96 | 96 | 121 | 121 | 121 |
+| 1 | Genesis 516 | 516 | 534 | 534 | 534 |
+| 1 | Zero 96 | 96 | 28 | 28 | 28 |
+| 1 | Digest 96 | 96 | 122 | 122 | 122 |
+| 1 | Previous holdout | 516 | 535 | 535 | 535 |
+| 2 | Genesis 96 | 96 | 116 | 117 | 116 |
+| 2 | Genesis 516 | 516 | 505 | 505 | 505 |
+| 2 | Zero 96 | 96 | 29 | 29 | 29 |
+| 2 | Digest 96 | 96 | 123 | 124 | 123 |
+| 2 | Previous holdout | 516 | 501 | 502 | 502 |
+| 4 | Genesis 96 | 96 | 99 | 100 | 100 |
+| 4 | Genesis 516 | 516 | 363 | 364 | 364 |
+| 4 | Zero 96 | 96 | 31 | 32 | 32 |
+| 4 | Digest 96 | 96 | 123 | 124 | 126 |
+| 4 | Previous holdout | 516 | 358 | 359 | 360 |
+| 8 | Genesis 96 | 96 | 112 | 121 | 120 |
+| 8 | Genesis 516 | 516 | 413 | 436 | 435 |
+| 8 | Zero 96 | 96 | 54 | 54 | 54 |
+| 8 | Digest 96 | 96 | 122 | 132 | 133 |
+| 8 | Previous holdout | 516 | 406 | 428 | 426 |
+
+The owner ran this experiment twice and obtained identical results.
+
+```text
+roundtrips=60
+cadence_vs_plain wins=0 losses=12 ties=8
+cadence_vs_scrambled wins=3 losses=5 ties=12
+EXTERNAL_ROUNDTRIPS=PASS
+INTEGRITY_CONTROL=PASS
+M8.4d_PROBE=PASS
+```
+
+The Cadence-informed 4-bit model compresses the first 516 bytes to 364 bytes (29.457364% reduction), and the previous holdout to 359 bytes (30.426357%).
+
+The matched conventional model was one byte better on each of those two slices.
+
+The strongest zero-byte reduction in this static experiment is 96→28 (70.833333%), tied with the conventional control.
+
+The appropriate conclusion is that the arithmetic coding and adaptive model achieved the measured text compression; no Cadence-specific advantage is demonstrated.
+
+The holdout is a different slice of the same file, not an independent corpus.
+
+## 3.6 M8.4e — K8T1 stateful temporal prior
+
+File added: `crates/k8dnz-core/examples/vision_m8_temporal_predictive.rs`.
+
+This additive example was produced by copying the verified K8P1 source up to `fn main()` and appending the new model and runner. The original file was not altered.
+
+The K8T1 model retains a cursor for each seed in the 128-position projected stream.
+
+For each candidate symbol it computes the first-hit distance in a circular window.
+
+The contribution of a supporting seed is `floor(128/gap)`.
+
+A missing symbol contributes zero and leaves that cursor unchanged after observation.
+
+Scores are normalized to the same prior mass as the conventional control.
+
+After decoding a symbol, all supporting seed cursors advance to the next unread position after the first match, wrapping modulo 128.
+
+This circular replay is an experimental modeling choice, not proof that the real physical field repeats after 128 emissions.
+
+A matched scrambled control uses the same permutation as M8.4d.
+
+Pluralities 2 and 4 were selected following the earlier results.
+
+The temporal control uses [0,1,2,3] repeated, checks gap rows and cursor advances.
+
+The native calibration is intentionally generated from the projected stream; it is a positive in-domain diagnostic, not an unbiased independent sample.
+
+Latest observed terminal output (warnings omitted because unrelated):
+
+```text
+MILESTONE=M8.4e
+TEMPORAL_CONTROL=PASS
+new_slice_blake3=e04bfe25c3f1769844a67d77de5b2639835899da53637c1499026b52c69a8316
+union_alphabet=270
+case=genesis_516 mode=2 original=516 plain=505 temporal=505 scrambled=505 saved=11 advantage=0 order_advantage=0 exact=true
+case=genesis_previous_holdout mode=2 original=516 plain=501 temporal=502 scrambled=502 saved=14 advantage=-1 order_advantage=0 exact=true
+case=genesis_new_slice mode=2 original=516 plain=507 temporal=507 scrambled=507 saved=9 advantage=0 order_advantage=0 exact=true
+case=zeros_96 mode=2 original=96 plain=29 temporal=29 scrambled=29 saved=67 advantage=0 order_advantage=0 exact=true
+case=digest_96 mode=2 original=96 plain=123 temporal=123 scrambled=123 saved=-27 advantage=0 order_advantage=0 exact=true
+case=native_calibration mode=2 original=32 plain=57 temporal=55 scrambled=57 saved=-23 advantage=2 order_advantage=2 exact=true
+genesis_total mode=2 original=1548 plain=1513 temporal=1514 scrambled=1514 advantage=-1 order_advantage=0
+case=genesis_516 mode=4 original=516 plain=363 temporal=363 scrambled=364 saved=153 advantage=0 order_advantage=1 exact=true
+case=genesis_previous_holdout mode=4 original=516 plain=358 temporal=358 scrambled=360 saved=158 advantage=0 order_advantage=2 exact=true
+case=genesis_new_slice mode=4 original=516 plain=360 temporal=361 scrambled=361 saved=155 advantage=-1 order_advantage=0 exact=true
+case=zeros_96 mode=4 original=96 plain=31 temporal=32 scrambled=32 saved=64 advantage=-1 order_advantage=0 exact=true
+case=digest_96 mode=4 original=96 plain=123 temporal=124 scrambled=125 saved=-28 advantage=-1 order_advantage=1 exact=true
+case=native_calibration mode=4 original=64 plain=89 temporal=77 scrambled=90 saved=-13 advantage=12 order_advantage=13 exact=true
+genesis_total mode=4 original=1548 plain=1081 temporal=1082 scrambled=1085 advantage=-1 order_advantage=3
+roundtrips=36
+external_wins_against_both=0/6
+EXTERNAL_ROUNDTRIPS=PASS
+INTEGRITY_CONTROL=PASS
+M8.4e_PROBE=PASS
+```
+
+The best aggregate temporal result is 1548→1082 bytes = 466 bytes saved = 30.103359% reduction, approximately 1.4307:1.
+
+It consists of three complete 4-bit packets, not one packet.
+
+The total includes 75 bytes of header/digest overhead and 1007 bytes of arithmetic bodies.
+
+The plain comparator totals 1081 bytes = 30.167959% reduction.
+
+The scrambled comparator totals 1085 bytes = 29.909561% reduction.
+
+The 2-bit temporal aggregate is 1514 bytes = 34 bytes saved = about 2.1964% reduction.
+
+The temporal model ties plain on four of six text comparisons and loses by one byte on the remaining two.
+
+It does not beat both controls on any text comparison.
+
+The 4-bit native calibration improves by 12 bytes versus plain and 13 versus scrambled; it still expands from 64 to 77 bytes including overhead.
+
+The strongest K8T1 zero-byte result is 96→29 bytes = 69.791667% reduction, tied with plain.
+
+The best temporal digest packet is 123 bytes, expansion of 27 bytes.
+
+No generalization claim follows from these three slices of the same source.
+
+## 3.7 Consolidated experimental results and corrections
+
+| Family | Best Genesis first 516 B | Meaning |
+|---|---:|---|
+| Direct raw pair matching | Unreachable | Structural/domain mismatch |
+| K8E1 | 770 | Complete packet expands raw source |
+| K8E2 | 633 | Complete packet expands raw source |
+| K8P1 Cadence | 364 | Net text compression, no unique advantage |
+| K8P1 plain | 363 | Conventional comparison |
+| K8T1 temporal | 363 | Ties plain for first section |
+| K8T1 plain | 363 | Conventional comparison |
+
+The native 770-byte proof and the K8E1 770-byte Genesis packet are numerically equal but entirely different results.
+
+One encodes 5160 generated RGB bytes; the other expands 516 independent text bytes.
+
+Never confuse them in a table, README, or public statement.
+
+Counting each M8.4b–e experiment once, there are 16+16+60+36 = 128 successful roundtrip checks.
+
+These are repeated variants over a small number of fixtures, not 128 independent files or 128 statistically independent observations.
+
+Repeated runs of M8.4a and d confirm repeatability of reported values but do not multiply independent evidence.
+
+The strongest temporal single Genesis slice is 516→358 = 30.620155% reduction.
+
+The correct aggregate headline is 30.103359% on 1548 bytes.
+
+The 85.077519% native and 97.093023% selector-only figures remain unchanged.
+
+No new full workspace regression run was performed for M8.4a–e.
+
+---
+
+# Part IV — Deep analytical agenda: where the native improvement may reside
+
+## 4.1 Three levels of compression must remain separate
+
+Level A: remove avoidable packet overhead while preserving the same native output domain.
+
+Level B: exploit redundancy or nonuniformity in the sequence of native selectors while preserving exact reconstruction.
+
+Level C: use Cadence-specific structure to model independently sourced data better than fair conventional alternatives.
+
+Level A can succeed even if Level C never succeeds.
+
+Level B can succeed for a restricted family while not improving worst-case native size.
+
+Level C is the most scientifically demanding claim and remains unresolved.
+
+The immediate owner priority is to understand the promising native results and improve the project, not chase unsupported arbitrary-file percentages.
+
+## 4.2 Information-theoretic framing
+
+For a fixed context containing D distinguishable native blocks, an injective fixed-width representation needs at least `ceil(log2 D)` bits.
+
+For ten independent block choices in the same context, there are `D^10` possible concatenations.
+
+A fixed-width representation of the entire homogeneous batch needs `ceil(log2(D^10))` bits, ignoring other format requirements.
+
+With the present D, that is 1162 meaningful bits (146 bytes) for ten arbitrary reachable blocks.
+
+Ten separate 117-bit ranks require 1170 bits (147 bytes packed).
+
+Ten byte-aligned ranks require 150 bytes.
+
+This provides an exact upper-level accounting question: a full-domain batch cannot improve dramatically below the 146-byte payload floor by reordering the ranks alone.
+
+Any substantial further improvement for a subset must arise from a more concentrated source distribution, a smaller domain, shared law, or variable-length coding with compensating longer cases.
+
+Variable-length codes do not violate the bound; common cases can have shorter codewords at the expense of less common ones.
+
+The Kraft inequality and injectivity constrain valid uniquely decodable representations.
+
+A reversible transform of all 4128-bit raw inputs cannot map every input injectively into a fixed 117-bit space.
+
+A seed search does not create information for free: the chosen seed or its reconstructible equivalent must be known to the decoder.
+
+A huge deterministic stream may be generated by a short program; that is not proof that arbitrary target information has a short program in the same language.
+
+For exact external compression the target distribution must have exploitable regularities.
+
+No algorithm can losslessly compress every possible input string of a fixed length into shorter strings.
+
+Astra should state these boundaries without treating them as reasons to abandon the legitimate native research.
+
+## 4.3 Candidate A — K8J2 shared-context homogeneous packet
+
+Status: projection only.
+
+Purpose: eliminate repeated context and framing for the ten-block fixture while retaining the same exact joint rank domain.
+
+Proposed versioned layout:
+
+| Field | Size |
+|---|---:|
+| Magic | 4 |
+| Recipe, field, H, m, seed count | 5 |
+| Explicit sorted seed list | 36 |
+| Block count, big-endian u32 | 4 |
+| Ten fixed-width selectors | 150 |
+| One global digest | 16 |
+| Total | 215 |
+
+The format stores explicit context once and does not rely on an implicit seed table to create the 215-byte projection.
+
+The homogeneous rule makes per-block lengths unnecessary.
+
+The block count remains necessary even for zero-width selector domains.
+
+General formula under the exact present context:
+
+```text
+raw(N) = 516*N
+stored_j1(N) = 77*N
+stored_j2(N) = 65 + 15*N
+reduction(N) = 1 - stored_j2(N)/raw(N)
+```
+
+| Blocks | Raw bytes | J1 framing formula | J2 projection |
+|---:|---:|---:|---:|
+| 1 | 516 | 77 | 80 |
+| 2 | 1032 | 154 | 95 |
+| 10 | 5160 | 770 | 215 |
+| 100 | 51600 | 7700 | 1565 |
+| 1000 | 516000 | 77000 | 15065 |
+
+At N=10: 215 bytes is 95.833333% reduction, exactly 24:1.
+
+At N=10: projected additional savings versus the 770-byte proof = 555 bytes.
+
+At N=1: the homogeneous shared format is larger than the existing framed single-block layout.
+
+The historical 1032→153 result used different framing and should not be replaced with the formula's 154-byte value.
+
+A useful decoder optimization is to build the joint index once and reuse it across blocks.
+
+The encoder should likewise reuse it for ranking.
+
+Do not alter the accepted K8J1 packet format.
+
+Use a distinct magic and digest domain for K8J2.
+
+Bind the complete context, block count, ordered selectors, and reconstructed raw bytes.
+
+Use checked size arithmetic and a declared total resource budget.
+
+Reject unknown identifiers, malformed seed lists, invalid rank widths, out-of-domain ranks, inconsistent lengths, and unexpected trailing bytes.
+
+Do not write final decoded data before verification succeeds, or use an atomic temporary output workflow.
+
+One global digest changes the integrity guarantee: block corruption is no longer independently verifiable using a separate per-block tag.
+
+The old layout is more suitable for separately protected random-access blocks.
+
+A fair comparison should report both protection profiles, not pretend they are identical.
+
+### Alternative protection budgets
+
+Explicit shared context plus count costs 49 bytes before selectors/digests.
+
+A shared context with ten independent 16-byte block digests and no global tag costs 49+150+160 = 359 bytes, before any extra context/order binding metadata.
+
+This is 93.042636% reduction for the native fixture, if a fully specified format implements that exact ledger.
+
+Adding a 16-byte global tag as well yields 375 bytes, or 92.732558% reduction.
+
+These are comparison budgets, not implemented formats.
+
+Individual block digests must bind their ordinal and context to prevent silent reorder under the intended integrity model.
+
+If independent verification is required, prefer a separately versioned design and account for all additional fields.
+
+### Bit-packing extension after simple K8J2
+
+Ten selectors contain 1170 meaningful bits, needing 147 bytes as one bitstream.
+
+The projected complete size with the same 65-byte overhead is 212 bytes.
+
+The three-byte gain is small and should not displace more meaningful work.
+
+A mixed-radix batch rank of ten base-D digits can in principle use 146 bytes, for a 211-byte complete projection.
+
+Implementing exact multiword arithmetic may be disproportionate for one additional byte.
+
+Astra should recommend whether it is worth investigating at scale, not automatically implement it.
+
+The large-N asymptotic selector-only floor for uniform independent native blocks is about 116.12 bits per 516 bytes, not zero.
+
+## 4.4 Candidate B — Temporal program representation of schedules
+
+Status: hypothesis; no new implementation or measured result.
+
+The native fixture already reveals a low-dimensional schedule law.
+
+A strong research design needs to consider the law as a generic representation family with explicit parameters.
+
+Candidate family T0:
+
+```text
+select i in 1..=H iff (a*i + c) mod H >= H-m
+```
+
+When a is coprime to H, exactly m positions are selected.
+
+For H=128, valid a are the 64 odd residues.
+
+There are 128 possible offsets c.
+
+This gives at most 8192 parameter pairs (13 bits), before accounting for duplicate schedules.
+
+The fixture uses a=3 and block offset c=17*b modulo H.
+
+If H and m are decoder-essential context fields, a and c alone define this schedule family.
+
+For a single block in this family, a four-bit seed tag plus a 13-bit parameter pair is a possible 17-bit payload before byte packing and format metadata.
+
+That is a major theoretical reduction compared with a general 117-bit selector, but only covers a tiny subset of all schedules.
+
+It is not a claim that all native outputs are encodable by that family.
+
+If the same output has multiple seeds or parameter pairs, choose a deterministic canonical representation or the shortest valid one under a declared policy.
+
+Candidate family T1 extends T0 across blocks:
+
+```text
+c_b = (c_0 + step*b) mod H
+```
+
+Under H128, c0 and step each require seven bits.
+
+One global odd multiplier requires six bits.
+
+A shared law can specify every schedule in the fixture with 20 bits for (a,c0,step), before seed sequence, mode, header, integrity, or fallback costs.
+
+The fixture's seed order is itself compact but chosen by the fixture generator.
+
+A generic format may encode seed IDs explicitly at four bits each or use a separately identified seed-sequence rule with its own cost.
+
+Ten explicit four-bit IDs cost 40 bits; if the law uses 20 bits, those payload components total 60 bits or eight bytes with final rounding.
+
+This is only a raw parameter-budget illustration, not a specified complete container or verified 8-byte result.
+
+A generic encoder must derive a valid representation from input bytes, not use the fixture generation parameters as an oracle.
+
+A decoder must regenerate the same sequence solely from the serialized law and agreed context.
+
+### Crucial anti-overfitting controls for T0/T1
+
+Use the existing 5 KB fixture as a positive calibration only.
+
+Generate a second native fixture using different a, c0, step, and seed order after the family is frozen.
+
+Include a fixture that is not in T0/T1, made from a deterministic digest-derived selection mask with exactly m positions.
+
+Include a fixture mixing simple and irregular blocks.
+
+Freeze the generation rules before inspecting proposed program outputs.
+
+Require a raw-rank fallback whenever no cheaper valid program exists.
+
+Measure all mode and parameter bits.
+
+Report native distribution coverage separately from best-case ratio.
+
+Never define a decoder rule that says "if this is the 5 KB sample, regenerate it".
+
+Do not store a full source or target-specific table in source code.
+
+### Fit strategy
+
+For each block, recover candidate seed witnesses using the existing Context and greedy membership logic.
+
+For a seed with unique symbols, the target directly determines the selected positions.
+
+For a stream with repeated symbols, a greedy witness need not be the only feasible schedule or one belonging to the shortest law family.
+
+For the first experiment it is acceptable to fit only canonical/unique schedules, provided this restriction is declared.
+
+A more complete search can use exact reachability constraints or enumerate the bounded 8192 program schedules.
+
+Avoid repeatedly building the full joint automaton for every candidate schedule.
+
+Compare masks or precomputed position vectors before sampling all RGB pairs.
+
+Use a small deterministic search with explicit bounds.
+
+Do not turn the first experiment into a huge optimizer sweep.
+
+### Fit success criteria
+
+The positive calibration reconstructs exactly from a serialized law packet in a separate process.
+
+The differently parameterized holdout also reconstructs.
+
+The irregular fixture does not accidentally receive an incorrect compact program.
+
+Fallback reconstructs that irregular fixture exactly.
+
+Full sizes include mode flags, parameters, seed choices, context and integrity.
+
+The encoder's program choice does not depend on target filename.
+
+The decoder can run in a directory with no source fixture.
+
+Report fitting and decode time separately if material.
+
+A program win on modularly generated fixtures is evidence of a useful restricted native coding family, not proof of novelty or external compression.
+
+## 4.5 Candidate C — Joint index versus cheaper witness
+
+The existing joint automaton is valuable because it counts distinct outputs and supports canonical rank/unrank across overlapping seeds.
+
+But the dense m86 domain is almost eight times the one-seed capacity, so eliminating seed-tagged duplicates saves little width compared with a simple four-bit seed ID and combination rank.
+
+Astra should quantify whether the automaton's construction cost is justified for different m and seed sets.
+
+A cheap native witness format may have the same byte size and much lower CPU cost for H128/m86.
+
+Do not remove the joint index; keep it as the mathematical reference.
+
+Compare the two under equal context and integrity framing.
+
+A joint rank may still have advantages for sparse selections, canonical identifiers, duplicate-heavy projected alphabets, or domains where seed overlap reduces a bit-width threshold.
+
+A full strategy can support multiple registered representations with a format mode and exact byte-cost selection.
+
+## 4.6 Candidate D — Native structural representation
+
+The raw RGB pairs have constrained channel values and temporal dependencies.
+
+The current field construction makes every rim RGB triple lie on a small saturated color path.
+
+An analysis can separate:
+
+- Color path index of each individual color.
+- Relationship between opposite sampled colors.
+- Temporal order and phase evolution.
+- Seed-dependent shifts and symmetry classes.
+- Selection schedule information.
+
+Ask whether a direct reversible phase/color-coordinate representation reduces complexity before temporal indexing.
+
+Do not assume opposite colors in the later field are always exact complements simply because the original reference field has complementary samples.
+
+Inspect the actual `wave_b_field.rs` and field math to establish the permitted relationship.
+
+A simple color-coordinate packing baseline may account for some of the 48-bit raw pair redundancy independently of Cadence time selection.
+
+The existence of a 270-pair alphabet across the frozen seed family is a useful small finite-domain fact, not a universal field-capacity bound.
+
+At most nine bits are needed to label 270 pair values, but a sequence of independently labeled pairs generally still needs far more bits than the temporal rank when selecting from a fixed stream.
+
+Compare these representation levels fairly.
+
+## 4.7 Candidate E — Temporal program for selectors across blocks
+
+The sequence of ten general joint ranks may look numerically irregular even though the underlying schedules follow a simple law.
+
+It may be more effective to reconstruct a rank from a schedule law than to predict decimal or binary rank values directly.
+
+Rank values are dependent on the lexical order of the entire union, including seed overlap.
+
+Two similar schedules need not have nearby joint ranks.
+
+Therefore a rank-delta compression experiment is weaker than a schedule-coordinate analysis unless its empirical gain is demonstrated.
+
+Possible model hierarchy:
+
+1. General rank fallback.
+2. Explicit seed plus combination rank.
+3. Single-block modular selection program.
+4. Shared cross-block program with per-block seed IDs.
+5. Optional sparse deviations to a shared program.
+
+Every program is a declared, bounded, reversible decoder language.
+
+No arbitrary executable code in an untrusted packet.
+
+Every patch position and value is counted.
+
+The total description should choose the simplest valid model by complete serialized byte cost.
+
+Astra should analyze whether corrections are cheaper in schedule space, symbol space, or rank space under the same native context.
+
+Do not bring back dense legacy residuals merely to make a chart look favorable.
+
+## 4.8 Candidate F — Cascading and recompression
+
+The earlier project envisioned cascading compression and proved recursive composition in a different residual/timemap regime.
+
+Do not equate that historical proof with a demonstrated K8J1/K8J2 cascade.
+
+A sequence of selectors generated from independent uniform native outputs is already close to the information-theoretic fixed-domain rank floor.
+
+Blindly recompressing it should not be expected to help.
+
+A shared-context wrapper is not a second independent compression law; it removes redundant repeated metadata.
+
+A meaningful cascade requires measured residual structure in the artifact stream.
+
+One layer must include all framing and reconstruction parameters for the inner layer.
+
+Require strict reduction at each accepted cascade layer or stop.
+
+Require a bounded layer count and total decoder work.
+
+The program-family experiment is a more direct test of remaining selector structure than generic repeated compression.
+
+---
+
+# Part V — External data: what to preserve and what to park
+
+## 5.1 Why the current approach was not enough
+
+K8E1 encodes arbitrary projected symbols using reachable prefixes and stored schedules.
+
+K8E2 removes duplicates but still uses uniform ranks within each finite output set.
+
+K8P1 and K8T1 add standard adaptive statistical coding, yielding net compression on Genesis.
+
+Neither tested Cadence prior produces a consistent advantage over the matched conventional model.
+
+The 4-bit temporal model is almost identical to the plain baseline in byte cost.
+
+The 1-byte aggregate deficit in 1548 bytes is not a meaningful benefit or a dramatic failure; it is evidence that this particular feature contributes little on these samples.
+
+The in-domain projected native calibration shows a larger predictive difference, consistent with the prior being aligned with a source generated by the same mechanism.
+
+That calibration is intentionally favorable and cannot establish cross-domain performance.
+
+Further small tweaks to prior masses or seed weighting on the same Genesis slices risk overfitting.
+
+Do not keep tuning those same slices until a one-byte win appears.
+
+## 5.2 If external research is reopened
+
+First articulate a new mechanism-specific hypothesis that is not merely a stronger ordinary text model.
+
+Examples worth evaluating rather than assuming:
+
+- A decoder-available structural state derived from independently decoded prefix that predicts a specific class of future data better than a matched non-Cadence state.
+- A reversible transform with a known mathematical relation to a class of externally occurring periodic or structured signals.
+- A finite program grammar whose primitives naturally match some external structures and whose description lengths beat matched ordinary primitives.
+- A native coding component integrated into a conventional codec, with an ablation that isolates the marginal value of that component.
+
+Astra should identify the target distribution where such a hypothesis is plausible.
+
+A universal-file claim is not a suitable research hypothesis.
+
+Freeze the mapping, training or fitting policy, and evaluation set before optimizing.
+
+Use distinct files, not just additional portions of the same Genesis file.
+
+Add simple baselines matched for context, parameter count, integrity overhead, and decoder assumptions.
+
+A strong conventional text compressor is essential for a practical compression claim.
+
+A matched conventional control is essential for a mechanism-specific attribution claim.
+
+Those are different comparisons and both are needed.
+
+## 5.3 Reversible representation caution
+
+The earlier historical blueprint proposes whitespace, punctuation, case, letters, and digits lanes.
+
+A lane transform can expose source structure but cannot discard information such as original spacing, byte order, newline type, punctuation, capitalization, or invalid UTF-8 unless the missing information is separately encoded.
+
+A normalization that changes bytes is not lossless unless reversal metadata is counted.
+
+A decoder dictionary derived from a target file cannot be treated as free shared knowledge.
+
+Do not resume the historical 2 KB full-Genesis target without a credible new mechanism, a precise version of the source, and a fair complete-artifact budget.
+
+The original vision does not imply that arbitrary data has low algorithmic complexity.
+
+The native mathematical research remains valid even if external general-purpose compression never becomes competitive.
+
+---
+
+# Part VI — Suggested research plan and milestones for Astra to revise
+
+## 6.1 Phase R0 — Review before implementation
+
+Objective: identify the best next experiment and avoid unnecessary project churn.
+
+Inputs: this handoff, the 314-file codebundle, historical notes and buildplan, and fresh M8.4 source if accessible.
+
+Required analysis:
+
+- Inspect exact K8J1 packet source and selector layout.
+- Inspect native source generator, joint automaton, and Context replay rules.
+- Verify byte accounting and the distinction between raw data and domain capacity.
+- Confirm what is actually installed and what is only proposed.
+- Compare direct schedule law with full-domain selector representation.
+- Identify at least one strong simple baseline that could falsify a claimed advance.
+- Rank ideas by scientific value, implementation effort, cost, and risk to existing evidence.
+
+Deliverable: a written strategy and proposed first experiment, no compulsory repo modifications.
+
+Stop rule: do not turn the review into a wholesale implementation campaign.
+
+## 6.2 Phase R1 — Shared context proof (suggested name M8.5a / K8J2)
+
+Objective: establish whether the projected 215-byte complete homogeneous native packet is achievable with the existing index.
+
+Do not change the 5 KB fixture.
+
+Create one isolated example, preferably `crates/k8dnz-core/examples/vision_m8_joint_batch.rs` after checking for conflicts.
+
+Provide encode and decode file commands.
+
+Reconstruct in separate processes.
+
+Use one shared explicit context and one global integrity digest.
+
+Build one joint index per context.
+
+Bound input, output, block count, and total work.
+
+Measure actual filesystem bytes, not an assumed size.
+
+Require exact external `cmp`.
+
+One targeted malformed-context or rank control and one integrity mutation are sufficient for the exploratory proof.
+
+Compare with the existing 770-byte fixture without rerunning a full suite.
+
+Report protection granularity tradeoffs.
+
+Stop when complete accounting and exact replay pass, or when a concrete blocker is documented.
+
+## 6.3 Phase R2 — Native baseline and law test (suggested name M8.5b)
+
+Objective: determine whether the fixture's temporal schedule can be represented much more cheaply and generalize to held-out native samples.
+
+Preserve K8J2 as the full-domain baseline.
+
+Define a versioned generic schedule-program family with exact bit costs.
+
+Add a witness encoding baseline with seed tag plus combination rank.
+
+Evaluate the known 5 KB fixture, one held-out modular family sample, and one irregular native sample.
+
+Use a fallback for unrepresentable or unprofitable laws.
+
+Record actual complete file sizes and byte-perfect replay.
+
+Do not count the generation script as an encoder result.
+
+If simple program encoding wins only on known modular fixtures, report that limitation clearly.
+
+Do not launch massive sweeps for more law families before evaluating this first hypothesis.
+
+## 6.4 Phase R3 — Matched mechanism comparison (suggested name M8.5c)
+
+Objective: quantify which gains depend on Cadence-specific emission ordering and which depend only on the finite generated domain or schedule grammar.
+
+Compare against:
+
+- Seed-plus-schedule baseline.
+- Bitmask baseline.
+- Fixed-context joint rank.
+- Generic program family with and without Cadence-specific structure.
+- Ordinary gzip/zstd on identical input and on the native selector stream.
+- Matched synthetic/non-Cadence control with clearly defined source domain.
+
+Keep comparison ledgers complete.
+
+Avoid changing multiple variables simultaneously.
+
+Measure encode and decode costs in addition to size if the result is material.
+
+Stop if improvements are explained entirely by shared-context packaging or general enumerative/program coding; document that as a valid finding.
+
+If a mechanism-specific benefit remains after ablation, define a fresh confirmatory experiment.
+
+## 6.5 Phase R4 — Native scalability only where warranted
+
+A larger sample size is valuable for throughput, index caching, memory use, or heterogeneous context testing.
+
+It is not valuable solely to reproduce the known formula 77N or 65+15N with more blocks.
+
+Do not request an arbitrary million-byte native fixture just to improve the percentage through overhead amortization.
+
+A useful scale test changes a scientifically relevant dimension, such as context diversity, selected-length distribution, or unknown schedule-law mixture.
+
+Keep resource caps explicit and report timeouts as resource outcomes, not unreachable data.
+
+## 6.6 Phase R5 — Decide whether to return to external data
+
+Use the findings from R1–R3 to identify a concrete generalization mechanism, if any.
+
+If no such mechanism emerges, park the independent-data work and preserve the existing negative results.
+
+If an idea emerges, define a small pre-registered cross-corpus comparison.
+
+Do not assume the prior K8T1 temporal model is a necessary foundation for future approaches.
+
+The native mechanism can remain a specialized generative representation even if the external compression direction is unproductive.
+
+## 6.7 Provisional decision matrix
+
+| Direction | Current evidence | Expected scientific value | Cost | Recommendation |
+|---|---|---|---|---|
+| Shared context K8J2 | Exact byte ledger projection | High engineering, moderate scientific | Low | First bounded proof after review |
+| Generic schedule laws | Actual fixture generated by affine law | High if held-out/fallback tested | Moderate | Next core investigation |
+| Simple witness baseline | Exact combinatorial capacity | High for attribution | Low | Pair with program experiment |
+| Native color-coordinate packing | Known color constraints | Moderate | Low–moderate | Analyze before implementation |
+| Cross-block bit packing | 3-byte projected saving | Low | Low–moderate | Defer |
+| Mixed-radix joint batch | 1-byte further projection | Low at 10 blocks | Moderate | Defer |
+| More Genesis prior tuning | No wins over plain | Low | Potentially high | Park |
+| Expand seeds/horizon indiscriminately | Domain bound and alias evidence | Unclear | High | Do not pursue blindly |
+| Legacy ARK/ApexTrace/timemap revival | Historical separate experiments | Unclear | High | Park |
+| Full formal M8.3b acceptance | Candidate controls pass, external review incomplete | High for formal release | High | Only with explicit need |
+
+This matrix is a proposed prioritization, not a directive to implement all rows.
+
+---
+
+# Part VII — Acceptance, accounting and reproducibility standards
+
+## 7.1 Minimum reporting fields for a new native proof
+
+```text
+format_id=
+recipe_id=
+field_id=
+horizon=
+selected_count=
+seed_count=
+block_count=
+raw_bytes=
+context_bytes=
+mode_bytes=
+program_bytes=
+selector_bytes=
+correction_bytes=
+framing_bytes=
+integrity_bytes=
+padding_bytes_if_separately_stored=
+stored_bytes=
+accounted_bytes=
+unaccounted_bytes=
+exact_roundtrip=
+negative_control=
+```
+
+Avoid double-counting bit padding already included in a stored byte field.
+
+Do not insist on every diagnostic line if a concise table provides the same evidence.
+
+Require `accounted_bytes == stored_bytes`.
+
+Require every per-artifact dependency to be serialized or part of a documented fixed decoder contract.
+
+Use a distinct name for projected byte budgets.
+
+## 7.2 Terminology for percentages
+
+Define size reduction as `(original_bytes - stored_bytes) / original_bytes * 100`.
+
+Define compression ratio as `original_bytes / stored_bytes`.
+
+A negative size reduction is expansion.
+
+A selector-only reduction excludes context and other mandatory fields and must be labeled.
+
+A complete packet includes all stored artifact bytes necessary under the declared compatible decoder.
+
+When multiple packets are summed, state the number of packets and whether each has separate integrity overhead.
+
+Do not quote the aggregate as a single-file measurement if it was not actually encoded as one file.
+
+## 7.3 Native packet reproduction reference
+
+The earlier handoff appendix contains exact reproduction commands for the 96-byte and 5 KB K8J1 proofs.
+
+No need to rerun those merely to read the strategy.
+
+If the next experiment compares new packets to old ones, use the same source fixture generator and exact old ledger.
+
+If verification is requested, build relevant examples once and use their executables for the separate encode/decode stages.
+
+Use temporary proof directories and avoid persistent verbose logs.
+
+## 7.4 M8.4 reproduction reference
+
+The following commands were successfully executed in the conversation (the flags match the observed runs).
+
+```bash
+cargo run -q --release -p k8dnz-core --example vision_m8_reachability
+cargo run -q --release -p k8dnz-core --example vision_m8_external_repr
+cargo run -q --release -p k8dnz-core --example vision_m8_distinct_repr
+cargo run -q --release -p k8dnz-core --example vision_m8_predictive
+cargo run -q --release -p k8dnz-core --example vision_m8_temporal_predictive
+```
+
+These are reference commands, not instructions to execute all five immediately.
+
+The experimental sources were generated in the owner's checkout using no-clobber Bash heredocs.
+
+All examples are additive, so historical files need not be overwritten.
+
+New code should not be pasted from this handoff over a live file that already exists.
+
+## 7.5 Security and format robustness caveats
+
+The current examples are bounded research prototypes, not production parsers for untrusted data.
+
+K8E1 and K8E2 use raw-content digests; unlike K8J1, their recorded digest construction does not bind all header bytes separately.
+
+K8P1 and K8T1 re-encode the arithmetic body to enforce a canonical payload, but their digest is also over raw content rather than a separately domain-bound full packet.
+
+A changed header that still decodes identically may not be detected in those formats; do not claim the same wrong-context integrity guarantees as K8J1.
+
+The digest-mutation tests demonstrate rejection of modified digest bytes, not comprehensive corruption or parser security.
+
+All new parsers need checked sizes, declared output bounds, rank validation, and canonical padding rules.
+
+The bit reader's zero extension is part of the experimental arithmetic coding convention and should not be treated as an unrestricted decoder input policy.
+
+Do not redesign these examples merely to harden an inactive research path.
+
+If production use is later intended, perform a distinct review of format compatibility, malformed inputs, resource exhaustion, integer overflow, and atomic output publication.
+
+---
+
+# Part VIII — Questions Astra should answer explicitly
+
+## 8.1 Native mathematical questions
+
+1. How much of the native result follows purely from representing a restricted finite output domain?
+2. How much is attributable to joint-union canonicalization rather than single-seed schedule ranking?
+3. Does the one-bit theoretical difference at H128/m86 translate into any byte-level benefit under matched framing?
+4. What is the smallest fully specified native representation that still covers all ten-block combinations under the existing context?
+5. What is the smallest generic temporal program family that covers the current fixture without hardcoding it?
+6. Can the encoder recover that law from native bytes reliably in the presence of seed aliases?
+7. Is a greedy canonical witness sufficient for law fitting in the current unique-pair domain?
+8. What changes if repeated output symbols occur within a seed stream?
+9. Are there structural simplifications of the joint count recurrence specific to the observed seed symmetries?
+10. When does a compact witness representation make the expensive joint automaton unnecessary for practical compression?
+11. Which field relationships are actually proven by the code and which are artifacts of the sample horizon?
+12. Does the B2 boundary at emission 129 change the useful native representation tradeoff, or merely enlarge the domain?
+13. Can a low-dimensional schedule grammar be evaluated with a simpler matched generator control?
+14. Is the selector sequence nonuniform under a meaningful native workload, beyond the deliberately simple fixture?
+15. What distribution of native workloads should future compression results represent?
+
+## 8.2 Engineering questions
+
+1. Can K8J2 reuse the existing index once without changing accepted APIs?
+2. Which parsing and integrity semantics should the homogeneous batch format use?
+3. What is the smallest safe additive example that demonstrates the 215-byte projection?
+4. How should final partial blocks be represented, or explicitly rejected?
+5. Should a future format support fixed contexts, explicit contexts, or both?
+6. If fixed contexts are allowed, how are their version identities protected and costs disclosed?
+7. How can we bound total resource consumption across many blocks without unnecessary instrumentation?
+8. What is the simplest method to compare seed-and-schedule, joint rank, and program modes under one matched ledger?
+9. How can the law search avoid repeatedly enumerating large domains?
+10. Is a two-level fallback enough, or does a mixed-mode per-block format pay for itself?
+11. What exact tests are necessary to protect the new format, without a broad regression campaign?
+12. What source files can remain frozen throughout the next phase?
+
+## 8.3 Scientific questions
+
+1. What is genuinely distinctive about the Cadence mechanism beyond a deterministic stream generator?
+2. Which observed improvements are standard arithmetic coding, enumerative coding, or header amortization?
+3. Can a specifically Cadence-derived temporal structure outperform a matched generic schedule model?
+4. What experimental controls would refute that claim?
+5. Is a conventional periodic or affine generator enough to reproduce the native savings?
+6. If so, what value remains in the exact geometric reconstruction and inverse math?
+7. What external source family has an independently motivated relation to Cadence time and field structure?
+8. What evidence would justify reopening the external prediction path?
+9. What evidence would justify leaving the project as a specialized native representation system?
+10. What should be considered a breakthrough rather than merely a smaller wrapper?
+
+---
+
+# Part IX — Owner preferences and project doctrine
+
+The owner wants the project to improve substantially while remaining faithful to the original reported mechanism.
+
+The owner values the remarkable native compression results and wants deep analysis before deciding the next strategy.
+
+Do not respond with an inflated claim that we already have a general-purpose 85–97% compressor.
+
+Do not treat the absence of current external advantage as a reason to erase the project or abandon its native mathematical research.
+
+Use exact fixed-point integer turns and deterministic ticks.
+
+Preserve the fixed frustum geometry and ordered two-dot emissions.
+
+The field law is a testable engineering choice, not a literal formula supplied by the original vision.
+
+No floating point or pi in core motion, field, rank or decoder logic.
+
+Visualization is optional and already reviewed by the owner; no new visual work is required.
+
+No audio or computational role for the hum has been established.
+
+No Python.
+
+Use short, comment-free Bash for local commands.
+
+Prefer one substantial experiment and a few focused controls to multiple installers and redundant tests.
+
+Do not run massive suites just because they exist.
+
+Do not remove those suites either.
+
+Preserve all old packet formats and reference results.
+
+Keep new implementations modular and independently versioned.
+
+Provide complete paste-ready files when coding is requested.
+
+Report actual runs separately from projections.
+
+Do not claim a local Git operation, compilation, or artifact verification if it did not happen.
+
+Astra should be skeptical, precise, creative, and implementation-driven.
+
+---
+
+# Part X — Disclosures and unresolved items
+
+## 10.1 Work performed in this handoff
+
+- Reviewed current conversation results for M8.4a–e.
+- Read current source sections for the native packet and 5 KB generator in the supplied bundle.
+- Read the prior handoff's native result ledger, mathematical acceptance boundary, and shared-context proposal.
+- Calculated source identities and additional numerical projections for the proposed analysis.
+- Consolidated all observed external packet tables and latest terminal output.
+- Added a research agenda and explicit alternative baseline hypotheses.
+- Archived selected previous notes and native source excerpts below with provenance labels.
+
+## 10.2 Work not performed
+
+No live Mac repository was accessed.
+
+No Git change, merge, commit, or push was made.
+
+No Rust source was modified by the authoring of this handoff.
+
+No new Cargo compilation, test, or native packet encode/decode was run.
+
+No new K8J2 artifact was generated.
+
+No temporal program packet was implemented or verified.
+
+No conventional gzip/zstd benchmark was executed in this handoff.
+
+No independent third-party audit or external novelty/literature search was conducted.
+
+No formal M8.3b acceptance campaign was completed.
+
+The raw Genesis fixture was not supplied separately to the handoff author; hashes and exact output sizes come from the owner's terminal.
+
+The five post-snapshot example implementations are available from the preceding conversation or the owner's live checkout, not in the supplied 18:22 UTC codebundle.
+
+The old handoff and build plan contain historical instructions that are intentionally preserved in appendices; they must not override current results.
+
+## 10.3 Decisions introduced by this document
+
+- Prioritize a low-risk shared-context packet proof before complex changes.
+- Treat direct modular schedule encoding as a strong competing baseline and candidate research family.
+- Use an explicit full-domain versus subset-domain distinction in all compression claims.
+- Park the tested predictive approach unless a new hypothesis is proposed.
+- Defer mixed-radix packing and larger-scale benchmarks until they answer a concrete question.
+- Recommend separate integrity profiles instead of conflating global and per-block protection.
+- Use provisional milestone names R0–R5 / M8.5a–c; Astra may revise these.
+
+These are recommendations for review, not owner-approved implementation requirements beyond the already established project constraints.
+
+---
+
+# Part XI — Archive navigation and priority
+
+The remainder of this document preserves technical material from earlier sources rather than repeating it in newly written prose.
+
+Appendix A includes the previous December 14 handoff's Parts I–IV, original lines 1–1157. It records the mechanism, accepted mathematical layers, native proof, exact selectors, and reproduction procedures.
+
+Appendix B includes selected M7j, M8.2 and M8.3a mathematical archival notes from the same prior handoff, lines 1706–2845.
+
+Appendix C includes the actual K8J1 packet and 5 KB generator source from the newest codebundle, so Astra can inspect serialization and fixture generation directly.
+
+Appendix D includes the original fixed-frustum buildplan in full as the geometry authority.
+
+The historical appendices are intentionally not a fresh instruction list. Statements such as "M8.4 pending" and "external-data question open" describe the earlier state, now superseded by Parts I–III above.
+
+The earlier context, exact capacity values, mathematical evidence, and observed native results are preserved without silently rewriting them.
+
+If an older appendix uses a different name for the field, consult the actual Rust enum and context serialized in the packet.
+
+If an earlier note contradicts the current terminal evidence, prioritize the latest observed evidence and document the difference.
+
+---
+
+# Appendix A — Historical continuation record through M8.3d
+
+Source: `Pasted text(20261214-182403).txt`, original lines 1–1157. Verbatim historical excerpt; next-action instructions are superseded by Parts 0–XI.
+
+# K8DNZ / The Cadence Algorithm
+## Comprehensive continuation record — December 14, 2026
+
+**Project:** K8DNZ (Rust)
+
+**Owner:** Stevan White
+
+**Development branch:** `vision/fixed-frustum-v1`
+
+**Local checkout:** `/Users/mymac/Desktop/K8DNZ`
+
+**Repository:** https://github.com/Y3LLOWVESTS/K8DNZ
+
+**Latest demonstrated experiment:** 5,160 native bytes to 770 stored bytes, exact reconstruction.
+
+**Latest formally accepted mathematical milestone:** M8.3a.
+
+**M8.3b:** installed, focused and matrix verification passed, formal acceptance incomplete.
+
+**M8.3c and M8.3d:** successful focused research demonstrations, not a new formal acceptance campaign.
+
+**Purpose:** resume immediately without losing mathematical results, implementation context, limitations or the owner's operating preferences.
+
+---
+
+# Part I — Current authority and immediate continuation
+
+## 1. Read this before any earlier document
+
+This is the latest handoff and supersedes earlier *next-action* instructions.
+
+It does not overwrite the original vision, accepted specifications, code or archived evidence.
+
+The historical appendices are included for technical continuity, not as instructions to rerun old installers, change branches or repeat tests.
+
+The previous notes end around the transition from M8.3a to M8.3b.
+
+Since then, the candidate joint automaton has been installed and exercised, seed symmetry has been investigated, and the experimental binary packet has been demonstrated on native samples of 96, 1,032 and 5,160 bytes.
+
+The owner's terminal outputs establish the latest round trips; this handoff does not claim a new execution or independent third-party audit.
+
+Use the actual checkout as the source of truth for exact current implementation details.
+
+Do not assume the older codebundle includes the post-M8.3a examples.
+
+Do not replace working files with older copies merely because they are present in the appendix.
+
+## 2. Paste this opening message into the next session
+
+> Continue K8DNZ / Cadence Algorithm on `vision/fixed-frustum-v1` in the existing Rust repository at `/Users/mymac/Desktop/K8DNZ`. Read the December 14 carryover first; its current-state sections override older proposed next steps. Use the live source or a new codebundle for implementation details. The fixed-frustum reconstruction and M1–M8.3a results are already established. M8.3b was installed; compilation, focused controls, 272-row matrix, matrix reproduction and parent matrix passed. The full workspace run was interrupted deliberately, and the independent external review CSV is still missing. Do not call this formal acceptance or restart the expensive verifier automatically.
+>
+> M8.3c verified seed overlap and the B2 emission-129 symmetry boundary. M8.3d demonstrated a K8J1 packet with explicit context and a 16-byte integrity digest. Verified native round trips are 96→70 bytes, 1,032→153 bytes and 5,160→770 bytes; exact byte comparisons passed. The latest 5 KB result is 85.077519% complete-packet reduction, 97.093023% selector-only reduction, and 6.7013:1. These are generated binary RGB-pair samples, not externally sourced text or arbitrary files. Do not inflate these claims.
+>
+> Prioritize a small M8.4 independent-data reachability experiment and held-out native controls before making claims of general compression. A focused shared-context packet experiment is also worthwhile, particularly if I ask for further native-size improvements, but treat it as a separately versioned representation experiment. Preserve K8J1. Investigate whether the mechanism's time and field structure gives an advantage beyond ordinary enumerative coding; do not assume that it does. Account for every stored bit and all decoder-side assumptions. Keep legacy ARK/ApexTrace/timemap and optimization sweeps parked.
+>
+> Provide complete paste-ready Rust files with paths and concise comment-free Bash. Do not use Python. Avoid excessive logs, regression suites, redundant testing, installers, branch setup and administration. Do not perform destructive Git operations or publish without my instruction. Prefer one meaningful experiment at a time and a small visible result. Report blockers, decisions and actual verification status separately from projections.
+
+## 3. Status at a glance
+
+| Area | State | Next action |
+|---|---|---|
+| Original geometry and visual review | Established, visual review closed by owner | Preserve |
+| M1–M4 | Exact motion, timing, inverse math verified | Reuse |
+| M5–M6 | Capacity, representation, reference/benchmark work | Preserve old evidence |
+| M7 | Field, seed and observation mathematics | Reuse; no new visual work |
+| M8.1 | Selectable-time addressability accepted | Reuse |
+| M8.2a | Combinatorial schedule indexing accepted | Reuse |
+| M8.2b | Distinct output indexing accepted | Reuse |
+| M8.2c | Canonical binary selector accepted | Reuse |
+| M8.3a | Bounded exhaustive joint oracle formally accepted | Keep frozen |
+| M8.3b | Scalable automaton candidate, focused/matrix pass | No automatic full rerun; acceptance pending |
+| M8.3c.1 | Seed overlap example ran successfully | Preserve observed table |
+| M8.3c.2 | Seed symmetry example ran successfully | Preserve boundary |
+| M8.3d | K8J1 native full-packet proof | Keep compatible |
+| Native 1 KB | 1,032→153, exact | Documented in updated README |
+| Native 5 KB | 5,160→770, exact | Preserve source and reproduction |
+| M8.4 | Held-out and external-data tests not executed | Recommended next scientific gate |
+| Shared context | Byte budgets only | Optional next native packet milestone |
+| M8.5 | Broader accounting and baselines pending | After reachability |
+| M8.6 | Novelty assessment pending | Compare known enumerative approaches |
+
+## 4. Non-negotiable operating instructions
+
+- Rust for the algorithm and new examples.
+- Bash for local scripts.
+- No Python.
+- No shell comments inside paste-ready Bash blocks.
+- Fixed-point integer turns and exact ticks in core.
+- No floating point or π in core motion, field, ranking or decoding.
+- Visualization may use configurable π/tau but cannot influence core outputs.
+- Keep original geometry, accepted fields and existing reference bytes stable.
+- Avoid unnecessary full-suite runs; choose focused controls that test the changed surface.
+- Avoid unnecessary logs, installers, administrative wrappers and repeated matrices.
+- No blanket cleanup, force checkout, reset, deleting unknown files or overwriting uncommitted work.
+- No Git operations unless needed and authorized by the owner.
+- No target file lookup or expected-answer lookup by the decoder.
+- Count all per-artifact required metadata and correction bytes.
+- Never imply arbitrary external data compression from native round trips.
+- Do not promise work later or pretend the owner's live repository is accessible.
+
+The owner explicitly interrupted the long regression run because redundant tests and logs were slowing development.
+
+This is not an instruction to remove already accepted tests or evidence.
+
+It is an instruction to avoid running expensive unrelated suites for every incremental research change.
+
+A useful next experiment should compile once and print a compact summary; one byte comparison and one targeted negative control are often enough at the exploratory stage.
+
+## 5. Git and filesystem checkpoint
+
+The reviewed parent before M8.3b was:
+
+```
+0eb5da4c83029f358fa82467315ba88d5dd61149
+```
+
+The owner later executed `git add .` and committed the new research and README on the development branch:
+
+```
+9bf82fc updated readme + how to reproduce result + 85% complete total compression on 1kb sample
+91a4d69 updated readme - added animation
+```
+
+The first commit reported 15 files changed, 4,651 insertions, 434 deletions.
+
+The second commit added the GIF and four README lines (two changed files).
+
+At that point the owner showed:
+
+```
+On branch vision/fixed-frustum-v1
+nothing to commit, working tree clean
+```
+
+The owner accidentally pushed `main` twice; both responses were `Everything up-to-date`.
+
+This did not remove the local development commits.
+
+The assistant recommended pushing the development branch; no subsequent successful push output is present in the supplied conversation.
+
+Do not claim the new branch was published, merged into main or selected as the GitHub default branch.
+
+The 5 KB example was created and run after those commits; its Git status is not confirmed.
+
+The current HEAD may be later than `91a4d69` if the owner made changes outside the recorded session.
+
+If needed, use only read-only inspection first:
+
+```bash
+cd /Users/mymac/Desktop/K8DNZ
+git status --short --branch
+git log -3 --oneline
+```
+
+Do not ask the owner to repeat this if they have supplied a fresh status or bundle.
+
+A duplicate root `UPDATED_BUILDPLAN.MD` was copied from the docs location to satisfy the earlier installer. It was included in `9bf82fc`.
+
+Its recorded SHA-256 was `273306fbb1f7019e75654cfd023e5634c86ff1459b566dcf5034a567e8cf813a`.
+
+Do not delete either plan copy as part of unrelated research.
+
+On interactive macOS zsh, avoid using `path` as a loop variable: it is tied to PATH.
+
+An earlier script accidentally broke command discovery this way. The issue was corrected.
+
+## 6. Environment and evidence locations
+
+The recorded development machine is an Intel 2019 MacBook Pro.
+
+The updated README records Rust/Cargo 1.96.1; confirm only if a toolchain difference is relevant.
+
+The workspace consists of core, CLI and ApexTrace packages.
+
+Existing warnings (not new experiment failures):
+
+- `unused imports: same_free, same_lock, same_quant` in `crates/k8dnz-core/src/recipe/format.rs`.
+- `gen_pred_stream_with_omega is never used` in `crates/k8dnz-core/src/lane/mod.rs`.
+
+Do not modify legacy code merely to remove these warnings.
+
+Accepted evidence directories:
+
+| Milestone | Directory |
+|---|---|
+| M8.1 | `artifacts/logs/m8.1/run.1DE9uh` |
+| M8.2a | `artifacts/logs/m8.2a/run.NsXV8w` |
+| M8.2b | `artifacts/logs/m8.2b/run.d7TED6` |
+| M8.2c | `artifacts/logs/m8.2c/run.o53jwn` |
+| M8.3a | `artifacts/logs/m8.3a/run.B4L19M` |
+| M8.3b candidate | `artifacts/logs/m8.3b/run.jRUEit` |
+
+Verified external protective snapshot:
+
+```
+/Users/mymac/Documents/K8DNZ-checkpoints/m83a-before-m83b.Zm6uo5
+```
+
+The snapshot was taken before the candidate installation and must be preserved.
+
+The 96-byte packet proof directory was:
+
+```
+/var/folders/nw/36byqj_s4_v5bz8zd_w52_680000gn/T/tmp.aeBZR1Z076
+```
+
+The 5 KB proof directory was:
+
+```
+/var/folders/nw/36byqj_s4_v5bz8zd_w52_680000gn/T/tmp.in2o4wWR7j
+```
+
+Temporary directories may disappear; the paths are provenance, not a durable dependency.
+
+Do not make future reproduction require the temporary proof directory.
+
+The old Astra review kit files `joint_counts.csv`, `protect_checkpoint.sh` and `verify_review.sh` were referenced but not supplied in the current handoff materials.
+
+The M8.3b candidate source ZIP and installer are available in the conversation materials, but the installed files are already present in the owner's checkout according to successful terminal runs.
+
+## 7. Source provenance and priority
+
+The newest available earlier bundle in this session was `codebundle(20261214-062655).md`, still the pre-M8.3b source snapshot (306 file sections).
+
+`NOTES3(7).MD` contains the later Astra review and earlier accepted M8.3a evidence.
+
+`UPDATED_BUILDPLAN(10).MD` describes the fixed-frustum baseline and original modeling decisions.
+
+`Pasted text(20261214-060702).txt` contains the independent Astra review with the proposed joint automaton tests.
+
+`k8dnz_m83b_candidate_sources.zip` contains the four candidate source files; its exact code is not necessarily identical to any post-install local edits.
+
+The updated README in the earlier conversation is a 1 KB checkpoint README, not a verified 5 KB README.
+
+The current conversation contains the later 5 KB generator, round-trip commands and full output.
+
+In a fresh session prefer a new codebundle from the actual branch if implementing against post-M8.3a source.
+
+Read only the relevant file sections rather than asking to re-upload all historical notes every turn.
+
+Where an old handoff says M8.3b was never installed, that is historical and superseded by section 13 below.
+
+Where the old README prioritizes Genesis1 92–95% and production artifacts, that is historical and superseded by the current fixed-frustum research plan.
+
+---
+
+# Part II — Mechanism and mathematics that must remain intact
+
+## 8. Original account versus engineering model
+
+Original account, as established during the reconstruction:
+
+- Three circles A, B and C have equal circumferences.
+- B is the small lower rim of a stationary upright truncated cone.
+- A and C dots move in opposite directions at different steady speeds.
+- Simultaneous arrival along an inferred horizontal centerline triggers transfer.
+- Both dots spiral up in tandem on opposite sides.
+- Both reach the upper centerline simultaneously.
+- The local changing color field determines each dot's departing color.
+- Incorrect timing may produce a different pair or no pair.
+- A black background and steady high-frequency hum were reported; no computational role for the hum has been established.
+
+Engineering assumptions, explicitly separable:
+
+- Tangent ring layout and exact inward contact points.
+- Numerical radii, height, starting phases, angular velocities and climb duration.
+- Integer ticks as time coordinates.
+- Exact rather than approximate contact gate in the public recipe.
+- Instantaneous velocity change at transfer but no positional discontinuity.
+- Field formulas, sampling and reset rule.
+- Optional departure animation after emission consumes no core ticks.
+
+Do not assert that a chosen field equation was literally specified in the original vision.
+
+The owner reviewed the visualization and decided further visual verification was unnecessary.
+
+Preserve the latest animation as explanatory media, not independent mathematical evidence.
+
+## 9. Reference fixed-v1 equations
+
+Define Q = 2^32, Hturn = Q/2, U = Q/256.
+
+Use `H` elsewhere for an emission horizon, so do not confuse Hturn with H.
+
+A initial phase Hturn; C initial phase 0.
+
+A advances 5U per free tick.
+
+C retreats 7U per free tick.
+
+The inward contact phases are A=0 and C=Hturn.
+
+Both equations reduce to odd-multiplier congruences modulo 256:
+
+```
+5n ≡ 128 (mod 256)
+7n ≡ 128 (mod 256)
+```
+
+The earliest positive simultaneous contact is tick 128.
+
+At tick 32 and 96 the local phase values match, but these are false contacts.
+
+At transfer A changes local angular coordinate from 0 to Hturn, C from Hturn to 0.
+
+Their world-space positions do not change.
+
+With base radius 128, upper radius 256 and height 640, the section radius at climb step j is 128+j and height is 5j.
+
+The climb has N=128 ticks, shared increment 3U and a fixed half-turn separation.
+
+A travels 1.5 revolutions, reaches phase 0; C reaches Hturn.
+
+The first authorized emission is tick 256.
+
+The reference cycle length is 256 ticks.
+
+Shifted-v1 cycle length is 255 ticks.
+
+Absolute time survives reset.
+
+The two positions must both satisfy their corresponding upper-rim diameter condition before emission.
+
+There is no snapping, silent missed-contact rescue, extra tick or forced emission.
+
+The original reference field and later Wave-B / Wave-B2 research fields are distinct.
+
+The original 16-emission fixed-frustum reference SHA-256 is:
+
+```
+e912e64067b89d53f0bd11e9c32eede2f426aae692a0d4e096401544dcec5aa6
+```
+
+Do not confuse this with the selected Wave-B demo SHA-256:
+
+```
+dca06a67a65564b9846329b53a4dbf200727b7a746977144b896918a88edc1cb
+```
+
+## 10. Established mathematical layers
+
+M1: solve simultaneous modular contacts, including existence and failure.
+
+M2: direct closed-form trajectory and emission access, independent of iterating every tick.
+
+M3: periodicity, resonance and symmetries.
+
+M4: inverse constraints for color pairs and seeds.
+
+M5: exact sequence capacities, timing representation, canonical sequence selectors and byte accounting.
+
+M6: reference specification and performance characterization.
+
+M7: field families, seed observability, exact sequence inversion, minimum observations and observation/deadline tradeoffs.
+
+The M7 B2 work establishes full 32-bit seed identifiability for appropriately chosen ordered observations at declared schedules, not arbitrary-data representability.
+
+The M8 work treats real authorized emissions as the selectable symbols.
+
+The old timemap experiment used a different generator and search; it is not interchangeable with the new index.
+
+## 11. Exact finite-domain indexing
+
+Define a generated source for seed s as `G_s(1), ..., G_s(H)`.
+
+Each element is an ordered six-byte RGB pair (A first, C second).
+
+A legal schedule is a strictly increasing sequence of one-based emission indices:
+
+```
+1 <= n_1 < ... < n_m <= H
+```
+
+The resulting output is the concatenation of the selected pairs.
+
+With one seed the total number of schedules is C(H,m).
+
+The number of *distinct output sequences* is at most C(H,m).
+
+Equality holds if all H symbols in the source are distinct.
+
+Repeated symbols can collapse multiple schedules to one output.
+
+The colex schedule rank is:
+
+```
+R = sum over i=1..m of C(n_i-1,i)
+```
+
+Lexicographic output rank is a different ordering and must not be silently substituted for colex.
+
+For a union of seed domains, count the distinct outputs once rather than counting every seed-tagged witness.
+
+With a finite seed set S, define:
+
+```
+D_s(H,m) = number of distinct length-m outputs under seed s
+D_joint(H,m) = cardinality of union over s in S of reachable outputs
+D_joint <= sum_s D_s <= |S| C(H,m)
+```
+
+One seed must support the entire output. Do not splice per-symbol across different seeds unless declaring a completely new model with separate accounting.
+
+The empty output is a singleton domain regardless of seed aliases.
+
+A fixed-width binary rank uses the bit length of D-1, or zero if D=1.
+
+Stored bytes = ceil(bits/8), with unsigned big-endian bytes and canonical zero leading padding.
+
+Rank must be strictly less than D.
+
+A rank outside its domain, malformed payload or incorrect padding must be rejected.
+
+The decoder needs a versioned interpretation of the context, not merely the integer rank.
+
+The original 96-byte Wave-B demonstration used seed 0, 128 available emissions and every eighth emission.
+
+The single-seed schedule capacity is exactly 93,343,021,201,262,177,400.
+
+Colex selector: `04A9FCC60446D0E770`.
+
+Lex selector: `02EA1A2CA1059D6310`.
+
+Both use 67 meaningful bits and nine stored bytes.
+
+Wrong seed 1 with the old lex selector returned 96 bytes but two bytes differed (one-based positions 24 and 72).
+
+Encoding that target under seed 1 correctly rejected it as unreachable.
+
+This control motivated binding context to the packet integrity check.
+
+---
+
+# Part III — M8.3 exact joint index and subsequent experiments
+
+## 12. Accepted M8.3a foundation
+
+Specification: `vision-m8-joint-union-oracle-v1`.
+
+M8.3a is the deliberately small exhaustive oracle.
+
+Maximum horizon 16, seed count 16, tagged schedule budget 205,920, checked u128 counts.
+
+It is not the scalability limit of the full Cadence mechanism.
+
+Formal result: 446 passing workspace tests, zero failures, one ignored release benchmark.
+
+1,593 reduced domains and 9,021 target checks passed.
+
+72 production rows were accepted and reproduced.
+
+The independent earlier review reproduced 2,088 M8.2c rows and 72 M8.3a rows byte for byte.
+
+Across 64 nonempty M8.3a rows:
+
+```
+tagged_schedules=18360
+joint_distinct=7400
+shared_outputs=4336
+cross_seed_redundancy=10960
+aggregate_redundancy_percent=59.694989
+```
+
+This is cross-seed representation redundancy in the declared probe domains, not compression of an external file or an estimate for all 2^32 seeds.
+
+The actual tested seed family, in increasing unsigned order:
+
+```
+00000000
+00000001
+0000FFFF
+00010000
+12345678
+7FFFFFFF
+80000000
+80008000
+FFFFFFFF
+```
+
+These are selected probes, not a random statistical sample.
+
+For H=8, m>0, the exact patterns are:
+
+| Recipe and beta | D_joint |
+|---|---|
+| Fixed beta2 | 4 C(8,m) - C(7,m) |
+| Fixed beta7 | 3 C(8,m) |
+| Shifted beta2 | 4 C(8,m) - C(7,m) |
+| Shifted beta7 | 6 C(8,m) - 3 C(7,m) |
+
+B and B2 agree at these horizons; the review identified actual shared prefixes and overlaps rather than just matching numbers.
+
+Higher-order intersections matter. Pairwise counts alone do not determine the union of three or more sets.
+
+## 13. M8.3b — installed candidate and exact acceptance boundary
+
+Candidate specification: `vision-m8-joint-automaton-v1`.
+
+Installed files:
+
+- `docs/vision-m8.3b.md`
+- `docs/vision-evidence-m8/m8.3b/joint_automaton.rs`
+- `crates/k8dnz-core/tests/vision_m8_joint_automaton.rs`
+- `scripts/verify_m8_joint_automaton.sh`
+
+Earlier install attempts stopped on branch and build-plan path requirements.
+
+The branch issue was resolved, and a compatibility build-plan copy was created at repository root.
+
+The installer subsequently created the verified external snapshot and installed the four files.
+
+Observed verifier stages passed in `run.jRUEit`:
+
+- preflight
+- snapshot-preflight
+- compile
+- focused
+- matrix
+- matrix-reproduced
+- parent-matrix
+- reference-build
+
+The owner interrupted the workspace-regression stage deliberately.
+
+The verifier script places the original reference stream length, digest and byte comparisons between the reference build and the workspace-regression call. Reaching workspace regression is consistent with those checks having passed, but the final acceptance marker and complete evidence manifest were not produced. Inspect the saved run if formal proof is needed; do not fabricate a final marker.
+
+The external review CSV was not available for comparison.
+
+The candidate's local 272-row production matrix uses a second exact support-count method and reproduced byte-for-byte in a second run.
+
+The test plan included 3,850 binary domains, 17,174 targets and 2,048 independent ordered intersection controls.
+
+The candidate script expects 452 passed, zero failed, one ignored in its frozen full workspace suite; this number is an expectation, not an observed full-suite result for M8.3b.
+
+Do not call M8.3b formally accepted simply because the later packet examples worked.
+
+Do not rerun the complete candidate verifier automatically. If formal acceptance becomes necessary, reconcile the existing run and missing fixture first, then obtain explicit approval for the costly remaining work.
+
+## 14. Joint automaton implementation model
+
+`JointAutomaton<T>` is generic over copyable, ordered symbols.
+
+Production symbols are `[u8; 6]`.
+
+For each original seed, store the earliest next unread cursor after greedily matching the current prefix.
+
+A dead seed receives sentinel 255 and never becomes live again.
+
+Store remaining selected length r in the state.
+
+The cursor can legitimately equal H, so it must not be confused with the dead sentinel.
+
+At a state with r symbols remaining, a next symbol can appear at a position no later than H-r (zero-based).
+
+Collect the sorted union of feasible next symbols across live cursors.
+
+For each candidate symbol, advance every supporting seed to the first occurrence plus one and mark the others inactive.
+
+Greedy prefix matching is sufficient: it ends at or before any other embedding of the same prefix in each stream, leaving a superset of possible suffixes.
+
+Terminal r=0 with at least one live seed contributes one distinct output.
+
+A terminal with two or more live original seeds contributes one shared output as well.
+
+All dead contributes zero.
+
+Sum branch counts once for each different next symbol, even if several different symbols lead to the same next state.
+
+Memoize exact suffix counts, not complete output sets.
+
+For ranking, add continuation counts of all lexicographically earlier branches and follow the target symbol.
+
+For unranking, subtract whole branches until the residual rank lies within one branch.
+
+Recover all supporting seed IDs and earliest one-based schedules by independent greedy rescans.
+
+Canonical witness is the smallest unsigned supporting seed, not the first seed the encoder happened to use.
+
+The fixed domain permits 1–16 seeds, H≤128, 0≤m≤H.
+
+Default resource limits: 250,000 newly evaluated nonterminal states and 30,000,000 inspected positions per construction.
+
+Rank and unrank each have separate position budgets. Witness scanning is charged to unrank.
+
+All counts use checked u128. Resource failure and arithmetic overflow are not `Unreachable` results.
+
+A 14-seed disjoint unique-stream H128/m64 case fits u128; 15 disjoint such streams overflow.
+
+Sixteen identical streams can have a representable distinct union even when the nominal seed-tagged schedule count overflows.
+
+Do not reject a valid union merely because a diagnostic tagged product overflows.
+
+The source archive appendix includes the actual candidate automaton and specification for inspection.
+
+## 15. Verified joint demo
+
+Nine-seed tagged schedule count: `840087190811359596600`.
+
+Distinct joint length-16 count: `484140640736051727985`.
+
+The domain is approximately 5.1867 times the single-seed domain.
+
+Exact rank of the selected Wave-B beta2 target: `287025560065507305718`.
+
+Selector: `0F8F47A2272A1BA8F6`.
+
+Meaningful bits: 69.
+
+Stored bytes: 9.
+
+Supporting seeds: `00000000`, `00010000`, `80008000`.
+
+Canonical seed: `00000000`.
+
+Canonical schedule:
+
+```
+8,16,24,32,40,48,56,64,72,80,88,96,104,112,120,128
+```
+
+The expected rank was independently computed during the earlier review and subsequently matched the actual example.
+
+This expands the represented domain without expanding the selector's byte width for this specific target.
+
+It does not make a single 9-byte selector sufficient for every conceivable 96-byte sequence.
+
+## 16. M8.3c.1 — ordered seed overlap
+
+New example: `crates/k8dnz-core/examples/vision_m8_seed_overlap.rs`.
+
+Command already executed successfully:
+
+```bash
+cargo run -q -p k8dnz-core --example vision_m8_seed_overlap
+```
+
+The example generated the nine fixed-v1 Wave-B beta2 prefixes of length 128 and used the positions of common unique symbols to count common ordered subsequences.
+
+Across 36 unordered seed pairs:
+
+| Classification | Count |
+|---|---:|
+| Identical ordered prefix | 1 |
+| Same alphabet, reordered | 3 |
+| Partial overlap | 24 |
+| Disjoint | 8 |
+
+Seed `12345678` is disjoint from all eight other probe streams in this context.
+
+Seed 0 and `80008000` have identical first 128 ordered pairs.
+
+Seed 0 and `80000000` have two 64-symbol halves in opposite order (X,Y versus Y,X).
+
+The exact common ordered-subsequence count for the latter pair is 2 C(64,m) for 1≤m≤64 and zero for m>64.
+
+At m=0, the empty sequence is shared once, not twice.
+
+| m | Common outputs (seed 0 and 80000000) |
+|---:|---:|
+| 1 | 128 |
+| 2 | 4032 |
+| 16 | 977053874159160 |
+| 64 | 2 |
+| 65 | 0 |
+
+Seed 0 and `00010000`: 124 common symbols and 54,343,522,959,994,671,601 common length-16 outputs (about 58.22% of the single-seed domain).
+
+Seed 0 and `00000001`: 122 common symbols and 41,174,518,182,907,056,453 common length-16 outputs (about 44.11%).
+
+Same alphabet does not imply same ordered output domain. For the half-rotation the common length-16 count is only about 0.001047% of C(128,16).
+
+The example's unique-symbol position algorithm is not a general repeated-symbol intersection oracle.
+
+Do not extend its proof to repeated streams without adapting the mathematics.
+
+## 17. M8.3c.2 — temporal symmetry boundary
+
+New example: `crates/k8dnz-core/examples/vision_m8_seed_symmetry.rs`.
+
+Command already executed successfully:
+
+```bash
+cargo run -q -p k8dnz-core --example vision_m8_seed_symmetry
+```
+
+The example used `ClosedForm::emission_at(NonZeroU64)` and `WaveBField::sample_landing`, not a raised Context horizon.
+
+This preserves the Context H≤128 limit while probing emission 129 directly.
+
+Observed boundary:
+
+| Recipe | Cycle ticks | Tick 128 | Tick 129 | Pulse 128 | Pulse 129 |
+|---|---:|---:|---:|---:|---:|
+| fixed-v1 | 256 | 32768 | 33024 | 0 | 256 |
+| shifted-v1 | 255 | 32640 | 32895 | 0 | 127 |
+
+Here Tick 128 means the absolute tick of emission 128, not simulator tick 128.
+
+Plain Wave-B beta2 and beta7 each had eight distinct probe prefixes at both 128 and 129.
+
+The probe alias `00000000` versus `80008000` persisted at that boundary for plain B.
+
+Modulated B2 beta2 and beta7 each changed from eight to nine distinct prefixes at emission 129.
+
+The alias's first observed difference was emission 129 in all four tested recipe/beta combinations.
+
+Exact B2 pair values at emission 129:
+
+| Recipe | Beta | Seed 0 | Seed 80008000 |
+|---|---:|---|---|
+| fixed-v1 | 2 | 00ACFFFF6B00 | 00A6FFFF7100 |
+| fixed-v1 | 7 | FF35000076FF | FF3B000070FF |
+| shifted-v1 | 2 | 00FF67FF008C | 00FF6AFF0089 |
+| shifted-v1 | 7 | FF00A700FF82 | FF00A400FF85 |
+
+The effective seed transformation cancels the two relevant phase displacements for that alias in plain B; the B2 pulse breaks the cancellation at the observed threshold.
+
+The older M7 full-seed observation proofs and this nine-probe boundary experiment have different scopes.
+
+Do not infer universal H129 injectivity from nine probes.
+
+Do not silently substitute B2 for B in existing packet fixtures even when the first 128 outputs match.
+
+## 18. M8.3d — binary packet example
+
+New file: `crates/k8dnz-core/examples/vision_m8_joint_packet.rs`.
+
+Its implementation compiled and completed independent encoder and decoder processes on the owner's machine.
+
+The example imports the existing Context and SelectorLayout modules and the candidate JointAutomaton by repository-relative paths.
+
+No new dependency was required; existing BLAKE3 support is used.
+
+The CLI interface is:
+
+```
+vision_m8_joint_packet demo OUT
+vision_m8_joint_packet encode IN OUT
+vision_m8_joint_packet decode IN OUT
+```
+
+The current encoder chooses fixed-v1, Wave-B beta2, H128, and the explicit nine-seed family.
+
+It rejects empty inputs, inputs not divisible by six, lengths over 768 bytes and unreachable targets.
+
+The decoder accepts the serialized allowed recipe and field identifiers, validates dimensions and sorted distinct seeds, reconstructs from the rank, checks the integrity digest and only then writes the output.
+
+The exact current implementation should be checked in the live source before altering the format. The following layout is recorded from the successful implementation conversation, not a fresh inspection of the later source file.
+
+K8J1 body:
+
+| Offset | Field | Bytes |
+|---:|---|---:|
+| 0 | ASCII K8J1 | 4 |
+| 4 | Recipe ID | 1 |
+| 5 | Field ID | 1 |
+| 6 | Horizon | 1 |
+| 7 | Selected pair count | 1 |
+| 8 | Seed count | 1 |
+| 9 | Sorted big-endian u32 seeds | 4×seed count |
+| 9+4S | Canonical selector | determined by D |
+| After selector | Truncated BLAKE3 digest | 16 |
+
+Recipe IDs: fixed=0, shifted=1.
+
+Field IDs: Triangle2=0, Triangle7=1, Modulated2=2, Modulated7=3.
+
+Digest domain string: `K8DNZ-JOINT-PACKET-V1`.
+
+The hash covers the domain string, the body preceding the digest and the reconstructed raw bytes.
+
+The digest binds the packet context and decoded content, but is unkeyed and is not cryptographic authentication against someone who can rewrite and rehash the artifact.
+
+The current context uses 9+4×9 = 45 bytes.
+
+No target file is supplied to decode.
+
+The decoder does require a compatible version of the Cadence implementation; its executable size is outside the packet size calculation.
+
+All context bytes serialized in K8J1 count toward complete-packet size.
+
+For a one-block native demonstration, the digest rejection test altered byte 5 from field ID 0 to 2. These fields agree through H128 for the tested context, so merely comparing reconstructed data could miss that context change. The unchanged digest rejected the altered body.
+
+Observed `REJECTED: context or integrity mismatch` and `WRONG_CONTEXT_REJECTION=PASS`.
+
+The packet decoder did not write the rejected output.
+
+This is a successful wrong-context integrity control, not a full security audit.
+
+## 19. Native packet results — 96 bytes
+
+```
+demo_bytes=96
+distinct_outputs=484140640736051727985
+rank=287025560065507305718
+selector=0F8F47A2272A1BA8F6
+selector_bits=69
+selector_bytes=9
+context_bytes=45
+integrity_bytes=16
+source_bytes=96
+packet_bytes=70
+ENCODE=PASS
+canonical_seed=00000000
+schedule=[8,16,24,32,40,48,56,64,72,80,88,96,104,112,120,128]
+supporting_seeds=3
+decoded_bytes=96
+DECODE=PASS
+EXACT_ROUNDTRIP=PASS
+REJECTED: context or integrity mismatch
+WRONG_CONTEXT_REJECTION=PASS
+```
+
+Complete size reduction = 27.083333%.
+
+Selector-only reduction = 90.625000%.
+
+The selector occupies 9 bytes; total overhead is 61 bytes.
+
+This proof is no longer merely a shared-context selector experiment: the explicit finite seed context and integrity tag are counted.
+
+It remains a native reachable target.
+
+## 20. Native packet results — 1,032 bytes
+
+New file: `crates/k8dnz-core/examples/vision_m8_large_sample.rs`.
+
+Two independently generated 516-byte blocks, 86 ordered color pairs per block.
+
+Seed 0 schedule keeps i mod 3 ≠ 0 for 1≤i≤128.
+
+Seed `12345678` schedule keeps i=1 or i mod 3 ≠ 1.
+
+Both have exactly 86 indices.
+
+Both use fixed-v1, Wave-B beta2, H128.
+
+Distinct joint length-86 outputs:
+
+```
+90329032070790438934785099419636400
+```
+
+Both blocks have 117 meaningful rank bits and 15 stored selector bytes.
+
+| Block | Rank | Selector |
+|---:|---:|---|
+| 1 | 14435425102391469203686131096836305 | 02C7B8AE22A8D6CF588F2FC04758D1 |
+| 2 | 55846206234921176438774536511068288 | 0AC16E388A2A311FE9ECFC1D9A9880 |
+
+Canonical seed 0 supports block 1 (two supporting seeds).
+
+Canonical seed `12345678` supports block 2 (one supporting seed).
+
+Each K8J1 packet is 76 bytes = 45 context + 15 selector + 16 integrity.
+
+Combined framing uses one byte for the first packet length, followed by the two packets. The second consumes the rest of the file.
+
+Observed:
+
+```
+EXACT_ROUNDTRIP=PASS
+SOURCE_BYTES=1032
+COMPRESSED_BYTES=153
+COMPRESSION=85.174419%
+COMPRESSION_RATIO=6.7451:1
+```
+
+30 selector bytes, 90 context bytes, 32 digest bytes, one framing byte.
+
+Selector-only reduction: 97.093023%.
+
+Total saved bytes: 879.
+
+The 96-byte and 1 KB trials changed selection density, not just input size.
+
+Do not claim the difference in reduction is a pure size-scaling effect.
+
+## 21. Native packet results — 5,160 bytes
+
+New file: `crates/k8dnz-core/examples/vision_m8_sample_5kb.rs`.
+
+Ten 516-byte blocks generated from the nine declared probe seeds, with seed 0 used again for the tenth block.
+
+For block index b=0..9, keep each emission i=1..128 satisfying:
+
+```
+(3*i + 17*b) mod 128 >= 42
+```
+
+Since gcd(3,128)=1, this visits all residues exactly once for every b and selects precisely 86 of them.
+
+This is a deterministic native fixture, not randomly generated text and not a random binary benchmark.
+
+The schedules differ by block; the test does not simply concatenate ten copies of the same byte sequence.
+
+The field and recipe are unchanged.
+
+The capacity is the same as the 1 KB length-86 block capacity, and each block uses 117 bits, 15 stored selector bytes and 76 total K8J1 bytes.
+
+The exact observed ranks and selectors:
+
+| Block | Input seed | Canonical seed | Supporting seeds | Rank | Selector |
+|---:|---|---|---:|---:|---|
+| 1 | 00000000 | 00000000 | 2 | 49453257255375111397651228919176607 | 09863BDC4D3E5F819BCCB3CBF59D9F |
+| 2 | 00000001 | 00000001 | 1 | 90326895626090165278000012890713807 | 116575B4D600AE451AECB9619BAECF |
+| 3 | 0000FFFF | 0000FFFF | 1 | 51040253822881853563172696333079478 | 09D47A92C612CBEC7FA3F182F5D3B6 |
+| 4 | 00010000 | 00010000 | 1 | 24520454142883634096535054589425676 | 04B8F3A475FD292E9AB51F12B4F80C |
+| 5 | 12345678 | 12345678 | 1 | 57746429739538526037268745850546992 | 0B1F1E69D4B3AC983E0892EC5D6B30 |
+| 6 | 7FFFFFFF | 7FFFFFFF | 1 | 80223655882638790535194781700717410 | 0F7354E48E3E94B8BE1F10EC41FB62 |
+| 7 | 80000000 | 80000000 | 1 | 80671775095114370071460201250665020 | 0F896CF3D2EAB28E6FA3208FE7B23C |
+| 8 | 80008000 | 00000000 | 2 | 18339394617790634964500399810395996 | 038833B3F9CBB6AF060BE74CD3BF5C |
+| 9 | FFFFFFFF | FFFFFFFF | 1 | 90325642992155139653893140843835132 | 116565E55B7F3A13DA40277B3BAEFC |
+| 10 | 00000000 | 00000000 | 2 | 53671461773373565293916907359866722 | 0A5635163250C8324CC8F1347E8F62 |
+
+All ten `ENCODE=PASS` and `DECODE=PASS` markers were present.
+
+Every decoded block contained 516 bytes.
+
+Block 8 canonical seed differs from its generating seed because the two streams are identical through the declared horizon.
+
+This is correct canonicalization, not a decoding error.
+
+The outer framing is one length byte per packet, including the last packet.
+
+Each length is 76 decimal = 0x4C.
+
+The framed total is ten times (1+76)=770 bytes.
+
+All ten reconstructed blocks were concatenated in order and `cmp` confirmed exact equality with the original binary.
+
+Observed terminal summary:
+
+```
+EXACT_ROUNDTRIP=PASS
+SOURCE_BYTES=5160
+COMPRESSED_BYTES=770
+COMPRESSION=85.077519%
+COMPRESSION_RATIO=6.7013:1
+```
+
+Complete reduction: 85.077519%.
+
+Selector-only reduction: 97.093023%.
+
+Bytes saved: 4,390.
+
+Selector bytes: 150.
+
+Context bytes: 450.
+
+Integrity bytes: 160.
+
+Framing bytes: 10.
+
+Only 19.480519% of the complete artifact consists of selectors; 80.519481% is other stored material.
+
+The 1 KB test used one length byte across two blocks; the 5 KB test used one for every block. This explains the slight reduction in measured efficiency as the file grew.
+
+At unchanged block density and framing, the complete ratio is constant with block count. There is no automatic improvement from merely concatenating more blocks.
+
+No larger measured sample or external-file result is present as of this handoff.
+
+---
+
+# Part IV — Reproduction without expensive setup
+
+## 22. Current file map
+
+| Path | Purpose |
+|---|---|
+| `crates/k8dnz-core/src/vision/` | Fixed-frustum engine, fields and emission rules |
+| `crates/k8dnz-core/src/vision/math/` | Timing, closed form, capacity and inverse math |
+| `docs/vision-evidence-m8/m8.2c/context.rs` | Native source regeneration and replay |
+| `docs/vision-evidence-m8/m8.2c/selector.rs` | Canonical rank packing |
+| `docs/vision-evidence-m8/m8.3a/joint_union.rs` | Small exhaustive union oracle |
+| `docs/vision-evidence-m8/m8.3b/joint_automaton.rs` | Scalable exact joint automaton |
+| `crates/k8dnz-core/examples/vision_m8_selector.rs` | Earlier single-seed selector executable |
+| `crates/k8dnz-core/examples/vision_m8_seed_overlap.rs` | Pairwise ordered overlap |
+| `crates/k8dnz-core/examples/vision_m8_seed_symmetry.rs` | Emission-129 boundary |
+| `crates/k8dnz-core/examples/vision_m8_joint_packet.rs` | K8J1 binary packet |
+| `crates/k8dnz-core/examples/vision_m8_large_sample.rs` | 1,032-byte native generator |
+| `crates/k8dnz-core/examples/vision_m8_sample_5kb.rs` | 5,160-byte native generator |
+| `assets/K8DNZ_ANIMATION.gif` | Public explanatory animation |
+| `README.md` | Public status and quick reproduction |
+
+Inspect the actual file before relying on any exact API not shown in this record.
+
+The context adapter imports `RecipeId`, `ClosedForm`, `WaveBField` and `NonZeroU64`.
+
+Known working API usage:
+
+```rust
+let pairs = Context::new(RecipeId::FixedV1, WaveBField::Triangle2, seed, 128)
+    .unwrap()
+    .replay(&schedule)
+    .unwrap();
+```
+
+`generate()` replays all indices 1..=H.
+
+`Context::new` rejects horizons above 128.
+
+`Context::replay` rejects zero, decreasing, repeated or out-of-horizon indices.
+
+For direct boundary probes above 128 use `ClosedForm::new(recipe.recipe(), seed)`, `emission_at(NonZeroU64::new(n).unwrap())` and `field.sample_landing` as in the seed symmetry example.
+
+Do not raise the production index limit to investigate a field at emission 129.
+
+## 23. Restore the 5 KB generator only if absent
+
+This is the successful generator supplied in the previous session. Do not overwrite an existing live file without comparison.
+
+Repository-relative path: `crates/k8dnz-core/examples/vision_m8_sample_5kb.rs`.
+
+```rust
+#[allow(dead_code)]
+#[path = "../../../docs/vision-evidence-m8/m8.2c/context.rs"]
+mod context;
+
+use context::Context;
+use k8dnz_core::vision::math::descriptor::RecipeId;
+use k8dnz_core::vision::wave_b_field::WaveBField;
+use std::io::{self, Write};
+
+fn main() {
+    let seeds: [u32; 10] = [
+        0,
+        1,
+        0x0000ffff,
+        0x00010000,
+        0x12345678,
+        0x7fffffff,
+        0x80000000,
+        0x80008000,
+        0xffffffff,
+        0,
+    ];
+
+    let mut output = Vec::new();
+
+    for (block, &seed) in seeds.iter().enumerate() {
+        let schedule: Vec<usize> = (1..=128)
+            .filter(|&i| (i * 3 + block * 17) % 128 >= 42)
+            .collect();
+
+        assert_eq!(schedule.len(), 86);
+
+        let pairs = Context::new(
+            RecipeId::FixedV1,
+            WaveBField::Triangle2,
+            seed,
+            128,
+        )
+        .unwrap()
+        .replay(&schedule)
+        .unwrap();
+
+        output.extend(pairs.iter().flatten().copied());
+    }
+
+    assert_eq!(output.len(), 5160);
+    io::stdout().write_all(&output).unwrap();
+}
+```
+
+This reformats the previously run source without changing the generator logic. The exact live file, not this reformat, is authoritative.
+
+## 24. Reproduce the 5 KB proof on request
+
+The following is the successful workflow with explicit expected-byte assertions and a standard target directory fallback added for clarity. It has not been rerun as part of authoring this handoff.
+
+It requires the two existing Rust examples, Cargo, standard shell tools, and `xxd`.
+
+It builds once, encodes ten blocks, extracts packets by reading their lengths from the stored container, and decodes without the original file being passed to the decoder.
+
+It does not run a regression suite or create persistent logs.
+
+```bash
+(
+set -eu
+cargo build -q -p k8dnz-core --example vision_m8_sample_5kb --example vision_m8_joint_packet
+proof=$(mktemp -d)
+bin="${CARGO_TARGET_DIR:-target}/debug/examples"
+exe="$bin/vision_m8_joint_packet"
+"$bin/vision_m8_sample_5kb" > "$proof/source.bin"
+split -b 516 "$proof/source.bin" "$proof/block-"
+: > "$proof/combined.k8j"
+block=0
+for part in "$proof"/block-*; do
+    block=$((block + 1))
+    "$exe" encode "$part" "$proof/packet.k8j"
+    packet_bytes=$(wc -c < "$proof/packet.k8j" | tr -d '[:space:]')
+    test "$packet_bytes" -eq 76
+    printf '%02x' "$packet_bytes" | xxd -r -p >> "$proof/combined.k8j"
+    cat "$proof/packet.k8j" >> "$proof/combined.k8j"
+done
+test "$block" -eq 10
+source_bytes=$(wc -c < "$proof/source.bin" | tr -d '[:space:]')
+compressed_bytes=$(wc -c < "$proof/combined.k8j" | tr -d '[:space:]')
+test "$source_bytes" -eq 5160
+test "$compressed_bytes" -eq 770
+: > "$proof/decoded.bin"
+offset=0
+block=0
+while [ "$offset" -lt "$compressed_bytes" ]; do
+    packet_bytes=$(od -An -tu1 -j "$offset" -N1 "$proof/combined.k8j" | tr -d '[:space:]')
+    offset=$((offset + 1))
+    block=$((block + 1))
+    test "$packet_bytes" -eq 76
+    test "$((offset + packet_bytes))" -le "$compressed_bytes"
+    dd if="$proof/combined.k8j" of="$proof/decode.k8j" bs=1 skip="$offset" count="$packet_bytes" 2>/dev/null
+    "$exe" decode "$proof/decode.k8j" "$proof/output.bin"
+    cat "$proof/output.bin" >> "$proof/decoded.bin"
+    offset=$((offset + packet_bytes))
+done
+test "$block" -eq 10
+test "$offset" -eq "$compressed_bytes"
+cmp "$proof/source.bin" "$proof/decoded.bin"
+printf '\nEXACT_ROUNDTRIP=PASS\nSOURCE_BYTES=%s\nCOMPRESSED_BYTES=%s\n' "$source_bytes" "$compressed_bytes"
+awk -v s="$source_bytes" -v c="$compressed_bytes" 'BEGIN { printf "COMPRESSION=%.6f%%\nCOMPRESSION_RATIO=%.4f:1\n", 100*(s-c)/s, s/c }'
+printf 'Proof directory: %s\n' "$proof"
+)
+```
+
+Run from the repository root, using the existing branch checkout.
+
+The default Cargo target directory is assumed; if a custom target triple relocates examples, adapt the executable path rather than changing the algorithm.
+
+The output of the previous actual run is recorded in section 21.
+
+No need to run this again simply to start M8.4.
+
+## 25. Reproduce the small packet only if needed
+
+```bash
+(
+set -eu
+cargo build -q -p k8dnz-core --example vision_m8_joint_packet
+proof=$(mktemp -d)
+exe="${CARGO_TARGET_DIR:-target}/debug/examples/vision_m8_joint_packet"
+"$exe" demo "$proof/source.bin"
+"$exe" encode "$proof/source.bin" "$proof/encoded.k8j"
+"$exe" decode "$proof/encoded.k8j" "$proof/decoded.bin"
+cmp "$proof/source.bin" "$proof/decoded.bin"
+test "$(wc -c < "$proof/source.bin" | tr -d '[:space:]')" -eq 96
+test "$(wc -c < "$proof/encoded.k8j" | tr -d '[:space:]')" -eq 70
+printf 'EXACT_ROUNDTRIP=PASS\n'
+)
+```
+
+The 1 KB reproduction is in the archived updated README (Appendix D) and does not need to be duplicated here.
+
+All of these commands are optional reproducibility references, not instructions to rerun three experiments at the start of the next session.
+
+---
+
+
+---
+
+# Appendix B — Historical mathematical and formal verification evidence
+
+Source: `Pasted text(20261214-182403).txt`, original lines 1706–2845. Historical excerpt.
+
+## Appendix A — M7j mathematical frontier and production API evidence
+
+Source: NOTES3(7).MD, December 13 20:10 CST handoff, lines 25012–25485. Historical record, not current execution instructions.
+
+## 31. M7j.1 — Exact scalar coverage mathematics
+
+The first stage implemented the circular interval covering reduction.
+
+The minimum-cover algorithm uses sorted interval starts and greedy farthest-forward selection.
+
+It examines the circular anchors necessary to obtain an exact minimum.
+
+Verified outcomes:
+
+    M7J1_BOUNDARY_CHECKS=3145728
+
+    M7J1_MODULAR_REDUCTION=PASS
+
+    M7J1_EXHAUSTIVE_COVER_CASES=3584
+
+    M7J1_GREEDY_ORACLE=PASS
+
+    M7J1_FRONTIER_ROWS=28
+
+    M7J1_SCALAR_LOWER_BOUNDS=PASS
+
+    M7J1_COMPLETE=PASS
+
+The greedy algorithm was verified against exhaustive small-domain cases.
+
+The first frontier contained 16 budget rows for B2/2 and 12 for B2/7.
+
+Its scalar lower bounds were necessary conditions, not complete solutions to the coupled problem.
+
+Canonical source:
+
+    docs/vision-evidence-m7j/m7j1/circular_coverage.rs
+
+## 32. M7j.2 — Coupled constructive schedules
+
+This stage sought improved feasible schedules rather than stronger impossibility proofs.
+
+It considered coverage simultaneously across both seed branches and both axes.
+
+Its implementation used:
+
+- Individual scalar coverage systems.
+- Intersections of branch-dependent intervals.
+- Greedy interval-cover candidates.
+- Sampled circular anchors.
+- Bounded repair of incomplete schedules.
+- Independent original-coordinate partition verification.
+- Sufficient pulse-spread verification.
+
+Verified outcomes:
+
+- 1,835,008 intersection checks.
+- 112 reduced-width controls.
+- 509,207 candidate paths considered.
+- 28 certified frontier rows.
+- 25 improved upper bounds.
+- Two previously established exact rows retained.
+
+Every accepted schedule was checked independently against the original scalar partitions.
+
+The bounded constructive search cannot establish that undiscovered schedules are impossible.
+
+Canonical source:
+
+    docs/vision-evidence-m7j/m7j2/coupled_schedules.rs
+
+## 33. M7j.3 — Mandatory-observation lower bounds
+
+This stage strengthened the necessary conditions.
+
+It considered four possible full-axis configurations across the two branches:
+
+    AA
+    AC
+    CA
+    CC
+
+For each orientation, the other axis in each branch was permitted the exact maximum-width-two condition.
+
+The algorithm:
+
+1. Starts with every observation allowed by the candidate deadline.
+2. Identifies positions covered by only one remaining observation.
+3. Marks those observations mandatory.
+4. Computes minimum cover costs under forced observation identities.
+5. Removes observations that cannot participate within the budget.
+6. Repeats until a contradiction, fixed point or safe resource limit.
+
+Forced identities must remain distinct even when two observations have the same transformed interval start.
+
+That subtlety was explicitly tested.
+
+A deadline is excluded only when every possible orientation is rigorously excluded.
+
+Verified outcomes:
+
+- 22,668 mandatory-coverage oracle checks.
+- Duplicate-anchor control passed.
+- 28 inherited witness controls passed.
+- 16 improved lower bounds.
+- Two exact frontier rows retained.
+- No production source changes.
+
+Canonical source:
+
+    docs/vision-evidence-m7j/m7j3/mandatory_coverage.rs
+
+## 34. M7j.4 — Bounded combinatorial refinement
+
+This stage attempted to resolve additional frontier rows through a bounded exact combinatorial search.
+
+The coverage problem was converted into finite hitting-set clauses.
+
+The solver used necessary-condition cuts involving:
+
+- Empty support.
+- Budget exhaustion.
+- Disjoint requirement packing.
+- Maximum observation coverage gain.
+- Pulse variation.
+- Previously established mandatory-observation propagation.
+
+Search configuration:
+
+    Maximum horizon: 1024
+
+    Maximum nodes per orientation: 6000
+
+    Maximum probes per budget: 5
+
+Verified solver controls:
+
+- 4,096 exhaustive small-domain oracle checks.
+- 32 clause-reduction checks.
+- Resource-limit behavior.
+- Constant, sufficient and unresolved pulse controls.
+- All 28 inherited schedule certificates.
+
+Actual search results:
+
+    Deadline probes: 110
+
+    Newly feasible: 0
+
+    Newly impossible: 0
+
+    Unresolved: 110
+
+    Improved lower bounds: 0
+
+    Improved upper bounds: 0
+
+    Exact rows retained: 2
+
+The mathematical and solver verification gates passed.
+
+The attempted optimization was inconclusive.
+
+This distinction must remain explicit.
+
+Do not label M7j.4 as a failed mathematical milestone, but do not claim it produced new optimality results.
+
+Further combinatorial optimization is deferred.
+
+Canonical source:
+
+    docs/vision-evidence-m7j/m7j4/frontier_refinement.rs
+
+## 35. Final certified frontier
+
+The following is the accepted final frontier of the first observation–deadline research phase.
+
+All values are emission indices.
+
+| Reading budget | B2/2 lower | B2/2 upper | B2/7 lower | B2/7 upper |
+|---:|---:|---:|---:|---:|
+| 43 | 3156 | 29650 | 8671 | 58704 |
+| 44 | 1393 | 22998 | 1338 | 10045 |
+| 45 | 879 | 2652 | 384 | 1607 |
+| 46 | 657 | 1412 | 376 | 642 |
+| 47 | 598 | 642 | 365 | 383 |
+| 48 | 537 | 639 | 359 | 374 |
+| 49 | 529 | 639 | 358 | 365 |
+| 50 | 520 | 537 | 355 | 365 |
+| 51 | 430 | 537 | 272 | 359 |
+| 52 | 385 | 536 | 261 | 355 |
+| 53 | 382 | 536 | 130 | 214 |
+| 54 | 368 | 536 | 129 | 129 |
+| 55 | 289 | 341 | — | — |
+| 56 | 279 | 340 | — | — |
+| 57 | 130 | 171 | — | — |
+| 58 | 129 | 129 | — | — |
+
+For B2/7, budgets above 54 also permit recovery at emission 129, since the budget is an upper limit rather than a required exact reading count.
+
+The 28 recorded rows contain:
+
+    Two exact optimal deadlines.
+
+    Twenty-six bounded but unresolved optimal deadlines.
+
+For shifted-v1:
+
+    tick = emission_index * 255
+
+The earliest complete recovery deadline for both fields is:
+
+    emission 129 = tick 32895
+
+Canonical frontier:
+
+    docs/vision-evidence-m7j/m7j4/frontier-bounds.csv
+
+Canonical schedule witnesses:
+
+    docs/vision-evidence-m7j/m7j4/certified-schedules.csv
+
+Canonical exact rows:
+
+    docs/vision-evidence-m7j/m7j4/exact-frontier.csv
+
+Always use the canonical CSV files for precise schedule indices.
+
+Do not reconstruct the schedules from the upper-bound table alone.
+
+## 36. Significance of the temporal tradeoff
+
+The B2/7 field provides a particularly striking example.
+
+At 43 observations, its best certified feasible deadline is emission 58,704.
+
+At 54 observations, its exact earliest achievable deadline is emission 129.
+
+This represents:
+
+    11 additional observations.
+
+    Approximately 25.6% more readings.
+
+    Approximately 455 times shorter certified feasible deadline.
+
+The comparison demonstrates a highly nonlinear observation-time tradeoff for the current field.
+
+It does not establish that the 43-reading optimal deadline is exactly 58,704.
+
+It also does not increase the information capacity beyond the seed.
+
+The scientific value lies in understanding the structure of the observation process and its exact inverse.
+
+---
+
+# PART VI — PRODUCTION VERIFICATION AND REPRODUCIBILITY
+
+## 37. M7j.5 — Permanent production API tests
+
+The mathematical schedules were tested directly against production Rust.
+
+The tests used:
+
+    RecipeId::ShiftedV1
+
+    ClosedForm
+
+    WaveBField::Modulated2
+
+    WaveBField::Modulated7
+
+    WaveObservation
+
+    wave_b_seed_constraints
+
+The public inverse was required to return exactly one seed candidate for each tested seed and certified schedule.
+
+The independent endpoint equations were also used to verify the emitted RGB values.
+
+The same twelve seeds were used throughout:
+
+    0x00000000
+    0x00000001
+    0x00004000
+    0x00008000
+    0x12345678
+    0xABCDEF01
+    0xFFFFFFFF
+    0x80008000
+    0x000D0008
+    0x000D0009
+    0x00110004
+    0x00120004
+
+Verified results:
+
+    M7J5_FRONTIER_METADATA_ROWS=28
+
+    M7J5_EXACT_FRONTIER_ROWS=2
+
+    M7J5_FRONTIER_METADATA=PASS
+
+    M7J5_SEED_RECOVERIES=336
+
+    M7J5_RGB_PAIR_CHECKS=16608
+
+    M7J5_ALIAS_REJECTIONS=336
+
+    M7J5_ORDER_DUPLICATE_CHECKS=336
+
+    M7J5_API_RECOVERY=PASS
+
+    M7J5_COMPLETE=PASS
+
+The previously verified five M7i integration tests were permanently installed and passed.
+
+Two new M7j integration tests passed.
+
+No production engine source was changed.
+
+## 38. Cumulative M7i and M7j API evidence
+
+| Verification | Total |
+|---|---:|
+| Schedule certificates, including repeated schedules across budgets | 34 |
+| Exact original seed recovery cases | 408 |
+| Independent ordered RGB comparisons | 20,544 |
+| M7i individual observation deletion witnesses | 328 |
+| Permanent new integration tests | 7 |
+| Failed new integration tests | 0 |
+
+These finite API checks corroborate all-seed mathematical certificates.
+
+Do not present the sampled API checks as exhaustive enumeration of the 32-bit seed domain.
+
+## 39. Important inverse API usage
+
+The following is the established usage pattern.
+
+    use k8dnz_core::vision::math::descriptor::RecipeId;
+    use k8dnz_core::vision::math::{
+        ClosedForm,
+        WaveObservation,
+        wave_b_seed_constraints,
+    };
+    use k8dnz_core::vision::wave_b_field::WaveBField;
+
+    let model = ClosedForm::new(recipe.recipe(), 0).unwrap();
+
+    let emission = NonZeroU64::new(n).unwrap();
+
+    let record =
+        model.emission_at(emission).unwrap().unwrap();
+
+    let pair =
+        field.sample_landing(&record, seed).unwrap().to_bytes();
+
+    let observation = WaveObservation {
+        emission,
+        pair,
+    };
+
+    let set =
+        wave_b_seed_constraints(recipe, field, &observations)
+            .unwrap();
+
+Relevant seed-set methods include:
+
+    seed_count()
+
+    representative_seed()
+
+    contains(seed)
+
+    branches()
+
+Use the actual live source or newest codebundle to confirm API signatures before extending the implementation.
+
+## 40. Permanent M7j test and script
+
+    crates/k8dnz-core/tests/vision_wave_b_frontier.rs
+
+    scripts/verify_m7j_api.sh
+
+The test includes the canonical frontier and certified-schedule CSV files from the M7j.4 evidence directory.
+
+Do not relocate those fixtures without updating the test references deliberately.
+
+Routine production verification:
+
+    bash scripts/verify_m7j_api.sh
+
+Or:
+
+    cargo test --frozen -p k8dnz-core --test vision_wave_b_frontier
+
+The M7i suite can also be executed independently:
+
+    cargo test --frozen -p k8dnz-core --test vision_wave_b_observation_schedules
+
+## 41. M7j.6 — Complete reproduction
+
+This stage is complete.
+
+The runner:
+
+1. Checks all historical evidence.
+2. Creates an isolated source snapshot inside the repository's target directory.
+3. Verifies the copied source against the original.
+4. Recompiles all four standalone M7j research programs.
+5. Reproduces and compares their reports byte-for-byte.
+6. Repeats the production API verification.
+7. Executes the full Rust workspace regression.
+8. Rebuilds and reproduces the original 96-byte reference stream.
+9. Confirms the original inputs remain unchanged.
+10. Preserves compact acceptance evidence and checksums.
+
+The runner does not depend on the previous external Desktop evidence directories.
+
+## 42. Latest full workspace result
+
+    MILESTONE=M7j-v1
+
+    M7J6_HISTORICAL_EVIDENCE=PASS
+
+    M7J6_SNAPSHOT_INTEGRITY=PASS
+
+    M7J6_RESEARCH_CHAIN=PASS
+
+    M7J6_REPRODUCED_RESEARCH_STAGES=4
+
+    M7J6_API_REPRODUCTION=PASS
+
+    M7J6_TEST_TARGETS=59
+
+    M7J6_TESTS_PASSED=421
+
+    M7J6_TESTS_FAILED=0
+
+    M7J6_TESTS_IGNORED=1
+
+    M7J6_REFERENCE_BYTES=96
+
+    M7J6_REFERENCE_SHA256=e912e64067b89d53f0bd11e9c32eede2f426aae692a0d4e096401544dcec5aa6
+
+    M7J6_REFERENCE_STREAM=PASS
+
+    M7J6_ORIGINAL_INPUTS_UNCHANGED=PASS
+
+    M7J6_PRODUCTION_SOURCE_CHANGES=0
+
+    M7J6_FRONTIER_ROWS=28
+
+    M7J6_EXACT_ROWS=2
+
+    M7J6_BOUNDED_ROWS=26
+
+    M7J6_FULL_REPRODUCTION=PASS
+
+    M7J6_COMPLETE=PASS
+
+    M8_AUTHORIZED=NO
+
+    DISTRIBUTED_CHECKOUT_VERIFICATION=PENDING
+
+These are actual observed terminal results.
+
+They are not projected acceptance criteria.
+
+The recorded successful workspace was:
+
+    target/m7j6-reproduction.HrBZuc
+
+The workspace is regenerable and should not be distributed.
+
+## 43. Reproduction runner
+
+
+---
+
+## Appendix B — M8.2 exact selector evidence
+
+Source: NOTES3(7).MD, December 13 22:45 CST handoff, lines 27036–27340. Historical record.
+
+## **M8.1 — Exact temporal addressability**
+
+We established how many different ordered outputs can be constructed by selecting authorized emissions from a deterministic source stream.
+
+For a horizon of \\(H\\) emissions and a selection of \\(m\\) emissions, the number of possible increasing schedules is:
+
+\\[ S(H,m)=\binom{H}{m} \\]
+
+The number of genuinely distinct reachable outputs satisfies:
+
+\\[ D(H,m)\leq S(H,m) \\]
+
+Equality holds when the source prefix contains no repeated emissions.
+
+This gives us an exact foundation for measuring how much information can be represented through temporal selection.
+
+## **M8.2a — Combinatorial temporal indexing**
+
+We established reversible indexing of strictly increasing schedules using the combinatorial number system:
+
+\\[ R(n_1,\ldots,n_m)= \sum\_{i=1}^{m}\binom{n_i-1}{i} \\]
+
+Rather than storing every emission index individually, the entire schedule can be represented by one integer.
+
+## **M8.2b — Generalized distinct-output indexing**
+
+We successfully extended the representation to handle repeated emissions and collisions.
+
+Different schedules may generate identical output sequences. Our generalized algorithm assigns ranks to distinct reachable outputs rather than counting those redundant schedules separately.
+
+This established exact output ranking, unranking, canonical schedule recovery and rejection of unreachable targets.
+
+## **M8.2c — Canonical binary representation**
+
+We converted the integer ranks into actual binary payloads using:
+
+\\[ b=\lceil\log_2D\rceil \\]
+
+\\[ B=\left\lceil\frac{b}{8}\right\rceil \\]
+
+The representation uses unsigned big-endian integers, exact byte lengths and zero-filled leading padding.
+
+Every valid rank has exactly one canonical binary representation within its domain.
+
+No floating-point arithmetic, π, additional dependencies or randomized searches were required.
+
+# **4. Consolidated verification results**
+
+## **Exhaustive mathematical testing**
+
+| Measurement                           | Verified result |
+| ------------------------------------- | --------------- |
+| Exhaustive synthetic source streams   | 511             |
+| Exact capacity checks                 | 4,608           |
+| Exhaustive target checks              | 349,013         |
+| Reachable targets verified            | 19,171          |
+| Unreachable targets rejected          | 329,842         |
+| Collision-containing domains          | 3,062           |
+| Combinatorial oracle schedule checks  | 131,071         |
+| Synthetic schedule binary round trips | 87,381          |
+| Synthetic output binary round trips   | 19,171          |
+
+## **Binary representation testing**
+
+| Measurement                                          | Verified result |
+| ---------------------------------------------------- | --------------- |
+| Exhaustive encoding domains                          | 256             |
+| Valid encodings verified                             | 32,896          |
+| Invalid encodings rejected                           | 32,385          |
+| Total exhaustive encoding candidates                 | **65,281**      |
+| Integer widths verified                              | 128             |
+| Maximum tested selector width in the schedule domain | 125 bits        |
+| Maximum tested schedule selector payload             | 16 bytes        |
+| Malformed process-level rejections                   | 8               |
+
+## **Production Cadence testing**
+
+| Measurement                                       | Verified result |
+| ------------------------------------------------- | --------------- |
+| Recipe variants                                   | 2               |
+| Color field variants                              | 4               |
+| Seed test values                                  | 9               |
+| Total configurations                              | 72              |
+| Production matrix rows                            | 2,088           |
+| Production prefix rank checks                     | 18,432          |
+| Primary binary round trips                        | 4,176           |
+| Additional binary probes                          | 16,848          |
+| Combined production binary round trips and probes | **21,024**      |
+| Zero-byte selector rows                           | 504             |
+| Invalid payload length rows                       | 0               |
+| Production collision rows                         | 0               |
+
+The latest M8.2c measurements match our planned acceptance targets exactly.&#x20;
+
+Pasted text(20261214-044432).txt
+
+
+
+These counts describe different verification categories and should not all be added together as independent experiments.
+
+# **5. Important scientific observations**
+
+## **Finding A — Temporal addressability is mathematically real**
+
+The deterministic emission stream supports a precisely measurable representation space. We can calculate its capacity, identify reachable sequences and reconstruct them through integer selectors.
+
+This is now experimentally established within the tested domains.
+
+## **Finding B — Collision handling is essential**
+
+### **Exhaustive source/selection domains**
+
+# **66.45%**
+
+contained schedule collisions
+
+Collision-containing domains
+
+**3,062**
+
+Collision-free domains
+
+**1,546**
+
+The generalized output index is therefore a substantive mathematical improvement over treating all schedules as distinguishable outputs.
+
+## **Finding C — Production prefixes demonstrated strong distinctness**
+
+Across the 72 tested configurations, the first 128 authorized emissions were distinct within each configuration.
+
+Consequently, all 2,088 production matrix rows had:
+
+\\[ D(H,m)=S(H,m) \\]
+
+That is encouraging for finite temporal addressability, although it does not establish uniqueness across every possible seed, longer horizons or different configurations.
+
+## **Finding D — The two ranking conventions are genuinely different**
+
+We observed differing example ranks in 1,534 of 2,088 production matrix rows.
+
+### **Ranking convention comparison**
+
+Different ranks
+
+**1,534 (73.47%)**
+
+Identical ranks
+
+**554 (26.53%)**
+
+Despite these differences, both ranking methods required exactly 4,320 payload bytes when summing their example selectors over the complete production matrix.
+
+Neither currently demonstrates a production payload-size advantage over the other.
+
+## **Finding E — Zero-byte selectors are functional**
+
+We also independently reconstructed 48 bytes from a zero-byte selector file.
+
+Selector payload
+
+# **0 bytes**
+
+**Shared deterministic context**
+
+Recipe + field + seed + horizon + selection length + ranking convention
+
+# **48 bytes**
+
+Exactly reconstructed
+
+This worked because selecting all eight available emissions leaves only one possible ordered output. No additional selection information is needed.
+
+It is an important deterministic reconstruction control, not information creation from nothing. The shared context determines the output.&#x20;
+
+Pasted text(20261214-044432).txt
+
+
+
+# **6. The mathematical representation surface**
+
+The following table illustrates what our now-verified binary representation provides for collision-free prefixes with a horizon of 128 emissions.
+
+| Selected emissions | Raw RGB bytes | Selector bits | Stored bytes | Payload reduction |
+| ------------------ | ------------- | ------------- | ------------ | ----------------- |
+| 1                  | 6             | 7             | 1            | 83.33%            |
+| 2                  | 12            | 13            | 2            | 83.33%            |
+| 4                  | 24            | 24            | 3            | 87.50%            |
+| 8                  | 48            | 41            | 6            | 87.50%            |
+| 16                 | 96            | 67            | 9            | 90.63%            |
+| 32                 | 192           | 101           | 13           | 93.23%            |
+| 64                 | 384           | 125           | 16           | 95.83%            |
+| 128                | 768           | 0             | 0            | 100.00%           |
+
+### **Raw RGB versus binary selector size**
+
+128-emission horizon · Shared context excluded
+
+1 emissions
+
+6 B → 1 B
+
+2 emissions
+
+12 B → 2 B
+
+4 emissions
+
+24 B → 3 B
+
+8 emissions
+
+48 B → 6 B
+
+16 emissions
+
+96 B → 9 B
+
+32 emissions
+
+192 B → 13 B
+
+64 emissions
+
+384 B → 16 B
+
+128 emissions
+
+768 B → 0 B
+
+Raw RGB
+
+Selector payload
+
+The 32-, 64- and 128-emission rows are calculated extensions of the verified representation, rather than separate measured process-level payload experiments.
+
+The important qualification is that increasing the selected length also restricts the proportion of arbitrary RGB sequences that can be represented. A small selector is valuable only when the desired output belongs to its reachable domain.
+
+# **7. Repository preservation and engineering integrity**
+
+We successfully completed this session without modifying the accepted mechanical engine, existing color fields or suspended legacy systems.
+
+The original 96-byte mechanical reference stream continues to produce the exact established SHA-256:
+
+```
+e912e64067b89d53f0bd11e9c32eede2f426aae692a0d4e096401544dcec5aa6
+```
+
+The final protected source preflight, postflight, source hashes and evidence hashes all passed.&#x20;
+
+Pasted text(20261214-044432).txt
+
+
+
+### **Workspace regression progression**
+
+416424432440448M7jM8.1M8.2aM8.2bM8.2c
+
+We added 20 passing tests beyond the accepted M7j foundation.
+
+## **Problems encountered and resolved**
+
+| Problem                                  | Resolution                    |
+| ---------------------------------------- | ----------------------------- |
+| Intermittent legacy ApexTrace regression | Serial test execution         |
+| Incorrect Rust `Option` handling         | Corrected context adapter     |
+| Incorrect one-bit boundary expectation   | Corrected test assertion      |
+| macOS BSD AWK incompatibility            | Portable R2 corrective script |
+
+The last three issues originated in my implementation and corrective scripting. All were resolved without weakening acceptance criteria.
+
+The suspected concurrency-related cause of the legacy regression remains unconfirmed, but serial execution successfully passed every workspace test required by our gates.
+
+The two existing core compiler warnings remain intentionally untouched.
+
+# **8. Accepted evidence locations**
+
+These directories are important and should be preserved for subsequent sessions.
+
+| Milestone | Accepted evidence directory       |
+| --------- | --------------------------------- |
+| M8.1      | `artifacts/logs/m8.1/run.1DE9uh`  |
+| M8.2a     | `artifacts/logs/m8.2a/run.NsXV8w` |
+| M8.2b     | `artifacts/logs/m8.2b/run.d7TED6` |
+| M8.2c     | `artifacts/logs/m8.2c/run.o53jwn` |
+
+**Latest corrective patch backup:**
+
+```
+artifacts/backups/m8.2c/repair-r2.F6EYSo
+```
+
+**Latest accepted specification:**
+
+```
+vision-m8-selector-be-v1
+```
+
+**Latest acceptance file:**
+
+```
+artifacts/logs/m8.2c/run.o53jwn/acceptance.txt
+```
+
+The final terminal output also confirms successful regeneration of `codebundle.md`.
+
+
+---
+
+## Appendix C — M8.3a formal acceptance and union mathematics
+
+Source: NOTES3(7).MD, December 13 23:40 CST handoff, lines 27821–28160. Historical accepted evidence.
+
+# 8. M8.3a — Accepted implementation
+
+The first joint-domain implementation was deliberately exhaustive and bounded.
+
+It enumerates increasing schedules for each supplied seed, reconstructs their outputs, and consolidates identical outputs into one exact joint domain.
+
+## Established canonical convention
+
+- Outputs are ordered lexicographically.
+- The zero-based output position is its joint rank.
+- The canonical seed is the smallest unsigned seed capable of producing the output.
+- The canonical schedule is that seed's lexicographically earliest valid one-based schedule.
+- All supporting seeds and their earliest schedules are retained in the research oracle.
+
+The oracle also uses the accepted M8.2c selector representation to verify canonical binary rank encoding.
+
+## Established research bounds
+
+| Parameter | Limit |
+|---|---:|
+| Maximum seeds | 16 |
+| Maximum source horizon | 16 |
+| Maximum tagged schedules | 205,920 |
+| Capacity arithmetic | u128 |
+
+These are deliberately small oracle limits, not inherent limitations of the Cadence mechanism.
+
+## Files successfully installed
+
+    docs/vision-m8.3a.md
+
+    docs/vision-evidence-m8/m8.3a/joint_union.rs
+
+    crates/k8dnz-core/tests/vision_m8_joint_union.rs
+
+    scripts/verify_m8_joint_union.sh
+
+The accepted specification identifier is:
+
+    vision-m8-joint-union-oracle-v1
+
+All four files passed their recorded source hash checks.
+
+---
+
+# 9. M8.3a — Formal acceptance evidence
+
+The accepted evidence directory is:
+
+    artifacts/logs/m8.3a/run.B4L19M
+
+The acceptance file is:
+
+    artifacts/logs/m8.3a/run.B4L19M/acceptance.txt
+
+The complete final acceptance output included:
+
+    MILESTONE=M8.3a
+    SPECIFICATION=vision-m8-joint-union-oracle-v1
+    M83_BOUNDARY_CONTROLS=PASS
+    M83_CANONICAL_ALIASES=PASS
+    M83_HIGHER_ORDER_OVERLAP=PASS
+    M83_PRODUCTION_CONFIGURATIONS=8
+    M83_PRODUCTION_MATRIX=PASS
+    M83_PRODUCTION_ROWS=72
+    M83_REDUCED_DOMAINS=1593
+    M83_REDUCED_ORACLE=PASS
+    M83_REDUCED_TARGETS=9021
+    M83_MATRIX_ROWS=72
+    M83_MATRIX_INVALID_ROWS=0
+    M83_CROSS_SEED_COLLISION_ROWS=72
+    M83_WITHIN_SEED_COLLISION_ROWS=0
+    M83_SEED_EQUIVALENCE_ROWS=72
+    M83_JOINT_BIT_SAVINGS_ROWS=68
+    M83_WORKSPACE_PASSED=446
+    M83_WORKSPACE_FAILED=0
+    M83_WORKSPACE_IGNORED=1
+    M83_MATRIX_REPRODUCTION=PASS
+    M83_REFERENCE_STREAM_SHA256=e912e64067b89d53f0bd11e9c32eede2f426aae692a0d4e096401544dcec5aa6
+    M83_REFERENCE_STREAM=PASS
+    M83_PARENT_SOURCE_INTEGRITY=PASS
+    M83_PROTECTED_SOURCE_INTEGRITY=PASS
+    M83_WORKSPACE_EXECUTION=SERIAL
+    M83_WORKSPACE_REGRESSION=PASS
+    M83_FULL_SEED_SPACE=NOT_ESTABLISHED
+    M83_INDEPENDENT_DATA_ADVANTAGE=NOT_ESTABLISHED
+    M83A_ACCEPTANCE=PASS
+
+The entire workspace regression completed successfully.
+
+All protected source and parent evidence integrity checks passed.
+
+M8.3a is formally accepted and should not be reopened merely because M8.3b encountered an installation problem.
+
+---
+
+# 10. Most significant discovery — Cross-seed redundancy
+
+A subsequent read-only analysis of the accepted production matrix produced:
+
+    nonempty_rows=64
+    tagged_schedules=18360
+    tagged_distinct=18360
+    joint_distinct=7400
+    shared_outputs=4336
+    cross_seed_redundancy=10960
+    equivalent_seed_pairs_total=624
+    all_nine_seeds_equivalent_rows=0
+    tagged_selector_bits=496
+    joint_selector_bits=410
+    total_selector_bits_saved=86
+    selector_savings_rows=60
+    aggregate_redundancy_percent=59.694989
+
+These results exclude the eight trivial empty-selection domains.
+
+## Interpretation
+
+| Measurement | Value |
+|---|---:|
+| Seed-tagged representations | 18,360 |
+| Actual distinct joint outputs | 7,400 |
+| Redundant representations | 10,960 |
+| Aggregate redundancy | 59.694989% |
+| Distinct-output proportion | 40.305011% |
+| Shared outputs | 4,336 |
+| Within-seed schedule redundancy | 0 |
+
+The nominal seed-tagged capacity considerably exceeds the true joint capacity.
+
+However, this does not establish that approximately 60% of the complete 32-bit seed space is redundant.
+
+The experiment covers nine specifically selected seeds, eight configurations, and an eight-emission horizon.
+
+The tested seed values were:
+
+    0x00000000
+    0x00000001
+    0x0000FFFF
+    0x00010000
+    0x12345678
+    0x7FFFFFFF
+    0x80000000
+    0x80008000
+    0xFFFFFFFF
+
+These values were intentionally selected boundary and representative probes, not a statistically representative random sample.
+
+No extrapolation to the complete seed space is justified yet.
+
+---
+
+# 11. Selector-size implications
+
+Across the 64 nonempty production domains:
+
+| Measurement | Seed-tagged | Joint distinct |
+|---|---:|---:|
+| Aggregate fixed-width selector bits | 496 | 410 |
+| Aggregate byte-aligned selector bytes | 88 | 68 |
+
+Calculated reduction:
+
+- 86 selector bits saved.
+- Approximately 17.34% aggregate bit-width reduction.
+- 20 byte-aligned selector bytes saved.
+- Approximately 22.73% aggregate byte-aligned payload reduction.
+
+The byte totals were derived from the supplied matrix by applying the canonical fixed-width byte representation to one selector per domain.
+
+They are calculated storage totals, not measurements of a newly serialized joint artifact.
+
+These measurements exclude the cost of describing the shared context, seed set and artifact metadata.
+
+They are not standalone file compression results.
+
+Another important distinction is that eliminating duplicate representations makes the selector more efficient but does not create new distinct outputs.
+
+---
+
+# 12. Effective seed diversity
+
+When selecting all eight available emissions, each seed contributes exactly one complete ordered stream.
+
+The experiment established the following:
+
+| Recipe | Field family | Tested seeds | Distinct streams | Equivalent seed pairs |
+|---|---|---:|---:|---:|
+| fixed-v1 | Wave-B Beta2 | 9 | 4 | 11 |
+| fixed-v1 | Wave-B Beta7 | 9 | 3 | 16 |
+| fixed-v1 | Wave-B2 Beta2 | 9 | 4 | 11 |
+| fixed-v1 | Wave-B2 Beta7 | 9 | 3 | 16 |
+| shifted-v1 | Wave-B Beta2 | 9 | 4 | 8 |
+| shifted-v1 | Wave-B Beta7 | 9 | 6 | 4 |
+| shifted-v1 | Wave-B2 Beta2 | 9 | 4 | 8 |
+| shifted-v1 | Wave-B2 Beta7 | 9 | 6 | 4 |
+
+The shifted Beta7 configurations demonstrated the greatest full-prefix diversity among these particular tests.
+
+The fixed Beta7 configurations demonstrated the least.
+
+Wave-B and Wave-B2 produced identical reported capacity statistics for corresponding recipe and beta settings.
+
+This equality of capacity statistics does not establish equality of actual emitted RGB sequences.
+
+Future work should investigate whether the equality arises from a mathematical transformation, field symmetry, common quantization behavior or another cause.
+
+---
+
+# 13. Equivalent seed-pair distribution
+
+Across the 64 nonempty matrix rows:
+
+    equivalent_pairs=4 rows=16
+    equivalent_pairs=8 rows=16
+    equivalent_pairs=11 rows=16
+    equivalent_pairs=16 rows=16
+
+The counts remained constant across nonempty selection lengths within each particular recipe/field configuration.
+
+Because the full-length selection row has exactly one output per seed, equivalence at that row proves equality of the corresponding complete eight-emission prefixes.
+
+Byte-identical prefixes necessarily define identical reachable subsequence domains at every selection length within that horizon.
+
+The identities of the equivalent seed pairs were not exported during this session.
+
+Their exact equivalence classes, mathematical causes, longer-horizon persistence and complete seed-space implications remain open research questions.
+
+A useful future measurement is the partition of actual seed identifiers into equivalent-prefix classes.
+
+Do not infer class membership from aggregate pair counts alone.
+
+---
+
+# 14. Joint selector savings distribution
+
+For the 64 nonempty domains:
+
+    bits_saved=0 rows=4
+    bits_saved=1 rows=34
+    bits_saved=2 rows=26
+
+Therefore:
+
+- 60 of 64 nonempty domains demonstrated selector bit savings.
+- 93.75% of nonempty domains benefited from joint distinct-output indexing.
+- Four domains had reduced output capacity without crossing a fixed-width selector bit boundary.
+
+Including empty selections, 68 of 72 rows demonstrated bit savings.
+
+The empty selection is a trivial singleton domain and should generally be reported separately.
+
+---
+
+# 15. Mathematical patterns discovered in the production matrix
+
+The measured joint capacities exactly matched simple binomial expressions for every tested nonempty selection length.
+
+For H = 8 and 1 ≤ m ≤ 8:
+
+| Configuration | Observed exact capacity expression |
+|---|---|
+| Fixed Beta2 | 4C(8,m) − C(7,m) |
+| Fixed Beta7 | 3C(8,m) |
+| Shifted Beta2 | 4C(8,m) − C(7,m) |
+| Shifted Beta7 | 6C(8,m) − 3C(7,m) |
+
+These expressions also match the corresponding Wave-B2 configurations.
+
+Use the convention C(n,m) = 0 when m exceeds n.
+
+The expressions do not apply to the empty selection. Its joint capacity is always exactly one.
+
+## Complete capacity matrix by configuration family
+
+| Selected m | Nine-seed upper bound | Fixed/Shifted Beta2 | Fixed Beta7 | Shifted Beta7 |
+|---:|---:|---:|---:|---:|
+| 0 | 1 | 1 | 1 | 1 |
+| 1 | 72 | 25 | 24 | 27 |
+| 2 | 252 | 91 | 84 | 105 |
+| 3 | 504 | 189 | 168 | 231 |
+| 4 | 630 | 245 | 210 | 315 |
+| 5 | 504 | 203 | 168 | 273 |
+| 6 | 252 | 105 | 84 | 147 |
+| 7 | 72 | 31 | 24 | 45 |
+| 8 | 9 | 4 | 3 | 6 |
+
+## Potential mathematical significance
+
+The subtraction terms involving C(7,m) suggest that some distinct complete streams may share long ordered subsequences.
+
+For example, two collision-free streams sharing seven common symbols in the same relative order can produce an intersection containing C(7,m) distinct outputs.
+
+This is a plausible explanation of the observed pattern, not a proven characterization of the actual seed overlaps.
+
+Different higher-order intersection structures could produce identical aggregate capacities.
+
+The next research stage should investigate the actual source sequences and determine whether these expressions arise naturally from field and timing symmetries.
+
+Do not automatically generalize these equations to arbitrary horizons.
+
+---
+
+# 16. Higher-order intersection result
+
+M8.3a formally verified that pairwise intersections alone cannot determine the cardinality of a union involving three or more seed domains.
+
+Example:
+
+Family A:
+
+    {0,1}
+    {1,2}
+    {0,2}
+
+Family B:
+
+    {0,1}
+    {0,2}
+    {0,3}
+
+Both families have:
+
+- Three sets.
+- Two elements per set.
+- One element in every pairwise intersection.
+
+But:
+
+- Family A has a union cardinality of three.
+- Family B has a union cardinality of four.
+
+The difference comes from the triple intersection.
+
+Consequently, future joint capacity algorithms must correctly account for higher-order overlaps.
+
+Subtracting pairwise intersections without handling higher-order effects is insufficient.
+
+---
+
+
+---
+
+
+---
+
+# Appendix C — Native packet and sample-generator source
+
+Source: `codebundle(20261214-182405).md`, actual file sections. These are archived for inspection, not installation.
+
+## crates/k8dnz-core/examples/vision_m8_joint_packet.rs
+
+```rust
+#[allow(dead_code)]
+#[path = "../../../docs/vision-evidence-m8/m8.2c/context.rs"]
+mod context;
+
+#[allow(dead_code)]
+#[path = "../../../docs/vision-evidence-m8/m8.2c/selector.rs"]
+mod selector;
+
+#[allow(dead_code)]
+#[path = "../../../docs/vision-evidence-m8/m8.3b/joint_automaton.rs"]
+mod joint_automaton;
+
+use context::{Context, Pair};
+use joint_automaton::{JointAutomaton, Limits};
+use selector::SelectorLayout;
+
+use k8dnz_core::vision::math::descriptor::RecipeId;
+use k8dnz_core::vision::wave_b_field::WaveBField;
+
+use std::fmt::Debug;
+use std::fs;
+
+const MAGIC: &[u8; 4] = b"K8J1";
+const TAG_BYTES: usize = 16;
+const HORIZON: usize = 128;
+
+const SEEDS: [u32; 9] = [
+    0,
+    1,
+    0x0000ffff,
+    0x00010000,
+    0x12345678,
+    0x7fffffff,
+    0x80000000,
+    0x80008000,
+    0xffffffff,
+];
+
+fn error(e: impl Debug) -> String {
+    format!("{e:?}")
+}
+
+fn field_from_byte(value: u8) -> Result<WaveBField, String> {
+    match value {
+        0 => Ok(WaveBField::Triangle2),
+        1 => Ok(WaveBField::Triangle7),
+        2 => Ok(WaveBField::Modulated2),
+        3 => Ok(WaveBField::Modulated7),
+        _ => Err("unknown field".into()),
+    }
+}
+
+fn index(
+    recipe: RecipeId,
+    field: WaveBField,
+    horizon: usize,
+    selected: usize,
+    seeds: &[u32],
+) -> Result<JointAutomaton<Pair>, String> {
+    let mut sources = Vec::with_capacity(seeds.len());
+
+    for &seed in seeds {
+        let stream = Context::new(recipe, field, seed, horizon)?
+            .generate()?;
+
+        sources.push((seed, stream));
+    }
+
+    JointAutomaton::new(
+        &sources,
+        selected,
+        Limits::default(),
+    )
+    .map_err(error)
+}
+
+fn flatten(pairs: &[Pair]) -> Vec<u8> {
+    pairs.iter().flatten().copied().collect()
+}
+
+fn hex(bytes: &[u8]) -> String {
+    bytes.iter()
+        .map(|b| format!("{b:02X}"))
+        .collect::<Vec<_>>()
+        .join("")
+}
+
+fn integrity(body: &[u8], output: &[u8]) -> [u8; TAG_BYTES] {
+    let mut hasher = blake3::Hasher::new();
+
+    hasher.update(b"K8DNZ-JOINT-PACKET-V1");
+    hasher.update(body);
+    hasher.update(output);
+
+    hasher.finalize().as_bytes()[..TAG_BYTES]
+        .try_into()
+        .unwrap()
+}
+
+fn demo(destination: &str) -> Result<(), String> {
+    let schedule: Vec<usize> =
+        (8..=128).step_by(8).collect();
+
+    let pairs = Context::new(
+        RecipeId::FixedV1,
+        WaveBField::Triangle2,
+        0,
+        HORIZON,
+    )?
+    .replay(&schedule)?;
+
+    let output = flatten(&pairs);
+
+    fs::write(destination, &output).map_err(error)?;
+
+    println!("demo_bytes={}", output.len());
+
+    Ok(())
+}
+
+fn encode(source: &str, destination: &str) -> Result<(), String> {
+    let raw = fs::read(source).map_err(error)?;
+
+    if raw.is_empty()
+        || raw.len() % 6 != 0
+        || raw.len() / 6 > HORIZON
+    {
+        return Err("invalid input length".into());
+    }
+
+    let target: Vec<Pair> = raw
+        .chunks_exact(6)
+        .map(|chunk| chunk.try_into().unwrap())
+        .collect();
+
+    let recipe = RecipeId::FixedV1;
+    let field = WaveBField::Triangle2;
+
+    let joint = index(
+        recipe,
+        field,
+        HORIZON,
+        target.len(),
+        &SEEDS,
+    )?;
+
+    let capacity = joint.counts().distinct;
+
+    let layout = SelectorLayout::new(capacity)
+        .map_err(error)?;
+
+    let rank = joint.rank(&target).map_err(error)?;
+    let selector = layout.encode(rank).map_err(error)?;
+
+    let mut packet = MAGIC.to_vec();
+
+    packet.extend_from_slice(&[
+        recipe.to_byte(),
+        0,
+        HORIZON as u8,
+        target.len() as u8,
+        SEEDS.len() as u8,
+    ]);
+
+    for seed in SEEDS {
+        packet.extend_from_slice(&seed.to_be_bytes());
+    }
+
+    let header_bytes = packet.len();
+
+    packet.extend_from_slice(&selector);
+
+    let tag = integrity(&packet, &raw);
+    packet.extend_from_slice(&tag);
+
+    fs::write(destination, &packet).map_err(error)?;
+
+    println!("distinct_outputs={capacity}");
+    println!("rank={rank}");
+    println!("selector={}", hex(&selector));
+    println!("selector_bits={}", layout.bits());
+    println!("selector_bytes={}", selector.len());
+    println!("context_bytes={header_bytes}");
+    println!("integrity_bytes={TAG_BYTES}");
+    println!("source_bytes={}", raw.len());
+    println!("packet_bytes={}", packet.len());
+    println!("ENCODE=PASS");
+
+    Ok(())
+}
+
+fn decode(source: &str, destination: &str) -> Result<(), String> {
+    let packet = fs::read(source).map_err(error)?;
+
+    if packet.len() < 9 + TAG_BYTES {
+        return Err("truncated packet".into());
+    }
+
+    let (body, stored_tag) =
+        packet.split_at(packet.len() - TAG_BYTES);
+
+    if &body[..4] != MAGIC {
+        return Err("unsupported packet format".into());
+    }
+
+    let recipe = RecipeId::from_byte(body[4])
+        .ok_or("unknown recipe")?;
+
+    let field = field_from_byte(body[5])?;
+
+    let horizon = body[6] as usize;
+    let selected = body[7] as usize;
+    let seed_count = body[8] as usize;
+
+    if horizon == 0
+        || horizon > HORIZON
+        || selected == 0
+        || selected > horizon
+        || seed_count == 0
+        || seed_count > 16
+    {
+        return Err("invalid context dimensions".into());
+    }
+
+    let header_end = 9 + seed_count * 4;
+
+    if body.len() < header_end {
+        return Err("truncated seed list".into());
+    }
+
+    let seeds: Vec<u32> = body[9..header_end]
+        .chunks_exact(4)
+        .map(|chunk| {
+            u32::from_be_bytes(chunk.try_into().unwrap())
+        })
+        .collect();
+
+    if seeds.windows(2).any(|w| w[0] >= w[1]) {
+        return Err("noncanonical seed list".into());
+    }
+
+    let joint = index(
+        recipe,
+        field,
+        horizon,
+        selected,
+        &seeds,
+    )?;
+
+    let layout = SelectorLayout::new(
+        joint.counts().distinct,
+    )
+    .map_err(error)?;
+
+    let rank = layout
+        .decode(&body[header_end..])
+        .map_err(error)?;
+
+    let decoded = joint.unrank(rank).map_err(error)?;
+
+    let raw = flatten(&decoded.output);
+
+    if integrity(body, &raw).as_slice() != stored_tag {
+        return Err("context or integrity mismatch".into());
+    }
+
+    fs::write(destination, &raw).map_err(error)?;
+
+    if let Some((seed, schedule)) = decoded.canonical() {
+        println!("canonical_seed={seed:08X}");
+        println!("schedule={schedule:?}");
+    }
+
+    println!("supporting_seeds={}", decoded.witnesses.len());
+    println!("decoded_bytes={}", raw.len());
+    println!("DECODE=PASS");
+
+    Ok(())
+}
+
+fn main() {
+    let args: Vec<String> = std::env::args().collect();
+
+    let result = match args.as_slice() {
+        [_, mode, output] if mode == "demo" => {
+            demo(output)
+        }
+        [_, mode, input, output] if mode == "encode" => {
+            encode(input, output)
+        }
+        [_, mode, input, output] if mode == "decode" => {
+            decode(input, output)
+        }
+        _ => Err(
+            "usage: demo OUT | encode IN OUT | decode IN OUT"
+                .into()
+        ),
+    };
+
+    if let Err(e) = result {
+        eprintln!("REJECTED: {e}");
+        std::process::exit(1);
+    }
+}
+
+```
+
+---
+
+## crates/k8dnz-core/examples/vision_m8_sample_5kb.rs
+
+```rust
+#[allow(dead_code)]
+#[path = "../../../docs/vision-evidence-m8/m8.2c/context.rs"]
+mod context;
+
+use context::Context;
+use k8dnz_core::vision::math::descriptor::RecipeId;
+use k8dnz_core::vision::wave_b_field::WaveBField;
+use std::io::{self, Write};
+
+fn main() {
+    let seeds: [u32; 10] = [
+        0,
+        1,
+        0x0000ffff,
+        0x00010000,
+        0x12345678,
+        0x7fffffff,
+        0x80000000,
+        0x80008000,
+        0xffffffff,
+        0,
+    ];
+
+    let mut output = Vec::new();
+
+    for (block, &seed) in seeds.iter().enumerate() {
+        let schedule: Vec<usize> = (1..=128)
+            .filter(|&i| {
+                (i * 3 + block * 17) % 128 >= 42
+            })
+            .collect();
+
+        assert_eq!(schedule.len(), 86);
+
+        let pairs = Context::new(
+            RecipeId::FixedV1,
+            WaveBField::Triangle2,
+            seed,
+            128,
+        )
+        .unwrap()
+        .replay(&schedule)
+        .unwrap();
+
+        output.extend(pairs.iter().flatten().copied());
+    }
+
+    assert_eq!(output.len(), 5160);
+    io::stdout().write_all(&output).unwrap();
+}
+
+```
+
+---
+
+
+---
+
+# Appendix D — Original fixed-frustum build plan
+
+Source: `UPDATED_BUILDPLAN(20261214-182402).MD`, complete supplied file. This is the original geometry and model authority; its implementation instructions are historical.
+
+# K8DNZ | Fixed frustum build plan
+
+**Vision v1 · Rust · Design for implementation · December 11, 2026**
+
+**Build one complete, inspectable cycle.** Two dots orbit independently, meet the lower centerline together, spiral in tandem on opposite sides of a fixed frustum, reach the upper centerline and leave as a pair of colors. The cone keeps the same shape, dimensions and position throughout.
+
+### Recommended approach
+
+Use a local `vision/fixed-frustum-v1` branch in the existing K8DNZ repository. Add a small `vision` module to `k8dnz-core` and a `vision` binary to `k8dnz-cli`. Reuse the existing fixed-point turns, circular distance and RGB types. Preserve the existing simulator, tests and experiments unchanged.
+
+### What the first working version must demonstrate
+
+- In the test case, the dots pass two false alignments before reaching both contact points together.
+- The transfer preserves position. The dots share one angular motion and remain exactly half a turn apart through the climb.
+- At the top, each dot takes its own local surface color. A mistimed arrival produces no pair. One valid arrival produces exactly one ordered pair.
+- The same recipe and seed give identical event times and bytes with no target file.
+
+**First deliverable**  
+A one-cycle trace you can check by hand, a six-byte color pair and two tests for missed alignment. Verify the motion and the colors before resuming compression research.
+
+### Reading order
+
+Sections 1–3 establish the evidence. Sections 4–8 specify the mechanics and numerical example. Sections 9–13 give the implementation, tests and commands. Sections 14–15 cover visual review and the handoff to later research.
+
+## 01 | What the model must preserve
+
+Your latest clarification governs the geometry. The surface is stationary. A dot at a greater height travels around a larger cross-section that was there all along. Time changes the dots and the surface colors.
+
+### What came from the account
+
+| Feature | Requirement for the reconstruction |
+|---|---|
+| Setting | Use a black background. The hum was steady, loud and high-pitched. Its role is unknown. |
+| Arrangement | A is left, B is central, C is right. Their circumferences match. B is the small lower rim of a single upright truncated cone. |
+| Free orbit | A travels counterclockwise and C clockwise at unequal steady rates. Both circle several times before release in the demonstration. |
+| Lower alignment | A horizontal centerline was inferred from the motion. The two dots must reach the relevant positions together. Keep that line invisible in the normal view. |
+| Tandem motion | Travel upward along the surface with the same angular speed, height and fixed half-turn separation. Keep the identity of each dot. |
+| Color | The surface has changing, orderly waves of color. The two places reached at the same time determine the pair. |
+| Top and departure | Both dots reach the upper centerline, stop spiraling, take the local colors and float upward together. |
+| Timing | A small change can change the pair or prevent an emission. Test each possibility separately. |
+
+### What the first model supplies
+
+The account and image support the ring layout and opposite dots. Tangency, the exact release endpoints, starting phases, spin direction in tandem, number of turns, pitch, field formula, reset rule and the conversion of time to ticks are modeling choices. They remain open to correction.
+
+The hum remains part of the description. Its use as a timing signal is unconfirmed. The tick counter belongs to the simulation. Leave audio, clicks and any coupling between sound and movement out of v1.
+
+**Priority when sources disagree**  
+Use your explicit corrections first, then your own descriptions, then the reference image for spatial context. Treat old code and notes as evidence of what we tried. The image compresses several moments into one picture.
+
+## 02 | What the existing engine actually does
+
+The supplied `codebundle.md` was generated April 3, 2026 at 19:30:51 UTC. It contains 232 file sections, including 202 Rust files. This review targets that snapshot. Confirm the checked-out commit before implementation.
+
+### The useful parts and the gaps
+
+Paths in this table start at `crates/k8dnz-core/src/`.
+
+| Source | Finding and decision |
+|---|---|
+| `fixed/turn32.rs` and `fixed/math.rs` | Wrapping turns, half-turn and shortest circular distance are already available. Reuse them unchanged. |
+| `dynamics/free_orbit.rs` | A advances and C retreats. The alignment check compares their phases to each other. It can succeed anywhere around a ring. Require separate world-space targets. |
+| `dynamics/engine.rs` | Entry uses A’s phase as the shared phase. The step and statistics paths duplicate the transition logic. The new path gets one step function and passive observers. |
+| `dynamics/lockstep.rs` | Progress saturates. Completion tests only maximum progress. Keep the single angular state, derive height from the integer step count and check the actual final angle. |
+| `recipe/defaults.rs` | The default climb advances 1/256 turn for 128 ticks. This is exactly half a turn. It preserves the entry diameter but does not select the correct diameter. |
+| `dynamics/reset.rs` | The default reset reuses the exit angles. Freeze the legacy behavior. Make the new restart explicit and independent of color. |
+
+### A concrete counterexample
+
+Recalculating the old default schedule gives its first lock at tick **1,576**. The free phases are `0x94AB7FD0` and `0x94B6D47C`. Their distance is 742,572 units, inside the legacy tolerance of 1,048,576. Neither is at a horizontal endpoint.
+
+At tick **1,704** the legacy path emits at angles `0x14AB7FD0` and `0x94AB7FD0`. They are opposite, but the diameter is tilted. This is the first behavior worth changing in the new model.
+
+**Correction to the earlier description**  
+The bundled engine tracks traversal progress. I found no evidence that it resizes the cone with time. The phrase “expanding cone” was a description error. The new model makes fixed geometry explicit and testable.
+
+## 03 | What to reuse and what to set aside
+
+Reuse the small pieces that directly represent the motion or its output. The other experiments can still serve as comparisons.
+
+| Existing area | What the files establish | Action |
+|---|---|---|
+| `signal/token.rs` | `RgbPairToken` already preserves A then C, with three bytes each. | Reuse the type and its `to_bytes` method. |
+| `field/tri_wave.rs` | The private triangle folds a 16-bit ramp before subtracting 32,768. Its actual range is −32,768 through −1. | Keep old streams stable. Test the new color field directly at known coordinates. |
+| `signal/rgb_emit.rs` and `cmd/sim.rs` | The simulator offers palette mapping or a shared modulation derived from both readings, with drift and optional alternation. | Read each dot’s color separately from one surface function. |
+| `orbexp` | The modular experiment studies equality of phases. The new question has two specific targets. | Retain its arithmetic ideas for tests only. |
+| `timeexp` | The bundled generator mixes the tick and seed into a symbol on each tick. Its tests include file-existence checks. | Leave it intact. A future adapter can consume real emission events. |
+| ApexTrace, lanes, ARK, Merkle | These examine data representation, packing, fitting or reconstruction. | No imports, target files, fitted parameters or compressed objects in the new path. |
+
+### Why the old size figures stay separate
+
+The README records a 701-byte Genesis probe. Later `NOTES.MD` records a 1,529-byte standalone ARK1 result with 1,407 override bytes. These are different experiments. The bundle’s compact replay function reads a compressed materialization blob, beyond the older note describing an immediate failure. None establishes the new machine’s compression performance.
+
+The Time Experiment replay command reads a target file into an unused symbol variable in this snapshot. Replayed symbols come from ticks. Remove even that input dependency in any future standalone proof. The snapshot also declares the `timeexp` command module without exposing it in the main command enum. A dedicated binary avoids relying on that wiring.
+
+**Boundary for this build**  
+No new crate, second repository, dependency, recipe file format, optimizer or compression target. Existing commands and the old recipe version keep their current meanings.
+
+## 04 | Geometry and contact points
+
+Use a right-handed frame. Looking down from above, zero turns points right, a quarter turn points up the plan view, and positive motion is counterclockwise. The centerline is the x-axis in the base plane. At the upper rim it is the parallel diameter at full height.
+
+### A concrete spatial convention
+
+Use one base radius `r` for A, B and C. Place their centers at `(−2r,0)`, `(0,0)` and `(+2r,0)`. The circles are tangent and their interiors do not overlap. Set the upper radius `R = 2r` and height `Z = 5r` for the first model. These proportions are illustrative.
+
+| Dot | Free-orbit release | Same world point on B | World x at transfer |
+|---|---|---|---|
+| A | A’s right edge, 0 turns | B’s left edge, ½ turn | −r |
+| C | C’s left edge, ½ turn | B’s right edge, 0 turns | +r |
+
+**Why the angles change at transfer**  
+The center used to measure the angle changes. At A’s right edge, `−2r + r = −r`. At C’s left edge, `2r − r = r`. The new local angles preserve both physical positions. The change of speed and direction is instantaneous in this first model. It makes no claim about forces or smooth velocity through the handoff.
+
+### Surface rule
+
+For completed climb steps `j` out of `N`, the height is `Z × j/N` and the section radius is `r + (R − r) × j/N`. Keep the ratio exact until display. There is no time argument in the radius function. Revisiting a given height always gives the same radius.
+
+In the worked example, `r = 128`, `R = 256`, `Z = 640` and `N = 128`. The section radius is exactly `128 + j` and the height is `5j`. No trigonometry is needed to test these values.
+
+## 05 | Decide exactly when release occurs
+
+Work in unsigned 32-bit turns. For the equations, `Q = 2³²` is a full turn, `H = Q/2` and `U = Q/256`. Store phases as `Turn32`. Use a wider integer for Q itself. Every phase update wraps modulo Q.
+
+### Two simultaneous tests
+
+At the nth free tick use `A(n) = A₀ + n × vA` and `C(n) = C₀ − n × vC` modulo Q. Use the existing shortest circular distance `d`.
+
+**Both conditions must hold on the same tick for release.**
+
+`d(A(n), 0) ≤ ε` and `d(C(n), H) ≤ ε`.
+
+Use `ε = 0` for the reference run. The helper accepts a window smaller than a quarter turn for diagnostic tests. Keep nonzero windows out of the first user-facing recipe. A future tolerance policy must explain what happens to the physical gap at transfer. Do not move a near miss to a contact point silently.
+
+### A small solvable example
+
+Begin on the outer edges with `A₀ = H`, `C₀ = 0`. Give A a step of `5U` and C a step of `7U`, with C’s direction supplied by subtraction. The conditions reduce to `5n ≡ 128` and `7n ≡ 128` modulo 256. Both multipliers are odd, hence invertible modulo 256. Each equation first holds at **n = 128**. A travels 2½ turns and C travels 3½.
+
+At ticks 32 and 96 the two phases agree, respectively at `32U` and `96U`. Neither tick authorizes transfer. At tick zero both dots lie on the diameter but face outward. This is why a line test alone is insufficient under the contact hypothesis.
+
+### Why the old defaults cannot simply be copied
+
+The stored A step is 4,307,890, whose greatest common divisor with Q is 2. From zero, A reaches zero only at multiples of 2³¹ ticks. At those times the odd C step shifts its initial 613,566,756 by either zero or H modulo Q. Neither result is H. Exact simultaneous contact is impossible for those inputs.
+
+With the old tolerance of 1/4096 turn applied separately to the two proposed contact points, the first qualifying sample is tick 3,970,055 by independent enumeration. That is a different experiment. The small example keeps the first run easy to inspect.
+
+## 06 | Specify one tick at a time
+
+Use two active modes, `Free` and `Climb`. Transfer and emission are events. A failed landing terminates the attempt. There is no hidden wait, third orbit or extra tick for transfer, output or reset.
+
+### One call to step
+
+1. **Advance time once.** Tick zero describes the initial state. A request for a step increments a checked `u64` clock. Only angular arithmetic wraps.
+2. **If free, advance both dots.** Check the lower gate on the updated phases. A failed test leaves the machine free. A successful test records both pre-transfer angles and initializes `j = 0`, `L = H` on B. End this tick immediately.
+3. **If climbing, advance once.** Increment `j` and update `L = L + vL` modulo Q. A has phase L and C always has `L + H`. Both share the same height. There is no separate C integrator.
+4. **At j = N, test the actual endpoint.** Accept only `L = 0` or `L = H`. C then occupies the other endpoint. If this fails, return `RimMiss` with the phase and tick, emit zero bytes for the attempt and stop. Never rotate in place to rescue it.
+5. **On a valid landing, sample and emit once.** Capture the terminal positions and both RGB readings before resetting. Keep A first even if it is now on the right.
+6. **Start the next cycle.** Restore the initial free phases for the next tick. Preserve the global clock, seed and emission count. A one-pair request returns immediately after the emission event.
+
+### Guarantee the intended landing by construction
+
+Set `vL = 3U` counterclockwise and `N = 128` for the example. The turn count is `128 × 3/256 = 1½`. Starting at H, A reaches zero and C reaches H. In general, a turn step that satisfies `N × vL ≡ 0 (mod H)` lands on the required diameter. Use this as an independent test of the loop. Keep the runtime check too.
+
+**No unbounded runs**  
+Consume at most the requested tick budget. Process the last permitted tick before deciding whether the request succeeded. Return a distinct limit outcome if the pair count is still short. The limit alone cannot establish that a later alignment is impossible.
+
+## 07 | Make the moving color field observable
+
+Start with a single traveling spectrum on the fixed surface. A pure function takes an angle, height, global tick and seed and returns RGB. Call it at each dot’s position at landing. A viewer can ask for the color at any other point or time without advancing the engine.
+
+### One proposed field, fully specified
+
+Treat the seed `s` as an unsigned 32-bit starting hue in turns. Use the integer definitions from section 5. Let `p` be a surface phase, `j/N` the height fraction and `t` the absolute tick.
+
+```text
+height_shift = floor(Q × j / (4 × N))
+time_shift   = (t mod 4096) × 5 × (Q / 4096)
+hue          = (p + height_shift + time_shift + s) mod Q
+brightness   = 128 + floor(127 × j / N)
+sector       = floor(6 × hue / Q)
+fraction     = (6 × hue) mod Q
+up           = floor(brightness × fraction / Q)
+down         = brightness − up
+```
+
+Write `b` for brightness. Use the row selected by the sector. This produces a sequence of adjoining color ramps, sampled with integer rounding.
+
+| Sector | Red | Green | Blue | Starts at |
+|---|---|---|---|---|
+| 0 | b | up | 0 | Red |
+| 1 | down | b | 0 | Yellow |
+| 2 | 0 | b | up | Green |
+| 3 | 0 | down | b | Cyan |
+| 4 | up | 0 | b | Blue |
+| 5 | b | 0 | down | Magenta |
+
+Use widened unsigned arithmetic for products and divisions, with explicit floor rounding. A `u128` intermediate suffices. Construct phases with raw integer units, keep `j ≤ N` and reject `N = 0`. Clock overflow is an error. No platform colorspace conversion, random lookup, π, floating point or wall time enters the calculation.
+
+**Deliberate simplification**  
+The quarter-turn shift with height and increase in brightness are candidate interpretations of the moving colors. Only the two landing samples affect output. The path does not accumulate color. Opposite samples in this field are complementary, which limits the variety of pairs. That property belongs to the example formula.
+
+## 08 | A cycle you can check by hand
+
+Use recipe `fixed-v1` with seed zero. Each phase in the table is measured in 256ths of a turn. Radius and height use the coordinates in section 4. At transfer the free and climb rows refer to the same instant.
+
+| Tick | Observation | A | C | Radius | Height | Result |
+|---|---|---|---|---|---|---|
+| 0 | Initial | 128 | 0 | 128 | 0 | Facing outward |
+| 32 | Free | 32 | 32 | 128 | 0 | No transfer |
+| 96 | Free | 96 | 96 | 128 | 0 | No transfer |
+| 127 | Free | 251 | 135 | 128 | 0 | No transfer |
+| 128 | Contact | 0 | 128 | 128 | 0 | Both at B |
+| 128 | Enter B | 128 | 0 | 128 | 0 | Climb step 0 |
+| 160 | Climb | 224 | 96 | 160 | 160 | Step 32 |
+| 192 | Climb | 64 | 192 | 192 | 320 | Step 64 |
+| 224 | Climb | 160 | 32 | 224 | 480 | Step 96 |
+| 255 | Climb | 253 | 125 | 255 | 635 | No emission |
+| 256 | Upper rim | 0 | 128 | 256 | 640 | One pair |
+
+### Byte-level checks
+
+| Pair | Tick | A, then C in RGB hex |
+|---|---|---|
+| 1 | 256 | `00 A0 FF` · `FF 5F 00` |
+| 2 | 512 | `FF 00 C0` · `00 FF 3F` |
+| 3 | 768 | `E0 FF 00` · `1F 00 FF` |
+| 4 | 1,024 | `00 FF FF` · `FF 00 00` |
+
+The 16-pair binary is 96 bytes long. Compare its SHA-256 against this value.
+
+```text
+e912e64067b89d53f0bd11e9c32eede2f426aae692a0d4e096401544dcec5aa6
+```
+
+These are calculated reference values for the proposed recipe, independent of a future Rust implementation. The geometry and bytes can be tested separately. A change to the field must leave the geometry trace intact.
+
+## 09 | A small Rust change set
+
+Keep all new behavior under one namespace. A separate CLI binary needs no new workspace member or changes to the old command enum in the supplied layout. Confirm auto-discovery in the actual checkout.
+
+### Production files
+
+Core paths below are relative to `crates/k8dnz-core/src/`.
+
+| Path | Responsibility |
+|---|---|
+| `lib.rs` | Add only `pub mod vision;`. Keep the legacy exports and engine untouched. |
+| `vision/mod.rs` | Export the public recipe, machine and event types. Keep internal helpers private. |
+| `vision/recipe.rs` | Define `VisionRecipe::fixed_v1()`, immutable geometry, a name for the model version and validation. The seed is separate. |
+| `vision/dynamics.rs` | Own both modes, clock, lower contact, transfer, shared rotation, height, upper test, reset and snapshots. Include the two-endpoint predicate here. |
+| `vision/field.rs` | Pure `color_at` using the six ramps. Its inputs describe one surface location. It has no access to dot identity or output history. |
+| `vision/emission.rs` | Sample two coordinates at one tick. Return the existing `RgbPairToken`. Keep it a small function with no mutable state. |
+| `crates/k8dnz-cli/src/bin/vision.rs` | From repository root. Parse arguments with existing Clap, drive one loop, stream output, report errors. No separate physics or color formulas. |
+
+### Runtime contract
+
+- `VisionMachine::new(recipe, seed)` validates the fixed geometry and parameters. A read-only snapshot exposes the initial state.
+- `step()` returns a tick record with its mode, positions and event. Capture the locked state at landing before the internal reset. The caller may observe records without changing the trajectory.
+- Model the events as ordinary motion, transfer, successful emission or terminal miss. Represent an absent color as absence, never as black or zero bytes.
+- Pass the same record to logging, tests and output. A callback, iterator or simple caller loop is sufficient. Retain only the current state and counters.
+
+Keep the first recipe in Rust. Its name fixes all choices except the seed. The CLI needs no arbitrary recipe parser or flags for individual velocities. Unit tests can construct controlled variants internally. Preserve the old `.k8r` format and all existing hashes.
+
+## 10 | Simulator command and output
+
+The following is the **proposed CLI contract**. These commands become available after the implementation patches. Run them from the repository root.
+
+```bash
+cargo run -q -p k8dnz-cli --bin vision -- --pairs 1 --trace
+cargo run -q -p k8dnz-cli --bin vision -- --pairs 2 --seed 0
+```
+
+| Option | Default and behavior |
+|---|---|
+| `--pairs` | Positive decimal count, default 1. Stop as soon as the requested count is met. |
+| `--seed` | Decimal `u32`, default 0. Changes initial hue only. |
+| `--max-ticks` | Positive decimal `u64`, default 65,536. Budget applies to the entire invocation. |
+| `--trace` | Write initial, transfer and terminal records plus each intervening step to stderr. Trace is off by default. |
+| `--raw` | Write six bytes per completed pair to stdout. The default is one human-readable line per pair. |
+
+### Expected first line
+
+```text
+pair=1 tick=256 a=00A0FF c=FF5F00
+```
+
+Use uppercase two-digit hex per RGB byte, A followed by C. Send the model identifier, seed, total ticks, transfers, emissions and final status to stderr. Do not include filenames, local times or timing benchmarks in deterministic output.
+
+### Trace details
+
+Use stable integer fields for tick, cycle, stage, A phase, C phase, climb step, total climb steps and event. Print raw unsigned turn units. On transfer include the two free phases and the two B phases in a **single** tick record. On emission include both RGB values and both terminal phases. Use fixed geometry plus `j/N` to reconstruct the view. A complete one-pair trace has 257 state records including tick zero, excluding the summary.
+
+### Exit behavior
+
+Exit 0 only for the exact requested count. Use 2 for argument or validation errors, 3 for budget exhaustion, 4 for a terminal rim miss and 1 for I/O or internal failure. Reject invalid inputs before writing output. Check flush errors. A failed multi-pair stream may contain complete earlier pairs. Treat all output from a failing invocation as incomplete. Never invent a missing pair or silently return success after a short run.
+
+## 11 | Implementation sequence
+
+### Patch 0 · Protect the old work
+
+Review the current branch and tracked changes. Record the commit and toolchain. Capture the existing workspace test results before editing. Use a separate worktree for the proposed branch to leave the local working directory alone. The new worktree starts at the committed HEAD. It excludes any uncommitted or untracked files.
+
+```bash
+git status --short --branch
+git rev-parse HEAD
+git worktree list
+rustc --version
+cargo --version
+git worktree add -b vision/fixed-frustum-v1 ../K8DNZ-vision HEAD && cd ../K8DNZ-vision
+cargo metadata --no-deps --format-version 1
+unset UPDATE_GOLDENS
+cargo test -p k8dnz-core --test cadence_ticks_stable --test golden_stream
+```
+
+Check for an existing branch or worktree first. Reuse an existing matching worktree if present. Never force a checkout or discard edits. Record any baseline failure before changing code. The file-dependent tests may need a local `text/Genesis1.txt` fixture. Keep the vision tests independent of it.
+
+### Patch 1 · Get the motion right
+
+Add the module export, recipe and dynamics. Internally separate the motion step from its eventual color readout. Write the two false-alignment tests, the positive transfer, and the exact landing test first. Implement a single cycle through a terminal landing record.
+
+**Stop here for the first inspection.** A test should show ticks 0, 32, 96, 128, 192 and 256 with the positions from section 8. Perturb one velocity and prove a pair cannot be authorized at a tilted rim diameter. No color work is needed to make this decision.
+
+### Patch 2 · Add the surface and pair
+
+Implement the pure field and emission functions, connect them to valid landings, then add the reset. Prove that the first two pairs differ and that the global clock survives reset. Verify the bytes independently of the trace text.
+
+### Patch 3 · Make it inspectable
+
+Add the binary and focused integration tests. Verify seed zero, nonzero seed, exact budget, short budget, trace equivalence, clean-directory operation and the 16-pair checksum. Document the commands in `docs/vision-v1.md`. This completes the minimal Rust build.
+
+### Patch 4 · Review visually
+
+Use a read-only view of a captured trace. Compare it with the remembered motion and revise only the smallest assumption that fails. Leave compression and parameter tuning outside this patch.
+
+## 12 | Tests that can disprove the model
+
+Put private helper tests beside the Rust functions. Use `crates/k8dnz-core/tests/vision_cycle.rs` for the public trajectory and `crates/k8dnz-cli/tests/vision_cli.rs` for process behavior. Assertions must check positions, events and bytes.
+
+| Test | Specific failure it must catch |
+|---|---|
+| Geometry remains fixed | Compare geometry at start, transfer, every climb tick and reset. Verify both endpoint radii and the same radius on repeat visits to a height. |
+| Free direction and speed | First phases are `133U` and `249U`. Verify the constant signed modular changes on every free tick, including wraps. |
+| Wrong point or time | Reject the outward start, equal phases at ticks 32 and 96, and contacts on adjacent ticks. Confirm exact simultaneous release at 128. |
+| Circular tolerance | For a diagnostic window of 1 raw unit, accept `Q−1` near zero and `H+1` near H together. Reject either distance 2. Zero tolerance accepts only exact hits. |
+| Handoff and climb | Compare physical contact points before and after transfer. Assert no climb step at the transfer tick, identical heights and exact half-turn separation for all 129 climb states. |
+| Early or false landing | At 255 no pair exists. With `vL = 3U + 1` raw unit, the final A phase is 128 raw units past zero. Require a terminal miss with no output. |
+| Shift both starts one tick | Use `A₀ = H + 5U`, `C₀ = 0 − 7U` modulo Q. Release at 127 and emit at 255. Expect `00A2FF` and `FF5D00`. |
+| Shift only A | Keep C at zero. A needs tick 127 modulo 256 and C needs 128. Observe a complete 256-tick period with no transfer. |
+| Field and identity | Check the six sectors, wrap, brightness endpoints, height and time dependence. Change seed by H to swap the example colors while leaving times unchanged. |
+| Determinism and reset | Check 17 cycles, verify pair 17 equals pair 1. Compare debug and release builds. Verify trace on and off yields the same raw stream. |
+| Malformed or partial runs | Reject zero speeds, equal free speeds, zero climb duration, invalid geometry and bad arguments. Test last-tick success, short budget, checked clock overflow and write failure. |
+
+On a 16-position circle, enumerate every starting pair and all ordered, unequal step sizes 1–7. Scale positions and steps by Q/16. Compare the first contact over ticks 1–16 with the direct modular equations. Independent enumeration gives **624 hits and 10,128 misses across 10,752 cases**. Assert each tick or miss individually.
+
+## 13 | Verification in a clean directory
+
+Run the following after the new files exist. These are Bash commands for the Mac development workflow. They use a fresh temporary directory and leave the original files untouched.
+
+```bash
+(
+set -euo pipefail
+unset UPDATE_GOLDENS
+cargo test -p k8dnz-core --lib vision
+cargo test -p k8dnz-core --test vision_cycle
+cargo test -p k8dnz-cli --test vision_cli
+cargo test -p k8dnz-core --test cadence_ticks_stable --test golden_stream
+cargo build -p k8dnz-cli --bin vision
+cargo build --release -p k8dnz-cli --bin vision
+target_dir=${CARGO_TARGET_DIR:-target}
+proof_dir=$(mktemp -d)
+mkdir "$proof_dir/dbg" "$proof_dir/opt"
+cp "$target_dir/debug/vision" "$proof_dir/dbg/"
+cp "$target_dir/release/vision" "$proof_dir/opt/"
+cd "$proof_dir"
+(cd dbg && ./vision --pairs 16 --seed 0 --raw) > a.bin
+(cd opt && ./vision --pairs 16 --seed 0 --raw --trace) > b.bin 2> trace.txt
+cmp a.bin b.bin
+test "$(wc -c < a.bin)" -eq 96
+expected=e912e64067b89d53f0bd11e9c32eede2f426aae692a0d4e096401544dcec5aa6
+test "$(shasum -a 256 a.bin | cut -d ' ' -f 1)" = "$expected"
+code=0
+(cd opt && ./vision --pairs 1 --max-ticks 255 --raw) > short.bin || code=$?
+test "$code" -eq 3
+test ! -s short.bin
+(cd opt && ./vision --pairs 1 --max-ticks 256 --raw) > one.bin
+test "$(wc -c < one.bin)" -eq 6
+cmp one.bin <(head -c 6 a.bin)
+printf 'Verified in %s\n' "$proof_dir"
+)
+```
+
+These commands assume the usual host layout. If Cargo relocates the binaries, use the target directory reported by `cargo metadata`. Each binary runs in a separate folder with no data files. The comparison happens outside both folders.
+
+### Before merging
+
+Run `cargo test --workspace` with the usual fixtures, compare against baseline failures and inspect `git diff --stat` plus `git status --short`. Check formatting on changed files. Keep old golden values intact. Record command results, model version, seed, commit and checksum.
+
+The legacy checks expect 993,399 ticks for 256 pairs and 16,335,504 ticks for 4,201 pairs. Those values belong to the old engine only.
+
+## 14 | Review the motion before adding complexity
+
+A short read-only viewer is the best way to catch a mathematically consistent misunderstanding of the account. Begin with still frames from the approved trace. Add playback only when the still frames make sense.
+
+### What to show
+
+| Frame | What to inspect |
+|---|---|
+| 0, 32 and 96 | Use a top view for the individual orbits. The dots travel in opposite directions. A matching angular phase away from the contact points does nothing. |
+| 127 and 128 | Freeze immediately before and at release. Show the same two dots touching B with no position jump. A diagnostic overlay may identify their original circles. |
+| 160, 192 and 224 | Use an oblique view. Show the two points going around the same stationary surface, always opposite, with the color bands moving underneath. |
+| 255 and 256 | Check that both dots arrive on the upper diameter together. Stop their angular motion and show the exact two sampled colors. |
+| After 256 | In single-cycle playback, lift the pair straight upward with horizontal positions and captured RGB values held fixed. End the shot. |
+
+### Representation rules
+
+- Default to a black background, a stationary camera and a fixed mesh. Omit labels and the inferred centerline in the normal view. Allow a separate diagnostic view with labels, axes and tick numbers.
+- Draw only two active dots. The reference image depicts both starting and finishing positions. Avoid suggesting that four dots are active simultaneously.
+- Use the captured trajectory. For wall shading, export a sampled grid from the same Rust field function at selected ticks. A renderer has no authority over the alignment, clock or emitted colors.
+- Render-only floating-point projection may use a configurable turn-to-angle scale. Keep π and trigonometry outside the engine. The optional rise and any visual hold consume zero simulation ticks.
+
+### Questions for visual review
+
+1. Which positions on A and C best match the instant they came free?
+2. Which direction and how many turns best match the shared climb?
+3. Did the color stay on the wall until landing, or did each dot visibly gather color on the way up?
+4. What was visible after the pair floated away?
+
+Record each answer as a correction, a confirmed detail or an open question. Preserve uncertainty when the original memory does not settle it. A replay demonstrates the chosen interpretation.
+
+## 15 | Completion and the next experiment
+
+### Accept the reconstruction when
+
+- The first cycle follows the reference geometry, all contact and miss controls pass, and the fixed mesh stays unchanged at every tick.
+- Seed and clock reproduce the expected bytes in an empty directory. The new simulator has no target input or implicit file lookup.
+- The original simulator and its existing reference streams are preserved. Every intentionally revised assumption is documented with its test consequences.
+- A visual comparison records the points of agreement and any remaining discrepancies. Keep numerical verification distinct from personal confirmation.
+
+### The limit we can already predict
+
+The reference cycle lasts 256 ticks. The moving field advances `5/16` of a turn between landings. Since 5 and 16 are coprime, the phase recurs after 16 cycles. The example produces **16 distinct pairs** and then repeats. Each dot’s channels complement the other’s at the rim.
+
+This makes a useful calibration sequence. It also rules out treating the six output bytes as six independent bytes of information. A one-tick shift can change a pair, but this smooth field cannot guarantee a dramatic change on every tick. No compression ratio follows from this build.
+
+### First research question after visual review
+
+Measure how many genuinely different pairs the confirmed mechanism can produce, and at what times. Change one supported assumption at a time. If the observed field needs richer movement, compare the single traveling wave with one additional wave. Compare their periods, repeated pairs and timing sensitivity before discussing data fitting.
+
+If the Sequential Rim Timemap experiment resumes, index actual emissions separately from clock ticks. Keep empty ticks empty. Count every recipe, seed, index, correction and header byte. Decode in a fresh directory with the original file absent and verify exact byte equality outside the decoder. A short stored schedule alone cannot establish compression.
+
+### Evidence and scope
+
+The review used `VISUAL.jpeg`, `NOTES.MD`, `NOTES2.MD`, `TODO2.MD`, `BLUEPRINT.MD`, `README.md` and `codebundle.md`. The personal accounts are dated November 18, 2023 and February 10, 2026. The fixed-shape clarification takes precedence over all earlier wording.
+
+Independent integer calculations checked the old timing counts and the proposed test vectors. No Rust build, repository change or branch creation was performed for this plan.
+
+**Start with Patch 0 and Patch 1.** Get the two false alignments, the exact handoff and the upper-centerline landing right before adding color or compression.
+
+
+---
+
+# End of handoff
+
+Resume from Part 0. The immediate task is deep review and strategy, not automatic reinstallation or rerunning earlier experiments.
+
+
+### END NOTES - DECEMBER 14 2026 - 12:50 CST
+
+
+### BEGIN NOTES - DECEMBER 14 2026 - 13:30 CST
+
+# K8DNZ | Making emitted color pairs carry real data
+
+**Research decision and implementation instructions · 14 December 2026 · Prepared for Stevan White**
+
+## Decision
+
+**Keep the frustum. Change what a selected emission means.** Give each pair a precise job in reconstructing a block of source bytes. A pair identifies a position, and selection in a particular bit plane tells the decoder which bit to set there. The source is never interpreted as an arbitrary string of RGB colors. The decoder reconstructs the ordered pair alphabet from the real engine.
+
+I built a separate research proof of that idea, `K8Q0`. It recovered all **4,201 bytes of Genesis1.txt from a 1,596-byte packet**, including the length, mode, framing, padding and a 16-byte integrity tag. That saves 2,605 bytes, or **62.0090%**. The packet is included with the Rust sources. The decoder ran in a separate process with the packet as its sole file argument. This was a working-directory isolation test and source inspection, without an operating-system file-access trace. An external comparison confirmed every byte. No Genesis text, lookup dictionary, saved model or source slices are required by the decoder.
+
+**The decisive control also used 1,596 bytes.** Replacing the pairs with ordinary position numbers changed the packet body but preserved its length. Section 3 proves why that equality must hold for every input under this cost function. This is progress on representation and practical compression. The experiment gives no evidence that the frustum itself contributes extra compression.
+
+**Next action for real data** — preserve this proof outside the live tree, then test one conditional representation that separates correctly predicted bytes from exceptions. The exact size estimate on Genesis is 1,495 bytes. Give it one bounded comparison against the current proof, a numeric control and a conventional code for the same exceptions. See section 6. Reaching 85% will require discovering much longer predictable structures. A different seed, palette permutation or smaller header cannot close that gap in the present design.
+
+**Next action for native evidence** — if the priority is the original 5,160-byte RGB result, implement the homogeneous K8J2 envelope and the packed witness control together. Each projects to 215 bytes with one global tag. Keep that work separate from the independent-data claim. Sections 4, 5 and 7 give the exact math, limits and acceptance steps.
+
+### Start the next session with this instruction
+
+> Read this review and the December 14 handoff. Verify the checkout without changing it. The audit found main checked out, with the vision branch at the same commit and six untracked examples. Preserve them and the modified notes. Keep new project work exclusively on vision/fixed-frustum-v1. Use the separate evidence kit to reproduce the 1,596-byte Genesis result once if needed. For real data do only the Q1 conditional-mask experiment in section 6, with a numeric control, exact accounting and fresh inputs fixed before coding. Preserve Q0 as a reference. Do not retune the old priors, change the field, launch a full suite, revive ARK, ApexTrace or timemap, or publish anything. Report measured sizes separately from estimates and stop at the decision gate.
+
+## 1. What the evidence establishes
+
+**Status key.** Accepted means a recorded milestone passed its defined procedure. Reproduced means I observed the result in this review. Historical means the handoff supplies it. Derived means a calculation under stated assumptions. Projected means no complete artifact of that proposed format has been verified.
+
+| Result | Evidence | Correct interpretation |
+|---|---|---|
+| M8.3a | Accepted, recorded 72-row matrix and acceptance marker | Bounded exact joint union oracle. It remains the last formally accepted M8 math milestone. |
+| M8.3b | Candidate. Five focused tests recorded, 272 rows reproduced previously, external comparison now matched | The stopped workspace run ended with 130. No formal promotion. |
+| K8J1, 96 → 70 and 1,032 → 153 | Historical demonstrations | Complete native cases. The two-packet example uses a single outer length byte. |
+| K8J1, 5,160 → 770 | Reproduced with ten length-prefixed packets, file comparison passed | 85.0775% native reduction. The 150 selector bytes alone omit 620 stored bytes. |
+| M8.4a | Reproduced | No direct pair hits on the first 96 or 516 Genesis bytes. |
+| K8E1 and K8E2 | Historical, source inspected | Best 516-byte text packets were 770 and 633 bytes. Both expand. |
+| K8P1 and temporal K8T1 | Static results historical, temporal totals reproduced | Adaptive coding compresses. The tested Cadence priors add no reliable gain. |
+| K8Q0 | New, isolated proof. File round trips and numeric controls observed | The emitted pairs can carry exact source information under a reversible interpretation. The measured marginal size gain from the pair order is zero. |
+| Q1, K8J2, affine program packets | Projected | Numbers below are exact cost calculations for stated layouts. They remain implementation targets. |
+
+### Source and branch audit
+
+The project checkout is `/Users/mymac/Desktop/K8DNZ`. The separate review folder is not the repository. The live branch was **main** at `91a4d69aecf7e08753f7571d0efb22338db5e317`. Local `vision/fixed-frustum-v1` and the local remote-tracking reference `origin/main` pointed to that commit. I did not query the remote. No branch switch, staging, commit, publishing or live source edit occurred.
+
+`NOTES3.MD` was modified. Under `crates/k8dnz-core/examples/` the untracked files were `vision_m8_sample_5kb.rs`, `vision_m8_reachability.rs`, `vision_m8_external_repr.rs`, `vision_m8_distinct_repr.rs`, `vision_m8_predictive.rs` and `vision_m8_temporal_predictive.rs`. A checkout of the commit alone would lose these inputs. The 18:49:49 UTC bundle contains all six. I matched all **319** embedded file sections to live source. The 314-file caveat in the handoff describes the preceding bundle. The current handoff is also embedded at lines 34666–39544 of the local notes. Its current parts take priority over archived next steps.
+
+I located `joint_counts.csv` in the earlier review kit, verified its SHA-256 against the kit manifest, projected columns 1–5, 7–9, 11 and 13, and compared complete sorted rows as strings to preserve the integers. **272 unique keys, 272 matches** on recipe, field, H, m, seed count and all five shared result columns. The two candidate CSVs match byte for byte. The 72-row parent file matches the accepted one. The four source checksums from `artifacts/logs/m8.3b/run.jRUEit` match. Recorded maxima were 83,799 constructed states, 6,691,633 inspected positions and depth 128. This closes the missing comparison for this review. It does not finish the interrupted verifier or verify fields absent from the candidate CSV.
+
+| Source relative to the repository | What matters |
+|---|---|
+| `UPDATED_BUILDPLAN.MD` sections 01, 04–08, 15 and `crates/k8dnz-core/src/vision/{recipe,dynamics,field,wave_b_field}.rs` | Geometry, gates, tick continuity, saturation, seed displacement and the additional B2 pulse. |
+| `docs/vision-evidence-m8/m8.2c/{context,selector}.rs` | One-based, increasing authorized emissions. Replays checked ticks. Fixed-width big-endian selectors reject padding and out-of-domain ranks. |
+| `docs/vision-evidence-m8/m8.3b/joint_automaton.rs` | Exact memoized union. Methods `rank` and `unrank` borrow the built index. One construction suffices for a batch. |
+| `crates/k8dnz-core/examples/vision_m8_{joint_packet,large_sample,sample_5kb,seed_overlap,seed_symmetry}.rs` | Actual packet, different sample laws, overlap controls and emission-129 boundary. |
+| Five M8.4 examples listed above | Reachability, projected symbols, distinct outputs, prior construction and actual arithmetic-coder controls. The temporal experiment runs `run_temporal`. |
+| `crates/k8dnz-core/src/vision/math/{descriptor,representation}.rs` and `src/recipe/format.rs` under the core crate | **Identifier collision.** Earlier timing descriptors also use K8T1 and the minimal recipe uses K8P1. Never auto-dispatch these examples by magic alone. Keep legacy readers explicit. Reserve unique identifiers before integrating a new format. |
+
+### Why the earlier external experiments stopped
+
+K8E1 converted each pair’s sorted union rank to its low 1, 2, 4 or 8 bits. This supports individual symbols while leaving most long target sequences unavailable under one seed. Longest-prefix segmentation then paid seed, length and a full schedule index per block. The best 516-byte case used 25 header bytes, 150 metadata bytes and 595 rank bytes. The indices alone exceeded the input.
+
+K8E2 used the earliest next occurrence of each possible symbol to count distinct continuations, removing repeated witnesses. Dynamic programming minimized the sum of two metadata bytes plus the rounded rank width over reachable prefixes. Its best 516-byte result used 25 + 104 + 504 = 633 bytes. This was optimal for that restricted additive grammar. The method still pays the same rank width for every distinct output in a seed/length class. The Q0 formulation instead guarantees every mask is expressible and makes predictable ranks cheap.
+
+K8P1 added a static transition prior to a conventional adaptive model. The temporal K8T1 example added circular first-hit distances weighted by integer division of 128 by the gap. A missing symbol leaves that seed cursor unchanged. The circular window is a predictor convention. Identical streams can vote twice, and low-bit projection and integer normalization can discard temporal distinctions. The 4-bit native calibration improved from 89 to 77 bytes with the temporal model while still expanding 64 source bytes. The earlier tests do not justify a prior-weight sweep on Genesis. The two predictive examples check a digest of decoded content and canonically re-encode the arithmetic body. K8J1 and Q0 also bind the packet body to the output.
+
+### Rules for the next change
+
+Use the following read-only check before any live development. The evidence kit works from a copy and needs no branch switch.
+
+```bash
+cd /Users/mymac/Desktop/K8DNZ
+GIT_OPTIONAL_LOCKS=0 git status --short --branch
+git rev-parse HEAD refs/heads/vision/fixed-frustum-v1
+git ls-files --others --exclude-standard crates/k8dnz-core/examples
+```
+
+Before an authorized live implementation, preserve the actual modified and untracked files, current bundle, lockfile and ignored evidence in a verified external snapshot. If the branch is wrong, do no development on it. Use an isolated copy for review or a verified vision-branch work area carrying the same evidence. Do not reset or clean the original tree. No expensive regression run is needed for the research decision.
+
+## 2. Measured results on source bytes
+
+All sizes below are bytes. K8Q0 uses one complete packet per row unless marked as a sum. The numeric version uses the same prediction, bit rules, header and integrity. The selected color order depends on both dots. A separate lexicographic pair order also gave the same lengths. Every tested packet in the color and numeric columns replayed exactly.
+
+| Input | Raw | K8Q0 pairs | Numeric | gzip −9 | zstd −3 | zstd −19 |
+|---|---:|---:|---:|---:|---:|---:|
+| Genesis [0,516) | 516 | 323 | 323 | 273 | 278 | 271 |
+| Genesis [516,1032) | 516 | 314 | 314 | 248 | 255 | 248 |
+| Genesis [1032,1548) | 516 | 288 | 288 | 245 | 252 | 238 |
+| Three packets summed | 1,548 | **925** | 925 | 766 | 785 | 757 |
+| Same prefix, one packet | 1,548 | **696** | 696 | 550 | 593 | 555 |
+| Entire Genesis1.txt | 4,201 | **1,596** | 1,596 | 1,226 | 1,329 | **1,212** |
+| Project Cargo.lock | 11,787 | 4,845 | 4,845 | 3,303 | 3,224 | 3,066 |
+| Chicago time-zone data | 3,592 | 2,216 | 2,216 | 1,719 | 1,866 | 1,489 |
+| US locale LC_COLLATE, prefix | 65,536 | 19,191 | 19,191 | 9,625 | 8,688 | 7,053 |
+| US locale LC_CTYPE | 53,064 | 33,375 | 33,375 | 19,412 | 21,618 | 13,931 |
+| web2 word list, prefix | 65,536 | **19,893** | 19,893 | 20,922 | 23,213 | **18,653** |
+
+**Comparisons.** On matching three-packet boundaries the old temporal prior used 1,082 bytes, plain 1,081 and scrambled 1,085. The new proof saves 157 against temporal and 156 against plain. Combining the three Q0 packets saves another 229 bytes. Of these, 50 are two removed headers with tags. The other 179 are a net body change from retained context, different block boundaries and final rounding. Do not attribute all 386 bytes to a predictor change. K8T1 won against both controls on zero of six text comparisons.
+
+The dictionary slice saved 1,029 bytes against gzip and 3,320 against zstd −3. It lost by 1,240 bytes against zstd −19. On the locale collation prefix, the largest percentage reduction observed for Q0 in this set, 70.72%, zstd −19 still used **12,138 fewer bytes**. Large percentage savings alone are a poor measure of the underlying algorithm.
+
+**Protocol.** Apple gzip 457.140.3 with `gzip -n -9 -c < file` and zstd 1.5.7 with `zstd -q -3 -c file` or `-19`. These are full ordinary frames with their own default integrity conventions. They answer the practical size question. Only the numeric comparison holds the format and protection constant. All tests used unmodified bytes, with no text conversion. Genesis slices overlap the full file. The first three rows are disjoint with one another. The four system samples are exploratory, separately sourced inputs, not a representative corpus. Each was the first min(file size, 65,536) bytes of the named system file. No system files are redistributed. The Canterbury archive could not be downloaded in this environment, so none of these results is a Canterbury score.
+
+A separate 4,096-byte random control used the stored-raw fallback and replayed in 4,121 bytes. This is a 25-byte expansion. A mode mutation and a truncated Genesis packet were rejected without returning reconstructed bytes. These are focused controls, not a security audit.
+
+## 3. The exact bridge from a physical pair to a byte
+
+### Keep the mechanism fixed
+
+The account supplies identical A/B/C circumferences, stationary frustum, opposing unequal free motion, simultaneous lower alignment, antipodal lockstep motion and upper sampling of a changing field. Tangency, radii, velocities, gate tolerance, reset, integer scale and field equations are modeling choices. The new interpretation of emitted colors is another explicit engineering choice.
+
+For FixedV1 take Q = 2³² and U = Q/256. The two release congruences are 5n ≡ 128 and 7n ≡ 128 modulo 256. Each multiplier is odd. The first inward contact is at 128. Equal phases at ticks 32 and 96 do not satisfy both contact equations. Changing angular origins at handoff preserves the physical points −r and +r. The 128 climb ticks add 384U, preserving half-turn separation. With r = 128 the section radius is 128 + j and height 5j. Authorized landings are at 256i. The field sees absolute time. Empty ticks carry no events.
+
+The proof calls the actual `Context::generate` → `ClosedForm::emission_at` → `WaveBField::sample_landing` path. It generates a reference alphabet once per operation and reuses it as a codebook. That is a block protocol, not a claim of one uninterrupted physical trajectory through an entire file. No motion, field, timing or reset rule was changed.
+
+### Reconstruct a block without knowing its contents
+
+1. Generate the 128 authorized ordered pairs under FixedV1, Triangle2, seed zero. Let h be the remaining block length capped at 128. Use the first h emissions. The final Genesis block has 105 positions.
+2. Convert each saturated RGB landing to its six-edge wheel coordinate from 0 through 1,529. The included `hue` routine gives the exact integer inverse. Sort the h pairs by **(hue(A) − hue(C) mod 1530, six original bytes)**. The second key breaks ties. Assign each emission its zero-based index in that sorted list. Reject duplicate pairs.
+3. For each source byte form a deterministic ordering of all 256 values using the already reconstructed prefix. Visit suffixes of length 3, 2, 1, then 0, skipping unavailable lengths. Append distinct previously observed followers in most-recent-first order, skipping repeats across lists. Append unseen bytes in ascending order. Encode the current byte’s zero-based rank. After the byte is known, move it to the front of every applicable follower list. Start empty once per file.
+4. Take the h ranks and form eight bit planes from high bit to low bit. For plane b, select emission i exactly when rank at the position named by pair i has bit b set. A selected pair now states a fact about source data. It carries that fact through the compact schedule. Repeated reference to the same pair in different planes is allowed. Each plane is its own increasing subsequence.
+5. Decode each schedule, regenerate pair labels, scatter the bits to the indicated rank positions, and recover each byte by indexing the same causal ordering. Update history only after decoding the byte. A block boundary resets the palette length, never the history. All 256 bytes, including invalid UTF-8, are ordinary symbols.
+
+**Worked example.** For h = 128, emission 32 yields `00FFFF 00FFFF` and addresses rank position 0. Emission 96 yields `FF0000 FF0000` and addresses position 1. Both hue differences are zero. The ordered RGB tie-break separates them. The first Genesis byte is ASCII `1`, hexadecimal 31. At empty history its rank is 49, so logical emission 32 belongs to planes 5, 4 and 0. When a plane uses complement coding, the stored minority can be the set of absent positions. The decoder restores the logical selection before using it.
+
+### Frozen K8Q0 packet
+
+| Piece | Size and exact interpretation |
+|---|---|
+| Magic and mode | Four ASCII bytes K8Q0 and one mode byte. 0 stored raw, 1 numeric positions, 2 lexicographic RGB pairs, 3 the two-hue rule. The included packet uses 3. |
+| Length | Original byte count, unsigned 32-bit big endian, 1 through 65,536 in this proof. |
+| Payload | Continuous bits most significant first. No per-block byte alignment. Zero tail padding to the next byte. Use raw mode when the rounded coded body would be at least as long as the input. |
+| Integrity | First 16 BLAKE3 bytes over ASCII `K8DNZ-REVIEW-K8Q0`, then the entire preceding packet, then decoded bytes. Unkeyed integrity only. |
+| Decoder | Read bounded input, reject malformed length, mode, tag, rank, gamma or padding. Re-encode the decoded result for canonical verification. Only then write output. |
+
+For a mask of length h with m ones, let k = min(m,h−m). If constant, `00` means all zero and `01` all one. Otherwise use the cheaper of two options. `10` stores h bits in emission order. `11` stores a polarity bit, Elias gamma of k and a fixed-width colex rank in the size-k subsets. Equal costs choose literal. Polarity 1 means encode zeros. The exact nonconstant bit cost is
+
+$$
+2+\min\left(h,\;1+2\lfloor\log_2 k\rfloor+1+\left\lceil\log_2 {h\choose k}\right\rceil\right).
+$$
+
+For zero-based positions t₁ < … < tₖ, colex rank is the sum of C(tⱼ,j) for j from 1 to k. The decoder takes the largest feasible tⱼ in descending j, subtracts that term and continues below it. The Rust code obtains widths from integer leading zeros and uses checked Pascal counts. No floats, trigonometry or π enter any codec logic.
+
+**Proof of reversibility.** The pairs are distinct, hence their sorted labels form a permutation. Subset rank is a bijection at fixed h,k. Literal and constant modes are exact. Thus each plane and the complete rank vector are recoverable. At byte zero both histories are empty. If all preceding bytes agree, the two histories and their permutations agree, so the next rank inverts to precisely the source byte. Induction covers the entire file, including the partial block.
+
+**Proof of the zero marginal gain.** Every bijection of positions preserves m and h. Every decision in the plane length formula uses only m and h. The ranked subset value can change, but its width cannot. The predictor consumes reconstructed source bytes and is unaffected by palette order. Thus all three coded modes have exactly equal lengths on every legal input, including the raw-fallback decision. The use of real color pairs is verifiable. A size advantage from this labeling alone is mathematically ruled out.
+
+### Where the 1,596 bytes went
+
+| Item | Exact charge |
+|---|---:|
+| 264 plane tags, comprising 65 constants, 3 literal planes and 196 subset planes | 528 bits |
+| Polarity and minority counts | 1,440 bits |
+| Literal masks | 384 bits |
+| Subset ranks | 10,214 bits |
+| Total before rounding | 12,566 bits |
+| Tail padding | 2 bits |
+| Encoded body | 1,571 bytes |
+| Magic, mode, length and tag | 25 bytes |
+| **Whole file** | **1,596 bytes** |
+
+The same plane code applied directly to raw Genesis bytes projects to 3,150 bytes. Ranking bytes using the decoded prefix creates most of the extra sparsity. Rank zero occurs 2,638 times out of 4,201, or 62.79%. That frequency does not itself equal the percentage saved.
+
+## 4. Why the native result is so small
+
+### One closed form explains the first 128 emissions
+
+Put L = 65,536, u = seed >> 16 and v = signed low 16 bits. Measure hue in units of 1/L turns. For FixedV1 and Triangle2, at emission i in 1…128 the height contributes 16,384. The reference time term contributes 5 × 256 × 16 = 20,480 units per emission modulo L. The triangular wave still rises, adding ±512i at the two endpoints. Including the half-turn offset gives
+
+$$
+A_i=(16384+u+v+512\cdot41i)\bmod65536,\qquad
+C_i=(49152+u-v+512\cdot39i)\bmod65536.
+$$
+
+These are pre-quantization phases. Apply the real six-sector integer ramp to each. The audit independently calculated all 1,152 ordered pairs. All **6,912 bytes** matched the engine, including the sector boundaries. Both 41 and 39 are invertible modulo 128. Each channel visits a shifted grid with 128 points, spaced well beyond one color bin. Thus each stream has 128 distinct pairs. The nine streams have 270 distinct pair values altogether.
+
+On this interval, sorting one dot by hue is an affine permutation of emission order, with an offset determined by seed and angular origin. The hue difference advances by 1,024 units before quantization, so it repeats after 64 positions. This is why a difference alone is insufficient as an address. The sum and difference have separate common-phase and differential-phase terms, so the dots need not have complementary RGB values.
+
+Flipping both half-word high bits changes u and v by ±32,768. The expressions u+v and u−v are unchanged modulo 65,536. Seed 0 and `80008000` therefore alias at the landing under unmodulated Triangle2. Flipping only the high-word high bit adds a half-turn to both phases. Since both strides are odd, a 64-position circular shift does the same on this grid. A rotated sequence has different linear subsequences. With two halves reversed a common subsequence must stay inside one half, giving 2 C(64,m) for m positive, zero for m > 64.
+
+**Boundary.** Triangle2 and Modulated2 agree through 128 for the checked recipes. The extra high-bit pulse at 129 is 256 units for FixedV1 and 127 for ShiftedV1. In the fixed modulated example the alias pair separates into `00ACFFFF6B00` and `00A6FFFF7100`. The unmodulated example stays equal. Eight distinct streams become nine only in the tested modulated family at that boundary. More distinguishable seeds can help identification while increasing the cost of addressing them. The horizon-128 implementation must stay bounded. Never wrap the formula above into a physical period claim or silently change H to 129.
+
+### A compact exact union formula for this context
+
+For a single seed and m = 86 there are exactly C(128,86) = **11,328,711,813,884,840,440,197,243,767,409,600** outputs. The general joint automaton follows the earliest cursor of every still-viable seed, branches by next ordered pair and counts distinct suffixes. Earlier witnesses leave a superset of suffix choices. This proves the pruning rule. One seed must support the entire block.
+
+I also derived a short independent count. Define B(n) = C(n,m), zero when m > n. For this nine-seed FixedV1/Triangle2 family at H = 128 and **1 ≤ m ≤ 128**,
+
+$$
+D_m=8B(128)-2B(124)-6B(122)+3B(120)-4B(64)+2B(61).
+$$
+
+For m = 0 the union contains just the empty string. This formula is specific to the declared streams.
+
+**How to verify it.** For all 511 nonempty subsets of the nine seed IDs, retain the symbols common to the subset in the order of its first stream. Replace every symbol by its position in each other stream. The audit checks that each resulting order is a rotation, including the wraparound inequality. Cut at every descent across those lists. A selected subsequence crossing a cut would be reversed by at least one list. Inside a segment every list agrees, so that segment contributes C(segment length,m). Sum over segments for the intersection. Add odd-sized seed subsets and subtract even-sized ones. Combining equal lengths leaves the six coefficients above. This includes all higher intersections. The counts can be checked without constructing all outputs.
+
+| m | Exact joint output count | Joint bits | Packed nine-seed witness bits |
+|---:|---:|---:|---:|
+| 1 | 270 | 9 | 11 |
+| 16 | 484140640736051727985 | 69 | 70 |
+| 64 | 186992040990770788379912298217262220269 | 128 | 128 |
+| 86 | 90329032070790438934785099419636400 | 117 | 117 |
+
+**Important correction to the baseline.** Storing a four-bit seed followed by a 114-bit combination index costs 118 bits. Instead, let j be the zero-based seed ID and r the colex rank. Encode **w = j × C(128,86) + r**. Divide by C and take the remainder to decode. The domain 9C fits 117 bits without merging any seed aliases. With matched framing this costs the same 15 bytes as the exact joint selector. If unique serialization matters, take the smallest supporting ID and earliest witness, and verify it on decode. The ordering differs from K8J1. Never decode one as the other.
+
+At m = 86, log₂ C ≈ 113.12554, log₂ D ≈ 116.12074 and log₂(9C) ≈ 116.29546. Deduplicating all witnesses gains about 0.17472 ideal bits per block over 9C, or 0.00479 over eight distinct streams. The exact union saves **one stored byte only at m = 2, 17 or 126** among the 128 positive counts of this particular family versus the packed nine-seed domain. In the separate, broader review matrix it saves bytes on 68 of 232 nonempty rows. Keep the joint index for canonical output IDs, exact capacities and other overlap regimes. The cheap witness is the practical default candidate for m = 86.
+
+### Information budget
+
+An h = 128, m = 86 block contains 86 × 6 = 516 bytes, or 4,128 raw bits. Coded as independent labels, 270 possible pairs take nine fixed bits each, or 774 bits per block before byte rounding. Individual colors live on at most 1,530 wheel positions, so a generic independent rim pair also fits in 22 bits. The stronger 117-bit description uses the fact that all 86 pairs come from one stream in increasing time. The distribution across all possible raw blocks has been restricted enormously.
+
+A uniform random 516-byte string lands in the joint set with probability D/2⁴¹²⁸, less than 2⁻⁴⁰¹¹. Even granting one arbitrary 32-bit seed gives an upper bound of 2³² C(128,86) possibilities before collisions. The rim still requires each color to contain 0 and 255. Ordinary ASCII triples cannot satisfy it. Expanding the seed search cannot repair that structural mismatch.
+
+For ten independent native blocks, the full-domain fixed-length payload floor is ceil(log₂ D¹⁰) = **1,162 bits**, or 146 bytes. Ten concatenated 117-bit indices need 147 bytes, ten byte-aligned indices 150. A fixed framing budget of 65 bytes gives corresponding totals 211, 212 and 215. The 211 is a floor **under that envelope and fixed-length full-domain payload assumption**. It is not a universal minimum for all formats. Mixed-radix packing saves only one more byte after bit packing. There is no reason to introduce a big-integer dependency now.
+
+A useful reverse argument concerns external data. Mapping 116 ordinary bits to one of 2¹¹⁶ reachable RGB blocks is possible by unranking. Re-encoding those blocks merely recovers their addresses, plus framing. A source-specific codebook, selected seed, permutation, law, or residual carries information and must be paid for. A reversible transform preserves the set of distinguishable inputs. It can expose patterns to a restricted model without creating information savings by itself.
+
+### Actual native byte ledger and conventional baselines
+
+| Stored item | Ten framed K8J1 blocks | Proposed K8J2 |
+|---|---:|---:|
+| Magic plus recipe, field, H, m and seed count | 90 | 9 |
+| Nine explicit u32 seeds | 360 | 36 |
+| Block count | 0 | 4 |
+| 117-bit selectors, separately rounded | 150 | 150 |
+| Integrity | 160 | 16 |
+| Outer packet lengths | 10 | 0 |
+| **Complete bytes** | **770 measured** | **215 projected** |
+
+The 555-byte difference is 405 from context sharing, 144 from changing ten tags to one and 6 net from framing. None comes from improved prediction. K8J2 would give 24:1, or 95.8333%, on this generated fixture. Independent per-block tags binding shared header, ordinal, selector and decoded block would cost 359 bytes total. Adding a global tag would cost 375. A global tag alone sacrifices independent verification and corruption localization. The existing K8J1 single-block tags do not bind the surrounding order as a single file.
+
+| Input compressed again | Original | gzip −9 | zstd −3 | zstd −19 |
+|---|---:|---:|---:|---:|
+| Generated RGB fixture | 5,160 | 1,044 | 988 | 912 |
+| Ten framed K8J1 packets | 770 | 402 | 391 | 389 |
+| Extracted selector stream only | 150 | 173 | 163 | 163 |
+
+A conventional second stage can exploit the repeated wrapper in this sample. The bare selectors grew. Keep the distinction between compressing a packet and compressing its original source. There is no evidence for an open-ended cascade.
+
+## 5. What the timing law actually buys
+
+The 5,160-byte sample uses zero-based block b and one-based emission i. It includes i when (3i + 17b) mod 128 ≥ 42. Odd multiplication permutes the 128 residues, so every block has exactly 86 selected positions. The ten generating seeds are the nine sorted seeds followed by seed zero. The 1,032-byte fixture uses a different pair of rules.
+
+### Independent recovery from the RGB bytes
+
+I tested all odd a and offsets c in the generic family (ai+c) mod 128 ≥ 42 against recovered witness masks. The fit routine receives the RGB fixture, regenerates the streams and checks every supporting seed. It receives no correct multiplier, offset, step or seed order. There are 8,192 parameter pairs but **exactly 4,096 distinct masks**, each occurring twice. This is also explained by reflection. The map r ↦ 41−r modulo 128 preserves the accepted and rejected intervals. Thus (a,c) and (−a,41−c) agree. Enumeration verifies that there are no further duplicates at m = 86.
+
+For a shared law cᵦ = c₀ + db modulo 128, two reflected fits reproduce all ten blocks exactly. They are **(3,0,17)** and **(125,41,111)**. The smallest supporting seed indices in the original nine-entry table are **0,1,2,3,4,5,6,0,8,0**. Block eight can be regenerated from seed zero because its generating seed `80008000` is an alias. The result identifies a valid description, not a unique historical cause.
+
+Restrict a to the 32 odd values 1…63. One block law then costs 5 + 7 = 12 bits. Two or more blocks uniquely specify c₀ and d for that canonical slope, giving exactly 19 schedule bits over the family. A single block must omit or fix d. This is minimal for those distinct schedule sequences under a fixed-width code. A specially chosen smaller language could describe one fixture more cheaply. It would provide a weaker generalization test.
+
+| Ten-block representation under the 65-byte envelope | Payload | Complete projection |
+|---|---:|---:|
+| Full joint rank or packed 9C, rounded per block | 150 B | 215 B |
+| Four-bit seed ID and 128-bit mask, separately rounded per block | 170 B | 235 B |
+| Independent affine masks with 3-bit distinct-stream IDs | 150 bits → 19 B | 84 B |
+| Shared law and ten 4-bit original IDs | 59 bits → 8 B | 73 B |
+| Shared law and ten 3-bit distinct-stream IDs | 49 bits → 7 B | 72 B |
+| Shared law and cyclic seed index, 4-bit start and 4-bit step modulo 9 | 27 bits → 4 B | 69 B |
+
+These are **separate fixed-format projections**. A combined packet with an explicit one-byte mode adds one byte per row. A three-bit ID is legal here only after regenerating the declared streams, deduplicating by exact full-stream equality and sorting representatives by smallest unsigned seed. Four-bit IDs above 8 are invalid. The cyclic law must test all supporting seeds, including aliases. Picking the smallest index too early would destroy the fixture’s cyclic pattern. The encoder can test 81 start/step pairs. The fixture admits start 0 and step 1.
+
+**Where the law fails.** For a fixed seed, at most 4,096 of C(128,86) schedules are covered, about 3.62 × 10⁻³¹ under a uniform schedule. Uniformity is a control hypothesis. No natural workload distribution is established. A greedy witness is enough for membership. It uniquely recovers positions within a distinct-symbol stream. It can discard a cheaper valid law if symbols repeat. Keep all seed candidates, test masks directly and, in any future repeated-symbol experiment, compare lawful replays to the target. Never equate failure to fit a canonical witness with absence of all lawful witnesses.
+
+For sparse changes at fixed m, r replacements require choosing r removals and r insertions. An idealized patch rank costs ceil(log₂[C(m,r) C(H−m,r)]) plus the change count, mode, base program and seed. One swap here has 3,612 choices and costs 12 rank bits alone. Use checked products. Do not fit patches until measured workloads justify covering their extra fields.
+
+## 6. Real-data roadmap, in order
+
+### Gate 0 • Put the target in bits
+
+For 4,201 source bytes an 85% reduction allows **630 complete bytes**. Matching the exact native 770/5,160 fraction allows at most **626**. Matching the earlier 153/1,032 fraction allows at most 622. The selector-only percentage would be a different comparison.
+
+At 630 bytes with the Q0 envelope, only **605 payload bytes** remain, or 1.1521 bits per source byte. The current body is 1,571 bytes. It has to lose 966 bytes. To beat the observed zstd −19 file by just one byte, the complete output must reach 1,211 and the body must fit 9,488 bits. That is already a demanding intermediate target.
+
+Three cheap calculations eliminate three tempting directions.
+
+1. **Remove metadata.** Give the decoder h and every plane’s one count for free. Using a fixed-width combination index for each resulting mask still costs 10,569 bits, or **1,322 rounded bytes before any envelope**. Even joint mixed-radix coding can remove less than one bit per nonconstant plane from that sum. There are 199 such planes. The lower bound is conditional on this partition and full-domain uniform-width indexing. It is not the entropy of English or a bound on all codecs.
+2. **Try the native affine law.** On the physical Q0 emission masks, test every odd circular step up to sign. An affine interval has exactly two cyclic bit transitions along its inverse step. Among 192 nonconstant full-length planes, 29 qualify. Only six have more than one minority position. Removing every bit for all 29, even their tags, saves at most 373 bits, under 47 bytes. This calculation holds the other planes fixed. It cannot exclude a different source model.
+3. **Exploit neighboring hues.** On the predicted ranks I calculated costs for first differences using bitwise XOR, with the first value unchanged, walking time, A hue, C hue, or matched modular controls. The projected Genesis totals are 2,042, 2,114, 2,114, 2,107 and 2,084 bytes respectively, versus 1,596 directly. Controls sort the one-based indices by (37i+32) mod 128 and (43i+96) mod 128. For a partial block, sort only the h available indices. All estimates include 25 bytes and assume a fixed signaled mode. Leave these orderings parked for prose.
+
+### Gate 1 • One conditional schedule experiment, Q1
+
+**Hypothesis.** The same easy-to-predict positions recur across eight planes. Pay once to identify nonzero ranks and code the remaining values only at those positions. This changes the information being modeled while retaining the original pair mechanism.
+
+**Suggested file boundary.** After implementation authorization, use an additive `crates/k8dnz-core/examples/vision_m8_conditional.rs` and a private subdirectory `crates/k8dnz-core/examples/conditional/` containing `history.rs`, `palette.rs`, `planes.rs` and `packet.rs` only if needed. Keep the research CLI small. Import the unchanged M8.2c Context. No core, Cargo dependency or legacy format change. Preserve the kit as a frozen comparison.
+
+1. Reserve a unique magic after searching the tree. Use a new digest domain. Keep the nine-byte header and 16-byte tag. Register raw, numeric and actual two-dot modes explicitly. Keep Q0 readable through its own reader.
+2. Compute exactly the same causal rank vector. Within a block of h positions, use the Q0 pair labels to encode one mask indicating rank > 0. Let q be its population. An empty mask means that every byte is the prediction. No tail fields follow.
+3. Visit nonzero entries in ascending **source position**. Encode rank − 1, in 0…254, as eight planes on q slots. Generate the q-label palette from the first q authorized pairs. The decoder knows q after decoding the mask. A q of one works. Reject a recovered tail value of 255. Restore rank zero elsewhere, scatter positive ranks, then invert history in source order.
+4. Reuse the exact Q0 mask cost L. For nonzero q the body cost is L(h,q) plus the eight L(q,mᵦ) terms of the compact tail. Add no implicit per-block byte padding. If comparing old and new models, first compare two fixed modes on entire files. A later per-block switch needs an explicit charged flag. Select a raw packet on a tie with raw size. The rank-zero mask and numeric version must give identical costs by construction.
+5. Add one stronger ordinary comparator for the **same** ranks. Encode the same nonzero mask. For each nonzero rank r write the positive integer r using a fixed Elias gamma code, costing 1 + 2 floor(log₂ r) bits. Compare the complete size with the bit-plane tail. This separates a better exception code from any geometry claim. Do not silently pick the cheaper row without transmitting that choice.
+6. Keep the following figures outside the encoder. A discrepancy should trigger a packing investigation. Never tune the algorithm to a reference size.
+
+| Already inspected source | Q0 measured | Q1 projected | Potential bytes saved |
+|---|---:|---:|---:|
+| Full Genesis | 1,596 | 1,495 | 101 |
+| Genesis prefix, one packet | 696 | 643 | 53 |
+| Cargo.lock | 4,845 | 4,271 | 574 |
+| Chicago | 2,216 | 2,106 | 110 |
+| LC_COLLATE prefix | 19,191 | 15,352 | 3,839 |
+| LC_CTYPE | 33,375 | 27,772 | 5,603 |
+| web2 prefix | 19,893 | 18,587 | 1,306 |
+
+The Q1 estimate on web2 is only **66 bytes** below the level-19 frame. Treat that as an exploratory prediction. This file is already seen. The audit computes the lengths directly from the data. The match in body size for Q0 is a cross-check of the cost function. No Q1 packet or decoder was built.
+
+**A small, falsifiable acceptance run.** Fix the method, size cap, baseline flags and test files before seeing new results. Choose the first min(65,536, file size) bytes of Canterbury `alice29.txt`, `fields.c`, `ptt5` and `kennedy.xls`. They cover prose, source, fax and a spreadsheet. Record source hashes. If the corpus is unavailable, keep the fresh evaluation pending, give the exact acquisition issue and finish the local proof. Do not substitute a convenient winning file after inspecting results.
+
+- **Correctness** requires fresh-process equality on every file, no original data supplied to decode, deterministic re-encoding on one fixture, and a rejected invalid mode or damaged packet. Count all bytes including raw fallback. One short combined boundary fixture can cover all-zero ranks, a high byte and a partial final block. No broad test campaign.
+- **Engineering** requires every packet ledger to balance, identical lengths for matched numeric and pair modes, and full Genesis to reproduce the precomputed 11,754 body bits, six padding bits, 1,470 body bytes and 1,495 total. A mismatch is a finding. Report it.
+- **Proposed continuation rule** is at least 2% aggregate size savings over Q0 and wins on at least three of the four fresh inputs. Report the ordinary gamma rival, every raw fallback, total bytes and per-file results. If gamma wins consistently, retain the simpler exception code as the next baseline. These thresholds are practical decisions, not statistical significance.
+- **Attribution** remains zero for palette-only relabeling. A practical lead requires beating the strongest named complete comparator on unseen files. A claim of a special field advantage additionally requires winning against equally funded nonfield controls.
+- Cap one file at 65,536 bytes, 512 full blocks, four history suffix lengths and 256 followers per list. Use at most 1 + 3N observed context keys. No learned cross-file state. A first trial can stop at 30 seconds or 256 MiB resident memory per file per variant, excluding compilation. Report an overrun as a resource outcome. Collect only size, wall time and peak memory per case.
+
+### Gate 2 • Test whether repeated phrases justify a different model
+
+Only after the exception experiment, run a **cost-only** phrase check before writing another format. Correct prediction of isolated bytes is unlikely to close a 966-byte gap. A long repeated phrase can replace many byte decisions with a single reference.
+
+For each source position enumerate earlier matches of the next bytes in a 4,096-byte history. Use a four-byte prefix index, at most the 16 most recent matching starts, non-overlapping matches of lengths 4…128 and every feasible shorter length down to 4. Treat this limit as part of the model. All references point strictly backward. A reproducible first grammar uses a one-bit type flag, a literal byte for a literal, or 12 bits for distance minus one and seven bits for length minus four. Charge 9 bits for a literal, 20 for a match. Reject illegal distances, lengths and output overruns. This control is deliberately conventional.
+
+Use backward dynamic programming with F(N) = 0. At i minimize 9 + F(i+1) against 20 + F(i+length) for legal matches. Tie-break by literal first, then shorter distance and longer length. The complete estimate is 25 + ceil(F(0)/8). Include fallback. Retain the parse only if it beats the best conditional result on the frozen files. A loss rejects this grammar, not all phrase coding.
+
+A pair-based version may group token-type flags into emission masks. If the number of tokens is unknown before decoding, charge an explicit count or use a self-delimiting group. The simplest test charges an extra unsigned 32-bit token count per file and groups up to 128 tokens in the fixed order of the reference parse. Replace the one flag bit per token by the exact mask cost. Preserve the literal, distance and length costs. Compare the same parse with plain numeric masks and raw flags. Never claim parse optimality after a nonadditive flag-group charge is introduced. A pass is evidence for a better phrase representation. A numeric tie attributes the savings to the grammar.
+
+### Gate 3 • Testing a field-specific prediction
+
+A direct permutation cannot win on a weight-only cost. A candidate must let the actual pair relationship affect **which events are predicted or how they are priced**. The most defensible source is independently measured, regularly sampled angular or periodic event data with acquisition timing fixed before analysis. Examples include synchronized rotary-encoder event channels or repeated phase-indexed measurements. Require raw samples and a documented acquisition rule. Do not manufacture the source from the field, drop timestamps, normalize widths or interpolate gaps for free. No independent sensor dataset has been established yet.
+
+A bounded first test uses two synchronized binary channels at known positions. Group 128 original sample positions without fitting the clock. From real authorized colors compute the field’s two hue orders. In each channel compare the unmodified mask with the mask of transitions in that dot’s hue order. Charge one explicit choice bit per channel per block, and preserve the first bit as the XOR against zero. Invert by prefix XOR and inverse permutation. Include channel lengths, timing metadata, any raw remainder and every header. Compare against the same budget in chronological order, the two fixed affine controls in Gate 0 and an exact arithmetic replacement of the field’s hue order. Under FixedV1/Triangle2 the arithmetic replacement should tie. That is the critical falsification control.
+
+If independent sensor timing motivates a different field later, freeze it before a fresh acquisition. Compare it with an equally parameterized periodic model. A positive first trial would require savings after framing on at least three of four independent recordings, at least 2% aggregate over the strongest matched rival and replication on a second source. Treat these as proposed engineering gates. If the arithmetic equivalent ties, describe the useful model as a periodic transform. Stop claims of uniquely geometric compression. A practically useful specialized codec can still be worth keeping.
+
+## 7. Native engineering track
+
+### N1 • Shared context plus packed witness
+
+Use an additive example such as `crates/k8dnz-core/examples/vision_m8_batch.rs`. Leave the original packet reader untouched. Define K8J2 for joint selectors and a distinct proposed K8W1 for the packed witness. Their different four-byte identifiers signal the interpretation without a hidden external choice. Keep a registry of reserved IDs. The first version should accept only the frozen recipe, field, H, m and sorted nine-seed set. Serialize all fields anyway.
+
+| Offset in bytes | Encoding |
+|---|---|
+| 0…3 | Four-byte magic |
+| 4…8 | FixedV1 ID 0, Triangle2 ID 0, H = 128, m = 86, seed count = 9 |
+| 9…44 | Nine strictly increasing unsigned 32-bit big-endian values |
+| 45…48 | Positive unsigned 32-bit big-endian block count N |
+| 49 onward | N × 15 bytes, most significant byte first, three top padding bits zero in each selector |
+| Final 16 | Truncated BLAKE3 over a distinct format domain, every preceding packet byte and all original decoded bytes in order |
+
+The seed table in hexadecimal order is `00000000 00000001 0000FFFF 00010000 12345678 7FFFFFFF 80000000 80008000 FFFFFFFF`. The explicit context costs 45 bytes including magic. With count and tag it costs 65. Choose fixed ASCII domains `K8DNZ-JOINT-BATCH-V2` and `K8DNZ-WITNESS-BATCH-V1`. The count stays explicit even in a possible future zero-width domain.
+
+1. Reject partial native blocks. Bound N to 1…64 and raw output to 33,024 bytes. Reject malformed identifiers or lengths before building an index. Exact coded length is 65 + 15N, capped at 1,025. Use bounded reads and checked arithmetic.
+2. Construct the nine streams once. For joint mode build a single `JointAutomaton` with the existing limits and one `SelectorLayout` for D. For witness mode store an inverse position map per stream, recover monotone witnesses and rank the smallest valid seed. Use one Pascal table. Reject unreachable inputs separately from resource errors.
+3. Validate rank, padding, sorted seeds, count and exact EOF. Recompute the integrity value over the literal header and payload, then the reconstructed bytes. Only expose verified output. Use a destination that cannot clobber an input. Maintain distinct errors for malformed input, arithmetic, resource limits and failed integrity.
+4. Use one run per format. Time index construction separately from ten ranks and ten inversions. Save one compact summary. Construction limits stay at 250,000 states and 30 million inspected positions. With 86 steps, nine streams and at most 128 candidate slots per step, a rank inspects at most 99,072 positions, an inverse adds at most 1,152 witness positions. At 64 blocks, construction plus one pass of inversions is bounded by 36,414,336 inspected positions. This is not a CPU-time or heap-byte guarantee.
+5. Acceptance requires 5,160 → 215 → 5,160 for both modes from identical raw bytes, exact external comparison and the same ordered 150 selector bytes as K8J1 for the joint format. Extract existing selectors only for the external check. One high-padding-bit mutation and one changed digest must fail without output. Confirm rejection of a partial source during the same check. No suite restart.
+
+If a future compact profile omits the explicit seed table, a fixed registry and distinct ID must define its exact order, recipe and palette. Report the 36 bytes saved separately from any entropy improvement. Use the explicit profile for current comparisons.
+
+### N2 • Recover short laws without hardcoding the source
+
+Use a separately versioned packet with one mode byte after the 49-byte header, one tag and either a shared law or the 15-byte-per-block fallback. This makes the ten-block fallback 216 bytes and the shared 19-bit law plus ten three-bit IDs 73 bytes. A cyclic seed law would make it 70. Do not compare these to mode-free projections without labeling the extra byte.
+
+Precompute a map from 128-bit masks to canonical (a,c) by generating 4,096 masks once. For each block and each seed recover eligible masks. Join candidates from blocks zero and one on the same a, derive d from the two offsets and check every later block by membership. At most 9² seed-pair joins precede alias merging. A complete replay must equal the supplied target. Always choose by full stored bytes, then mode ID and parameter order. Do not rebuild a joint index for every fit.
+
+Freeze these four controls before running the fitter.
+
+| Case | Construction and expected behavior |
+|---|---|
+| Calibration | Existing 5,160 bytes. Recover the canonical schedule (3,0,17) and exact replay. |
+| Different simple source | Ten blocks with a = 27, c₀ = 9, d = 53. Seed IDs 4,2,8,1,0,6,3,7,5,2. Recover a valid law without needing a cyclic seed order. |
+| Irregular | For each block score all positions by BLAKE3 of a fixed test-only domain `K8DNZ-M85-IRREGULAR` followed by u32 big-endian block and position. Select the 86 smallest (digest,position), then sort positions. Use the same second seed sequence. Accept fallback or an independently verified cheaper exact law. |
+| Mixed | Alternate simple and irregular blocks. Whole-batch fallback is sufficient at first. Add per-block flags only after measuring a net advantage including every flag. |
+
+The synthetic generator and its test constants stay outside the encoder. Use no filenames as inputs to model selection. A deliberately simple non-Cadence generator with 128 unique six-byte symbols per seed, for example big-endian seed ID followed by big-endian u16 position, has exactly 9C outputs when seeds are disjoint. Also test eight distinct streams and a ninth exact alias, giving 8C. Both yield 117-bit packed witnesses at m = 86. Repeat the same schedules and costs. For a control with **exactly the same output overlap**, apply a fixed bijection to the six-byte pair alphabet, such as XOR with a constant six-byte value. This preserves sequence equality and all counts while discarding the original color interpretation. Distinguish that relabeling from an independent generator.
+
+If all differences are explained by context, ordinary enumerative coding or the fixture’s law, stop native optimization there. Record the generator’s value as a precisely specified family with verified inverse mathematics, timings and canonical IDs. Do not extrapolate it to arbitrary files or quote fixture-specific ratios as expected compression.
+
+## 8. Reproduce the evidence without touching the project
+
+Extract the accompanying ZIP. From its `K8DNZ_Evidence` folder run one command. The kit uses the existing Rust workspace as the source of the unchanged engine. It creates a disposable build directory and prints its path. It needs Rust, Cargo and the existing cached dependencies. The included experiment is deliberately bounded and has no installer.
+
+```bash
+bash replay.sh /Users/mymac/Desktop/K8DNZ proof
+```
+
+The script builds in a copy, puts only the supplied packet in the fresh working directory, and decodes before comparing against `text/Genesis1.txt`. The decoder reads a packet path and writes verified bytes. The script then reproduces the original packet from the source, compares it byte for byte, checks the numeric control and rejects a changed mode. The primary product is `Genesis1.replayed.txt` inside the printed directory. To decode on a machine that lacks the text, select `decode`. None of the other sample files is needed for this operation.
+
+| Instead of `proof` | Purpose |
+|---|---|
+| `decode` | Decode the included packet with the engine. Skip all source-file comparisons. |
+| `audit` | Include the mathematical check of all 6,912 stream bytes, the union formula, native schedule recovery and projected body costs. Requires the untracked 5 KB generator. |
+| `samples` | Include the three slices, whole prefix, lockfile and four system samples if available. Report versions separately with `gzip --version` and `zstd --version`. |
+
+Each invocation uses a new temporary build directory. Use only the mode needed. If the local caches are missing, mark the offline build unavailable. Do not change project dependencies to manufacture a result. The supplied Rust sources are complete for the stated workspace. The normal decoder software is excluded from packet cost. The proof assumes a compatible decoder and fixed protocol, just as the comparison tools do. A change to the protocol needs its own identifier. Source and tested commands are in the kit. The packet reader is a bounded prototype, and the fixed field-to-hue routine assumes valid generated rim colors. The separate audit program and original file are unnecessary for decoding.
+
+### Native and historical checks
+
+For the old 5 KB experiment build `vision_m8_sample_5kb` and `vision_m8_joint_packet` from the unchanged copy. Generate one source, split it into ten 516-byte pieces and call `encode IN OUT` separately. Require 76 bytes per packet and prepend the single byte 0x4C to each. Concatenate in order. Parse the combined file using only those lengths, invoke `decode IN OUT` per packet, concatenate exactly ten outputs, require EOF and compare to the generated input. For the bare selector test extract byte offsets [45,60) of each unframed packet. For M8.4a/e use `vision_m8_reachability` and `vision_m8_temporal_predictive` with the unchanged Genesis path. The older M8.4 packets were verified by the examples in memory. Do not count a successful probe as an independent file decoder.
+
+For the previous review CSV, the check is reproducible from the old unzipped kit and the captured run. Compare text fields exactly, with no decimal conversion. In the earlier kit directory the following only reads existing files.
+
+```bash
+(
+set -euo pipefail
+export LC_ALL=C
+run=/Users/mymac/Desktop/K8DNZ/artifacts/logs/m8.3b/run.jRUEit
+shasum -a 256 joint_counts.csv
+cmp <(cut -d, -f1-5,7-9,11,13 joint_counts.csv | sort) <(sort "$run/joint-matrix.csv")
+cmp "$run/joint-matrix.csv" "$run/joint-matrix-reproduced.csv"
+cut -d, -f1-5 "$run/joint-matrix.csv" | sort -u | wc -l
+)
+```
+
+The expected unique count is 273 including the header. This comparison concerns the saved candidate only. It does not authorize or trigger a new workspace run.
+
+### SHA-256 identities
+
+| Evidence | SHA-256 |
+|---|---|
+| Current local 319-section codebundle | `977b89922a8c449b83f9ec38d15d07035a538ff5ab5470c53e990a7e054deac8` |
+| Current local notes | `46f18f55d56ebcc8348b3d2265e8c0a772aae0eb0af6a566c377d96cd77c7505` |
+| Vision build plan | `273306fbb1f7019e75654cfd023e5634c86ff1459b566dcf5034a567e8cf813a` |
+| Earlier review CSV | `57ec4bd4792694f83d54c2fce9c9425cf457d6cddb96161e514a5849fd645a30` |
+| Both candidate matrices | `5e7c6bfdae6d4722c93fb1bf86c0c0d4cdab36e73f8307556e36a0128664ee12` |
+| Generated raw RGB | `3f73f0540cef391039292e397939c200e467441a3c093727c601522acaf50ee9` |
+| Framed 770-byte K8J1 output | `0f17208768c06e2c4b1ef9cdeda18c7e320fc3cfac68e941c783205b9f779d30` |
+| 150-byte concatenated selectors | `78f826ef9d6675c3e3218af4ba806c9c6cb4bd608af8719dc82cf2da8b492d7b` |
+| All nine 128-pair streams | `35814d99374e09e642726e16de05e6d1114c72f6cca6f9215eb80f95865a2e96` |
+| Full Genesis1.txt input and replay | `252523533a04e42e77e71d8d384fbcfffa8720f5d9cbd337b8722d3cc569af2a` |
+| Included K8Q0 file, mode 3 | `b7206c082a13207e0c8ae6e1b5caf5baa5250b07281678b84949648594f82641` |
+
+The kit also includes `measurements.tsv` for all source identities, measured packet sizes and conventional baselines. A changed system-file hash means different input. It is not a failed codec regression.
+
+## 9. Decisions that remain with the owner
+
+1. **Research direction.** My recommendation is the real-data conditional-mask test first. Choose native K8J2 first only if obtaining a better container for native assets takes priority. Do not conflate the targets.
+2. **Meaning of a pair.** The proposed format uses a pair to name a rank position within a selected bit plane, with a fixed reusable palette. It does not assert that a single continuous orbit emits the literal text six bytes at a time. Requiring one trajectory with no palette reuse is a different mathematical problem and invalidates this particular construction.
+3. **Integrity and interoperability.** Adopting a single global tag removes independent block checks. Making a fixed context implicit changes what future decoders must know. These are format decisions before integration, not prerequisites for analysis.
+4. **Repository and milestone policy.** Keep this kit external until an integration request. Decide separately whether the interrupted M8.3b verification must be completed for promotion. No acceptance criteria were relaxed. Retain all rejected models and their negative evidence. No branch or release action is implied by this review.
+
+### What would count as a breakthrough
+
+An exact decoder that reproduces a held-out independent source from a smaller complete artifact is a practical result. A specific Cadence gain requires a repeatable extra reduction against the same predictor, same context budget, same framing and the strongest matched nonfield representation. It must survive replacement of the field with any known arithmetic equivalent and include every per-file choice. The current result establishes the first kind on the listed inputs. It supplies a direct proof of equality for the second comparison under Q0.
+
+A specialized native representation remains valuable even if geometry gives no extra text compression. Its defensible contributions are the verified frustum dynamics, precise legal landing set, inverse addressability, exact output counts and reproducible mapping from selected emissions to data. Their value does not depend on a universal compression claim.
+
+### Sources and scope
+
+Primary evidence is the supplied December 14 handoff `Pasted text(20261214-185906).txt`, `NOTES3(9).MD`, `UPDATED_BUILDPLAN(20261214-185922).MD`, `codebundle(20261214-185924).md`, the matching live sources and run artifacts, and the earlier M8.3b review CSV. The mathematical reductions, Q0 code, measurements and proposed gates in this document are from the present review. Prior work below provides context for standard components. None of these references reports a K8DNZ result.
+
+- T. M. Cover, [Enumerative Source Encoding, 1973](https://isl.stanford.edu/~cover/papers/cover). Background for index-based coding of finite sets.
+- J. L. Bentley, D. D. Sleator, R. E. Tarjan and V. K. Wei, [A Locally Adaptive Data Compression Scheme, 1986](https://www.cs.cmu.edu/~sleator/papers/Adaptive-data-compression.htm). Background for recency lists. The exact context ordering here is specified in section 3.
+- I. H. Witten, R. M. Neal and J. G. Cleary, [Arithmetic Coding for Data Compression, 1987](https://web.stanford.edu/class/ee398a/handouts/papers/WittenACM87ArithmCoding.pdf). Background for separating statistical modeling from coding.
+- University of Canterbury, [Corpus descriptions](https://corpus.canterbury.ac.nz/descriptions/). File names and categories for the prospective fresh evaluation.
+
+This is an implementation and mathematical review, not an exhaustive prior-art search. No novelty, production safety, universal ratio or cross-corpus performance guarantee is asserted.
+
+
+### END NOTES - DECEMBER 14 2026 - 13:30 CST
+
+
+### BEGIN NOTES - DECEMBER 14 2026 - 13:55 CST
+
+I think this is a promising direction for K8DNZ, particularly because it reconnects our compression research with the original mechanism: **a geometric surface, continuously changing colors, spatial relationships, timing and the simultaneous emission of color pairs.**
+
+Rather than continuing to force the Cadence engine to work with conventional linear byte streams, we should investigate whether transforming data into a reversible spatial representation makes it more naturally compatible with the mechanism.
+
+# **1. What our PTT5 result tells us**
+
+PTT5 is a facsimile bitmap from the CCITT fax test set, rather than an ordinary photograph or compressed JPEG.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://corpus.canterbury.ac.nz\&sz=32)
+
+corpus.canterbury.ac.nz+1
+
+
+
+Original image data
+
+**65,536 B**
+
+0.00%
+
+K8Q0
+
+**5,063 B**
+
+92.27%
+
+K8Q1 — Color pairs
+
+**3,918 B**
+
+94.02%
+
+K8Q1 — Gamma
+
+**3,836 B**
+
+94.15%
+
+Gzip -9
+
+**3,077 B**
+
+95.30%
+
+Zstd -19
+
+**2,579 B**
+
+96.06%
+
+We achieved **94.1467% lossless compression**, with exact reconstruction.
+
+What makes this interesting is that our current encoder does not explicitly understand images, pixels, dimensions or spatial geometry. It processed the image as an ordinary byte stream.
+
+The result suggests that our predictive mathematics performs especially well on highly repetitive, structured data. However, Zstd's 96.06% result shows that PTT5 is inherently compressible, and we have not yet demonstrated a unique Cadence advantage.
+
+# **2. Transforming arbitrary data into spatial data**
+
+Every digital file can be represented as an image without losing any information.
+
+For example, every byte can represent one grayscale pixel with a value between 0 and 255.
+
+Original binary data — 32 bytes
+
+**Grayscale raster**
+
+8 × 4 pixels
+
+**Binary bitplane raster**
+
+8 × 32 bits
+
+Illustrative reversible representations of the same information.
+
+The important distinction is that simply converting data into an image does not reduce its information content.
+
+However, **reorganizing the information spatially can expose relationships that are difficult to exploit in its original sequential representation.**
+
+This is where I believe our opportunity lies.
+
+# **3. Four mathematical representations worth investigating**
+
+**A. Grayscale byte raster**
+
+Each original byte becomes one pixel. We investigate horizontal, vertical and diagonal relationships between bytes.
+
+One byte per pixel. Completely reversible.
+
+**B. Bitplane separation**
+
+Separate each byte into its eight constituent bits and reorganize those bits into eight spatial layers.
+
+This could expose large regions of identical values, particularly in text and structured binary data.
+
+My preferred first experiment.
+
+**C. RGB data representation**
+
+Group every three bytes into one RGB pixel. Investigate whether separating color channels or studying their mathematical relationships exposes useful regularities.
+
+Three bytes per pixel, before padding.
+
+**D. Paired-color spatial representation**
+
+Group six bytes into two RGB colors, then investigate their relationship to the actual authorized color pairs emitted by our frustum.
+
+Closest conceptual connection to the original vision. Arbitrary RGB pairs are not necessarily reachable emissions.
+
+# **4. Why bitplanes may be especially powerful**
+
+Consider the binary representation of four consecutive ASCII characters:
+
+The five highlighted high-order bits remain identical across these four characters.
+
+The letters appear different when considered as complete bytes, but much of their underlying binary structure is identical.
+
+If we reorganize those bits spatially, we could produce layers containing:
+
+- Large uniform regions.
+- Predictable boundaries.
+- Repeated patterns.
+- Sparse differences.
+- Correlations between adjacent layers.
+
+These are precisely the kinds of structures that our conditional encoding mathematics already handles relatively well.
+
+The question is whether exposing those structures before encoding will produce smaller complete packets.
+
+# **5. Connecting this directly to the frustum**
+
+What particularly interests me is the possibility of treating the frustum as a **deterministic spatiotemporal information field**.
+
+Conceptual illustration of the existing Cadence mechanism, not a measured trajectory or field simulation.
+
+Our mechanism naturally possesses several dimensions:
+
+| Dimension            | Mathematical role                  |
+| -------------------- | ---------------------------------- |
+| Angular position     | Circular spatial coordinate        |
+| Height               | Vertical spatial coordinate        |
+| Time                 | Temporal coordinate                |
+| Color                | Local field value                  |
+| Antipodal separation | Relationship between two locations |
+| Emission sequence    | Ordered information stream         |
+
+We have largely been investigating how to use the final emission stream to represent linear data.
+
+Perhaps we should instead investigate how to transform the original data into a coordinate system that corresponds more naturally to these dimensions.
+
+This would be a fundamentally different research direction from simply packing emitted symbols.
+
+# **6. Proposed experiment — M8 Spatial Representation**
+
+I would introduce an isolated research milestone:
+
+**M8-SR — Reversible Spatial Data Representation**
+
+Its objective would be to determine whether transforming arbitrary binary data into spatially organized information improves our existing compression performance.
+
+**Original file**
+
+Text, executable, image or arbitrary binary
+
+**Reversible spatial transformation**
+
+Raster, bitplanes or paired-color arrangement
+
+**Spatial prediction**
+
+Exploit neighboring values and repeated regions
+
+**Cadence encoding**
+
+Existing K8Q1 and Gamma representations
+
+**Compact packet**
+
+Include all required transformation metadata
+
+**Exact inverse reconstruction**
+
+Recover every original byte
+
+Initially, I would avoid actual PNG, JPEG or BMP containers. We do not need image file headers, external image libraries or another compression algorithm interfering with our measurements.
+
+We can represent the images as mathematical arrays entirely within Rust.
+
+## **7. First experimental matrix**
+
+We could reuse our existing compiled encoder and test several simple, reversible transformations.
+
+| Experiment | Transformation                                         |
+| ---------- | ------------------------------------------------------ |
+| SR0        | Original unmodified data — control                     |
+| SR1        | Packed bitplane separation                             |
+| SR2        | Two-dimensional byte raster with column-wise traversal |
+| SR3        | Horizontal XOR prediction                              |
+| SR4        | Vertical XOR prediction                                |
+| SR5        | RGB channel separation                                 |
+| SR6        | Paired-color spatial arrangement                       |
+
+Every transformation must be reversible, deterministic and measured with its metadata costs included.
+
+We should also apply the same transformations to conventional compressors. This will help distinguish a generally useful preprocessing technique from something that specifically benefits Cadence.
+
+Our existing datasets can serve as exploratory inputs, followed by fresh independent samples for validation. A small deterministic high-entropy control should also be included to ensure that the representation does not create misleading compression claims.
+
+## **8. Our immediate compression targets**
+
+For Genesis1, these are the thresholds I would use to assess the potential of the new representation.
+
+Current best
+
+**1,414 bytes**
+
+70% compression
+
+**1,260 bytes**
+
+75% compression
+
+**1,050 bytes**
+
+80% compression
+
+**840 bytes**
+
+85% compression
+
+**630 bytes**
+
+90% compression
+
+**420 bytes**
+
+95% compression
+
+**210 bytes**
+
+Complete packet budgets for the original 4,201-byte Genesis1 file. These are research targets, not predictions.
+
+# **9. My assessment**
+
+I would prioritize this research direction over further development of the fixed-cost phrase grammar.
+
+The combination of our results is interesting:
+
+- Native Cadence color-pair data: **85.08% compression.**
+- Independent fax image data: **94.15% compression.**
+- Independent binary spreadsheet data: **80.66% compression.**
+- Independent Genesis1 text: **66.34% compression.**
+
+These results motivate investigating whether different data representations expose different levels of mathematical regularity.
+
+Converting arbitrary data into an image cannot guarantee compression, and our PTT5 result does not establish that image conversion will reproduce its compression ratio. But a carefully designed spatial transformation could expose existing structure that our current byte-oriented model overlooks.
+
+**I would begin with reversible bitplane and spatial raster experiments, then investigate how their resulting mathematical patterns correspond to the actual frustum color field.**
+
+This would preserve everything we have accomplished, require relatively little new code, and potentially open an entirely new research avenue that is more closely aligned with the original Cadence vision.
+
+### END NOTES - DECEMBER 14 2026 - 13:55 CST
+
+### BEGIN NOTES - DECEMBER 14 2026 - 14:05 CST
+
+# K8DNZ — Spatial representation and intrinsic Cadence compression
+
+## Comprehensive research handoff for a high-reasoning Work session
+
+**Date:** December 14, 2026  
+**Status:** M8 conditional experiment passed; fixed-cost phrase grammar rejected; spatial hypothesis newly proposed.  
+**Working repository:** `~/Desktop/K8DNZ` (macOS, Intel MacBook Pro, Rust).  
+**Active branch:** `main`, by explicit user decision.  
+**Research identifier proposed here:** M8-SR (Spatial Representation).  
+**Purpose:** plan and critically evaluate the next research direction, not announce a breakthrough.
+
+---
+
+# 00 — Read this first
+
+## 00.1 The user's new hypothesis
+
+The user observed that PTT5, an independent fax-image benchmark, compressed by 94.1467% using our Gamma exception mode.
+
+The user proposed that arbitrary data might benefit from being represented spatially or as an image before compression.
+
+The reasoning is that the original Cadence mechanism is a fixed geometric frustum with a moving color field, two coupled trajectories and authorized paired-color outputs.
+
+Perhaps a representation designed around spatial relationships, rather than a linear sequence of bytes, is a more natural interface to that mechanism.
+
+This is a legitimate research hypothesis.
+
+It is not yet a demonstrated compression method.
+
+The research task is to identify the conditions under which it can succeed, construct falsifiable tests, and find the most promising mathematical connection between real data and actual emitted colors.
+
+## 00.2 The crucial qualification
+
+PTT5 is highly compressible under ordinary codecs as well.
+
+Our 65,536-byte PTT5 prefix compressed to 3,836 bytes with Gamma.
+
+Gzip -9 produced 3,077 bytes on the same prefix.
+
+Zstd -19 produced 2,579 bytes.
+
+Our Q1 Pair and Numeric modes were identical in size on every evaluated file.
+
+Gamma is a conventional rival using a numeric nonzero mask and Elias gamma codes for positive ranks; it does not demonstrate a unique color-field advantage.
+
+Consequently, do not infer that making data look like a fax image will automatically produce a 94–95% reduction.
+
+Do not infer that the image result was caused by the geometry of the frustum.
+
+Do investigate what made the predictor unusually effective and whether a reversible rearrangement exposes similar regularity in other inputs.
+
+## 00.3 The questions that matter most
+
+1. What statistically distinguishes PTT5 from our prose and spreadsheet samples under the existing predictor?
+2. Can a bounded reversible transform reduce the complete K8DNZ packet cost on independent data?
+3. Does two-dimensional prediction outperform an equally funded sequential predictor?
+4. Can paired-color relationships participate in prediction rather than just labeling positions?
+5. Can the original emission family induce an economical prior over spatial masks or residual patterns?
+6. What precise class of data can benefit from that prior?
+7. How much metadata or correction would be required to map ordinary RGB values into reachable emissions?
+8. Which hypotheses are mathematically impossible under the current cost model?
+9. Can a field-derived construction beat its exact arithmetic counterpart, or is the counterpart an equivalent implementation?
+10. What is the cheapest experiment that separates these alternatives?
+
+## 00.4 Operational rules (latest user instructions)
+
+Stay on `main`.
+
+Do not switch branches, add worktrees, commit, stash, reset, clean, push, publish, or run Git operations unless the user explicitly requests them.
+
+The older build plan's branch recommendation has been superseded by the user's explicit correction during the current session.
+
+Preserve all tracked and untracked work, local evidence, ignored fixtures and previous codec formats.
+
+Use Rust for computation and Bash for shell scripting.
+
+Do not use Python for this project.
+
+Bash code blocks should contain no comments, so the user can paste them directly into Terminal.
+
+Do not start a broad regression suite, a workspace-wide rebuild, or large unbounded sweeps.
+
+Prefer one additive example or standalone probe and a small set of focused tests.
+
+Never apply cargo fix or rewrite historical goldens merely to remove existing warnings.
+
+Keep ARK, ApexTrace, timemap and older fitting experiments parked.
+
+Do not modify the accepted fixed-frustum motion, field or emission behavior for spatial experiments.
+
+Any different field or recipe is a separately named, prospective research candidate, not a silent replacement.
+
+This handoff requests analysis first; no implementation authorization is implied merely by attaching it to a Work session.
+
+## 00.5 Evidence status convention
+
+Use these labels throughout the next report:
+
+- **MEASURED:** actual output from an identified executable and input.
+- **REPORTED:** earlier evidence described in notes or terminal output, not independently rerun in the current session.
+- **DERIVED:** arithmetic or proof from stated facts and assumptions.
+- **ESTIMATE:** cost calculation without a complete independent packet decoder.
+- **PROPOSED:** a design, rule, threshold or test not yet accepted or executed.
+- **UNKNOWN:** missing evidence or unresolved question.
+- **REJECTED:** a specified hypothesis failed a specified test; not a rejection of every related approach.
+
+A measured result is not automatically an accepted milestone.
+
+A mathematical equivalence is not proof of practical runtime equivalence.
+
+A successful replay is not proof of compression advantage.
+
+A useful specialized model is not proof of uniquely geometric behavior.
+
+## 00.6 Required output from the next Work session
+
+Deliver a rigorous analysis and prioritized, executable research plan.
+
+Explicitly challenge the spatial hypothesis and the favored bitplane direction.
+
+Separate mathematical theorems, evidence, plausible hypotheses and engineering choices.
+
+Find the strongest counterarguments and the smallest discriminating experiments.
+
+Give precise transforms and inverse algorithms, bounded search spaces, charged metadata and exact comparison protocols.
+
+Include enough Rust-level design detail to implement the first accepted probe without another broad planning exercise.
+
+Do not spend the session simply summarizing these notes.
+
+The purpose of the next session is to improve the plan, not to endorse it uncritically.
+
+---
+
+# 01 — Sources, authority and repository context
+
+## 01.1 Source hierarchy
+
+The live repository and verified measurements govern implementation facts.
+
+Latest explicit user instructions govern operational decisions.
+
+The original user account governs the intended physical mechanism.
+
+The accepted fixed-frustum reference governs the implemented mathematical calibration.
+
+Earlier blueprints and notes document history and hypotheses, not automatically current requirements.
+
+The previous Astra analysis supplies a detailed M8 research roadmap and cost model.
+
+This handoff adds the subsequent terminal evidence and the new spatial proposal.
+
+If any source disagrees with a later measurement, preserve both and explain the difference.
+
+## 01.2 Materials to attach to the Work session
+
+- This document: `K8DNZ_SPATIAL_RESEARCH_HANDOFF.md`.
+- Latest `NOTES3.MD`, including the earlier Astra review and new evidence if appended.
+- Latest `UPDATED_BUILDPLAN.MD`.
+- A fresh `codebundle.md` from the local repository, including the conditional example.
+- The previous review `Pasted text(20261214-192926).txt`, titled K8DNZ | Making emitted color pairs carry real data.
+- `VISUAL.jpeg`, if needed to review original geometry; keep the private reference out of public commits.
+- A compact evidence bundle for the three latest experiments, if available.
+- The actual benchmark fixtures only if needed for numerical investigation and permitted to share.
+
+Do not assume the old bundle includes the newly created conditional example.
+
+The source of truth for that example is the actual local Rust file.
+
+Do not assume the current build plan has already incorporated these latest results.
+
+## 01.3 Earlier audit identifiers
+
+Earlier review inspected the following snapshots:
+
+`codebundle(20261214-192935).md`
+
+SHA-256 `977b89922a8c449b83f9ec38d15d07035a538ff5ab5470c53e990a7e054deac8`
+
+`UPDATED_BUILDPLAN(20261214-192934).MD`
+
+SHA-256 `273306fbb1f7019e75654cfd023e5634c86ff1459b566dcf5034a567e8cf813a`
+
+These are historical identifiers, not claims about newly generated files.
+
+Earlier read-only branch check reported HEAD `91a4d69aecf7e08753f7571d0efb22338db5e317` on both main and the vision branch.
+
+Subsequent terminal output confirmed successful return to main.
+
+No new Git verification is requested here.
+
+## 01.4 Repository paths to inspect if implementation is authorized
+
+`crates/k8dnz-core/src/vision/`
+
+`crates/k8dnz-core/src/vision/math/`
+
+`crates/k8dnz-core/src/vision/wave_b_field.rs`
+
+`crates/k8dnz-core/examples/vision_m8_conditional.rs`
+
+`docs/vision-evidence-m8/m8.2c/context.rs`
+
+`docs/vision-evidence-m8/m8.2c/selector.rs`
+
+`docs/vision-evidence-m8/m8.3a/joint_union.rs`
+
+`docs/vision-evidence-m8/m8.3b/joint_automaton.rs`
+
+`text/Genesis1.txt`
+
+Inspect actual signatures before proposing paste-ready source.
+
+Avoid importing older compression paths into the new experiment.
+
+## 01.5 Working-tree preservation
+
+The user's terminal showed `NOTES3.MD` modified and these seven examples untracked:
+
+- `vision_m8_conditional.rs`
+- `vision_m8_distinct_repr.rs`
+- `vision_m8_external_repr.rs`
+- `vision_m8_predictive.rs`
+- `vision_m8_reachability.rs`
+- `vision_m8_sample_5kb.rs`
+- `vision_m8_temporal_predictive.rs`
+
+All seven are under `crates/k8dnz-core/examples/`.
+
+Do not treat untracked as disposable.
+
+Do not overwrite a source file because an older snapshot differs.
+
+The user already successfully compiled the conditional example on the Mac.
+
+Two legacy warnings concern unused imports in `recipe/format.rs` and an unused `gen_pred_stream_with_omega` in `lane/mod.rs`.
+
+These do not block the research and should remain untouched.
+
+---
+
+# 02 — Original mechanism and mathematical guardrails
+
+## 02.1 What the vision establishes
+
+A, B and C have identical circumferences.
+
+A lies to one side of B, C on the other.
+
+B is the lower, narrow rim of a stationary truncated cone.
+
+The upper rim is wider and already exists.
+
+The cone does not expand or move over time.
+
+Two dots travel independently on A and C at unequal steady speeds and in opposite directions.
+
+They reach the relevant horizontal centerline positions simultaneously before transfer.
+
+During lockstep both dots spiral upward on opposite sides of the frustum in perfect tandem.
+
+They sample their own local colors on simultaneous valid upper-rim arrival.
+
+The ordered pair is emitted only at an authorized landing.
+
+Incorrect timing may produce another pair or no emission.
+
+The remembered steady high-frequency hum is not yet an established encoding primitive.
+
+## 02.2 Calibration choices versus the account
+
+The exact tangency layout is a model choice.
+
+The fixed dimensions r=128, R=256, Z=640 are a reference model, not physically measured values.
+
+Starting phases, free speeds, climb speed, pitch, reset rule and wave equations are explicit model choices.
+
+The remembered color field does not determine a unique mathematical waveform.
+
+The accepted simulation separates original observations from provisional parameters.
+
+Keep that distinction if proposing field modifications or new profiles.
+
+## 02.3 Fixed-point reference
+
+Let Q=2^32 units per full turn and H=Q/2.
+
+Let U=Q/256.
+
+Phase arithmetic wraps modulo Q.
+
+Reference free phases start at A=H, C=0.
+
+A advances by 5U; C retreats by 7U.
+
+The lower gate requires A=0 and C=H on the same tick.
+
+The reference contact occurs at tick 128.
+
+At contact A changes coordinate origin to B's left endpoint H.
+
+C changes coordinate origin to B's right endpoint 0.
+
+World position is unchanged at transfer.
+
+Shared lockstep phase advances by 3U per tick for 128 ticks.
+
+The reference upper landing occurs at tick 256.
+
+At every climb step the two phases differ by H.
+
+Radius and height are functions of climb step, not elapsed global time.
+
+Upper landing must be exactly on the required diameter.
+
+There is no snapping, extra rescue rotation or fabricated output on a miss.
+
+## 02.4 General equations
+
+Free orbit: A(t) = (A0 + t*vA) mod Q.
+
+Free orbit: C(t) = (C0 - t*vC) mod Q.
+
+Both contact predicates must be satisfied simultaneously.
+
+Lockstep: L(j) = (L0 + j*vL) mod Q.
+
+Dot A on frustum: L(j).
+
+Dot C on frustum: (L(j)+H) mod Q.
+
+Height: z(j)=Z*j/N.
+
+Radius: r(j)=r+(R-r)*j/N.
+
+Upper gate: j=N and L(j) in {0,H}.
+
+Reference landing condition: N*vL congruent to 0 modulo H.
+
+An emission samples W(L,N,t,s) and W(L+H,N,t,s) in identity order.
+
+A field lookup away from a valid landing is a diagnostic sample, not an emitted pair.
+
+No float or pi enters the core dynamics or encoding logic.
+
+Visualization may use floating point and configurable pi/tau, never as a decoder requirement.
+
+## 02.5 Why geometry matters for the new proposal
+
+There is a circular angular axis, a finite height axis and an absolute time axis.
+
+There are two antipodal positions, not six independent unrestricted RGB channels.
+
+The two dots share a deterministic motion and a global field.
+
+The available sequence of output pairs is a constrained subset of RGB-pair space.
+
+A 48-bit RGB pair is a representation size, not necessarily 48 bits of independent information capacity.
+
+Any proposed image mapping must respect reachability, pair ordering, emission timing and shared-state constraints.
+
+A spatial model that uses arbitrary samples on the cone must be labeled a model feature, not actual authorized emissions.
+
+## 02.6 Different field families must not be conflated
+
+The original simple traveling spectrum reference has complementary antipodal samples and a short seed-zero period.
+
+Later WaveB field work introduced additional mathematical families and inverse/sequence analysis.
+
+The conditional example uses `RecipeId::FixedV1`, `WaveBField::Triangle2` and seed zero for its fixed palette.
+
+Do not use the simple spectrum's period or complement property as a substitute for an audited Triangle2 property.
+
+Derive the actual period and reachable output set from the exact current field implementation.
+
+Keep original RGB channel quantization rules, including endpoint tie behavior.
+
+An exact arithmetic equivalent of a field order is a mandatory comparator, not an adversary to suppress.
+
+---
+
+# 03 — Evidence ledger: native structures and previous milestones
+
+## 03.1 Native K8J1 result (reported from earlier review)
+
+Raw native color-pair data: 5,160 bytes.
+
+Complete K8J1 packet: 770 bytes.
+
+Reduction: 85.0775%.
+
+This is data generated by the same deterministic system used for reconstruction.
+
+The result shows exploitable regularity in native output, not a general compression guarantee.
+
+The 150 selector-only bytes omit 620 bytes of other packet material.
+
+Do not quote the selector-only ratio as a standalone compression result.
+
+The native sample consists of ten 516-byte blocks, each with 86 six-byte pairs.
+
+The audited comparison used H=128 and a nine-seed context.
+
+The exact union selector requires 117 bits per block; the packed witness control also requires 117 bits.
+
+No rounded byte advantage of the joint selector over that packed witness was established on this fixture.
+
+## 03.2 Native compact packet proposals (estimates)
+
+A shared-context K8J2 design was projected at 215 bytes for the ten-block native fixture.
+
+A comparably framed packed-witness K8W1 control was also projected at 215 bytes.
+
+Both charge context, length and a global integrity tag.
+
+Do not count these as measured results until actual packets and separate replay are verified.
+
+Affine or cyclic seed laws can produce still smaller projections on structured generated fixtures.
+
+These laws may cover only a tiny fraction of the full space of possible selections.
+
+Do not resume native packaging optimization during the spatial investigation unless the user authorizes a separate track.
+
+## 03.3 Milestone boundary
+
+Earlier audit identified M8.3a as the last accepted native milestone.
+
+M8.3b was a candidate with 272 matching rows in one check but stopped verification, exit 130, and was not promoted.
+
+Preserve that distinction.
+
+The later Q0/Q1 experiments are independent-data research examples, not automatic promotion of M8.3b.
+
+## 03.4 Old historical compression claims
+
+Earlier README and notes contain ARK and law-program results such as a 701-byte Genesis probe.
+
+Those use different formats and proof paths.
+
+Do not pool them with K8Q1, call them directly comparable, or claim they have been replicated in this session.
+
+Historical 92–95% Genesis goals are aspirational, not current verified independent-data measurements.
+
+---
+
+# 04 — Existing independent-data codec: precise baseline
+
+## 04.1 Q0 predictor
+
+The predictor is causal and learns only from previously decoded bytes in the same file.
+
+For each position, inspect suffix contexts of lengths 3, 2, 1 and 0 in that order.
+
+Each context retains distinct prior follower bytes ordered most-recent-first.
+
+Build a list of candidate bytes by appending followers in context order while removing duplicates.
+
+Append all unseen byte values in ascending numeric order.
+
+The result is a permutation of 0..255.
+
+The original byte is represented by its zero-based rank in that permutation.
+
+After the byte is known, update the applicable follower lists.
+
+Use exactly the same updates at encoder and decoder.
+
+State persists across 128-position encoding blocks within a file.
+
+State is reset for each file.
+
+No corpus-specific dictionary, training or cross-file history is permitted.
+
+This model explains much of the observed compression on repetitive bytes.
+
+## 04.2 Q0 palette and masks
+
+Block size h <= 128.
+
+Use the first h actual authorized pairs under the fixed Context.
+
+The hue coordinate is an integer saturated six-sector wheel with 1530 positions.
+
+Sort by `(hue(A)-hue(C) mod 1530, six RGB bytes)` to obtain the label order.
+
+The exact implementation and tie rules are authoritative; inspect the code before reuse.
+
+Require distinct pairs in the chosen palette.
+
+Map each source position to its physical emission position using the order.
+
+Encode eight rank bitplanes, most significant bit first.
+
+Masks are serialized in emission order.
+
+A numeric mode preserves source position order.
+
+The pair ordering is a permutation, so mask populations are unchanged.
+
+## 04.3 Exact mask coding cost
+
+For a nonempty h-slot mask with m ones, let k=min(m,h-m).
+
+Constant zero: two-bit tag 00.
+
+Constant one: two-bit tag 01.
+
+Literal mask: two-bit tag 10 followed by h bits.
+
+Sparse mask: two-bit tag 11, one polarity bit, Elias gamma(k), and a fixed-width colex combination index.
+
+Gamma(k) has length 1+2*floor(log2(k)) for positive k.
+
+The colex index width is ceil(log2(C(h,k))).
+
+For a domain size of one, index width is zero.
+
+Choose sparse only when strictly cheaper than literal.
+
+Use deterministic polarity on equal populations; verify the existing implementation's exact tie rule.
+
+Do not serialize per-block byte padding.
+
+Reject noncanonical representations where the format requires canonical encoding.
+
+The mask length is a function of h and m alone, not spatial arrangement.
+
+Therefore direct permutation of the same bitmask cannot improve its encoded length.
+
+## 04.4 Conditional Q1
+
+For each block, construct the indicator mask for rank > 0.
+
+Let q be the number of positive ranks.
+
+Encode the indicator once.
+
+If q=0, no tail follows.
+
+Gather positive ranks in original source-position order.
+
+Subtract one, yielding tail values 0..254.
+
+Encode eight tail bitplanes on q positions.
+
+The pair mode derives its q-slot palette from the first q authorized emissions.
+
+The decoder reconstructs q from the indicator mask.
+
+Decode tail values, reject 255, add one, scatter into the original positive positions.
+
+Invert causal ranks in original position order.
+
+The body cost is L(h,q) plus the eight L(q,m_b) terms if q>0.
+
+Numeric and pair costs tie exactly under this partition.
+
+## 04.5 Gamma rival
+
+Encode the same nonzero mask in numeric order.
+
+For each positive rank r in original order write the positive integer Elias gamma code.
+
+Cost per r: 1+2*floor(log2(r)).
+
+No q-slot color palette is needed for the tail.
+
+Gamma is not evidence of intrinsic geometry; it is a useful comparator for the same prediction model.
+
+It wins on several files but loses badly to bitplanes on Kennedy.
+
+Both should be preserved as candidate modes.
+
+## 04.6 Packet accounting and implementation
+
+The experimental conditional packet has nine header bytes, a rounded body and a 16-byte integrity tag.
+
+The tag uses a distinct BLAKE3 format domain.
+
+Verify exact tag coverage and mode values in the current source.
+
+The implementation uses new K8Q1 framing for Q0-equivalent modes too; it does not claim binary compatibility with original K8Q0 packets.
+
+Reported mode names: `q0-pair`, `pair`, `numeric`, `gamma` (and other internal controls if present).
+
+The original implementation also defines raw fallback.
+
+Use raw on a rounded body tie or loss to raw.
+
+All packet sizes below include the header and tag.
+
+The CLI supports encode with input/output paths and decode with packet/output paths.
+
+The decoder does not receive the original source path.
+
+Do not change this packet format silently for spatial transforms.
+
+---
+
+# 05 — Measured Genesis1 results
+
+## 05.1 Source identity
+
+Path: `~/Desktop/K8DNZ/text/Genesis1.txt`.
+
+Length: 4,201 bytes.
+
+SHA-256: `252523533a04e42e77e71d8d384fbcfffa8720f5d9cbd337b8722d3cc569af2a`.
+
+The source matched the prior review's hash.
+
+Do not normalize line endings, punctuation, encoding, verse structure or whitespace.
+
+## 05.2 Complete ledger
+
+| Mode | Candidate/body bits | Padding bits | Header | Body bytes | Tag | Total |
+|---|---:|---:|---:|---:|---:|---:|
+| Q0 Pair | 12566 | 2 | 9 | 1571 | 16 | 1596 |
+| Q1 Pair | 11754 | 6 | 9 | 1470 | 16 | 1495 |
+| Q1 Numeric | 11754 | 6 | 9 | 1470 | 16 | 1495 |
+| Gamma | 11109 | 3 | 9 | 1389 | 16 | 1414 |
+| Gzip -9 | — | — | — | — | — | 1226 |
+| Zstd -19 | — | — | — | — | — | 1212 |
+
+All four K8DNZ modes were decoded in separate processes and compared byte-for-byte to the source.
+
+Q1 matched the previous Astra prediction exactly, including all 11,754 payload bits and six padding bits.
+
+Q1 saved 812 bits and 101 complete bytes versus Q0.
+
+Gamma saved 645 payload bits and 81 complete bytes versus Q1.
+
+Gamma saved 182 complete bytes versus Q0 (11.40% of the Q0 packet).
+
+Best current measured Genesis1 reduction: 66.3413% (rounded).
+
+No unique color-field gain was demonstrated.
+
+## 05.3 Targets and gaps
+
+| Target reduction | Maximum complete bytes | Remaining reduction from 1414 |
+|---|---:|---:|
+| 70% | 1260 | 154 |
+| 75% | 1050 | 364 |
+| 80% | 840 | 574 |
+| 85% | 630 | 784 |
+| 90% | 420 | 994 |
+| 95% | 210 | 1204 |
+
+For an 85% reduction, a 25-byte envelope leaves 605 body bytes or 4,840 bits.
+
+The payload budget is approximately 1.1521 bits per source byte.
+
+To beat the measured Zstd -19 result by one byte, target 1,211 complete bytes.
+
+That is 203 fewer bytes than the best current measured K8DNZ packet.
+
+Spatial metadata reduces the available body budget further unless encoded within existing framing.
+
+These are integer floors of reduction targets, not compression forecasts.
+
+## 05.4 Earlier analytical limits
+
+The previous review computed a Q0 mask-index cost of 10,569 bits even with all per-plane populations supplied for free.
+
+This was conditional on the chosen partition and full-domain fixed-width combination indexing.
+
+It is not a lower bound on all possible encoders of Genesis1.
+
+Only 29 of 192 examined nonconstant full planes qualified for the earlier affine interval family, with an optimistic savings below 47 bytes.
+
+Earlier hue-order XOR differences on predicted ranks were projected to increase Genesis packet sizes relative to Q0.
+
+The new spatial proposal is different: transform raw bytes before prediction, or explicitly change the source model.
+
+Do not rerun the old failed ordering experiment under a new name without identifying the change.
+
+---
+
+# 06 — Independent Canterbury validation
+
+## 06.1 Acquisition and scope
+
+The official corpus download URL returned HTTP 403 in the user's terminal.
+
+A public mirror at `https://github.com/nabcouwer/cantrbry` supplied all four intended files.
+
+The original file lengths matched the expected Canterbury lengths.
+
+The mirror's byte identity against the official archive has not been independently established.
+
+The frozen sample hashes are authoritative for reproducing these specific results.
+
+The experiment used first min(65536, original_length) bytes, not entire large files.
+
+This is a fixed prefix experiment, not a representative full-corpus benchmark.
+
+The four files were fresh relative to Q1 tuning when first evaluated; they are now seen exploratory data for M8-SR.
+
+## 06.2 Frozen sample identities
+
+| File | Original length | Frozen length | Type |
+|---|---:|---:|---|
+| alice29.txt | 152089 | 65536 | Natural language |
+| fields.c | 11150 | 11150 | C source code |
+| ptt5 | 513216 | 65536 | Facsimile bitmap |
+| kennedy.xls | 1029744 | 65536 | Binary spreadsheet |
+| Total frozen | — | 207758 | Four samples |
+
+SHA-256 of frozen samples:
+
+`a3898ddf3d9850b97935a5a6808957f1199ebc5f4031b885e9506ac29df2fa42  alice29.txt`
+
+`85d73e354cc50cec76cb5a50537cf8dc035f8cbb8480f9e1cbe2f7d6c23393c7  fields.c`
+
+`6f92cf1058301e2587b341498626e14f0cb5d5c9f8f9fd5cc5debc6e8846d506  ptt5`
+
+`6b5c767e53b6a418d631a1f9690c4d615109e4ea240919ad3bcde0f800bd7deb  kennedy.xls`
+
+Do not silently download different revisions or replace any failing file.
+
+If hashes differ, report a provenance blocker.
+
+## 06.3 Complete measured packet sizes
+
+| File | Source | Q0 Pair | Q1 Pair | Q1 Numeric | Gamma | Gzip -9 | Zstd -3 | Zstd -19 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| alice29.txt | 65536 | 27958 | 27034 | 27034 | 25766 | 24570 | 25758 | 23217 |
+| fields.c | 11150 | 4047 | 3820 | 3820 | 3586 | 3127 | 3384 | 3019 |
+| ptt5 | 65536 | 5063 | 3918 | 3918 | 3836 | 3077 | 2847 | 2579 |
+| kennedy.xls | 65536 | 22414 | 12673 | 12673 | 16867 | 14182 | 8384 | 7780 |
+| Total | 207758 | 59482 | 47445 | 47445 | 50055 | 44956 | 40373 | 36595 |
+
+All four samples passed their source hash checks before encoding.
+
+All 16 K8DNZ encodes and separate decodes completed and passed external cmp.
+
+Pair/numeric sizes tied in every case.
+
+No raw fallback occurred.
+
+All reported evaluation steps completed under the script's 30-second watchdog and post-run 256 MiB RSS threshold.
+
+Actual per-case wall time and RSS values were not pasted; retrieve resource logs if available.
+
+Do not report precise timing or memory measurements from the pass alone.
+
+## 06.4 Payload detail for later cost decomposition
+
+| File | Q0 bits | Q1 bits | Gamma bits |
+|---|---:|---:|---:|
+| alice29.txt | 223461 | 216070 | 205925 |
+| fields.c | 32169 | 30357 | 28488 |
+| ptt5 | 40304 | 31140 | 30482 |
+| kennedy.xls | 179105 | 101184 | 134734 |
+
+Use these as checks when reproducing the exact unchanged model.
+
+Do not bake any measured totals into a transform implementation.
+
+## 06.5 Aggregate conclusions
+
+Q1 compression: 77.1633%.
+
+Gamma compression: 75.9071%.
+
+Q1 relative improvement over Q0: 20.2364%.
+
+Gamma relative improvement over Q0: 15.8485%.
+
+Q1 beat Q0 on 4/4 independent files.
+
+Gamma beat Q0 on 4/4 independent files.
+
+Gamma beat Q1 on 3/4 independent files.
+
+The predetermined Q1 gate required at least 2% aggregate savings and at least three wins.
+
+It passed.
+
+The size advantage is data-dependent: Kennedy contributes 9741 of the 12037 bytes saved by Q1 over Q0.
+
+That is about 80.9% of aggregate savings.
+
+Do not infer that Q1's average percentage is a forecast for a new file.
+
+## 06.6 Best-of-mode oracle
+
+Per-file best measured conditional sizes: Alice 25766; Fields 3586; PTT5 3836; Kennedy 12673.
+
+Sum: 45,861 bytes (77.9259% reduction, approximately).
+
+This is an achievable size calculation if a future encoder selects the smaller measured mode using an already charged mode field.
+
+Automatic mode selection was not implemented or measured in the reported experiment.
+
+The oracle is 905 bytes larger than Gzip -9 aggregate.
+
+It is 5,488 bytes larger than Zstd -3 and 9,266 bytes larger than Zstd -19.
+
+Kennedy Q1 beats Gzip -9, not Zstd.
+
+PTT5 Gamma beats neither Gzip nor Zstd on the sample.
+
+For new experiments use a fair, charged baseline selection policy rather than presenting an oracle as an already deployed mode.
+
+## 06.7 PTT5 exact interpretation
+
+Source prefix: 65,536 bytes.
+
+Q0 Pair: 5,063 bytes (92.27% reduction).
+
+Q1 Pair: 3,918 bytes (94.02% reduction).
+
+Q1 Numeric: 3,918 bytes, identical.
+
+Gamma: 3,836 bytes (94.1467% reduction).
+
+Gzip -9: 3,077 bytes (95.30% reduction).
+
+Zstd -3: 2,847 bytes (95.66% reduction).
+
+Zstd -19: 2,579 bytes (96.06% reduction).
+
+The strongest measured K8DNZ result is not quite 95%.
+
+For 95%, a 65,536-byte sample permits at most 3,276 complete bytes.
+
+Gamma is 560 bytes above that threshold.
+
+It is 1,257 bytes larger than Zstd -19.
+
+Do not equate fax bitmap structure with arbitrary photographs, PNGs or JPEGs.
+
+The codec did not parse image dimensions, scanlines or pixel format in this benchmark.
+
+The source was processed as opaque bytes.
+
+It is not known from the current logs which statistical features drove the result.
+
+---
+
+# 07 — Fixed-cost structural phrase experiment
+
+## 07.1 Hypothesis and parameters
+
+Replace runs of repeated bytes with backward references instead of describing every byte independently.
+
+This was the prior Astra roadmap's Gate 2, after conditional validation.
+
+The probe was deliberately cost-only, before implementing a full new packet.
+
+History window: 4096 bytes.
+
+Four-byte prefix index.
+
+Inspect up to the 16 most recent matching starts.
+
+Non-overlapping references only.
+
+Match lengths 4..128.
+
+Consider all feasible shorter lengths.
+
+Literal: one type bit + eight value bits = nine bits.
+
+Reference: one type bit + twelve distance bits + seven length bits = twenty bits.
+
+Backward dynamic programming minimizes additive cost.
+
+Prefer literal on equal cost, then shorter reference distance, then longer length.
+
+Estimate complete size as min(25+N,25+ceil(F(0)/8)).
+
+No standalone packet was produced; replay of the chosen parse was verified in memory.
+
+## 07.2 Actual result rows
+
+| File | N | Literals | Matches | Covered bytes | Longest | Body bits | Estimated total | Best conditional |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Genesis1 | 4201 | 645 | 346 | 3556 | 79 | 12725 | 1616 | 1414 |
+| alice29 | 65536 | 14269 | 8205 | 51267 | 128 | 292521 | 36591 | 25766 |
+| fields | 11150 | 1555 | 909 | 9595 | 128 | 32175 | 4047 | 3586 |
+| ptt5 | 65536 | 2475 | 3932 | 63061 | 128 | 100915 | 12640 | 3836 |
+| kennedy | 65536 | 5931 | 5704 | 59605 | 13 | 167459 | 20958 | 12673 |
+
+All five rows were emitted; all source hash checks passed.
+
+The final macOS awk summary failed on an unparenthesized ternary expression after the results had already been calculated.
+
+Correct form: `printf "Aggregate improvement: %s\n", (total < baseline ? "YES" : "NO")`.
+
+Do not rerun the costly probe solely to repair a reporting statement.
+
+## 07.3 Recovered aggregate
+
+Independent literals: 24,230.
+
+Independent phrase references: 18,750.
+
+Independent phrase-covered bytes: 183,528 (88.34% of 207,758).
+
+Independent estimated total: 74,236 bytes.
+
+Best conditional total: 45,861 bytes.
+
+Estimated deficit: 28,375 bytes (61.87% larger).
+
+Estimated phrase reduction: 64.27%.
+
+Zero wins out of five inputs, including Genesis1.
+
+Zero raw fallbacks in the estimate.
+
+This grammar is rejected under the prespecified comparison.
+
+Do not implement its color-pair flag mode as if the base grammar passed.
+
+## 07.4 Why flag encoding cannot rescue this parse
+
+A reference parse has one type bit per token.
+
+If all type flags were free, the maximum possible savings would be the token count in bits.
+
+Genesis has 991 tokens, so eliminating every type bit yields at most 991 bits.
+
+Its body would still cost 11734 bits, rounded to 1467 bytes plus 25 = 1492 bytes, above Gamma's 1414.
+
+For independent inputs there are 42980 tokens in total.
+
+Even eliminating all flags cannot cover a 28375-byte deficit.
+
+Actual mask coding and explicit token count would consume additional bits.
+
+This bound applies only to the fixed parse and fixed reference/literal payload costs.
+
+A different phrase model, variable cost, overlapping references or residual-conditioned coding might behave differently.
+
+The result does not rule out LZ-style compression generally.
+
+Park that branch of investigation while testing the user's spatial hypothesis.
+
+---
+# 08 — Mathematical foundations of the spatial hypothesis
+
+## 08.1 Reversible representation is not compression
+
+Let X be a random variable taking values in byte strings of length N.
+
+Let T be a fixed bijection on that domain.
+
+Then H(T(X)) = H(X) for Shannon entropy of the complete random variable.
+
+For a specific finite file, empirical marginal entropy can change under a reversible transform, but that is not the same as changing total information content.
+
+A permutation of byte positions leaves the one-byte histogram unchanged.
+
+It can alter adjacent pairs, runs, context distributions, and all costs defined by a restricted sequential model.
+
+A reversible XOR predictor can change the one-byte histogram because it is not merely a permutation of positions.
+
+Its inverse still requires all residual symbols and a defined boundary rule.
+
+The useful effect is matching the source's existing structure to the limitations of an actual finite model.
+
+Do not claim a fixed raster arrangement removes information.
+
+## 08.2 Counting bound and description length
+
+For all N-byte files there are 256^N possible inputs.
+
+There are fewer than 256^N distinct byte strings of length strictly less than N for any positive N.
+
+An injective compressor cannot map every input to a shorter byte string.
+
+A raw escape is therefore necessary for arbitrary input.
+
+A transform may increase compression on one source class and decrease it on another.
+
+If the encoder chooses a layout or field based on the target, the decoder needs its identifier or an unambiguous self-describing alternative.
+
+The chosen parameters themselves carry information.
+
+The useful objective is minimum total description length, not minimum residual alone.
+
+For a source x, compare `L(x) = min_theta [ L(theta) + L(residual | theta) + L(framing) ]`.
+
+Count the layout, traversal, selected predictor, field recipe, seed, timing, mask mode, exceptions and integrity overhead wherever applicable.
+
+## 08.3 The palette-permutation invariance theorem
+
+Let b be a binary vector of length h and weight m.
+
+Let P be any permutation of h positions.
+
+Then weight(P(b)) = weight(b) = m.
+
+If L(h,b) depends only on h and weight(b), then L(h,P(b)) = L(h,b).
+
+This is exactly the situation for the current constant/literal/sparse colex mask choice.
+
+For eight independent bitplanes, the sum of these costs is invariant if each plane is permuted within its original block.
+
+For Q1, the indicator mask weight q is invariant.
+
+If positive values are gathered in the same source order and only the q-slot palette is relabeled, every tail plane population is also invariant.
+
+Thus changing the hue sort alone cannot produce a bit saving in the current representation.
+
+Numeric and pair lengths must tie for this construction.
+
+A size mismatch indicates a bug or a difference in another part of the encoding, not a geometric breakthrough.
+
+## 08.4 Ways to escape the invariance theorem legitimately
+
+Change the sequence before running the causal rank predictor.
+
+Change the predictor so decoded spatial neighbors affect candidate ordering.
+
+Partition into genuinely different blocks so populations per block change.
+
+Encode transitions, runs, boundaries, shapes or another order-sensitive object instead of raw mask weight.
+
+Use a field-dependent prior that allocates fewer bits to some masks and more to others, with a complete fallback.
+
+Jointly code relationships between two masks rather than paying independent costs.
+
+Change the symbol alphabet through an invertible transform with explicit escapes.
+
+Use a deterministic recurrence with affordable innovations instead of independent selections.
+
+Each alternative changes the modeled object or probability law, not just the names of its positions.
+
+## 08.5 Context and conditional entropy
+
+A sequential source predictor approximates P(X_i | decoded prefix).
+
+A spatial predictor can approximate P(X_rc | left, up, upper-left, previously decoded channels or other available neighbors).
+
+These are different restricted conditional models of the same source.
+
+If a new context reduces expected code length, quantify which additional information the old context failed to exploit.
+
+Mutual information between lagged bytes can identify promising raster widths.
+
+For a fixed width w, the upper neighbor is x[i-w] under row-major order.
+
+Lag mutual information I(X_i;X_(i-w)) is a useful diagnostic, not a sufficient criterion for compression.
+
+Short runs and high mutual information can be redundant with existing suffix contexts.
+
+Measure incremental predictability, not just raw correlation.
+
+Do not fit an unrestricted high-dimensional context table to the full source and give it to the decoder for free.
+
+## 08.6 Finite-sample limitations
+
+Empirical entropy estimates are biased on small counts and large alphabets.
+
+An observed high mutual information at a rare lag can be sampling noise.
+
+Many tested layouts increase the chance of selecting a lucky winner.
+
+Use fixed candidate lists and count layout selection metadata.
+
+Do not claim generalization from choosing the best transform on Genesis or the four seen samples.
+
+Report per-file and aggregate changes, including failures.
+
+Use independent files for confirmation after freezing the algorithm.
+
+A deterministic per-file selection algorithm is permitted if the chosen mode is charged and the rule is frozen before holdout evaluation.
+
+## 08.7 Reachability and paired colors
+
+Let E(s,i) be the i-th authorized RGB pair under recipe r and seed s.
+
+For a fixed seed and horizon H define D_s={E(s,i):1<=i<=H}.
+
+A direct source group of six bytes is an arbitrary element of a domain of size 2^48.
+
+D_s may be much smaller than that domain and can contain collisions.
+
+Across multiple seeds the reachable union is still constrained by the actual generator.
+
+A color pair's six-byte storage representation is not a guarantee of six bytes of independent freedom.
+
+If D_s has d distinct elements, a single selection has at most log2(d) bits of distinguishable information.
+
+If the decoder must also know which seed is used, charge the seed or a legal shared-context selector.
+
+If an arbitrary RGB pair is not in the reachable set, exact representation requires a fallback, correction, or different invertible coding scheme.
+
+Do not choose the nearest color and discard the difference.
+
+## 08.8 Shared seed versus independent symbols
+
+A length-k sequence from one seed is not equivalent to k independent draws from a union alphabet.
+
+The ordered schedule and shared seed constrain the number of realizable sequences.
+
+For a single distinct stream of H positions and an increasing k-selection, the maximum schedule count is C(H,k).
+
+A union of S streams contains at most S*C(H,k) distinguishable sequences, often fewer because of aliases.
+
+The exact domain may be substantially smaller than that product.
+
+A full-domain code needs sufficient bits for its cardinality.
+
+An unusually short law is valid for a restricted subfamily only; charge a fallback to cover other members.
+
+This is the mathematical lesson of native selector compression and its matched witness controls.
+
+## 08.9 Deterministic field versus probability model
+
+A deterministic field is a reproducible function, not a probability distribution by itself.
+
+A codec must specify how field values induce a code, ranking, probability or prediction.
+
+If the field is fixed independently of source data and index i is known, its value contributes no new unknown source information by itself.
+
+It may still serve as a useful basis function or contextual feature if the source is correlated with its phase or spatial organization.
+
+The gain must survive a comparison with an equivalent arithmetic implementation and strong simpler controls.
+
+If the arithmetic version computes exactly the same feature, its coding power must be identical under the same backend.
+
+The field may remain a useful conceptual design even when its exact numerical equivalent ties.
+
+## 08.10 Geometry and predictive utility are separate objectives
+
+A reversible layout can be practically useful without proving a unique advantage of geometry.
+
+A Cadence-compatible codec may use genuine authorized pairs as a deterministic representation without outperforming its numeric control.
+
+A field-derived model may be useful on a special class of phase-aligned signals but not generic prose.
+
+Do not require an impossible superiority over a mathematically identical implementation.
+
+Instead distinguish a useful field-derived mathematical law from claims that the physical metaphor supplies extra information.
+
+A result may succeed on the engineering objective and fail on the attribution objective.
+
+---
+
+# 09 — Diagnose why PTT5 compresses before tuning the layout
+
+## 09.1 Working hypotheses, not confirmed observations
+
+PTT5 is a fax bitmap and plausibly has extensive repeated byte patterns.
+
+Its foreground/background structure may produce strongly skewed byte values.
+
+The packed one-bit image representation may produce long stretches of 0x00 or 0xFF, depending on polarity.
+
+Repeated scanline structure may produce predictable byte neighborhoods.
+
+The chosen prefix may contain atypically easy regions such as margins or repeated horizontal patterns.
+
+These are plausible mechanisms, not measured facts from the supplied terminal output.
+
+Do not assign actual dimensions, row stride, bit order or polarity without verifying the dataset format.
+
+## 09.2 Minimal diagnostic report per sample
+
+Compute N, distinct byte count, count of zeros and count of 0xFF.
+
+Report the four or eight most frequent bytes and their exact counts.
+
+Compute empirical first-order entropy from byte counts for diagnosis only.
+
+Report the number of runs of identical bytes and maximum run length.
+
+Report total bytes covered by runs of length >= 4, >= 16 and >= 128.
+
+Compute average run length, not just the longest run.
+
+Report per-block rank-zero frequency, aggregated with total counts and a small quantile summary.
+
+Report the number of positive ranks and their histogram over logarithmic bins.
+
+Report the exact Q1 mask cost and tail cost separately.
+
+Report Gamma's indicator and positive-rank costs separately.
+
+Keep diagnostics to one small TSV or JSON object per file.
+
+No per-byte logs or image dumps are needed for first-pass analysis.
+
+## 09.3 Rank histogram bins
+
+Use exact rank counts for 0, 1, 2..3, 4..7, 8..15, 16..31, 32..63, 64..127, 128..255.
+
+These align with Gamma's powers of two.
+
+For r>0, the code length is 1+2*floor(log2(r)).
+
+The histogram therefore permits independent reconstruction of total Gamma tail bits.
+
+A rank histogram alone does not determine the Q1 mask-bitplane cost because blockwise populations matter.
+
+Collect counts for all blocks or aggregate exact component costs without writing large traces.
+
+## 09.4 Lag diagnostics
+
+Start with lags 1,2,3,4,8,16,32,64,128,256,512.
+
+Compute equality rate at each lag over valid paired positions.
+
+For selected lags compute entropy of byte XOR against the lagged byte.
+
+Compute the fraction of zero XOR residuals.
+
+Report sample count for each lag.
+
+Do not compare small end-overlap lags to large sample counts without qualification.
+
+If a verified image row stride is available, include it as a distinct format-aware diagnostic.
+
+A peak at one lag suggests a candidate for a vertical predictor or layout, but does not establish causation.
+
+## 09.5 Discriminating controls
+
+Compare original PTT5 with a deterministic byte permutation preserving its histogram.
+
+Use a fixed public control seed, not a fitted seed.
+
+If the permuted file still compresses strongly, marginal skew explains part of the benefit.
+
+If it loses substantial compression, local order is important.
+
+Compare a block-order shuffle preserving local structure within fixed blocks.
+
+Compare a within-block permutation destroying local adjacency but retaining block populations.
+
+Compare synthetic constant, run-rich and periodic sources under the same codec.
+
+Report the control construction and bytes; never use those as independent field validation.
+
+Do not include synthetic easy cases in the primary aggregate metric.
+
+## 09.6 Investigating Kennedy's Gamma penalty
+
+Q1's bitplane tail costs far less than Gamma on Kennedy.
+
+A possible explanation is repeated high ranks or restricted combinations of positive-rank bits.
+
+Gamma penalizes large ranks logarithmically even if they recur in predictable patterns.
+
+Independent bitplanes may capitalize on stable high-order bits despite high numeric rank magnitude.
+
+Measure the actual rank histogram, positive-tail plane populations and blockwise cost gap.
+
+Determine whether rank value, population concentration, cross-plane dependence or local repetition explains the gap.
+
+A spatial transform that makes PTT5 better but destroys Kennedy's tail structure may be a net loss.
+
+Preserve mode selection to avoid trading one data family against another unnecessarily.
+
+## 09.7 What success of the diagnosis looks like
+
+Provide a small table connecting measured statistics to measured packet components.
+
+For each hypothesis, identify a control that would contradict it.
+
+Do not stop at visual impressions of an image.
+
+Answer whether the relevant effect is byte skew, sequential order, lag structure, rank distribution, block grouping, or a combination.
+
+Rank the most useful spatial transforms based on evidence and mathematical rationale.
+
+If diagnostics are unavailable, explicitly label the resulting priorities as provisional.
+
+---
+
+# 10 — A precise reversible spatial representation contract
+
+## 10.1 Treat images as arrays, not file formats
+
+The first phase does not need PNG, BMP, JPEG, TIFF or an image library.
+
+The original input is an opaque byte vector x[0..N).
+
+A raster is a deterministic mapping from each valid original position to coordinates.
+
+Visualization may display the arrays, but it is not an encoding primitive.
+
+All transforms in the initial phase preserve N bytes exactly.
+
+No on-disk image header, palette, alpha channel or padding is required if the decoder can derive the layout from N and a signaled profile.
+
+No lossy quantization, rescaling, interpolation or image enhancement is allowed.
+
+## 10.2 Ragged row-major raster
+
+Choose positive width w from a fixed table.
+
+Rows are indexed r=0..ceil(N/w)-1.
+
+Columns are c=0..w-1.
+
+A position exists if r*w+c<N.
+
+Map i to (floor(i/w), i mod w).
+
+The final row may be incomplete.
+
+Do not include nonexistent cells in the output or predictor history.
+
+For N=0, the raster has no cells; handle this case without division by zero or underflow.
+
+All valid positions must be visited exactly once.
+
+## 10.3 Traversal and inverse
+
+A traversal emits an ordered list of valid source indices p[0..N).
+
+Encode y[j]=x[p[j]].
+
+Decode by scattering x[p[j]]=y[j].
+
+A traversal is a permutation if each valid index occurs exactly once.
+
+Implement iteration without allocating a large position map when the order has a simple formula.
+
+A visited-bit check is acceptable in a small test, not a required decoder cost.
+
+Row-major identity is the essential control.
+
+Column-major visits c first, then r, skipping invalid cells.
+
+Serpentine visits rows in increasing order, alternating direction within each valid row.
+
+Ragged last rows must reverse only their valid cells, never an implied padded width.
+
+## 10.4 Causal prediction contract
+
+For a prediction transform, let p_i be determined exclusively by decoder-known state.
+
+Set y_i = x_i XOR p_i, or use a separately named modular subtraction transform.
+
+The inverse recovers x_i = y_i XOR p_i or y_i+p_i mod 256.
+
+Compute p_i from previously reconstructed x, not future original bytes.
+
+Use zero or a precisely defined available-neighbor fallback on boundaries.
+
+Apply the same predictor update after reconstruction at encoder and decoder.
+
+If using a traversal different from row-major, reevaluate which geometric neighbors are actually available.
+
+No implicit access to a right or lower neighbor unless already reconstructed under the chosen order.
+
+## 10.5 Bitplanes without expansion
+
+For every original byte x_i and bit plane b=7..0, extract v[b,i]=(x_i>>b)&1.
+
+Concatenate the eight planes in a fixed order and pack exactly 8N bits into N output bytes.
+
+Plane boundaries may be unaligned when N is not a multiple of eight.
+
+Do not add per-plane byte padding in the initial profile.
+
+The inverse knows N, reads each plane's N bits and restores x_i.
+
+Fix MSB-first packing and verify one hand-worked vector.
+
+When applying per-plane spatial traversal, visit every valid index in that plane exactly once.
+
+Do not accidentally transpose the input byte order and the bit significance order twice.
+
+A byte-preserving transform is different from exposing bitplanes directly to a specialized coder; compare them separately.
+
+## 10.6 Channel separation without padding
+
+RGB grouping is a reversible interpretation of consecutive triples, not a claim that those triples are natural colors.
+
+Channel separation can emit all x[3j], then all x[3j+1], then all x[3j+2] for valid indices.
+
+The decoder derives each channel length from N and its offset.
+
+No padding is needed for partial final triples.
+
+Use the same general algorithm for k=2,3,6 and other explicitly frozen channel counts.
+
+A six-channel group can be interpreted as A.rgb then C.rgb for visualization.
+
+It remains arbitrary bytes unless membership in the reachable emission family is established.
+
+## 10.7 Pair midpoint/difference transforms
+
+For a pair of bytes a,c define d=c-a mod 256.
+
+Store a,d.
+
+Inverse: c=a+d mod 256.
+
+This is bijective over all 65536 possible byte pairs.
+
+A useful residual distribution arises only if the two chosen channels are correlated.
+
+Do not use an ordinary average and discard a parity bit.
+
+A reversible lifting form can use d and a+floor(d/2) mod 256 with a fully specified interpretation of d.
+
+Prefer the simple modular difference first because its inverse and boundaries are obvious.
+
+For arbitrary six-byte groups, apply this independently to corresponding A/C channels only as a proposed data transform.
+
+It does not make the resulting pair an authorized emission.
+
+## 10.8 Integer color decorrelation
+
+For a triple R,G,B, one simple reversible transform is G, R-G mod 256, B-G mod 256.
+
+Reconstruct R=G+dR mod 256 and B=G+dB mod 256.
+
+Preserve a final one- or two-byte tail unchanged with its location derivable from N.
+
+Natural RGB imagery may benefit when channels share intensity structure.
+
+Arbitrary grouped text may not exhibit such correlations.
+
+Do not introduce floating-point color-space matrices or clipping.
+
+A more complex lifting transform requires its own exact bijection proof and an incremental cost justification.
+
+## 10.9 Layout metadata
+
+N is already needed for reconstruction and existing packet framing.
+
+A fixed table index can identify w or a transform profile.
+
+If 16 profiles are permitted, four bits suffice in an ideal packed selector, but actual packet overhead depends on framing and rounding.
+
+The first simple wrapper may charge one full byte for profile ID plus any version or length changes.
+
+If width is independently selected from a table, count its index separately unless encoded in a fixed combined profile registry.
+
+If no transform is used, include its identity mode in the same competition.
+
+An arbitrary permutation of N positions is not free; specifying it can cost roughly log2(N!) bits absent a shorter law.
+
+A data-dependent permutation needs enough information to invert exactly.
+
+The decoder must not reconstruct a chosen width by inspecting unavailable original data.
+
+## 10.10 Packet and integrity design constraint
+
+Existing K8Q1 packets reconstruct their own input bytes and verify a tag for that input.
+
+If a wrapper feeds transformed bytes to K8Q1, the inner tag only authenticates the inner data under the old domain.
+
+An outer transform ID must also be protected; otherwise a changed ID could produce the wrong original with a valid inner tag.
+
+A wrapper must charge outer magic/version, profile, lengths as needed, and integrity protection over its metadata and reconstructed original bytes.
+
+Do not omit the second integrity cost in wrapper measurements.
+
+An integrated future format can instead use one header and one tag that binds the profile and original bytes.
+
+Do not claim the integrated overhead until the complete format is implemented and independently decoded.
+
+During a cost-only screen, label integrated estimates and conservative wrapper costs separately.
+
+---
+
+# 11 — Candidate experiment registry (research backlog, not a run queue)
+
+The next session should rank and prune these candidates before implementation.
+
+Only a handful of inexpensive transforms should enter the first evaluation.
+
+Every candidate has a precise change, a matched comparator and a stopping condition.
+
+Later candidates are mutually competing ideas, not an instruction to run them all.
+
+The first-stage priority is a length-preserving transform with a simple inverse and measurable cost effects under the existing encoder.
+
+## 11.1 Common rules for all candidates
+
+Use identity on the same source as control.
+
+Use Q1 Pair and Numeric when asserting palette equivalence; Gamma as a stronger ordinary alternative.
+
+For early screening, reuse the best conditional modes with fixed source and backend.
+
+Use the same frozen transform on Gzip/Zstd as a control where practical.
+
+Charge selection overhead, framing and padding exactly.
+
+Never omit failed or expanded candidates from the report.
+
+Perform deterministic, bounded selection; no huge Cartesian parameter grids.
+
+Treat all candidates below as PROPOSED unless explicitly noted otherwise.
+
+## SR-00 — Identity and baseline selection
+
+Transform: none; feed the original bytes to the unchanged conditional codec.
+
+Purpose: establish the reference for every source, mode and resource measurement.
+
+Inverse: identity.
+
+Compare Q1 Pair, Q1 Numeric and Gamma on the same input.
+
+If measuring a new wrapper, charge the identity profile the same outer framing as other profiles.
+
+Keep the historical native K8Q1 packet as a separate absolute baseline.
+
+Stop if the known Genesis body costs do not reproduce under unchanged inputs and executable.
+
+## SR-01 — Packed bitplane transpose
+
+Transform: eight MSB-first planes over the complete byte vector, concatenated and packed into N bytes.
+
+Inverse: extract all eight N-bit planes and reconstruct each original byte.
+
+Hypothesis: runs of high-order bits and recurring low-order structure become more visible to the rank predictor.
+
+Potential failure: byte packing of plane bits creates unfamiliar patterns; the original byte context may already exploit the same regularity more effectively.
+
+Compare direct raw bitplane encoding only in a separate model experiment.
+
+First candidate: whole-file transpose, no per-plane padding.
+
+Later candidate: fixed 128- or 1024-byte tiles only if the whole-file experiment suggests local wins.
+
+Reject if neither absolute packet size nor matched model cost improves after selection overhead.
+
+## SR-02 — Column-major raster traversal
+
+Transform: visit a ragged w-column row-major raster by columns, top to bottom.
+
+Inverse: scatter into the same deterministic indices.
+
+Hypothesis: useful lag-w correlations become adjacent in the transformed sequence.
+
+Candidate widths: 16, 64, 256 initially; justify any additions before viewing results.
+
+A width of one is identity, as is a width at least N under the defined column visit.
+
+Choose from a fixed profile table rather than an arbitrary free width.
+
+Compare to the same lag's equality and XOR statistics.
+
+Failure mode: destroys natural sequential contexts in text or code.
+
+## SR-03 — Horizontal XOR residual
+
+Transform: row-major y_i = x_i XOR left(x_i), with zero at a row start.
+
+Inverse: prefix XOR inside each row from its zero boundary.
+
+Hypothesis: repeated bytes collapse to zero residuals.
+
+Compare w=64 to unbounded sequential XOR as a separate identity-of-boundary control.
+
+Count the width or use one predetermined width.
+
+Inspect residual zero rate and Q1/Gamma tail cost.
+
+Failure mode: increases entropy of prose residuals and disrupts follower lists.
+
+## SR-04 — Vertical XOR residual
+
+Transform: y_i=x_i XOR x_(i-w) for i>=w, otherwise y_i=x_i.
+
+Inverse: reconstruct in row-major order using the already decoded upper byte.
+
+Hypothesis: lag correlation across rows creates sparse innovations.
+
+Candidate widths: 16,64,256, matching SR-02.
+
+Use the same width table and metadata charge.
+
+Compare with a raw byte permutation at the same lag to separate ordering from residual value changes.
+
+Failure mode: false row alignment introduces unrelated XOR pairs.
+
+## SR-05 — RGB channel separation
+
+Transform: concatenate byte positions modulo 3 in channel order 0,1,2.
+
+Inverse: interleave those channels, with lengths derived from N.
+
+Hypothesis: periodic three-byte structure may exist in some source classes.
+
+No claim that grouped text is an actual natural RGB image.
+
+Compare to a generic stride-3 deinterleave, which is exactly the same mathematical operation.
+
+No uniquely color-specific gain can be attributed to the naming of channels.
+
+## SR-06 — Six-channel paired-color separation
+
+Transform: concatenate positions modulo 6 in A.R,A.G,A.B,C.R,C.G,C.B order.
+
+Inverse: interleave all six channels, respecting incomplete final groups.
+
+Hypothesis: pair-sized grouping may expose regularity in data naturally organized as tuples.
+
+Compare stride-6 numeric deinterleave; the result must be identical.
+
+Measure distinct six-tuples and dependence between corresponding A/C channels.
+
+Do not imply these arbitrary tuples are emissions.
+
+Retain only if there is an actual storage benefit or a clearly documented research reason.
+
+## SR-07 — Antipodal channel difference
+
+Transform: for complete six-byte groups, preserve A channels and replace C channels with C-A modulo 256.
+
+Inverse: restore C by modular addition; preserve incomplete tail bytes explicitly or by a fixed rule.
+
+Hypothesis: a shared latent value in two channels produces concentrated differences.
+
+Compare bytewise XOR, modular difference, and ordinary two-channel decorrelation with equal budgets.
+
+Measure cost before and after channel separation separately to avoid attributing a composite gain to the wrong component.
+
+This is most plausible for real paired measurements, not arbitrary English bytes.
+
+## SR-08 — Two-dimensional causal predictor
+
+Transform: calculate a byte prediction from left, up and upper-left reconstructed neighbors.
+
+Candidate: median edge detector `median(left, up, left+up-upper_left)` with signed intermediate and byte-range output.
+
+Alternative: choose a deterministic nearest available neighbor using local gradients.
+
+Boundaries: top-left predicts zero, top row predicts left, first column predicts up.
+
+Inverse: add a modular residual or XOR with the identical prediction.
+
+Compare against simple left, up and linear lag controls at the same width.
+
+Do not choose the best neighbor using the current unknown byte without transmitting a choice.
+
+## SR-09 — Planar RGB decorrelation
+
+Transform: G, R-G mod 256, B-G mod 256 for complete triples, then optionally separate channels as a distinct combined profile.
+
+Inverse: add G back to both residuals and restore original channel order.
+
+Hypothesis: actual color imagery often contains cross-channel intensity correlations.
+
+Use raw RGB fixtures with documented dimensions and exact byte representation for this candidate.
+
+Compare against generic modular differences between neighboring bytes.
+
+Do not normalize gamma, color profiles or alpha channels for free.
+
+## SR-10 — Serpentine traversal
+
+Transform: alternate row direction over a ragged fixed-width raster.
+
+Inverse: scatter using the same parity rule.
+
+Hypothesis: row-to-row transitions preserve local spatial adjacency better than a row-end jump.
+
+Compare row-major and column-major at identical width.
+
+This changes only traversal, not the source histogram.
+
+A win belongs to order-sensitive source modeling rather than palette geometry.
+
+## SR-11 — Fixed tile-local bitplanes
+
+Transform: independently bit-transpose consecutive fixed-size byte blocks, no per-plane padding.
+
+Inverse: use known full-block length and derived final partial length.
+
+Hypothesis: local stationarity matters more than global plane separation.
+
+Start with one block size aligned to existing 128-byte codec blocks.
+
+Compare SR-01 with the same source and backend.
+
+Do not give each tile a free independent mode or seed.
+
+## SR-12 — Diagonal or helical traversal
+
+Transform: choose a fixed bijective traversal over a raster or ring of coordinates.
+
+One simple complete control is `p(j)=(a*j+b) mod N` with gcd(a,N)=1.
+
+A true row-dependent helical traversal needs an explicit valid-cell rule for partial rows.
+
+Inverse: scatter by the same law; no fitted permutation table.
+
+Hypothesis: diagonal dependencies or periodic phase alignments may become adjacent.
+
+Compare equal-budget affine permutations not derived from field colors.
+
+Reject when only the name changes and the actual permutation is equivalent.
+
+## SR-13 — Morton or other locality-preserving traversal
+
+Transform: interleave coordinate bits for a fixed raster, skipping nonexistent cells deterministically.
+
+Inverse: use the same coordinate enumeration.
+
+Hypothesis: nearby 2D cells remain closer in linear order across more than one scale.
+
+Compare fixed tile traversal with simpler row/column orders before introducing Hilbert or more complex paths.
+
+Account for coordinate range and ragged edges, not padded imaginary pixels.
+
+Cost of complexity may exceed any compression gain on small files.
+
+## SR-14 — Direct binary spatial mask coding
+
+Instead of repacking planes to bytes and using the existing rank predictor, encode binary planes directly.
+
+Use the existing weight-only mask cost as a control.
+
+Candidate order-sensitive models: run lengths, transition masks, row differences or small tile occupancy flags.
+
+Preserve all bits, including the final partial row.
+
+Compare raw planes to actual source-order byte prediction; charge every plane or tile header.
+
+This requires a new cost probe or versioned codec; do not conflate it with SR-01.
+
+## SR-15 — Hierarchical homogeneous tiles
+
+Represent a fixed binary tile as all zero, all one, or mixed with a charged mode.
+
+A mixed tile may split into a small predetermined set of child rectangles or fall back to literal bits.
+
+Use exact valid dimensions and deterministic subdivision order.
+
+Estimate the minimum cost of each node with dynamic programming before writing a packet.
+
+Hypothesis: large uniform regions produce a small tree of exceptions.
+
+Compare quadtree-like controls and simple run-length coding.
+
+Do not revive the old Merkle artifact system for this small research probe.
+
+## SR-16 — Cross-plane prediction
+
+Use an already decoded high-order bitplane as a predictor or context for a lower plane.
+
+One simple candidate is XOR of adjacent planes, invertible in a fixed plane order.
+
+Hypothesis: dependence between planes reduces the conditional mask cost.
+
+Compare independent planes and a conventional two-plane joint alphabet.
+
+Require exact source reconstruction and complete mode accounting.
+
+Do not assume a visual resemblance between planes is evidence of useful conditional entropy.
+
+## SR-17 — Spatial context in the existing follower predictor
+
+Extend the causal candidate list using one or two reconstructed spatial neighbors, then append the unchanged sequential contexts.
+
+Use a fixed order of candidate sources and duplicate elimination.
+
+The resulting list must remain a permutation of 0..255.
+
+Update only from decoded values and charge any profile or context choice.
+
+Compare direct neighbor residual transforms using the same neighbor set.
+
+Do not duplicate the entire predictor implementation or change the old mode's behavior.
+
+## SR-18 — Field-induced transition masks
+
+For a binary block, derive an order from actual authorized pair values.
+
+Compute first bit against zero, then successive XOR transitions in that order.
+
+Encode the transitions using a weight-sensitive mask code.
+
+Invert by prefix XOR and inverse order.
+
+This differs from pure relabeling because transition weight can change.
+
+Compare chronological order, fixed affine orders and the exact arithmetic equivalent of the field order.
+
+The previous review found related rank-difference experiments unhelpful on Genesis; explain what new source structure justifies revisiting them.
+
+## SR-19 — Joint antipodal binary masks
+
+Define two synchronized binary channels with a documented mapping to paired positions.
+
+Compare independent encoding of A and C masks to encoding A and A XOR C.
+
+Compare cross-channel conditional probabilities or a four-symbol joint alphabet.
+
+A shared color-pair law may parameterize a joint prior, but the prior must be fixed or charged.
+
+Evaluate exact arithmetic joint controls with the same state and training budget.
+
+Do not duplicate one channel and call the artificial dependence an independent field advantage.
+
+## SR-20 — Field-induced geometric mask dictionary
+
+Generate a bounded dictionary of masks from genuine emission features, such as a fixed hue interval or pair-difference threshold.
+
+Encode the index of a dictionary mask plus a sparse XOR correction, or raw fallback.
+
+Deduplicate identical masks, define order and charge the index and correction.
+
+For each generated dictionary count effective distinct masks and overlap with simpler periodic dictionaries.
+
+A nearest dictionary element is not free; all residual differences must be preserved.
+
+Compare same-cardinality affine, periodic, run-based and seeded pseudorandom dictionaries.
+
+## SR-21 — Source-to-field projection with exact residual
+
+For each RGB pair or spatial tile, consider a deterministic projection onto the reachable emission set.
+
+Define distance in integer channels, exact tie rules, and the representation of the chosen emission.
+
+Store an exact modular correction per channel or another invertible residual.
+
+Compare against equally sized numeric vector quantization codebooks and simple channel predictors.
+
+If choosing a seed or context per tile, charge it and enforce the shared-state constraints.
+
+Measure whether residual savings exceed the cost of the selected reachable pair.
+
+Do not treat a near color match as lossless without correction.
+
+## SR-22 — Independently acquired periodic channels
+
+Acquire synchronized data with fixed timing unrelated to Cadence generation.
+
+Examples: two angular event channels or repeated phase-indexed sensor observations.
+
+Map sample index and channel identity to actual authorized emissions by a fixed rule.
+
+Charge any timestamps, missingness masks and phase parameters not already derivable from a documented acquisition profile.
+
+Compare transition masks in field order with chronological, affine and exact arithmetic order controls.
+
+This is the previous Astra Gate 3 direction, kept separate from generic raster experiments.
+
+No such independent sensor fixture has yet been established.
+
+---
+
+# 12 — Recommended staged protocol (subject to critical review)
+
+## Stage A — Preserve and diagnose
+
+Collect only existing compact ledgers, hashes and relevant resource logs.
+
+Do not rerun the complete historical suite.
+
+Verify the current conditional example matches the executable being used where practical.
+
+Recover the rank and lag diagnostics of section 09 with one bounded probe if authorized.
+
+Deliver a table explaining PTT5 and Kennedy behavior before choosing new model complexity.
+
+## Stage B — Screen a small transform set
+
+Use Genesis1 and the four now-seen Canterbury prefixes.
+
+Proposed first registry: identity, whole-file packed bitplane, column traversal at 16/64/256, sequential XOR, vertical XOR at 16/64/256, stride-3 and stride-6 channel separation.
+
+That is eleven fixed profiles including identity, not an unlimited sweep.
+
+The proposed registry may be reduced further after diagnosis.
+
+Do not add widths based on intermediate winning scores without recording a new exploratory stage.
+
+Reuse Q1 Numeric and Gamma for cheap cost screening; the pair mode is mathematically tied to Numeric under the unchanged mask model.
+
+Confirm selected pair modes on the original authorized Context before reporting a Cadence representation.
+
+Use a single charged profile identifier for this finite registry; one byte is a conservative simple profile cost, not a complete outer wrapper cost.
+
+Include an identity bypass, so the selector cannot force expansion unnecessarily.
+
+## Stage C — Verify selected transform implementations
+
+Only promote a transform that improves complete estimated size after realistic metadata and has a plausible mechanism.
+
+A reversible transform must independently reproduce the original bytes after the codec round trip.
+
+Use one focused combined boundary fixture with N=0 or documented unsupported empty input, N=1, partial row, partial channel group, high bytes and partial bitplane packing.
+
+Test deterministic re-encoding on one representative source.
+
+Reject a corrupted profile or malformed body without exposing unverified output.
+
+Keep the existing K8Q1 reader intact; a spatial wrapper or new format has a distinct identifier.
+
+## Stage D — Freeze a fresh holdout
+
+The four Canterbury files are no longer unseen for spatial-model selection.
+
+Do not call another optimization on them an independent confirmation.
+
+Before evaluating new data, freeze the candidate registry, tie rules, selection algorithm, source manifests and resource cap.
+
+Proposed fresh classes: independent prose, independent source or structured record data, raw bitmap or raw grayscale/RGB imagery, and a binary file with regular fields.
+
+Choose exact files and provenance before inspecting compression results.
+
+Prefer small legally shareable public-domain or openly licensed datasets; verify acquisition URLs, format details and sizes.
+
+Use at most 65,536 bytes per file in the first screening run, with a documented sampling rule.
+
+A non-prefix slice of PTT5 can diagnose prefix bias but is not a new independent image.
+
+Include a separate fixed random-like negative control and simple structured positive controls, excluded from the real-data aggregate.
+
+If a chosen file is unavailable, report pending validation rather than replacing it with a convenient winner.
+
+## Stage E — Field-specific research
+
+Only proceed with a field construction when there is a clear mathematical mechanism that changes the prediction or code cost.
+
+For any candidate using actual pair ordering, derive the exact arithmetic mapping as a matched control.
+
+If the model uses a mask dictionary, compare cardinality, parameter cost and equal-budget ordinary dictionaries.
+
+If the model uses two synchronized channels, preserve all sample timing and missing data.
+
+If the field-specific cost ties the exact arithmetic equivalent, report equivalence, not a failure of mathematical modeling.
+
+If it loses to a much simpler model, park the field feature unless another specific source hypothesis warrants testing.
+
+## Stage F — Integrate only a justified winner
+
+Do not build a full image codec, GUI, new dependency stack or production format before cost evidence.
+
+An integrated version requires a new format ID and a complete decoder contract.
+
+Preserve raw fallback, exact byte accounting, independent replay and resource limits.
+
+Document the supported source classes and observed weaknesses.
+
+Do not attempt cascades or full Genesis scaling in the first spatial phase.
+
+---
+
+# 13 — Acceptance gates and reporting math
+
+## 13.1 Separate three different comparisons
+
+Comparison A: transformed K8Q1 versus identity K8Q1 using the same mode.
+
+Comparison B: best charged spatial representation versus best charged conditional representation.
+
+Comparison C: field-derived model versus equally funded ordinary or exact arithmetic model.
+
+A wins only show a within-mode transform benefit.
+
+B wins establish a practical improvement within our experimental codec.
+
+C wins against non-equivalent controls may establish useful field-derived modeling; an exact equivalent should tie.
+
+Do not substitute a win in A for proof in C.
+
+## 13.2 Proposed continuation rule
+
+The previous Q1 gate was 2% aggregate savings and at least 3 of 4 wins.
+
+For M8-SR, consider the same rule on genuinely fresh data after selecting and freezing one complete policy.
+
+The policy may choose among frozen profiles if the selector is charged and the search bound is fixed.
+
+On exploratory inputs, require enough estimated savings to cover the conservative actual framing and selection costs.
+
+Report a focused specialized-data success separately if a general aggregate gate fails.
+
+The thresholds are engineering choices, not statistical confidence intervals or proven generalization bounds.
+
+The next Work session should justify or revise them before new holdout results are seen.
+
+## 13.3 Metrics
+
+For file j let N_j be original bytes and C_j complete stored bytes.
+
+Compression reduction: R_j = 100*(1-C_j/N_j), defined only for N_j>0.
+
+Compression factor: N_j/C_j when C_j>0; do not confuse it with percentage reduction.
+
+Payload bits per source byte: B_j/N_j.
+
+Complete bits per source byte: 8*C_j/N_j.
+
+Aggregate reduction: 100*(1-sum(C_j)/sum(N_j)).
+
+Relative packet improvement against B_j bytes: 100*(1-C_j/B_j).
+
+Do not average percentages across differently sized files and call it aggregate reduction.
+
+Count individual strict wins; report ties separately.
+
+Include both absolute size and relative improvement to avoid exaggerating tiny examples.
+
+## 13.4 Cost ledger schema
+
+Use one compact TSV row per source, transform and backend.
+
+Suggested fields: source_id, source_sha256, source_bytes, transform_id, width, model_id, selected_mode, header_bytes, profile_bits, body_bits, pad_bits, tag_bytes, wrapper_bytes, total_bytes, raw_fallback, replay_ok, encode_seconds, decode_seconds, peak_rss_bytes, result_status.
+
+Where a field is not applicable, use a documented sentinel rather than pretending zero.
+
+Check that header + rounded serialized body + metadata + tag + wrapper equals actual file length, without double counting packed profile bits.
+
+Record projected and actual costs in distinct columns if both exist.
+
+Keep one compact summary with all candidate failures and selected winners.
+
+## 13.5 Computational budgets
+
+Use at most 65,536 source bytes per exploratory sample initially.
+
+Prior Q1 trial used 30 seconds per encoding/decoding invocation and a 256 MiB post-run RSS threshold.
+
+These are provisional research limits, not hard real-time guarantees.
+
+The existing code's causal contexts use at most 1+3N observed keys and 256 followers per list.
+
+Avoid keeping a copy of every intermediate transform or decoded source indefinitely.
+
+Generate one transformed file at a time or use bounded buffers.
+
+Do not confuse a per-variant cap with a total search budget; declare both before execution.
+
+A resource overrun is an outcome to report, not permission to silently increase the budget.
+
+## 13.6 Correctness gates
+
+Encoder and decoder must reconstruct every original byte exactly.
+
+Decoder receives only the packet and its fixed implementation/profile registry.
+
+A clean directory test prevents accidental reliance on local fixtures, although it is not a formal sandbox proof.
+
+No stored source dictionary, hidden file access, downloaded model or target-specific constant.
+
+Verify original SHA-256 and external cmp independently of packet integrity.
+
+Check truncation, invalid transform ID and partial layout handling with focused fixtures.
+
+An integrity failure must not create a successful output file.
+
+---
+
+# 14 — Evidence preservation and reproducibility
+
+## 14.1 Existing evidence locations (reported)
+
+Genesis evaluation: `/tmp/k8dnz-q1.Yrc6gN`.
+
+Frozen Canterbury directory: `/tmp/k8dnz-q1-holdout.GR813i`.
+
+Independent evaluation: `/tmp/k8dnz-q1-holdout.GR813i/results/eval.bqSjXW`.
+
+Pointer file: `/tmp/k8dnz-q1-holdout-current`.
+
+The phrase probe created a `phrase.*` directory under the frozen run's `results/` directory.
+
+Its final exact directory was not printed because awk failed; locate it by name without deleting anything.
+
+The phrase results.tsv should already exist with all five rows.
+
+These are temporary paths and may be removed by OS cleanup or reboot.
+
+Preserve selected evidence promptly in a durable local directory if the user authorizes it.
+
+## 14.2 Minimal evidence set
+
+The source hashes and original lengths.
+
+The exact candidate registry and profile rules.
+
+The measured result ledger and summary.
+
+The source of the additive example or standalone probe.
+
+Its SHA-256 and the compiler version.
+
+Resource logs or compact extracted statistics.
+
+Representative complete packets and proof of exact external replay.
+
+A record of mirror provenance and official download failure.
+
+A record of known incomplete verification, including the focused damaged-packet test not shown in the pasted session results.
+
+Do not assume temporary binary files have been preserved just because the terminal output exists.
+
+## 14.3 Non-destructive evidence discovery (optional)
+
+This is an optional user-run read-only shell check, not a prerequisite for analysis.
+
+```bash
+bash <<'BASH'
+set -euo pipefail
+run=$(cat /tmp/k8dnz-q1-holdout-current)
+printf '%s\n' "$run"
+cat "$run/samples.sha256"
+find "$run/results" -maxdepth 2 -type f \( -name results.tsv -o -name summary.txt -o -name phrase_cost.rs \) -print
+BASH
+```
+
+If the pointer or evidence directory is missing, retain the recorded results and state that local artifacts must be recovered or reproduced later.
+
+Do not substitute synthetic files for missing real evidence.
+
+## 14.4 Source references for the next analysis
+
+Project materials are the original source for the mechanism and historical decisions.
+
+The previous Astra review's section 6 defines Gates 0–3 and the exact conditional and phrase-cost proposals.
+
+This handoff incorporates subsequent user-pasted terminal results for Q1 and the phrase probe.
+
+The public Canterbury dataset description is at `https://corpus.canterbury.ac.nz/descriptions/`.
+
+The mirror used was `https://github.com/nabcouwer/cantrbry` (main branch raw files at the time of acquisition).
+
+A future literature review should verify primary sources for reversible image prediction, bitplane coding, JPEG-LS/LOCO-I, spatial scan orders, integer lifting, MDL and universal compression.
+
+Do not treat those topics as verified citations here; they are research leads.
+
+Compare the closest established methods before claiming novelty.
+
+The handoff is a research synthesis, not a literature review or a patentability assessment.
+
+---
+
+# 15 — Questions the next high-reasoning model must resolve
+
+1. Is the current Q1 rank model's strength on PTT5 primarily explained by run structure, byte skew, local context or scanline lag?
+2. How can we distinguish those explanations with the smallest exact measurement set?
+3. What does the actual Triangle2 emission geometry imply about reachable spatial patterns, independently of the visualization?
+4. Can an order-dependent code exploit those patterns while staying lossless and complete?
+5. Which field-derived orders are algebraically equivalent to simple affine or piecewise-affine orders?
+6. What is the smallest exact arithmetic control for each proposed feature?
+7. Can a reversible preprocessing transform improve our conditional rank distribution on prose without destroying useful sequential context?
+8. Is packed bitplane transpose a sound first test, or would direct binary modeling provide more discriminating evidence?
+9. Which spatial layouts are likely redundant under the existing mask cost theorem?
+10. What minimum metadata must be paid for a chosen width, traversal, field phase, recipe and seed?
+11. Can the six-byte native RGB-pair representation be reconciled with arbitrary source bytes without an enormous correction stream?
+12. How should the original two-dot identity be maintained in a paired spatial representation?
+13. Does the field supply a useful low-dimensional model of a source class, or only a reproducible codebook?
+14. What is the meaningful difference between arbitrary image data and naturally paired or phase-indexed sensor data?
+15. Would a specialized codec for an independent periodic source be a stronger path than trying to beat Zstd on prose immediately?
+16. What established spatial predictors and entropy codes form the strongest matched controls?
+17. Is there a rigorous upper bound on savings for one proposed transform family under the existing code model?
+18. How can we avoid tuning to the known Canterbury prefixes while still learning from their diagnostic behavior?
+19. What new files should be frozen before testing, and how can provenance and format be verified?
+20. Which candidate is worth implementing first, and which candidates should be explicitly parked?
+21. What is the smallest standalone cost probe that answers the main question?
+22. How should the first probe be modularized without disturbing the core engine?
+23. What are the exact forward/inverse equations and edge cases for the selected candidate?
+24. How do we distinguish a genuine complete-packet improvement from a body-only estimate?
+25. Can we close the 203-byte Genesis gap to Zstd before targeting the much larger 784-byte gap to 85%?
+26. What falsification outcome would make the spatial hypothesis unpromising for general-purpose data?
+27. What positive result would justify a second independent replication rather than broader optimization?
+28. What useful negative findings should be recorded and never rerun without a changed hypothesis?
+29. Which prior milestones and native evidence must be kept separate from new claims?
+30. What theoretical limitations remain even if the first spatial experiments are very successful?
+
+---
+
+# 16 — Requested form of the next Work session deliverable
+
+Provide an executive verdict with the strongest argument for and against the spatial direction.
+
+Reconcile the current evidence with the prior Astra roadmap; do not erase failed experiments.
+
+Produce a mathematical analysis with stated assumptions, formulas, counterexamples and relevant bounds.
+
+Rank no more than five candidate next experiments by expected information gained per unit of engineering and compute.
+
+Provide a concrete first experiment specification including source set, profile registry, exact inverse, code cost, controls and stop conditions.
+
+Specify which old files are read-only and which additive paths could be introduced after authorization.
+
+Provide a compact research decision tree for success, tie, negative result, correctness failure and resource failure.
+
+Propose a truly fresh confirmation set with verified public acquisition options or explicitly mark it pending.
+
+Give an exact byte budget for complete packets, including selection and integrity.
+
+State what would count as a field-derived improvement and what would only count as an ordinary transform improvement.
+
+Include a concise prioritized implementation sequence and minimal verification plan.
+
+Avoid asking the user to choose among dozens of speculative options; make a reasoned recommendation and identify genuinely unresolved choices.
+
+Do not start implementing or editing the local repository solely because these notes include suggested paths.
+
+If the Work environment cannot inspect a local file or execute Rust, state the limitation and supply a bounded plan instead of fabricated measurements.
+
+---
+
+# 17 — Paste-ready request for the next Work session
+
+I am continuing development of K8DNZ, a deterministic Rust codec research project inspired by a fixed frustum and two synchronized color-emitting dots. I am attaching the current project notes, codebundle, build plan, previous high-reasoning review, and this new spatial research handoff.
+
+Please conduct an exceptionally deep and skeptical mathematical and engineering analysis of the proposed transition toward reversible spatial/image-like representations. The motivation is our measured 94.1467% reduction on a 65,536-byte PTT5 fax bitmap prefix, with byte-perfect reconstruction, compared with 66.34% on Genesis1. Do not assume that image conversion itself causes compression or that the field caused the PTT5 result. Our pair and numeric controls tied, Gamma was a conventional comparator, and Zstd achieved a better result on the same image prefix.
+
+Determine whether a reversible raster, packed bitplane, channel-separated, paired-color, or another mathematically justified representation could expose structure that our current conditional predictor does not exploit. Analyze information-theoretic limits, the mask-permutation invariance theorem, actual authorized emission reachability, field symmetry, spatial adjacency, causal prediction, and complete packet accounting. Actively attempt to disprove each major hypothesis. Identify the best bounded experiments, strong matched controls, exact inverse algorithms, and criteria that distinguish a genuine gain from a representation change or a metadata omission.
+
+Review the failed fixed-cost phrase experiment and avoid repeating it unchanged. Preserve Q1 and Gamma as our independent-data baselines. Treat Genesis1 and the four Canterbury samples as exploratory from now on. Propose a genuinely fresh, frozen validation set and a fair comparison against ordinary compressors. Distinguish useful generic preprocessing, a useful field-derived mathematical model, and any stronger claim of intrinsic Cadence advantage.
+
+Use profound reasoning and produce a complete, prioritized, implementable research plan rather than a broad list of speculative ideas. Give particular attention to inexpensive experiments that can eliminate entire classes of unlikely approaches. Identify the assumptions that matter most, prove or disprove them where possible, and provide a concrete first probe specification with exact forward and inverse mathematics, realistic byte and resource limits, and decision gates.
+
+Stay on main. No Git operations unless I explicitly request them. Preserve all existing files and evidence. Do not use Python. Use Rust and comment-free Bash. Avoid unnecessary builds, logs, dependencies and broad regression tests. Leave ARK, ApexTrace and timemap work parked. Do not alter the accepted fixed-frustum mechanism or silently change the field. This session is for deep analysis and planning first; do not begin implementation until I authorize the selected direction.
+
+Our defining goal is to discover whether the actual mathematical structure of Cadence can help represent independent data efficiently, while maintaining exact reconstruction and scientific integrity. I want the strongest feasible research plan, including negative conclusions if the mathematics warrants them, not a promise that a breakthrough is guaranteed.
+
+---
+
+# 18 — Handoff completion and limitations
+
+This document is a synthesis of the prior roadmap, the user's terminal results, and new proposed mathematical research directions.
+
+It is not a new benchmark run, and no new transform or field-specific codec has been implemented or measured in preparing it.
+
+It does not claim access to the live Mac repository or the temporary experiment directories.
+
+The numerical evidence is transcribed from the supplied terminal output and previous review; all new candidate designs remain provisional.
+
+The failed phrase summary has been recovered arithmetically from its five emitted rows, not rerun.
+
+The official Canterbury archive was unavailable; mirror identity beyond length and recorded frozen hashes remains unconfirmed.
+
+The native compression result is reported historical evidence, not an independent-source result.
+
+The best-per-file mode sum is an oracle calculation over measured packets, not a completed automatic mode-selection implementation.
+
+The current branch decision supersedes earlier branch instructions in the build plan.
+
+A long research registry is intentionally provided for the next model to prune; it is not a mandate to perform all experiments.
+
+The next milestone is a falsifiable plan for the most promising spatial representation, followed by only the smallest authorized experiment needed to test it.
+
+**End of research handoff.**
+
+
+### END NOTES - DECEMBER 14 2026 - 14:05 CST
+
+### BEGIN NTOES - DECEMBER 14 2026 - 14:30 CST
+
+# K8DNZ · Two-stage lossless compression
+
+**M8-SR research decision and implementation guide · 14 December 2026 · Stevan White**
+
+## Decision
+
+**Test a reversible first stage. Give it the job of turning predictable relationships into zeros and cheap exceptions.** A rectangular view of a file is useful when it gives the decoder a good prediction from bytes it already has. Writing a picture file adds nothing to that process.
+
+Start with one small, isolated cost study. Its primary comparison is a 216-byte vertical XOR against the unchanged K8Q1 predictor, adjacent widths, and simple sequential controls. Include packed bitplanes as a serious challenger. Score a separate one-rank exception rule from the same measurements. Keep its result out of the spatial score.
+
+Three findings set the priorities.
+
+1. **The celebrated fax result is genuine and local.** The first 65,536 bytes of PTT5 replayed exactly from 3,836 bytes, a **94.1467%** reduction. Across all 513,216 bytes, eight independently decodable Gamma packets totaled 74,284 bytes, **85.5258%**. The hardest full chunk used 17,406 bytes. Quoting the first chunk for the entire fax would overstate the result.
+2. **There is a spatial signal worth testing.** In the prefix, copying the byte 216 positions back would get 1,655 positions right where the present top choice failed, and lose 267 where it succeeded. At 215 and 217 the advantage disappears in the aggregate match rate. This is evidence for a particular dependency. A lower final packet cost still needs to be demonstrated.
+3. **The strongest quantified opportunity on ordinary data is in the prediction errors.** On the spreadsheet, rank 227 alone costs 66,075 Gamma bits. A simple reversible binary split projects **9,933 bytes**, down from the better existing choice of 12,673. That number includes the proposed mode, the chosen rank, rounding and integrity. It is an estimate, pending a real packet and an independent decoder. No rank is to be hard-coded.
+
+The first stage can act on two different objects. It can expose a physical relation in the input, such as similar scanlines. It can also expose a statistical relation in the encoder's own prediction ranks. The second approach gives ordinary data a useful black-and-white interpretation even when its original bytes have no natural image width.
+
+**Current action boundary.** This review measured the existing code, analyzed its data and designed experiments. No new compressor, transform or packet mode was installed. Preserve the live checkout, work in a separate scratch directory for the proposed study, and make no Git changes. The project instructions name `vision/fixed-frustum-v1` for isolated development. The newer handoff describes a return to `main` and prohibits branch changes. This plan requires neither a branch change nor a repository edit. Resolve the development target from the owner's current instruction before any later integration. Keep ARK, ApexTrace, old fitting and timemap work parked.
+
+### How to read the evidence
+
+| Label | Meaning |
+|---|---|
+| Measured | Observed file bytes, fresh execution, or counts obtained from the identified inputs and implementation in this review |
+| Reported | Historical result or status from the notes or saved logs, without a new execution of that experiment |
+| Derived | Arithmetic or a proof with explicit conditions |
+| Estimate | Predicted cost of a specified representation without its own verified packet |
+| Proposed | Prospective experiment, limit or acceptance rule |
+| Unknown | Unverified provenance, generalization or implementation property |
+| Rejected | A particular tested hypothesis failed its specified comparison |
+
+**Quick navigation.** For the first build, read sections 3, 5 and 10. For the physical model and its negative result, read sections 7–8. Section 11 is a copy-ready task for the next session.
+
+## 1. What was verified
+
+### Sources and scope
+
+| Supplied document | How it informed this review |
+|---|---|
+| `UPDATED_BUILDPLAN(20261214-201344).MD` | Sections 01 and 04–08 fix the physical constraints, integer reference and original color model. The initial patches describe historical sequencing. |
+| `NOTES3(20261214-201345).MD` | The 42,521-line record includes earlier handoffs, duplicate archives, failed paths and acceptance boundaries. The December 14 material around lines 35,092, 39,550, 40,006 and 40,270 governs the comparison. |
+| `Pasted text(20261214-201402).txt` | The 2,253-line spatial handoff also occurs at the end of NOTES3, lines 40,269–42,521 including the opening blank line. Count it once. Its proposed 11 profiles have been narrowed and changed using the diagnostics below. |
+| `codebundle(20261214-201346).md` | The 320-file snapshot includes the conditional example at lines 67,445–67,799. Its extracted source matched the local example byte for byte. Relevant field and mathematical paths appear in section 10. |
+
+The existing review packet and real-data plan supplied the Q0 context. The current conditional example, the original run directories and the actual source bytes permitted a stronger check. Hashes of the local snapshots, selected source files and executable are in `project.sha256` in the accompanying evidence archive. The source examples in the project take precedence over earlier plans.
+
+**Measured.** I verified all four original mirror files and all four benchmark prefixes against the saved SHA-256 lists, checked that each prefix equals the recorded original's first `min(65,536,N)` bytes, and checked the 4,201-byte Genesis file. The release binary matched the saved isolated decoders. All four modes on all five samples decoded to the original bytes under external `cmp`. A fresh Gamma encode of the fax prefix produced the identical saved packet. A separate directory containing the decoder and that packet recovered the correct source. A truncated packet, a mode change and a damaged tag were rejected without a new output file. These focused checks do not establish a formal sandbox or a security guarantee.
+
+**Provenance.** Canterbury lists PTT5 as a 513,216-byte CCITT fax test file. The historical acquisition used the `nabcouwer/cantrbry` mirror after an official download failed. We have exact identities for the bytes tested. Equality to the official archive remains unverified. A 216-byte lag is consistent with 1,728 bits across and 2,376 rows because `216 × 2,376 = 513,216`. Treat it as an empirically supported byte lag. These tests need no assumed pixel polarity, bit order or orientation.
+
+| Object | SHA-256 |
+|---|---|
+| PTT5 prefix | `6f92cf1058301e2587b341498626e14f0cb5d5c9f8f9fd5cc5debc6e8846d506` |
+| PTT5 full mirror file | `0ec3a75089bb52342813496b17e51377bc9eba3cb519a444d67025354841d650` |
+| PTT5 prefix Gamma packet | `9dc4908257fb99a23a77f17c2adfe4a1acc66c503b4b431e5c1f331542d121e2` |
+| Genesis1.txt | `252523533a04e42e77e71d8d384fbcfffa8720f5d9cbd337b8722d3cc569af2a` |
+| Conditional Rust example | `9d5ef40b0a7bfff91905a5fb05356ba6908240671f9ff1a4c2eff875c07c60e4` |
+
+### Complete bytes on the original inputs
+
+K8Q1 packet sizes and replays were checked. The external prefix benchmarks are the saved comparison figures. The Q0 column is the Q0-style body under K8Q1 framing. All reductions below use original bytes as the denominator unless a packet-to-packet baseline is specified.
+
+| Input | Original | Q0 Pair | Q1 Pair | Q1 Numeric | Gamma | gzip −9 | zstd −3 | zstd −19 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Genesis1 | 4,201 | 1,596 | 1,495 | 1,495 | **1,414** | 1,226 | 1,329¹ | 1,212 |
+| Alice | 65,536 | 27,958 | 27,034 | 27,034 | **25,766** | 24,570 | 25,758 | 23,217 |
+| Fields | 11,150 | 4,047 | 3,820 | 3,820 | **3,586** | 3,127 | 3,384 | 3,019 |
+| PTT5 | 65,536 | 5,063 | 3,918 | 3,918 | **3,836** | 3,077 | 2,847 | 2,579 |
+| Kennedy | 65,536 | 22,414 | **12,673** | **12,673** | 16,867 | 14,182 | 8,384 | 7,780 |
+| Four Canterbury samples | 207,758 | 59,482 | 47,445 | 47,445 | 50,055 | 44,956 | 40,373 | 36,595 |
+
+¹ From the earlier full-Genesis comparison. Genesis stays separate from the four-file aggregate. Bold indicates the smaller existing conditional choice within each row.
+
+**Derived.** Choosing the smaller existing conditional packet for each of the four files gives **45,861 bytes**, a **77.9258%** reduction. The existing mode byte can carry that choice. The old CLI requires a requested mode, so the total is a calculation over actual packets. It trails gzip −9 by 905 bytes and zstd −19 by 9,266. Q1 beat Q0 on four files, but Kennedy supplied 9,741 of the 12,037 bytes saved. A win on one dominant sample needs its own explanation.
+
+The saved 32 per-process resource records for the four-prefix K8DNZ trial show maxima of 0.71 s wall time and 3,403,776 bytes maximum resident set size. The PTT5 Gamma encode and decode logged 0.10 s and 0.18 s. These historical Mac timings exclude multi-profile search.
+
+### Whole-fax check using the unchanged implementation
+
+**Measured.** The example accepts at most 65,536 bytes, so I split the original consecutively at that size, reset all history between chunks and encoded both Gamma and Numeric. Every packet decoded exactly. Concatenating the recovered chunks in order reproduced all 513,216 source bytes. gzip 457.140.3 and zstd 1.5.7 used the same boundaries. The table sums complete, separate files. A future single archive must also charge any ordering, lengths or directory it needs.
+
+| Byte offset | Source | Gamma | Q1 Numeric | gzip −9 | zstd −3 | zstd −19 |
+|---:|---:|---:|---:|---:|---:|---:|
+| 0 | 65,536 | 3,836 | 3,918 | 3,077 | 2,847 | 2,579 |
+| 65,536 | 65,536 | 10,338 | 11,264 | 6,966 | 6,913 | 5,762 |
+| 131,072 | 65,536 | 17,406 | 17,879 | 13,155 | 13,288 | 11,324 |
+| 196,608 | 65,536 | 12,855 | 13,546 | 9,513 | 9,576 | 8,183 |
+| 262,144 | 65,536 | 9,013 | 9,933 | 5,939 | 5,930 | 5,013 |
+| 327,680 | 65,536 | 5,478 | 6,484 | 2,851 | 2,963 | 2,261 |
+| 393,216 | 65,536 | 12,066 | 13,071 | 8,354 | 8,649 | 7,090 |
+| 458,752 | 54,464 | 3,292 | 3,471 | 2,447 | 2,275 | 1,984 |
+| **Total** | **513,216** | **74,284** | **79,566** | **52,302** | **52,441** | **44,196** |
+
+The third chunk saved only 73.44%. The prefix was the most compressible chunk by percentage. Gamma beat Numeric in all eight. For practical context, single-stream gzip −9 and zstd −19 used 52,233 and 43,644 bytes respectively. Compare chunked to chunked when attributing model effects. All eight chunks are now exploratory parts of one image.
+
+## 2. Why the fax compressed
+
+### A sparse source plus a good local prediction
+
+The analysis reuses the original Rust ranking, inverse, gamma and mask functions. `H₀` is the empirical marginal byte entropy, `−Σ p log₂ p`, computed from the histogram for diagnosis. It ignores order, model transmission and framing. It can exceed the observed cost of a context model. It is neither a universal lower bound for this file nor the entropy of the complete generating process.
+
+| Sample | Distinct bytes | 00 count | FF count | H₀ bits/byte | Longest run | Bytes in runs ≥128 | First choice correct |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Genesis1 | 49 | 0 | 0 | 4.283 | 2 | 0 | 62.79% |
+| Alice | 70 | 0 | 0 | 4.523 | 29 | 0 | 46.35% |
+| Fields | 90 | 0 | 0 | 5.008 | 6 | 0 | 63.69% |
+| PTT5 | 82 | 61,986 | 568 | 0.579 | 24,535 | 57,792 | 94.43% |
+| Kennedy | 237 | 29,817 | 0 | 3.469 | 7 | 0 | 83.83% |
+
+**Measured.** 94.58% of the prefix bytes are zero. There are 4,008 runs averaging 16.35 bytes, and 88.18% of all bytes belong to runs at least 128 long. Of the 61,886 correct first choices, 61,292 were predictions of zero. In 413 of 512 blocks the first choice was correct at every position. Those blocks cost **826 bits total**. The other 99 blocks account for 29,656 of 30,482 body bits. The source is sparse in value, tightly clustered in space and locally repeatable.
+
+A useful counterexample is Genesis. It has 2,638 first-choice hits, but only 58 of them equal the immediately preceding byte. A raster transform that breaks familiar suffixes may lose the strongest thing the encoder already does for text.
+
+### Holding the byte histogram fixed
+
+**Measured counts and derived packet equivalents.** One deterministic Fisher–Yates permutation per control, with the same fixed SplitMix64 starting state `0x4b38444e5a000001`, changes order without changing any byte count. The exact cost functions give the following lengths under the old 25-byte envelope. The shuffled controls were analyzed in memory. Only the original row represents saved packets here.
+
+| PTT5 order | Perfect 128-byte blocks | Indicator bits | Gamma tail bits | Gamma equivalent | Q1 equivalent |
+|---|---:|---:|---:|---:|---:|
+| Original | 413 | 10,798 | 19,684 | 3,836 | 3,918 |
+| Shuffle whole 128-byte blocks | 384 | 11,441 | 21,404 | 4,131 | 4,208 |
+| Shuffle within each block | 413 | 11,097 | 30,040 | 5,168 | 5,209 |
+| Shuffle all bytes | 1 | 35,825 | 30,775 | 8,350 | 9,774 |
+
+Shuffling globally still leaves a highly compressible source. It adds 4,514 Gamma bytes, largely because the exceptions spread across almost every block. Within-block scrambling preserves the number of perfect blocks and still adds 1,332 bytes. Most of that increase is the price of harder exceptions. Moving intact blocks costs 295 bytes. These interventions establish sensitivity to local order and clustering. They do not uniquely apportion causation among runs, prediction and image structure. The controls were chosen for diagnosis and never enter an acceptance total.
+
+### A specific spatial dependency
+
+For lag `w` compare each valid pair `x[i], x[i−w]`. Count equality again excluding matches where both are zero. The last column counts changed bits across the compared byte pairs. The initial `w` bytes are excluded from this diagnostic and must be included in a real packet.
+
+| w | Pairs | Equal | Equal, both nonzero | XOR H₀ | Changed bits |
+|---:|---:|---:|---:|---:|---:|
+| 1 | 65,535 | 93.89% | 230 | 0.721 | 14,740 |
+| 128 | 65,408 | 90.23% | 32 | 0.987 | 31,960 |
+| 215 | 65,321 | 93.74% | 217 | 0.734 | 15,315 |
+| **216** | **65,320** | **96.54%** | **1,517** | **0.400** | **4,251** |
+| 217 | 65,319 | 93.73% | 228 | 0.735 | 15,335 |
+| 432 | 65,104 | 95.54% | 1,070 | 0.522 | 7,504 |
+
+The 216-byte result survives a check against the zero background. It also recurs more weakly at twice that distance. Compare the simple lag predictor to the actual top-ranked byte on the same positions. Lag 216 recovers 1,655 misses and loses 267 hits, a net 1,388. On Genesis it recovers 94 and loses 2,323. On Kennedy it recovers 1,002 and loses 43,490. This is the case for selective use.
+
+**Important distinction.** Feeding XOR differences to K8Q1 makes it learn on the differences. Prepending the upper neighbor to the existing predictor keeps its history on original bytes. The measured hit comparison describes the latter's first choice. Neither approach is assured to save bytes. A one-lag rule is also a sequential predictor with a longer memory. Evidence for genuine two-dimensional modeling requires an additional interaction between neighbors.
+
+## 3. What the current encoder actually pays
+
+### Exact baseline contract
+
+**Source audit.** In `crates/k8dnz-core/examples/vision_m8_conditional.rs` the history is reset per file. For each byte, list distinct previous followers of suffixes of length 3, 2, 1 and 0, longest first and most recent first within each list. Skip unavailable suffixes and duplicates. Append missing bytes in ascending order. The resulting permutation maps the actual byte to its zero-based rank. Update every applicable list only after determining the true byte. Invert by selecting that rank from the identical order and then updating. The 128-position blocks do not reset history.
+
+For a mask of length `h` and weight `m` let `k = min(m,h−m)`. Define `g(r) = 1 + 2 floor(log₂ r)` for positive r and `w(h,k) = bit_length(C(h,k)−1)`. Use checked integer binomials, with width zero for a single choice.
+
+- `L(h,m) = 2` at weights zero and h. Tags 00 and 01 represent these constants.
+- Otherwise `L(h,m) = 2 + min(h, 1 + g(k) + w(h,k))`. Tag 10 stores h literal bits. Tag 11 stores polarity, gamma(k) and a fixed-width colex subset index. Take literal on a tie. Invert polarity only when ones are a strict majority.
+- Q0 pays eight L terms on the original ranks. Q1 and Gamma first pay `L(h,q)` for the mask of nonzero ranks. If `q=0` the block ends.
+- Q1 gathers positive ranks in source order, subtracts one and pays eight L terms on those q positions, most significant plane first. Reject shifted value 255. Gamma writes `Σg(r)` for the positive ranks in order.
+- Write one continuous MSB-first bitstream and round once. Raw wins if the rounded body is at least N bytes. Existing packet size is `25 + min(N, ceil(body_bits/8))` for `1 ≤ N ≤ 65,536`. A stored-raw packet expands the input by 25 bytes.
+- Header bytes 0–3 are `K8Q1`, byte 4 is mode, bytes 5–8 are big-endian original length. Mode IDs 0…5 mean Raw, Numeric, Pair, Gamma, Q0Numeric, Q0Pair. Integrity is the first 16 bytes of BLAKE3 over domain `K8DNZ-REVIEW-K8Q1`, header and serialized body, then reconstructed source. The tag checks integrity and is unkeyed. The reader also verifies canonical re-encoding of coded packets.
+
+| Source | Positive ranks | Indicator bits | Gamma tail bits | Q1 tail bits | Gamma bits per positive | Q1 bits per positive |
+|---|---:|---:|---:|---:|---:|---:|
+| Genesis1 | 1,563 | 4,126 | 6,983 | 7,628 | 4.47 | 4.88 |
+| Alice | 35,159 | 66,270 | 139,655 | 149,800 | 3.97 | 4.26 |
+| Fields | 4,049 | 10,687 | 17,801 | 19,670 | 4.40 | 4.86 |
+| PTT5 | 3,650 | 10,798 | 19,684 | 20,342 | 5.39 | 5.57 |
+| Kennedy | 10,595 | 42,871 | 91,863 | 58,313 | 8.67 | 5.50 |
+
+Every row reconciles to the existing packets. For the fax, `10,798 + 19,684 = 30,482` bits, six final pad bits, 3,811 body bytes, nine header bytes and a 16-byte tag. The first-choice hit rate of 94.43% and the reduction of 94.15% are different quantities.
+
+### Two inexpensive ways to eliminate poor directions
+
+**Derived, exact scope.** Permuting a fixed mask preserves h and m. Both branches and every field width in L therefore stay identical. Q1's tail uses the same q, shifted values and plane populations under a position relabeling. Consequently changing only the palette order saves **exactly zero bits**, for every input accepted by these modes. This remains true if a different permutation is chosen separately for each mask. Paying to identify a permutation can only add cost. Reordering before prediction, changing which items share a block, coding transitions, or changing the model can escape this proof.
+
+**Derived, optimistic bound.** Keep the present ranks, block boundaries and masks. Give the encoder a free choice of the smaller Gamma or Q1 tail on every block. No selector in this family can beat the sum of those per-block minima. The flagged column charges one choice bit for each nonempty tail and rounds once per file.
+
+| Input | Best present file | Free block choices | Charged block choices |
+|---|---:|---:|---:|
+| Genesis1 | 1,414 | 1,400 | 1,404 |
+| Alice | 25,766 | 25,696 | 25,760 |
+| Fields | 3,586 | 3,542 | 3,553 |
+| PTT5 | 3,836 | 3,763 | 3,775 |
+| Kennedy | 12,673 | 12,355 | 12,419 |
+| Canterbury total | 45,861 | 45,356 | 45,507 |
+
+Even free choices save only 505 bytes, **1.10%** on these four, and just 14 bytes on Genesis. A one-bit flag realizes an estimated 354 bytes. No implementation of selection alone can meet a 2% gate on these inputs under these fixed costs. This bound says nothing about a different tail alphabet or predictor.
+
+### What the earlier experiments ruled out
+
+- **Reported, native.** M8.3a remains the last accepted native milestone. The 272 matching M8.3b rows do not erase the stopped verification, exit 130. The native 5,160 → 770 byte K8J1 example is a real result on generated output. The 150 selector bytes alone omit 620 bytes. Both the joint index and the packed witness cost 117 bits for the cited nine-seed, 86-of-128 case. The 215-byte compact alternatives remain projections.
+- **Reported, independent.** Direct six-byte Genesis matching failed in the tested prefixes. The two earlier 516-byte representation trials expanded to 770 and 633 bytes. The static and temporal priors did not deliver a reliable advantage over their controls. Earlier hue-order differencing on predicted ranks also failed its relevant comparison. Preserve those results and their scope.
+- **Rejected, fixed grammar.** The recovered phrase ledger has all five rows despite the failed final awk summary. With nine-bit literals, 20-bit nonoverlapping references, a 4,096-byte window, up to 16 candidates and lengths 4…128, it estimated 74,236 bytes against 45,861, with zero wins. It covered 183,528 source bytes. Even erasing all 42,980 token flags cannot close a 28,375-byte gap. On Genesis, erasing 991 flags leaves `25 + ceil(11,734/8) = 1,492` bytes. Do not build that flag mode. This conclusion is specific to that grammar.
+- **Unknown.** Earlier ARK and Apex demonstrations, selector-only ratios and compression against expanded RGB intermediates cannot serve as these baselines. A source dictionary, original slices, an omitted schedule or an uncharged model invalidates a standalone result.
+
+## 4. The mathematical case for a second stage
+
+Let `T_p` be a reversible transformation selected from a fixed registry and `E_m` the primary encoding for mode m. The proposed pipeline is
+
+`x → T_p(x) → E_m(T_p(x)) → stored packet`
+
+`stored packet → verify structure → decode E_m → inverse T_p → verify original → publish x`
+
+A lossless transform must be one-to-one once all its metadata is specified. For a fixed bijection on N-byte strings, the probabilities of full strings are permuted, which gives `H(T(X)) = H(X)`. An order change can alter the patterns a restricted predictor sees. A value transform such as XOR can also change the marginal histogram. The chance of a gain comes from getting a better match to the model.
+
+For a source-dependent choice, charge its description. Compare actual bytes after `header + selector + parameters + payload + padding + integrity + any outer framing`. If a transform produces an expanded intermediate, always use the original N in the denominator. Expanding each bit into a byte would turn 65,536 input bytes into 524,288 bytes. A 90% saving measured on that expanded form leaves about 52,429 bytes, only about 20% saved against the real input before metadata.
+
+**Counterexamples and limits**
+
+- A row-major grayscale view serialized in row-major order is identity. It cannot change one predictor state. Sorting arbitrary bytes into a blank region and a busy region loses positions unless the inverse map is available. For a binary string with m ones in h slots, an unrestricted placement still has `C(h,m)` possibilities.
+- An alternating two-value string has few long constant runs but can be almost perfectly predicted from context. A noisy stream can look like a bitmap and remain unpredictable. A packed fax, a photograph and the compressed bytes of a PNG are different inputs.
+- A bitplane transpose can group identical high bits of ASCII, yet it also splits words and creates new adjacent byte values. For independent uniform bytes it is a permutation of equiprobable strings. Packing adjacent bits of one plane tests one model. Directly coding the bits with a spatial context tests another.
+- There are `256^N` possible N-byte inputs and only `(256^N−1)/255` shorter byte strings. An injective code cannot shrink them all. For uniformly random inputs, at most `(256^(M+1)−1)/(255×256^N)` can fit in at most M bytes. A raw path caps expansion within the format. Keeping the source unchanged is the external fallback if the application requires a net space saving.
+- A deterministic field supplies predictions or an ordering. An uncharged choice of phase, seed, width, exception map or search stopping point can hide the information that would make the answer look small. The decoder must recover all such choices without seeing x.
+
+### A second kind of black-and-white map
+
+**Measured.** The spreadsheet has 10,595 positive ranks. Of those, 4,951 cost 15 Gamma bits each. Rank 227 occurs **4,405 times**, accounts for 41.58% of all positives and alone costs 66,075 of 91,863 tail bits. The next most common value is 1 with 3,057 occurrences. Shifted 227 is 226, binary `11100010`. Repeated high ranks can have strong bit structure even when their magnitude is expensive. Plane counts and costs are in `planes.tsv`. A repeated rank identifies a position in a changing prediction list. Its original byte can vary.
+
+**Proposed single-rank split.** Retain the normal nonzero mask. For the entire file select one positive rank `a`. Pay one byte for a. For every positive rank, write 1 if equal to a, otherwise write 0 followed by its normal Gamma code. At decode, a flag of 1 supplies a directly. A zero consumes Gamma in 1…255 and must not encode a. Scatter into the indicated positions, invert the normal history and verify the original. No mask or dictionary is supplied by the input file.
+
+For counts `f(r)`, total positives Q, ordinary Gamma tail G and total nonzero indicators I, the exact proposed body length is
+
+`B(a) = I + 8 + Q + G − f(a)g(a)`.
+
+Choose the smallest a maximizing `f(a)g(a)`. This takes one histogram and at most 255 integer comparisons. This scores both frequency and code length. Skip when Q is zero. The split beats ordinary Gamma on bits only if `f(a)g(a) > Q + 8`. It must also beat the alternative Q1 packet after rounding and all overhead.
+
+**Estimate on Kennedy.** `42,871 + 8 + 10,595 + 91,863 − 4,405×15 = 79,262` body bits. Add two pad bits and the proposed 25-byte integrated envelope to get **9,933 bytes**. The existing best uses 12,673. The projected gain is 2,740 bytes or 21.62%. A replacement on that file alone would move the four-file sum from 45,861 to 43,121, still 6,526 above zstd −19. This arithmetic is conditional on a new self-contained syntax. It establishes no spatial or field advantage. The same rule cannot beat Gamma on the other four measured inputs. For example, the eight most frequent Genesis ranks avoid at most 612 bits each, and every other positive rank occurs at most 57 times, costing at most 15 bits each. Even 855 bits falls short of the 1,571-bit charge. The same top-eight check gives upper bounds of 16,812, 1,575 and 1,905 avoided bits on Alice, Fields and PTT5 against charges of 35,167, 4,057 and 3,658. Never force this mode.
+
+**Why this is worth testing alongside the raster.** The two binary questions are “Was the first prediction correct?” and “If it was wrong, was the exception the unusually costly recurring one?” Those questions can create useful masks on bytes that have never represented pixels. A later variant may encode the second flags with L or a causal context. That variant must pay all tags and compete against the one-bit rule. Do not add it to the first screen.
+
+## 5. First experiment to authorize
+
+**M8-SR-1 · Can a reversible representation lower the cost of the existing predictor?** This is a cost-only experiment with inverse checks. Freeze the following registry before collecting transform costs. Do not run all 23 ideas in the handoff.
+
+### Inputs and contrasts
+
+Use the five original inputs in section 1 with their frozen hashes. Compute the baseline from identity, with the smaller rounded size of Numeric and Gamma, and raw on a rounded tie with raw. Require the exact original indicator and tail bits in section 3. Stop on a mismatch. Use the other seven fax chunks only for a subsequent consistency check on a selected image rule. Never add the parent file and its prefix into the same aggregate.
+
+| ID | Transform on original bytes | Reason for inclusion |
+|---:|---|---|
+| 0 | Identity | Existing reference and bypass |
+| 1 | Packed byte bitplanes | Direct test of the suggested black-and-white representation |
+| 2 | XOR lag 1 | Short sequential control |
+| 3 | XOR lag 4 | Small stride control for text and records |
+| 4 | XOR lag 64 | Generic larger stride control |
+| 5 | XOR lag 215 | Left neighbor of the fax hypothesis |
+| 6 | XOR lag 216 | Primary fax hypothesis |
+| 7 | XOR lag 217 | Right neighbor of the fax hypothesis |
+| 8 | XOR lag 512 | Larger predeclared scanline control |
+| 9 | Median of left, above and gradient, width 216, XOR residual | Test a genuine two-neighbor interaction |
+| 10 | Same median rule, width 512 | Second fixed width, independent of PTT5 |
+
+The width belongs to the ID. A hidden per-source width search invalidates the test. Profiles 5 and 7 are diagnostics only and cannot win the deployable selector in this protocol. Report the best of all 11 only as an exploratory upper estimate of what this set might save. Use `{0,1,2,3,4,6,8,9,10}` for the eligible policy. In a separate column, evaluate the single-rank formula on profile 0 only. No compositions, rotations, per-block tuning, RGB grouping or fresh field parameters.
+
+#### Exact transform and inverse definitions
+
+For every transform, N is the original byte length. Index from zero. Allocate exactly N result bytes. A raster width w has valid cells `i=r×w+c < N` only. No alignment bytes, image headers, synthetic pixels or row-length words. A partial last row is read only up to its actual length.
+
+**Packed bitplanes.** Start y at zero. For planes `p=0…7` and indices `i=0…N−1`, set `j=pN+i`. Copy bit `7−p` of `x[i]` to bit `7−(j mod 8)` of `y[floor(j/8)]`. Invert by reading the latter bit and setting the former in a zeroed x. Every (p,i) has one distinct j in 0…8N−1, covering the entire output. Planes may straddle byte boundaries. The three hex bytes `41 42 43` give `1C 00 1D`. This tests an unaligned case.
+
+**Single-lag XOR.** For `i<w`, `y[i]=x[i]`. Otherwise `y[i]=x[i] XOR x[i−w]`. Decode left to right with `x[i]=y[i] XOR x[i−w]` after copying the prefix. Forward in-place operation would overwrite a dependency, so use a fresh buffer or walk backward. At w=2, `10 20 11 20 13` gives `10 20 01 00 02` in hex. A width at least N yields identity. Never wrap the first row onto the last.
+
+**Median residual.** In row-major order let a be left, b above, c upper-left. Use zero at the first cell, a on the rest of the first row, b in the first column of later rows. Else use `p = median(a,b,a+b−c)` evaluated with signed integers, equivalently clamp `a+b−c` between `min(a,b)` and `max(a,b)`. Emit `x[i] XOR p`. Decode with the identical predictor from already reconstructed x and XOR the residual. For w=2 the same five bytes above give `10 30 01 00 02`. The neighbor formula is an established predictor. Edge rules and XOR here are this experiment's choices. This is not a claim to implement JPEG-LS or FFV1.
+
+**Proof.** The first byte is recoverable in all predictive profiles. Assume the first i bytes have been reconstructed correctly. All predictor arguments at i are in that prefix, or fixed by the boundary rule. The encoder and decoder compute the same p and `(x XOR p) XOR p = x`. Induction gives exact recovery, including the ragged last row. A neighbor chosen using the current unknown x would require its own signaled choice.
+
+#### Cost calculation and fair comparisons
+
+For each profile compute y once, invert it immediately and require exact equality. Use a freshly initialized original history on y. Compute its ranks once, invert and check y. Derive both tail costs from that one rank stream. Count every mask and bit using the original functions or a cost equivalent that reconciles with all five baselines. Skip duplicate work on Pair during this screen because section 3 proves equal length. Repeat with actual authorized Pair only when making a claim about that representation.
+
+For every file keep four comparisons distinct.
+
+| Question | Required comparison | Interpretation |
+|---|---|---|
+| Does preprocessing help? | Each transform versus identity under the same tail mode | Change in the predictor's input |
+| Would we store fewer bytes? | Best eligible charged profile and backend versus the best unchanged conditional packet | Practical value on these inputs |
+| Is the gain spatial? | Lag 216 versus 1, 215 and 217. Then median versus same-width lag and equal-budget sequential controls | A lag win supports periodic dependence. A median win motivates a two-neighbor model. |
+| Is it Cadence-specific? | Field construction versus the identical arithmetic construction and separate, equally funded generic controls | Requires the later experiment in section 8 |
+
+For the two-neighbor comparison use exactly two widths on each side, `{216,512}` for both median and simple lag, and the same two backends. Also show an equal-size short-memory alternative `{1,4}`. A gain over the latter alone may just reflect access to longer history. On a finalist, a stronger sequential control uses `median(x[i−1], x[i−2], x[i−1]+x[i−2]−x[i−3])` with first-byte zero and predecessor fallback until i≥3. It has no row boundary. A model that reads the same three offsets with the same boundary rule is the arithmetic equivalent and must tie. Never award extra credit for calling the offsets coordinates.
+
+**Budget.** Five inputs × 11 profiles = 55 ranking passes, 110 conditional cost rows. Five additional rank-histogram scores need no new ranking passes. For a promising fixed image transform add seven new paired identity/candidate evaluations, at most 14 ranking passes. Stream one profile at a time. Use a 30 s watchdog per sample invocation, a 180 s cumulative screening cap and 256 MiB peak RSS per process. Report any overrun separately. A post-run RSS reading detects a breach only after execution. No concurrent sweep or workspace build. If the optional comparisons do not fit, record them as pending. One summary and one compact ledger suffice.
+
+### Exact stored-byte ledger
+
+Let `P=ceil(B/8)` for B serialized body bits, `pad=8P−B`. Include selection in exactly one place.
+
+| Design | Complete charge | Use |
+|---|---|---|
+| Existing unchanged K8Q1 | `25 + min(N,P)` | Measured reference. Identity is always available. |
+| Outer wrapper around one complete K8Q1 | `4 + 1 + inner_packet_bytes + 16` | Conservative compatibility experiment, +21 bytes. One packet occupies the file through EOF. |
+| Integrated proposed K8Q2 | `4 + 1 + 4 + P + 16` | New syntax, explicit selector already paid in the one byte. For the split rule the rank byte is inside B. |
+| Integrated raw | `25 + N` | Original bytes, profile 0 only. Always cheaper than wrapped raw. |
+
+**Wrapper.** Use a distinct proposed magic `K8XW`, one profile byte, the entire inner K8Q1 packet, then the first 16 bytes of BLAKE3 over `K8DNZ-REVIEW-K8XW` followed by outer header, inner packet and reconstructed original. Parse one file with a known end. N is already inside K8Q1 and all these transforms preserve N. The inner tag verifies y only. Never trust a bare appended profile. The wrapper cannot implement the new exception rule by relabeling an old packet. For transformed candidates, `46+P` must beat the best unchanged `25+P₀`, so the rounded body must save **at least 22 bytes** for a strict wrapper win. On a tie store the old file.
+
+**Proposed integrated packet.** Check for a magic collision again before adoption. In `K8Q2` use high nibble for the profile ID and low nibble for backend, `0=raw, 1=numeric, 2=pair, 3=gamma, 4=single-rank split`. Permit 4 only with profile 0. The rank byte immediately follows the big-endian u32 N, before the first mask. Nonzero raw profiles and unsupported combinations fail. Diagnostic-only profiles may be reserved and rejected for release. The comparison of the existing five cases uses the same 25 bytes. An integrated candidate needs at least one rounded body byte of savings. This is an **estimate** until the reader and writer exist.
+
+Four fixed bits can distinguish 11 profiles and three fixed bits can distinguish five backends. Alternatively, 22 profile/backend combinations plus raw and a split choice fit in five fixed bits if enumerated jointly. A fixed table can subsume width, traversal, field and phase only when each ID has one frozen meaning. A free choice among K settings outside the table needs an index such as `ceil(log₂ K)` bits under a fixed-width rule, or a fully specified variable code. A 32-bit free seed costs 32 bits if sent literally. A single static recipe costs no per-file seed only when universally fixed. Count a layout map, exceptions, a dictionary, a separate block index and additional integrity wherever actually present.
+
+**Deterministic selection.** Minimize complete bytes. Raw wins a tie with raw, unchanged identity wins a coded tie, then prefer lower profile ID, then lower eligible backend ID. For the split use the smallest maximizing rank. Pair may be forced for attribution but cannot earn a size win on a tie. Report the unforced selector as well. The encoder is allowed to try the frozen profiles. The decoder should read one choice, never repeat the search for every profile. Check canonical serialization for that chosen mode only.
+
+**Integrity and failure.** Under `K8Q2` bind domain `K8DNZ-REVIEW-K8Q2`, full header, all serialized parameters and padded body, then original x, into a single 16-byte truncated BLAKE3 tag. Parse length, size limits and reserved IDs before allocating. Reject zero or >65,536 decoded length, malformed counts, out-of-domain indices, rank zero in a positive tail, illegal repeated special rank, impossible codes, trailing bytes, nonzero padding, tag mismatch and noncanonical forms. For coded packets reject a rounded body at least N. Bound the integrated packet by 65,561 bytes, the wrapper by 65,582 bytes. Decode and validate entirely before publishing any file. Use a fresh output path and never overwrite a user's existing file.
+
+### Thresholds in actual bytes
+
+| Objective | Maximum total | Saving required | Maximum body bits with a 25-byte envelope |
+|---|---:|---:|---:|
+| PTT5 prefix ≥95% reduction | 3,276 | 560 from 3,836 | 26,008 |
+| PTT5 prefix beat gzip −9 | 3,076 | 760 | 24,408 |
+| PTT5 prefix beat zstd −19 | 2,578 | 1,258 | 20,424 |
+| Genesis beat present Gamma | 1,413 | 1 from 1,414 | 11,104 |
+| Genesis ≥70% reduction | 1,260 | 154 | 9,880 |
+| Genesis beat zstd −19 | 1,211 | 203 | 9,488 |
+| Genesis ≥80% reduction | 840 | 574 | 6,520 |
+| Genesis ≥85% reduction | 630 | 784 | 4,840 |
+| Genesis ≥95% reduction | 210 | 1,204 | 1,480 |
+
+Subtract 168 bits from the budget for the extra wrapper. Any individually charged rank, seed or map consumes part of the body budget. The prefix needs 4,474 fewer body bits for 95%. The 413 already perfect blocks cost only 826 bits together, so even removing their cost entirely would fail. The improvement has to reach the busy blocks. Genesis needs **1,621 fewer bits** to beat zstd. Its free block-selection opportunity is only 111 bits. An 800-byte aspirational target leaves 6,200 bits. None of these budgets predicts success.
+
+## 6. Ranked work queue
+
+Only item 1 belongs in the first authorized study. A negative answer is useful if it removes a family of experiments.
+
+| Priority | Question | Smallest discriminating test | Stop or advance |
+|---:|---|---|---|
+| 1 | Can a fixed reversible front end help K8Q1? | The 55-pass screen in section 5, with a separate calculated single-rank score | Retain only credible charged winners. Record the exact source classes and losses. |
+| 2 | Is the spreadsheet saving real and reusable? | Implement only the one-rank split in a separate candidate if the histogram calculation agrees. Keep a generic maximizing rule. | Require the predicted bytes and standalone decode. A loss outside Kennedy confines the claim to that example. |
+| 3 | Can we expose long-range repetition without breaking text history? | Prepend a causal lag candidate to the normal byte list and retain original history. Compare to XOR on exactly the same lag and budget. | Continue only on an independent conditional advantage or a clearly defined file type. |
+| 4 | Is the cost concentrated in binary structure that Q1 discards? | One matched, order-sensitive binary model on the same exception masks and one direct bit model if transpose fails despite predictable bits. | Compare against numeric order, a fixed alternate order and identity with complete coding cost. Stop if gains disappear after metadata. |
+| 5 | Does the actual field add a useful prior? | The mask construction in section 8 failed. Reopen only for a changed model on independent phase-indexed or paired observations with documented acquisition. | Arithmetic equivalent must tie. Seek a win over equally funded, non-equivalent ordinary models. |
+
+### A stronger path for prose and regular records
+
+For item 3 let F be the original 256-byte prediction permutation based on previously reconstructed **original** bytes. If i≥w, form F′ by placing `x[i−w]` first and traversing F in order omitting its duplicate. Otherwise use F. Encode the new rank and update the original histories with x. Decode by regenerating F′, indexing it with the rank and updating with the recovered x. If the neighbor was already first the two predictions coincide. Use the same width IDs and charge a distinct profile for the new meaning.
+
+A blind prepend is likely poor for Genesis. If justified by results, a separately registered causal choice can compare the last 128 completed positions where both predictors were available. Use lag first only when its hit count strictly exceeds the ordinary count, with ordinary first on ties or when there is no history. Update both counts after observing the true byte, regardless of which predictor was chosen. This decision is reproducible without a flag. Count the profile and width. Accuracy alone does not optimize rank cost, so evaluate the complete packet. Compare to an equally funded recency or longer-suffix predictor, for example suffixes 4…0 with the same update rules.
+
+For item 4, a first binary check can avoid a new arithmetic coder. For a numeric-order mask b, form `d[0]=b[0]` and `d[i]=b[i] XOR b[i−1]`. Inverse is prefix XOR. Compare L on d and b. A per-mask choice costs a flag on every eligible mask. Charge it or select the rule once per file. If trying direct bits, keep `8N` source bits in a known order, code separate segments of at most 128 bits using the same L, and account for every tag. A more capable causal binary context coder would be a new competing backend, best considered only if these counts identify a gap. Preserve model updates, termination bits, rescaling, state sizes and all emitted bytes in that comparison.
+
+**Park for now.** RGB/paired RGB grouping of unrelated bytes, Morton and helical traversals, quadtree dictionaries, unbounded width and seed searches, block-by-block transform search, new field families, GUI work, production packaging and further compression cascades. The 23-item registry remains a backlog. A stride-k channel split is just column traversal at width k. A serpentine or rotated readout only helps if it changes the effective model. A reversible color transform such as `(G,R−G,B−G) mod 256` with inverse additions may deserve a later trial on verified RGB. Preserve the final incomplete triple unchanged. No grouping converts a tuple into an authorized emission.
+
+## 7. Preserve the physical mechanism
+
+The account fixes three equal circumferences, a stationary frustum, opposite unequal free speeds, simultaneous transfer and landing, antipodal tandem motion and ordered local colors. Exact tangency, radii 128 and 256, height 640, timing, reset policy and wave family are calibration choices in this reference. A different field is a separate future hypothesis.
+
+Let `Q=2^32`, `H=Q/2`, `U=Q/256`. Use modular turns, deterministic integer ticks and wide intermediates. No floating point, π or rendering state enters the codec.
+
+- Free phases are `A(t)=H+5Ut` and `C(t)=−7Ut` modulo Q. At ticks 32 and 96 equal phases do not satisfy the two contacts. The first simultaneous `A=0,C=H` is t=128. At transfer the reference origin changes to B, giving local phases H and 0 at unchanged world positions −128 and +128.
+- At step j, `L=H+3Uj`, the opposite phase is `L+H`, radius `128+j` and height `5j`. At j=128 the phases are 0 and H. A missed gate emits nothing. There is no rescue turn. The accepted reset preserves absolute tick, giving tick `256n` for one-based emission n.
+- Use `ClosedForm::emission_at` to authorize each landing, then `WaveBField::sample_landing` on that record. A display sample at another height is a feature at most. Only valid landings are emissions. Preserve A before C and never sort the two channels inside the pair.
+
+### Actual Triangle2 law
+
+**Derived and independently checked.** For FixedV1, Triangle2, seed zero, put `r=n mod 256` and `f=min(r,256−r)`. In units of 1/128 turn the landing phases **after** the field shifts, before quantization, are
+
+`a_n = (32 + 40r + f) mod 128`
+
+`c_n = (96 + 40r − f) mod 128`
+
+The height contributes 32, the ordinary time shift contributes 40 per emission and beta 2 times the triangular wave contributes ±f. The second dot includes the additional half-turn. At the rim, the integer hue recovered by the example is `floor(1530×phase_index/128)`. Split this by 255 into sector and ramp, exactly as in the integer RGB wheel. The quantizer is injective on this grid because successive grid points are separated by more than eleven bins.
+
+For n=1…128 these are simply `(32+41n,96+39n) mod 128`. Both slopes are odd and therefore invertible modulo 128. For n=129…256 the slopes exchange. The formulas repeat after 256. A shift of 128 fails already at n=1 versus 129. Since the least period must divide 256 and every proper divisor divides 128, the least period is 256.
+
+Within the first half each dot visits 128 distinct grid positions. Within the other half it does the same. For a repeated ordered pair across halves with indices i,j modulo 128 the conditions reduce to `41i=39j` and `39i=41j` modulo 128. Eliminating j gives `160i=0 mod 128`, equivalent to i being a multiple of four. Each such i has exactly one j because 39 is invertible. Thus there are 32 shared pairs and **224 distinct ordered pairs per 256 emissions**. The existing Context uses only the first 128. No need to enlarge its limit.
+
+**Measured.** The independent formula agreed with 512 authorized emissions and all first 128 Context pairs. The first Triangle2 pair is `00 94 FF | FF 53 00`, distinct from the original simple field's `00 A0 FF | FF 5F 00`. The seed-zero difference key has 64 distinct values in the 128-position palette. Edges separated by 64 positions add half a turn to each dot and exactly 765 quantized hue units to each modulo 1,530. Their hue differences tie. Other residues differ by at least about 23 wheel units before difference rounding. Resolve each tie by the six actual RGB bytes. A single-dot hue order is an affine grid permutation. The two-dot difference order has a two-way tie within each group and requires that tie rule.
+
+For a general unmodulated seed let u be the upper 16 bits and v the signed lower 16. In units of 1/65,536 turn, add `u+v` and `u−v` respectively to the two seed-zero phase indices multiplied by 512, modulo 65,536. Flipping both half-word high bits aliases at these landings. A common half-turn is a rotation by 64 on the first 128-point grid. A rotation changes the boundary of a finite linear sequence. Do not transfer these conclusions to every recipe, to the reference spectrum, or to a modulated high-bit pulse beyond its proven range.
+
+### Why six arbitrary bytes cannot be a cheap native pair
+
+There are `2^48` six-byte strings. The fixed 128-pair palette can label at most 128 choices, or seven bits of choice, when an arbitrary one may be selected. A forced next emission at a known time carries no new choice. At fixed seed, at least one palette label would have to distinguish at least `2^41` different raw tuples if all tuples were covered. A fixed-width correction for that worst case needs 41 bits in addition to the seven-bit label. Increasing the horizon or adding seeds alters both reachability and the selector price.
+
+An 86-pair block has 4,128 raw bits. The reported nine-seed union needs only 117 bits to index its **restricted** set of increasing subsequences. Mapping all arbitrary 516-byte blocks into that domain would still require at least 4,011 additional fixed-width bits in the worst case if the selector had all 117 bits available. Many steps share one seed and an increasing schedule. Individual symbol reachability alone cannot guarantee a reachable sequence. A nearest-color projection must transmit an exact residual, for instance bytewise XOR, plus the selector and any segmentation. Never discard a color difference, pad a short tuple for free, assume independent seeds per symbol or count the 48-bit rendering as independent payload.
+
+## 8. A falsifiable Cadence-specific experiment
+
+**Rejected for the five exploratory inputs by an exact cost calculation.** The following explains how to test the physical idea without building a losing codec. Avoid repeating the earlier hue-ordered rank XOR. Target the *nonzero indicator* on full 128-position blocks. Use the existing `Context::new(RecipeId::FixedV1, WaveBField::Triangle2, 0, 128)?.generate()?` and the exact pair key `((hue(A)+1530−hue(C)) mod 1530, pair_bytes)`. For each authorized emission i compute its rank s(i) in the sorted key list. The physical mask is `v[i]=b[s(i)]`. This direction matters. An inverse permutation accidentally substituted here changes adjacency.
+
+One specific hypothesis is that **two positions with the same differential hue tend to agree more often than ordinary paired positions**. In the full palette the related emissions are i and i+64. Store the first 64 physical bits as anchors and the next 64 as `v[i+64] XOR v[i]`. Price the two masks independently with L. Decode anchors, invert the XOR, scatter by s, then use the **original** recovered mask to count positives and decode the ordinary tail. Last short block uses the old rule. Keep the rule global per file and charge its mode. A mask with q=0 is not a free omission unless the grammar says how to recognize it.
+
+**Try to disprove it first.** Sorting the difference keys puts each tied pair at adjacent logical ranks `2j,2j+1`. Inside each pair, the RGB tie rule merely chooses an anchor. Consequently the differential mask's population is *exactly* the count of differing adjacent logical pairs, whatever the ordering of the 64 groups. Its L cost must equal an ordinary adjacent-pair XOR. Under this cost function the only possible advantage over a fixed adjacent anchor is which member becomes anchor, affecting the anchor population. Calculate that one quantity before building anything. If even the maximum possible anchor saving cannot pay for the extra mask and mode, stop.
+
+Use these controls on the same ranks and same tail.
+
+1. Existing single L mask, then two simple 64-slot halves at the same two-mask overhead.
+2. Even-position anchors and adjacent XOR, then odd-position anchors with the identical XOR. Give comparable choice budgets to all methods.
+3. The exact arithmetic formula in section 7 including the RGB tie rule. It must match all pairs, s, anchors, masks and bits. Any mismatch is a bug.
+4. A fixed independent anchor schedule with the same count of even anchors, generated without consulting source bytes. Do not pick its seed after viewing costs. A fair example is a fixed cyclic shift of the original 64 anchor decisions by 17 groups.
+
+A useful inexpensive upper bound follows by letting d be the number of unequal adjacent pairs and t the number of pairs with both bits one. Any anchor rule has weight in [t,t+d]. Even an oracle choosing each anchor freely needs at least `L(64,d)+min_{m=t…t+d} L(64,m)` for this grammar. Sum the bound on full blocks plus unchanged costs elsewhere. This is an optimistic bound with free anchor choices. Failing it eliminates every such anchor schedule under the stated model.
+
+**Measured populations, estimated complete cost.** The actual authorized palette gives the 64 tie decisions `d9249b6c6db24936` in hex, least-significant bit for group zero, 0 choosing the even member. The audit first derives that word from the engine, then uses it solely to count the two mask weights. The comparison rotates it left by 17. No new field encoder or packet was built. All complete estimates below retain the existing best per-file tail and 25-byte envelope.
+
+| Source | Existing indicator bits | Best possible bits with free anchors | Even | Odd | Rotated | Field bits | Field packet vs current |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Genesis | 4,126 | 3,720 | 4,251 | 4,273 | 4,265 | 4,300 | 1,436 vs 1,414 |
+| Alice | 66,270 | 61,201 | 67,309 | 67,352 | 67,373 | 67,347 | 25,901 vs 25,766 |
+| Fields | 10,687 | 9,550 | 11,134 | 11,127 | 11,122 | 11,126 | 3,641 vs 3,586 |
+| PTT5 | 10,798 | 10,540 | 11,552 | 11,307 | 11,440 | 11,450 | 3,917 vs 3,836 |
+| Kennedy | 42,871 | 35,158 | 52,439 | 51,872 | 52,103 | 52,153 | 13,834 vs 12,673 |
+
+This particular field rule loses on **all five**. Even a different anchor at every pair chosen for free could save only 33 bytes on PTT5 and 51 on Genesis with this partition. Neither can reach its near-term target. Do not spend time implementing this grammar. This is stronger evidence than a palette tie because the alternative could have changed cost and actually made it worse.
+
+A win with a different model against ordinary controls would justify further testing of a field-derived rule. Exact equality to the arithmetic formula is required and leaves no claim of a physical computation advantage. A stronger claim requires independent replication against simple matched models and a mechanism whose useful dependency is actually present in the source. If the domain is two synchronized channels or rotational sensor data, preserve timestamps, missing samples, calibration, channel identity and acquisition metadata. Test against lag, half-period, channel difference, phase table and ordinary seasonal prediction, all with the same side information. Independently acquired periodic data is a stronger test of the physical idea than native output generated by the decoder. No such independent sensor dataset was verified here.
+
+## 9. Acceptance, falsification and independent confirmation
+
+### Decide before implementation
+
+These proposed engineering thresholds provide no statistical confidence guarantee. Record per-file gross wins and losses before bypass, selector results after bypass, and class totals. A policy with identity available can tie by declining every transform. Such a tie supplies no evidence of a useful transform.
+
+| Outcome | Decision |
+|---|---|
+| Baseline, inverse, external byte check, determinism, integrity or ledger mismatch | Stop. Retain the smallest failing case with its true length. Fix correctness before using any ratio. |
+| Timeout or memory rejection | Mark that row failed. Do not drop a hard file, select from an incomplete registry and claim a pass, or silently enlarge the cap. |
+| Same rounded size | Prefer identity and the simpler implementation. Keep the unrounded bits for diagnosis. |
+| Same-mode win, loss to the best existing mode | Record a model effect only. Do not promote the profile. |
+| Integrated estimate wins, wrapper loses | Report both. A wrapper cannot demonstrate this gain. Only justify an integrated proof if the fixed projected effect is meaningful across the intended class. |
+| No useful exploratory win | Stop that family. A negative transpose result leaves direct binary modeling unresolved. Reopen only for a different predictor or a source with a stated structural reason. |
+| Win concentrated in PTT5 or Kennedy | Make a specialized claim only. Check the remaining fax chunks or acquire an unrelated structured binary. No general-purpose claim. |
+| Credible multi-file win | Implement the smallest winning policy in isolation, with a new identifier as necessary. Freeze before opening fresh results. |
+
+**Exploratory hurdle.** For a broad track, aim for at least 2% fewer complete bytes against the 45,861-byte four-file minimum, or **44,943 bytes or less**, with at least three strict wins. For a specialized fax track, require at least 2% on the matched eight-packet sum, **72,798 bytes or less**, and at least five strict chunk wins. This is a consistency screen on one image only. Test the split rule independently if its projected 2,740-byte saving reconciles. A result from the split cannot be credited to preprocessing.
+
+**Controlled attribution.** Preserve four totals, including mode and parameter charges.
+
+- B is the best existing identity packet per file.
+- S allows eligible spatial transforms with the original backends.
+- R allows the proposed single-rank option on identity alongside B.
+- U chooses the smaller of S and R with all required signaling. A single integrated selector may already pay the choice. A wrapper-only implementation must charge its real cost.
+
+Report B−S and R−U for the spatial contribution before and after allowing better exceptions. Report B−R and S−U for the reverse comparison. Do not add the two separate savings when the same bytes are affected. Do not claim U until there is one deterministic, decodable policy.
+
+### Freeze a fresh four-source check
+
+**Proposed, pending acquisition and hashing.** These public source descriptions or release listings were verified. No fresh compression results were inspected. Check for previous project use before freezing. The following manifest excludes all five known samples and every PTT5 region.
+
+| Class | Intended source | Exact selection |
+|---|---|---|
+| Prose | Project Gutenberg, H. G. Wells, [The Time Machine, eBook 35](https://www.gutenberg.org/ebooks/35), [plain text](https://www.gutenberg.org/cache/epub/35/pg35.txt) | First 65,536 retrieved file bytes, no text rewriting, retain headers and line endings |
+| C source | [zlib fossil releases](https://zlib.net/fossils/), [zlib 1.3.1](https://zlib.net/fossils/zlib-1.3.1.tar.gz), member `zlib-1.3.1/deflate.c` | First min(65,536, member size) unmodified bytes |
+| Binary | [Canterbury collection](https://corpus.canterbury.ac.nz/descriptions/), `sum` | Whole 38,240-byte SPARC executable as opaque bytes. Never execute. This is a new file from a previously used collection. |
+| Natural grayscale | [Camera data description](https://scikit-image.org/docs/stable/api/skimage.data.html#skimage.data.camera), modern Lav Varshney CC0 image, release v0.24.0 asset `skimage/data/camera.png` | Require the 512×512 single-channel 8-bit source. Use decoded grayscale rows 192 through 319 inclusive, all columns, no profile conversion, rescaling or resampling. Exactly 65,536 sample bytes. Use a fixed Rust decoder and record its version and both hashes. The compression claim is for these raster bytes, never the PNG file. |
+
+Pin the source version, download time, resolved URL, full hash, exact member path, selection offsets, final length, sample hash and permitted use. If an asset, member, rights basis, version or expected shape is unavailable, mark the corresponding check pending. Do not substitute a different file after seeing a score. Verify the camera release path during acquisition. The source descriptions alone do not establish file identity. Treat the four as a small transfer test. They cannot validate generality across formats.
+
+For a separate bilevel test, acquire two independent raw one-bit documents from different originals before tuning any more widths. Record scanner, pixel pitch, bit order, row padding, polarity, source and hash. If a structured binary rule succeeds, confirm on two independently authored files with comparable record structure. No substitute was silently introduced for these still-pending specialized data.
+
+Before computing holdout scores, hash the profile registry, selector, tie rules, resource budget, compiler and exact command list. Keep the holdout out of development. Run once. For the broad spatial claim require at least 2% aggregate improvement and 3 of 4 strict wins for S versus B, plus byte-perfect replay for all files. Show the effect with the largest contributor removed. Report whether R−U remains positive. For a specialized claim require two independent examples with strict wins and ≥2% in aggregate for the declared class. Replicate on another frozen group before generalizing. If the broad gate fails, retire the general claim for this registry. A change after viewing the holdout creates a new development set.
+
+**Reference frames.** Run `gzip -n -9 -c < input`, `zstd -q -3 -c input` and `zstd -q -19 -c input` on the identical source, with the same file boundaries and no external dictionary. Save their versions, full output bytes and external decode checks. Those formats have different built-in checks. Preserve their real sizes for the practical comparison. For causal attribution compare variants of K8DNZ with the same integrity protection. If a preprocessing finalist also helps gzip or zstd, record it separately with real inverse metadata. This would indicate a portable transform.
+
+### Reporting rules
+
+For positive N, reduction is `100 × (N−C)/N`, compression factor is `N/C`, complete bits per input byte are `8C/N`, and relative packet improvement is `100 × (B−C)/B`. Aggregate by summing bytes first. Use integer comparisons such as `100 × sum(C) ≤ 98 × sum(B)`. Do not average percentages. For a desired fractional reduction r the strictly enforced limit is `floor(N × (1−r))`. Report the count of strict wins, ties and losses separately. Distinguish body bits from packed body bytes, envelope, selector, metadata, padding, tag and full storage.
+
+A simple TSV schema suffices. Use `NA` where a measurement is absent, including measured packet size for a cost-only candidate.
+
+~~~text
+source_id  sha256  N  family  profile_id  width  backend  indicator_bits  tail_bits  parameter_bits  body_bits  pad_bits  header_B  tag_B  wrapper_extra_B  estimated_B  measured_B  baseline_B  raw  inverse_ok  replay_ok  encode_ms  decode_ms  rss_B  status
+~~~
+
+Define body_bits to include parameter_bits, header_B to include an integrated selector and wrapper_extra_B to include only additional outer bytes. Reconcile `header_B + (body_bits+pad_bits)/8 + tag_B + wrapper_extra_B` against the actual file. Keep the selected packets and short summaries. Omit per-byte logs.
+
+## 10. Rust implementation instructions for the next authorized session
+
+### Read-only references
+
+| Path relative to `/Users/mymac/Desktop/K8DNZ` | What to preserve |
+|---|---|
+| `crates/k8dnz-core/examples/vision_m8_conditional.rs` | Existing CLI and K8Q1 syntax. Lines 39–150 provide bit and mask logic, 152–198 palette ordering, 200–245 history and rank inversion, 247–326 body and framing. |
+| `crates/k8dnz-core/src/vision/{recipe,dynamics,field,wave_b_field}.rs` | Integer geometry, tick and landing rules, exact RGB and Triangle2. |
+| `crates/k8dnz-core/src/vision/math/{descriptor,representation}.rs` | Recipe identity, existing formats and collision checks. In particular, K8S1 already exists. |
+| `docs/vision-evidence-m8/m8.2c/{context,selector}.rs` | One-based authorized emission schedules, rank checks and H≤128. |
+| `docs/vision-evidence-m8/m8.3a/joint_union.rs` and `m8.3b/joint_automaton.rs` under the same evidence root | Accepted and candidate mathematical evidence. No modification for spatial work. |
+| `crates/k8dnz-core/examples/vision_m8_*.rs`, `NOTES3.MD`, `text/Genesis1.txt`, fixtures and evidence | Preserve all local work, including untracked examples. Do not rewrite goldens or warnings. |
+
+### Minimal additive design
+
+After authorization, start outside the project at a fresh directory such as `$TMPDIR/k8dnz-sr-XXXXXXXX/` from `mktemp -d`. The supplied audit is a reusable source of counts. It compiles a temporary file from hash-pinned copies of the existing helpers. The example's implementation functions are private. Do not assume `use vision_m8_conditional::ranks` is public. A scratch-only extraction guarded by the exact source hash avoids changing APIs. If it differs, stop extraction and re-audit the relevant functions. Keep one scratch driver and at most two small modules until a winner exists.
+
+| Proposed file | Contract |
+|---|---|
+| `sr_cost.rs` | Parse the frozen manifest, guard lengths and hashes, loop profiles in fixed order, create one summary, enforce thresholds and return a nonzero exit on a mismatch. |
+| `layout.rs` | `Profile` enum with `id()` and fixed widths. `forward(profile, x) -> Vec<u8>` and `inverse(profile, y) -> Vec<u8>`. No model, file access or mutable globals. |
+| `cost.rs` | `measure(ranks) -> Costs` with I, Q, G, eight plane costs and histogram. `priced_bytes(bits, envelope)` and `choose(rows)` use checked integer arithmetic. Keep actual and hypothetical results in separate fields. |
+| `packet.rs`, later only | Serialize the authorized winner, parse the bounded input and invert one signaled profile. Leave the K8Q1 reader intact. Distinct CLI dispatch verifies magic, version and domain. |
+
+The candidate driver must perform the following in order.
+
+1. Verify the source manifest and pinned baseline. No dependency installation, branch operations or broad build. On this Mac the release example and matching Rust libraries were already available. The review used rustc 1.96.1.
+2. Run the identity computation and require the exact five component rows in section 3. Reuse the 129×129 checked Pascal table. Use u128 for binomial arithmetic, u64 or checked usize for file totals. Use integer division rounded up once.
+3. For each eligible and diagnostic profile in section 5, form y, invert, compare, rank y once, invert ranks, calculate both costs and discard y before the next profile. Keep only the ledger and current winner. Compute the independent single-rank estimate from identity counts. Leave that option outside the transform comparison.
+4. Check any survivor against the unchanged executable on the actual transformed bytes. Require its inner bytes and bit count to reconcile to the calculator. Treat `T⁻¹(decode(encode(T(x)))) = x` with an externally supplied ID as a development check only. It is not a standalone packet proof.
+5. Apply the gates. If an implementation is justified, build one bounded writer/reader in isolation and compare both complete sizes and external replay. Reuse the existing decoder convention of validating before creating output. The decoder may read the packet and fixed code only. It may not receive the original path, precomputed transform, environment-supplied recipe, source-specific dictionary or hash-to-file lookup.
+6. Freeze the qualified policy. Only then evaluate fresh data. Report the unequivocal results, including losing modes. If later asked to integrate, use one additive example under `crates/k8dnz-core/examples/` with helper modules in a subdirectory, after the user-approved branch is settled. Do not convert a scratch proof into a production format by renaming it.
+
+### Minimal verification
+
+- One table-driven check covers rejected N=0, N=1, the two hand vectors, all-zero and high bytes, a partial plane, and lengths around 128 and 216. Include one ragged final row and the maximum length. On an all-zero or all-hit block ensure no tail is read.
+- One representative packet per selected mode gets two identical encodes, then a separate decode in a fresh directory containing just a decoder and the packet. Use `cmp` and SHA-256 outside the decoder. Compare file length to the ledger. Inspect the decoder's inputs, since directory isolation alone cannot rule out hard-coded absolute reads.
+- One small malformed-input table covers an unsupported ID, truncation and integrity damage, with no successful output. Include a nonzero pad bit or invalid special rank when relevant. A structured positive control and a fixed pseudorandom negative control can check the expected bypass behavior. Exclude both from the real-data aggregate. No workspace-wide regression run is needed for the cost study.
+
+### Prior art and external reference points
+
+The field and all packet measurements come from the project, its artifacts and the present audit. The public sources below anchor the benchmark classification, proposed controls and sample selection. None is evidence that K8DNZ has a compression advantage.
+
+- [Canterbury Corpus descriptions](https://corpus.canterbury.ac.nz/descriptions/) and [the mirror recorded by the original run](https://github.com/nabcouwer/cantrbry) identify the benchmark family and acquisition route.
+- [Bitshuffle's algorithm description](https://github.com/kiyo-masui/bitshuffle) describes bit-level transposition for typed arrays. Our N-byte whole-array profile is a deliberately small control with its own packing convention.
+- [PNG Third Edition, filtering](https://www.w3.org/TR/png-3/#9Filters) provides established left, upper and Paeth byte predictors. An optional later Paeth control chooses the neighbor closest to `a+b−c` with ties left, above, upper-left. PNG's reconstruction uses modular addition. Do not call an XOR variant ordinary PNG filtering.
+- [RFC 9043, section 3.3](https://www.rfc-editor.org/rfc/rfc9043.html#section-3.3) gives the median predictor. [Weinberger, Seroussi and Sapiro on LOCO-I](https://pubmed.ncbi.nlm.nih.gov/18262969/) provide context on combining image prediction and coding. These are established techniques and no novelty or patentability conclusion is implied.
+
+## 11. Copy-ready direction for the next session
+
+> Continue K8DNZ M8-SR with the cost-only study in sections 3 and 5 of this guide, using the included evidence archive. Keep the checkout and accepted frustum untouched. Use Rust and comment-free Bash in a fresh scratch directory, with no Git operations, no Python and no broad builds or parameter sweeps. First reconcile the five input hashes, ranks, masks and tail costs. Then test the frozen 11 profiles and inverses against unchanged Numeric and Gamma. Report the primary 216-byte comparison against 215, 217 and ordinary lags. Keep diagnostic profiles out of the deployable selector. Score the single-rank exception formula separately without hard-coding 227. Show the measured identity packets, integrated estimates, fully charged wrapper estimates, exact losses before fallback and the remaining gap to the external codecs. Stop on any mismatch. Do not implement the rejected field-anchor or fixed phrase grammar. Do not begin a new packet format or open a fresh holdout until the evidence justifies it. End with one decision, the compact ledger and the smallest next action.
+
+**The test of success is smaller stored bytes that fully reconstruct the original in an independent process.** A useful ordinary transform, a useful exception model and a useful Cadence-specific prediction rule are three separate results. Keep the evidence for each visible.
+
+
+
+### END NOTES - DECEMBER 14 2026 - 14:30 CST
+
+### BEGIN NOTES - DECEMBER 14 2026 - 16:55 CST
+
+# K8DNZ / Cadence Algorithm — M8-SR research handoff
+
+**December 14, 2026 · 16:45 CST · Stevan White · Rust · Research, not a production release**
+
+**For the next high-reasoning Work session (the owner intends to use 6.3 Astra).**
+
+This document records the structural-representation experiments, their mathematical mechanisms, the measured performance, the negative results, and a proposed research program for the next session.
+
+It does not authorize changes to the README, repository, Git branches, or accepted physical model.
+
+The owner wants to continue improving compression first. Performance tuning is postponed. PAQ is now a historical reference, not an active benchmark. CMIX is excluded from the active scope because of its hardware requirements.
+
+## 0. Read this first
+
+### 0.1 Executive result
+
+The best **actual measured** codec in this session is the experimental continuous twelve-neighbor binary context arithmetic codec, magic `KB12`.
+
+It reconstructed all three complete monochrome rasters exactly, using only its fixed decoder and each compressed packet.
+
+| Quantity | Result |
+|---|---:|
+| Number of images | 3 |
+| Width per image | 1,728 pixels |
+| Height per image | 2,376 pixels |
+| Bits per pixel | 1 |
+| Original bytes per image | 513,216 |
+| Aggregate original bytes | 1,539,648 |
+| Aggregate compressed bytes | 57,952 |
+| Aggregate reduction | 96.2360% |
+| Compression factor | 26.57:1 |
+| Median encoding wall time, main run | 0.6564 s |
+| Median decoding wall time, main run | 1.2710 s |
+| Encoding throughput, main run | 2.346 MB/s |
+| Decoding throughput, main run | 1.211 MB/s |
+| Peak encoding RSS, main run | 1.31 MiB |
+| Peak decoding RSS, main run | 1.21 MiB |
+| Approximate encoding CPU time | 0.60 s |
+| Approximate decoding CPU time | 1.22 s |
+| All measured KB12 roundtrips | Exact |
+
+These are byte counts of **three separate complete packets**, including headers and integrity tags. They are not the size of one archive containing all three images and an archive directory.
+
+The result is a strong specialized monochrome benchmark, **not evidence of general-purpose superiority**.
+
+The strongest demonstrated improvement comes from ordinary causal spatial prediction and adaptive arithmetic coding, not a unique mathematical advantage of the frustum or color emissions.
+
+### 0.2 Answer to the owner's new color question
+
+The owner asks whether our method first encodes ordinary bytes as a black-and-white image, then compresses that image with K8DNZ, and whether replacing black-and-white with colors could improve it because the original vision emits color pairs.
+
+**Correction:** the best codec was not tested on arbitrary data converted to images. The three inputs were already packed one-bit monochrome rasters (PTT5 treated as a fax raster, CCITT1 and CCITT2 extracted from PBM files).
+
+KB12 reads their original bytes, examines each bit in row-major order, predicts it from already-known neighboring bits, and arithmetic-codes the actual bit.
+
+It does not generate a PNG, a PBM image as an intermediate compression object, a palette, an RGB tuple, or a frustum emission stream.
+
+The PBM files were created for specialized comparator tools and PAQ's image-recognition path. The KB12 encoder processes the packed raw raster directly.
+
+There were genuinely two-stage experiments earlier in this session: XOR residuals or bitplane transposition followed by the existing K8Q1 codec. Those transforms were reversible and changed the predictor's input without writing image files. Their broad general-purpose gate failed, although selected samples improved.
+
+There was also an intermediate **causal spatial predictor** K8CP that modified the existing byte-rank ordering. KB12 went further by replacing that byte-rank backend entirely with a binary probability model.
+
+A color representation is a legitimate next research question. It must be evaluated as an invertible representation and a probability model, not as a claim that RGB labels themselves create information or compression.
+
+The most promising formulation is to give paired colors an exact, economical mathematical role: a causal categorical symbol representation, an invertible pair-coordinate transform, a joint predictor, or a small set of features derived from valid Cadence emissions.
+
+The next model should investigate those possibilities, compare against equivalent numeric controls, and establish whether a field-derived structure improves coded lengths after all costs are charged.
+
+### 0.3 Owner decisions that supersede earlier suggestions
+
+- Do not update the README yet.
+- Continue experimental work before public performance claims.
+- Do not run additional PAQ benchmarks for now.
+- Preserve PAQ's measured PBM result as an ambitious historical compression reference.
+- Do not attempt the standard CMIX v21 implementation on this 8 GiB machine.
+- Do not make speed optimization the primary research task.
+- Maintain low memory and ordinary consumer hardware compatibility.
+- Keep the accepted frustum mechanism separate from experimental codec components.
+- Do not revive ARK, ApexTrace, old timemap, or broad fitting searches as part of M8-SR.
+- Use Rust and comment-free Bash; no Python.
+- Avoid excessive logging, large test matrices, redundant regression runs, and dependency installation without a clear need.
+- Make no Git operations or README edits without explicit permission.
+- Existing branch instructions and the newer main/no-Git boundary are reconciled by doing new research in scratch directories only.
+- Next session: ask the advanced model for deep mathematical analysis and an evidence-driven prioritized work plan, before committing to another large implementation.
+
+### 0.4 Evidence classes used throughout
+
+| Label | Meaning |
+|---|---|
+| OBSERVED | Terminal output supplied by the owner for an actual completed run |
+| SOURCE | Exact text of a supplied source snapshot or prior reviewed guide |
+| DERIVED | Arithmetic or proof from explicitly stated assumptions |
+| ESTIMATE | Fully specified size calculation without an actual corresponding packet |
+| PROPOSED | New experiment or design, not yet executed |
+| UNKNOWN | Not established by accessible evidence |
+| REJECTED | Failed a specific predefined gate or comparison |
+| PARKED | Retained as context but no longer in the active work scope |
+
+The writer of this handoff had access to the uploaded project snapshots, earlier Astra analysis and conversation terminal outputs, but not the live Mac filesystem or its scratch Rust source files.
+
+Consequently the KB12 implementation description is a reconstruction of the code written and run during this conversation, not a newly byte-audited copy of the live `full12.rs`.
+
+The permanent copy at `~/K8DNZ-evidence/m8-sr4g.NKFWzY3x/reference/full12.rs` is authoritative.
+
+No new codec, build, test, benchmark or Mac filesystem modification was performed while preparing this handoff.
+
+## 1. Sources, precedence, and next-session materials
+
+### 1.1 Supplied documents reviewed
+
+| Source | Role |
+|---|---|
+| `UPDATED_BUILDPLAN(20261214-203518).MD` | Fixed-frustum physical reference and implementation boundaries |
+| `NOTES3(20261214-203519).MD` | Historical project record through the earlier Astra analysis |
+| `codebundle(20261214-203520).md` | Source snapshot, including the K8Q1 conditional example |
+| `Pasted text(20261214-203457).txt` | Earlier Astra M8-SR decision and research guide |
+| Current conversation | Actual M8-SR execution results and owner decisions after that guide |
+| `README.md`, `BLUEPRINT.MD`, `NOTES.MD`, `NOTES2.MD`, `TODO2.MD` | Historical context, not current implementation authorization |
+| `VISUAL.jpeg` | Original spatial reference, not a codec training image |
+
+The appended earlier Astra guide is included verbatim for reproducibility and historical continuity. Its next-action directives are superseded by the completed experiments recorded in this handoff.
+
+The appended K8Q1 example is extracted from the supplied source snapshot, not the current Mac checkout.
+
+### 1.2 What the next model should receive
+
+Ideally supply this handoff together with:
+
+- The latest `NOTES3.MD` from the owner's project.
+- The current `UPDATED_BUILDPLAN.MD`.
+- The latest `codebundle.md` generated from the live checkout.
+- The source of the actual `full10.rs` and `full12.rs` experiments.
+- The actual `binary.rs`, `packet.rs`, `causal.rs`, `split.rs`, and `sr_cost.rs` where available.
+- The compact evidence TSV files from M8-SR-1 through M8-SR-4H.
+- The resource report and its raw TSV.
+- The PAQ completed rows if available, but not the large dependency directories or logs.
+- The fixed input manifest with hashes and image dimensions.
+- The original vision image if the owner wishes to include it privately.
+
+Do not upload complete third-party build directories just to obtain three benchmark numbers.
+
+Do not rely on a newly generated codebundle to contain scratch-only prototypes; those files were built outside the repository.
+
+### 1.3 Live source precedence
+
+If an exact function or constant differs between this description and a verified saved Rust file, inspect the saved Rust source first.
+
+Do not silently correct historical results or change formats to match this document.
+
+If an evidence path no longer exists, mark it missing and recover from the permanent archive or the original data identity.
+
+Do not manufacture a matching hash.
+
+Do not infer source equivalence from matching output sizes alone.
+
+## 2. The physical Cadence mechanism to preserve
+
+The accepted vision is not a generic random number generator and not a freely resizable cone.
+
+The physical model is distinct from all of the structural compression experiments below.
+
+### 2.1 Original account versus mathematical choices
+
+| Feature | Status |
+|---|---|
+| Equal circumferences A, B and C | Vision requirement |
+| B is the small rim of a fixed upright frustum | Vision requirement |
+| A and C counter-rotate at unequal steady speeds | Vision requirement |
+| Simultaneous lower centerline release | Vision requirement |
+| Dots climb in tandem, on opposite sides | Vision requirement |
+| Color field changes continuously in an orderly way | Vision requirement |
+| Simultaneous upper centerline landing | Vision requirement |
+| Each dot takes its own local color | Vision requirement |
+| A and C form an ordered color pair | Engineering convention preserving identity |
+| Invalid timing can change pair or prevent emission | Vision requirement |
+| Black background and steady high-pitched hum | Account; operational role unconfirmed |
+| Tangent circle geometry | Reference calibration assumption |
+| Radius 128, top radius 256, height 640 | Reference calibration assumption |
+| Free increments 5U and 7U | Reference calibration assumption |
+| Climb increment 3U, duration 128 ticks | Reference calibration assumption |
+| Reset to outward starts | Reference calibration assumption |
+| Triangle or saturated RGB wave family | Experimental mathematical interpretation |
+| Fixed-point turns and deterministic ticks | Engineering requirement |
+
+Never describe the cone as expanding or changing geometry with time.
+
+Never allow a model feature to authorize an emission that fails the physical landing gate.
+
+Never use rendering state, floating point, or pi in core codec logic.
+
+Use pi or tau only for optional visualization.
+
+### 2.2 Exact calibration equations
+
+Let the full turn be `Q = 2^32`, the half turn `H = Q/2`, and `U = Q/256`.
+
+The reference free state is
+
+```text
+A(t) = (H + 5 U t) mod Q
+C(t) = (-7 U t) mod Q
+```
+
+Transfer requires both
+
+```text
+A(t) = 0
+C(t) = H
+```
+
+on the same tick, with exact zero tolerance in the reference recipe.
+
+Reducing to 256 positions:
+
+```text
+5t = 128 (mod 256)
+7t = 128 (mod 256)
+```
+
+Both 5 and 7 are odd and invertible modulo 256.
+
+Both first reach their inward contact at `t=128`.
+
+Equal local phases at ticks 32 and 96 are false alignments, not legal transfers.
+
+At transfer A's local angle becomes H relative to B, and C's becomes 0.
+
+The world positions remain `-128` and `+128`; the coordinate origin changes.
+
+Climb step `j` follows
+
+```text
+L(j) = (H + 3 U j) mod Q
+A_climb(j) = L(j)
+C_climb(j) = (L(j)+H) mod Q
+radius(j) = 128+j
+height(j) = 5j
+0 <= j <= 128
+```
+
+The two positions always differ by half a turn.
+
+At `j=128`, A reaches 0 and C reaches H.
+
+A general reference landing is valid when `N*vL = 0 (mod H)` and the endpoint is on the authorized diameter.
+
+There is no rescue rotation or extra tick for an incorrect landing.
+
+The first pair is emitted at absolute tick 256.
+
+With the reference reset, one-based emission `n` occurs at tick `256n`.
+
+The field reads both terminal positions at that exact time.
+
+### 2.3 Original spectrum and Triangle2 are not the same field
+
+The reference simple hue law uses the angle, height shift, absolute tick shift, and seed.
+
+The simple spectrum's first pair at seed zero is
+
+```text
+00 A0 FF | FF 5F 00
+```
+
+The later WaveB Triangle2 field is a distinct accepted mathematical experiment.
+
+Do not confuse its palette with the reference spectrum.
+
+For fixed-v1 Triangle2 seed zero, the earlier independent audit derives the landing hue indices in units of 1/128 turn as
+
+```text
+r = n mod 256
+f = min(r,256-r)
+a(n) = (32 + 40r + f) mod 128
+c(n) = (96 + 40r - f) mod 128
+```
+
+For the first half-period they reduce to
+
+```text
+a(n) = (32 + 41n) mod 128
+c(n) = (96 + 39n) mod 128
+```
+
+Both slopes are invertible modulo 128.
+
+Each individual dot therefore visits all 128 grid positions in the first 128 emissions.
+
+The quantizer maps a grid phase `k` to `floor(1530*k/128)` on the saturated RGB wheel.
+
+Grid spacing is more than eleven wheel units, so the grid quantization is injective on those 128 positions.
+
+The first Triangle2 pair is
+
+```text
+00 94 FF | FF 53 00
+```
+
+The ordered pair sequence has period 256 and 224 distinct ordered pairs per period under this specific field and seed.
+
+The first 128 ordered pairs are unique and form the fixed K8Q1 palette.
+
+The earlier audit reports 32 shared pairs across the two halves of the 256-emission period.
+
+The cross-half count follows from the simultaneous congruences `41i=39j` and `39i=41j (mod 128)`.
+
+Eliminating j gives `160i=0 (mod 128)`, hence i must be a multiple of four.
+
+There are 32 such residue classes and each determines j uniquely.
+
+These are not universal claims about all fields, seeds or reset schedules.
+
+### 2.4 General seed coordinate decomposition
+
+In the unmodulated field, write seed `s` as upper 16-bit integer u and signed lower 16-bit integer v.
+
+At reference landings in units of 1/65,536 turn the pair phases receive shifts `u+v` and `u-v` respectively.
+
+The seed-zero grid coordinates are multiplied by 512 before these shifts.
+
+The coordinate map has the form
+
+```text
+A = A0 + u + v mod 65536
+C = C0 + u - v mod 65536
+```
+
+Consequently, simultaneous addition of 32768 to both u and v leaves both output phases unchanged modulo 65536.
+
+This is an explicit alias, not extra independent payload capacity.
+
+The map `(u,v) -> (u+v,u-v)` over an even modulus has determinant -2, which is not a unit modulo the modulus.
+
+There are two preimages for reachable outputs in the simple algebraic map, and an output parity constraint.
+
+Any actual RGB quantization can reduce the observable capacity further.
+
+Do not assume the high-bit modulated pulse variants have the same alias without checking the actual formula.
+
+### 2.5 A palette's number of choices is not its rendered byte count
+
+A fixed palette of 128 unique pairs can encode at most seven bits of **selection** when an arbitrary palette member may be selected.
+
+A predetermined next emission at a fixed time and seed provides no independent input selection at all.
+
+A six-byte RGB pair is a 48-bit representation; it does not carry 48 arbitrary bits if only a restricted set of pairs is reachable.
+
+For a palette of 128 pair labels, mapping every arbitrary six-byte string into that set requires a residual or another choice channel.
+
+By pigeonhole, some label must correspond to at least `2^48/128 = 2^41` raw strings if every raw tuple is covered.
+
+For that worst case a fixed-width residual must distinguish at least 41 additional bits.
+
+Time selection, seed selection, resets, segmentation, and exceptions must be encoded or derived causally.
+
+Do not charge a seed once while allowing it to vary independently per symbol.
+
+The previous nine-seed restricted joint schedule result is not an arbitrary-data result.
+
+A 516-byte block contains 4,128 bits; a 117-bit selector cannot encode every possible block without additional state.
+
+The mathematical goal is to find data-conditioned regularity so the missing information is cheap on real data, not to evade the counting bound.
+
+## 3. Starting evidence before M8-SR
+
+### 3.1 K8Q1 frozen conditional codec
+
+Authoritative source snapshot:
+
+```text
+crates/k8dnz-core/examples/vision_m8_conditional.rs
+```
+
+Source SHA-256 from the earlier independent audit:
+
+```text
+9d5ef40b0a7bfff91905a5fb05356ba6908240671f9ff1a4c2eff875c07c60e4
+```
+
+The full extracted snapshot is included in an appendix.
+
+K8Q1 uses a causal byte ordering model, a nonzero-rank mask and a conditional tail.
+
+It is important not to call K8Q1, K8CP and KB12 the same algorithm. They share research ancestry but different representations and bitstream syntax.
+
+### 3.2 Causal rank model
+
+At position i, let `x[0:i]` be the already-known prefix.
+
+For suffix lengths 0 through min(3,i), keep a most-recent-first list of distinct observed follower bytes.
+
+Construct the current order by visiting suffix lengths 3,2,1,0 from longest to shortest.
+
+Append each follower not already present.
+
+Then append all still-unused byte values in ascending numerical order.
+
+The result is a permutation of 0..255.
+
+Let `r_i` be the zero-based index of the actual byte `x_i` in that permutation.
+
+Encode `r_i`, then update the history using the actual `x_i`.
+
+Decode the rank by constructing the same permutation from the recovered prefix.
+
+Select its `r_i`th entry, update with that byte, append it.
+
+Induction gives exact invertibility as long as the rank sequence and model initialization agree.
+
+Rank zero denotes a correct first-choice prediction, not necessarily a zero source byte.
+
+The history persists across the 128-symbol mask blocks within one packet.
+
+The history resets between separate packets.
+
+### 3.3 Nonzero-mask mathematics
+
+For each block of h ranks (`1 <= h <= 128`) form `b_i = 1` iff `r_i != 0`.
+
+Let `m = sum(b_i)`.
+
+Let `k = min(m,h-m)`.
+
+Define Elias Gamma length for positive integer v:
+
+```text
+g(v) = 1 + 2 floor(log2 v)
+```
+
+Define combinatorial index width:
+
+```text
+w(h,k) = bit_length(binomial(h,k)-1)
+```
+
+All-zero and all-one masks each use two bits.
+
+Otherwise a raw mask uses `2+h` bits.
+
+A sparse/complemented mask uses `2+1+g(k)+w(h,k)` bits.
+
+The actual cost function is
+
+```text
+L(h,m) = 2                         if m=0 or m=h
+L(h,m) = 2 + min(h,1+g(k)+w(h,k))   otherwise
+```
+
+The sparse format is used only when its inner cost is strictly below h.
+
+At equality the raw format is canonical.
+
+The minority positions `i_1 < ... < i_k` have colex rank
+
+```text
+R = sum_{j=1..k} binomial(i_j,j)
+```
+
+where positions are zero-based.
+
+The inverse chooses the largest permitted binomial term not exceeding the remaining rank, descending in j.
+
+For h<=128, the Pascal table uses u128 and exact checked sums.
+
+Mask order changes the subset rank value, but not the number of bits when h and m are fixed.
+
+### 3.4 Tail encoders
+
+For Gamma mode, emit Gamma of each positive rank in original order.
+
+For Numeric mode, subtract one from every positive rank and emit eight bitplane masks of that compacted tail.
+
+Pair mode uses the same plane masks but permutes positions according to the authorized field palette.
+
+Q0 modes emit the eight planes of all ranks rather than factoring out rank zero.
+
+The nonzero mask always precedes its conditional tail.
+
+The decoder must reconstruct the original mask before deciding how many positive ranks follow.
+
+A zero-exception block has no tail.
+
+A positive-rank Gamma symbol must be 1..255.
+
+A decoded shifted Numeric value 255 is invalid because adding one would overflow the rank alphabet.
+
+### 3.5 Why Pair and Numeric tied exactly
+
+For a fixed h, permuting a Boolean mask leaves its population m unchanged.
+
+The mask length L(h,m) is invariant under permutation.
+
+The Pair palette changes the bit values used to describe the subset index, not the index width.
+
+The sum across the eight shifted-rank planes is therefore invariant.
+
+Pair and Numeric complete packet lengths tie for every input under this grammar, assuming the same mode/envelope cost.
+
+This is a proof of equivalence for this cost model, not merely a failure to find the right seed.
+
+A field permutation could matter for a different coder that exploits adjacency or conditional probabilities.
+
+Such a claim must be tested using that different coder and an equal-budget generic permutation control.
+
+### 3.6 Packet framing
+
+```text
+4 bytes    magic K8Q1
+1 byte     mode
+4 bytes    original length (big endian u32)
+P bytes    body
+16 bytes   truncated BLAKE3 integrity tag
+```
+
+Total header 9 bytes; fixed overhead 25 bytes.
+
+Allowed original length 1..65,536.
+
+Body bits are packed MSB first, rounded once at the end.
+
+For coded body bit count B:
+
+```text
+P = ceil(B/8)
+pad = 8P-B
+C = 25 + min(N,P)
+```
+
+Raw fallback is selected when P>=N.
+
+Tag binds the domain string `K8DNZ-REVIEW-K8Q1`, the packet before tag, and original reconstructed bytes.
+
+This is unkeyed integrity checking, not an authentication or encryption guarantee.
+
+Coded packets are checked by canonical re-encoding in the reference decoder.
+
+No output file is created until parsing, integrity and canonicality checks succeed.
+
+### 3.7 Frozen baseline identities
+
+| Input | Bytes | SHA-256 |
+|---|---:|---|
+| Genesis1.txt | 4,201 | `252523533a04e42e77e71d8d384fbcfffa8720f5d9cbd337b8722d3cc569af2a` |
+| alice29.txt prefix | 65,536 | `a3898ddf3d9850b97935a5a6808957f1199ebc5f4031b885e9506ac29df2fa42` |
+| fields.c | 11,150 | `85d73e354cc50cec76cb5a50537cf8cbb8480f9e1cbe2f7d6c23393c7` |
+| ptt5 prefix | 65,536 | `6f92cf1058301e2587b341498626e14f0cb5d5c9f8f9fd5cc5debc6e8846d506` |
+| kennedy.xls prefix | 65,536 | `6b5c767e53b6a418d631a1f9690c4d615109e4ea240919ad3bcde0f800bd7deb` |
+| ptt5 complete mirror file | 513,216 | `0ec3a75089bb52342813496b17e51377bc9eba3cb519a444d67025354841d650` |
+
+The historical Canterbury acquisition used `nabcouwer/cantrbry`; identity to the official archive was not independently confirmed.
+
+The byte identities above are the actual benchmark scope.
+
+### 3.8 Exact baseline ledger
+
+| Sample | N | Positive ranks Q | Indicator bits I | Gamma tail G | Numeric tail | Best K8Q1 packet |
+|---|---:|---:|---:|---:|---:|---:|
+| Genesis1 | 4201 | 1563 | 4126 | 6983 | 7628 | 1414 Gamma |
+| Alice | 65536 | 35159 | 66270 | 139655 | 149800 | 25766 Gamma |
+| Fields | 11150 | 4049 | 10687 | 17801 | 19670 | 3586 Gamma |
+| PTT5 prefix | 65536 | 3650 | 10798 | 19684 | 20342 | 3836 Gamma |
+| Kennedy | 65536 | 10595 | 42871 | 91863 | 58313 | 12673 Numeric |
+
+The four Canterbury cases total 207,758 input bytes.
+
+The best existing per-file conditional selection totals 45,861 bytes.
+
+Genesis is separate from that aggregate.
+
+The earlier review reported gzip -9 44,956; zstd -3 40,373; zstd -19 36,595 on the same four prefixes.
+
+The reported original full PTT5 chunked Gamma total is 74,284 bytes.
+
+The celebrated prefix result is 65,536 -> 3,836, reduction 94.1467%.
+
+The entire fax result at that stage is 513,216 -> 74,284, reduction 85.5258%.
+
+Do not conflate the prefix with the full image.
+
+### 3.9 Why the PTT5 prefix was so favorable
+
+Earlier independent audit reported:
+
+- 94.58% of the bytes are zero.
+- The longest zero run is 24,535 bytes.
+- The first-choice prediction succeeds 94.43% of the time.
+- 413 of 512 full mask blocks are perfect.
+- Those perfect blocks cost only 826 bits.
+- The remaining 99 blocks consume 29,656 of the total 30,482 coded bits.
+- Shuffling blocks at fixed histogram worsens the estimated size to 4,131 bytes.
+- Shuffling within blocks worsens it to 5,168 bytes.
+- Shuffling all bytes worsens it to 8,350 bytes.
+- The 216-byte lag match rate is 96.54%.
+- The 1-byte lag match rate is 93.89%.
+- The 215-byte lag match rate is 93.74%.
+- The 217-byte lag match rate is 93.73%.
+- Vertical lag 216 has 4,251 changed bits in the diagnostic.
+- Lag 1 has 14,740 changed bits.
+- Lag 215 has 15,315 changed bits.
+- Lag 217 has 15,335 changed bits.
+- Prioritizing the lag-216 byte recovers 1,655 ordinary first-choice misses.
+- It sacrifices 267 ordinary first-choice hits.
+
+These numbers are evidence of a specific spatial dependency and sparse predictable regions.
+
+They do not establish that making arbitrary bytes look like a raster makes them similarly predictable.
+
+### 3.10 Previously rejected directions
+
+The fixed hue-difference tie anchor construction failed all five original sample cost comparisons.
+
+The fixed phrase grammar previously produced 74,236 bytes versus 45,861 for the existing best conditional packets on the four-file aggregate.
+
+Do not repeat arbitrary palette permutations with the same weight-only code hoping for a size difference.
+
+Do not repeat the old fixed phrase grammar without a new falsifiable mechanism.
+
+The native M8.3a result (generated restricted data 5,160 -> 770) belongs to a separate accepted mathematical track.
+
+M8.3b was stopped (exit 130) and is not a completed success.
+
+Do not turn those restricted-domain results into arbitrary-input claims.
+
+## 4. M8-SR-1: reversible structural cost study
+
+### 4.1 Goal
+
+Hold the existing K8Q1 rank model and backend constant.
+
+Apply a small frozen set of reversible transforms to the input.
+
+Test if physical relations or bitplane organization reduce complete charged size.
+
+Separately price a single-rank exception mode without confusing it with a spatial win.
+
+### 4.2 Profiles and inverses
+
+| ID | Profile | Deployable in screen? |
+|---:|---|---|
+| 0 | Identity | Yes |
+| 1 | Packed bitplanes | Yes |
+| 2 | XOR lag 1 | Yes |
+| 3 | XOR lag 4 | Yes |
+| 4 | XOR lag 64 | Yes |
+| 5 | XOR lag 215 | No, diagnostic |
+| 6 | XOR lag 216 | Yes |
+| 7 | XOR lag 217 | No, diagnostic |
+| 8 | XOR lag 512 | Yes |
+| 9 | Median residual, width 216 | Yes |
+| 10 | Median residual, width 512 | Yes |
+
+All transforms preserve byte length N and are exact inverses without extra pad bytes.
+
+Packed bitplanes transpose the N×8 bit matrix into an 8×N bit matrix.
+
+For original byte index i and bit plane p from most significant to least significant:
+
+```text
+j = p*N+i
+y[j/8] bit (7-j mod 8) = x[i] bit (7-p)
+```
+
+The inverse exchanges the same indexing relation.
+
+For `x=41 42 43` hex, the expected transformed bytes are `1C 00 1D` hex.
+
+For XOR lag w:
+
+```text
+y_i = x_i                      if i<w
+y_i = x_i XOR x_(i-w)           otherwise
+```
+
+The inverse is causal:
+
+```text
+x_i = y_i                      if i<w
+x_i = y_i XOR x_(i-w)           otherwise
+```
+
+The median predictor uses a rectangular view with byte width w.
+
+First cell predicts zero.
+
+First row uses the left byte.
+
+First column after the first row uses the above byte.
+
+Interior predictor is `clamp(a+b-c,min(a,b),max(a,b))`.
+
+Here a=left, b=above, c=upper-left; compute in widened signed integers.
+
+Store XOR with the predictor, not modular subtraction.
+
+The inverse uses already reconstructed neighbors.
+
+For width 2 and hex input `10 20 11 20 13`, lag yields `10 20 01 00 02`; median XOR yields `10 30 01 00 02`.
+
+These are small independent test vectors.
+
+### 4.3 Cost assumptions
+
+For integrated profile/mode framing, price 25 fixed bytes plus rounded body.
+
+This is hypothetical until a new reader/writer exists.
+
+The outer compatibility wrapper would cost 21 bytes in addition to a complete inner K8Q1 packet.
+
+Wrapper overhead: 4 magic + 1 profile + 16 integrity bytes.
+
+The inner packet tag verifies the transformed data; an outer tag would bind the original.
+
+The wrapper would require a strict 22-byte or larger saving in the inner packet to beat identity.
+
+The K8Q2 integrated mode was proposed as high nibble profile and low nibble backend.
+
+No generic integrated transform selector or K8XW wrapper was actually built in this stage.
+
+Treat wrapper sums as estimates throughout this handoff.
+
+### 4.4 Frozen single-rank split hypothesis
+
+Given positive-rank frequency f(a), choose special rank a maximizing `f(a)*g(a)`.
+
+Break ties by smallest rank.
+
+Transmit a in eight bits.
+
+For every positive rank, emit one flag.
+
+Flag 1 denotes a; flag 0 is followed by ordinary Gamma rank.
+
+Reject rank zero and reject a redundantly coded under flag 0.
+
+Let Q be positive count, I indicator bits, G ordinary Gamma tail bits.
+
+Then
+
+```text
+Bsplit = I + 8 + Q + G - f(a) g(a)
+```
+
+The special-rank parameter is not free.
+
+Do not hard-code Kennedy's selected rank 227.
+
+### 4.5 Execution and exact screening result
+
+Scratch directory:
+
+```text
+$TMPDIR/k8dnz-sr1.wwczQBgX
+```
+
+Contents included `sr_cost.rs`, `results.tsv`, `summary.txt` and five input files.
+
+The driver used the K8Q1 exact Binomial and History helpers.
+
+The driver checked all five identity ledgers before scoring candidates.
+
+It tested all 11 transform inverses and rank inverses.
+
+The results ledger has 55 profile rows plus header.
+
+Columns:
+
+```text
+sample profile eligible original_B positives indicator_bits gamma_tail_bits numeric_tail_bits gamma_coded_B numeric_coded_B integrated_est_B wrapper_est_B backend split_rank split_est_B
+```
+
+A macOS AWK variable named `split` collided with a built-in function during reporting. The user ran a reporting-only fix. Scoring was not rerun.
+
+Observed summary:
+
+| Sample | Best identity B | Best spatial est B | Profile | Wrapper est B | Best split policy B | Union est B |
+|---|---:|---:|---:|---:|---:|---:|
+| Genesis1 | 1414 | 1414 | 0 | 1414 | 1414 | 1414 |
+| Alice | 25766 | 25766 | 0 | 25766 | 25766 | 25766 |
+| Fields | 3586 | 3586 | 0 | 3586 | 3586 | 3586 |
+| PTT5 prefix | 3836 | 3772 | 6 | 3793 | 3836 | 3772 |
+| Kennedy | 12673 | 9885 | 1 | 9906 | 9933 | 9885 |
+
+Four Canterbury aggregate:
+
+```text
+baseline_B=45861
+spatial_est_B=43009
+wrapper_est_B=43051
+split_est_B=43121
+union_est_B=43009
+spatial_wins=2/4
+spatial_saved_B=2852
+additional_spatial_after_split_B=112
+spatial_improvement_pct=6.2188%
+union_improvement_pct=6.2188%
+spatial_gate=NOT_MET
+```
+
+The original broad spatial gate required at least 2% aggregate saving and three of four strict wins.
+
+The size threshold passed; the diversity threshold failed.
+
+It is incorrect to declare broad success simply because the aggregate improved.
+
+The spatial gain largely overlaps the separate Kennedy exception opportunity.
+
+### 4.6 PTT5 controls
+
+| Profile | Eligible | Q | Indicator bits | Gamma bits | Numeric bits | Best estimated bytes |
+|---:|---:|---:|---:|---:|---:|---:|
+| 0 | yes | 3650 | 10798 | 19684 | 20342 | 3836 |
+| 1 | yes | 4653 | 12960 | 32081 | 32527 | 5656 |
+| 2 | yes | 3927 | 10897 | 28839 | 27050 | 4769 |
+| 3 | yes | 4540 | 11070 | 36020 | 31661 | 5367 |
+| 4 | yes | 5385 | 12098 | 33091 | 32344 | 5581 |
+| 5 | no | 4529 | 11415 | 34855 | 36381 | 5375 |
+| 6 | yes | 3518 | 10849 | 19124 | 20722 | 3772 |
+| 7 | no | 4522 | 11594 | 34572 | 31194 | 5350 |
+| 8 | yes | 5417 | 12262 | 30133 | 30787 | 5325 |
+| 9 | yes | 3936 | 11210 | 24512 | 25255 | 4491 |
+| 10 | yes | 6645 | 12404 | 47589 | 44763 | 7171 |
+
+Profile 6 is the only nonidentity PTT5 prefix winner.
+
+The adjacent-width negatives make the dependence at lag 216 meaningful.
+
+Bitplane transposition is not universally beneficial; it hurts PTT5 substantially.
+
+The cost of an XOR residual is model-dependent, not simply proportional to changed bits.
+
+## 5. M8-SR-1B: actual transformed packets
+
+Scratch directory:
+
+```text
+$TMPDIR/k8dnz-sr1b.DdBvGnYV
+```
+
+The runner extracted the predictor and transform from `sr_cost.rs` and built a tiny `layout` CLI.
+
+The exact original K8Q1 release example encoded the transformed bytes.
+
+The existing decoder reconstructed the transformed data.
+
+The inverse transform was then applied and `cmp` checked the original.
+
+| Sample | Profile | Mode | Predicted packet | Actual inner packet | Body bits | Charged wrapper estimate |
+|---|---:|---|---:|---:|---:|---:|
+| PTT5 prefix | 6 | Gamma | 3772 | 3772 | 29973 | 3793 |
+| Kennedy | 1 | Gamma | 9885 | 9885 | 78878 | 9906 |
+
+Both replayed exactly.
+
+Actual inner packet and predicted ledger reconciled exactly.
+
+The 21-byte wrapper is still an estimate, not a serialized artifact.
+
+The profile ID was provided externally to the inverse CLI in this experiment.
+
+This proves reversible composition, not a self-describing two-stage format.
+
+Observed `M8_SR_1B=PASS`.
+
+## 6. M8-SR-2A: full fax XOR experiment
+
+### 6.1 Rationale
+
+A favorable prefix is not enough.
+
+Run the same lag-216 profile over all eight full-file chunks without tuning per chunk.
+
+Encode with the unchanged Gamma backend.
+
+Compare the actual inner packet plus a charged 21-byte wrapper with the baseline Gamma packet.
+
+### 6.2 Results
+
+Scratch directory:
+
+```text
+$TMPDIR/k8dnz-sr2a.0jphaBbd
+```
+
+Original `/tmp/k8dnz-q1-holdout.GR813i/corpus/ptt5`.
+
+| Chunk | Original bytes | Gamma baseline | XOR inner | Wrapper estimate | Saved vs baseline |
+|---:|---:|---:|---:|---:|---:|
+| 1 | 65536 | 3836 | 3772 | 3793 | 43 |
+| 2 | 65536 | 10338 | 9380 | 9401 | 937 |
+| 3 | 65536 | 17406 | 17268 | 17289 | 117 |
+| 4 | 65536 | 12855 | 12384 | 12405 | 450 |
+| 5 | 65536 | 9013 | 8190 | 8211 | 802 |
+| 6 | 65536 | 5478 | 4382 | 4403 | 1075 |
+| 7 | 65536 | 12066 | 11411 | 11432 | 634 |
+| 8 | 54464 | 3292 | 3163 | 3184 | 108 |
+| Total | 513216 | 74284 | 69950 | 70118 | 4166 |
+
+All eight chunks win after wrapper charge.
+
+Whole-image exact reconstruction passed.
+
+Baseline reduction 85.5258%; selected estimated reduction 86.3375%.
+
+Relative packet saving 5.6082%.
+
+Specialized gate passed.
+
+Chunked gzip9 52,302; zstd3 52,441; zstd19 44,196.
+
+At this stage K8DNZ still trails zstd19 by an estimated 25,922 bytes on PTT5.
+
+Observed elapsed 5 seconds.
+
+Observed `M8_SR_2A_EXECUTION=PASS`.
+
+## 7. M8-SR-2B: special-rank actual codec
+
+### 7.1 Kennedy histogram insight
+
+The rank 227 occurs 4,405 times in the identity ranking of Kennedy.
+
+Gamma length `g(227)=15` bits.
+
+Thus one rank consumes 66,075 bits in the ordinary Gamma tail.
+
+The proposed split cost is
+
+```text
+I=42871
+Q=10595
+G=91863
+avoided=66075
+B=42871+8+10595+91863-66075=79262 bits
+P=9908 bytes
+C=9933 bytes
+```
+
+Relative to 12,673 Numeric bytes the actual saving is 2,740 bytes.
+
+### 7.2 Actual standalone format
+
+Scratch directory:
+
+```text
+$TMPDIR/k8dnz-sr2b.MetZd2fw
+```
+
+`split.rs` and executable `split`.
+
+Uses K8Q2 magic and `K8DNZ-REVIEW-K8Q2` domain, mode 4 only.
+
+Header 9, tag 16, original maximum 65,536.
+
+Do not mistake this experimental one-mode implementation for the full proposed profile-selector syntax.
+
+Body starts with special rank byte.
+
+For each block, encode nonzero mask and then flag plus optional Gamma for positives.
+
+Same causal history as K8Q1.
+
+Verify original digest, exact canonical re-encode for coded packet, and mode legality.
+
+The decoder rejects unsupported transformed split mode `0x14`.
+
+### 7.3 Measured outcomes
+
+```text
+special_rank=227
+positives=10595
+indicator_bits=42871
+gamma_tail_bits=91863
+avoided_bits=66075
+split_body_bits=79262
+gamma_B=16867
+split_est_B=9933
+actual_packet_B=9933
+verified_bytes=65536
+```
+
+Exact standalone replay passed.
+
+Deterministic packet passed.
+
+Malformed packet rejection passed.
+
+### 7.4 Failed combination: bitplane + split
+
+The two individual Kennedy improvements overlap.
+
+On transformed bitplane data:
+
+```text
+special_rank=1
+positives=10379
+indicator_bits=37391
+gamma_tail_bits=41487
+avoided_bits=5010
+split_body_bits=84255
+gamma_B=9885
+split_est_B=10557
+```
+
+Combining raises the cost by 672 bytes over bitplane Gamma and 624 bytes over identity split.
+
+Combined candidate NOT_MET.
+
+Do not assume improvements compose additively.
+
+A preprocessing transform changes the downstream distribution, so two predictors may exploit the same redundancy.
+
+This failed combination is as informative as the successful split.
+
+Observed `M8_SR_2B=PASS` means execution succeeded, not that the combined mode was accepted.
+
+## 8. M8-SR-3A: use spatial knowledge inside the model
+
+### 8.1 Motivation
+
+A separate XOR transform changes the entire input sequence and can disrupt the original history model.
+
+Instead keep the original byte sequence and directly place a causal spatial prediction at the beginning of its byte ordering.
+
+This is still reversible without storing a residual byte stream separately.
+
+### 8.2 Fixed and adaptive rules
+
+Let `O_i` be the ordinary 256-byte permutation.
+
+Let `p=x[i-w]` when i>=w.
+
+The fixed rule moves p to the first position, keeping every other relative order unchanged.
+
+The new permutation contains all 256 byte values exactly once.
+
+Before i=w use the ordinary order.
+
+The adaptive rule maintains a balance over the last 128 comparable positions:
+
+```text
+balance = sum(1[actual=lag] - 1[actual=ordinary_top])
+```
+
+Promote the lag only if the balance before the current symbol is positive.
+
+Both sides update with the actual recovered byte after its rank is determined.
+
+The adaptive model must not use the current actual byte to make the current promotion decision.
+
+Use widths 215/217 as adjacent controls, not eligible deployment winners.
+
+### 8.3 Screen result
+
+Scratch directory:
+
+```text
+$TMPDIR/k8dnz-sr3a.2OO27tCZ
+```
+
+`causal.rs` and measured ledger.
+
+| Sample | Identity | Causal best estimate | Prior structural estimate | Union estimate | Selected model |
+|---|---:|---:|---:|---:|---|
+| Genesis1 | 1414 | 1414 | 1414 | 1414 | identity |
+| Alice | 25766 | 25766 | 25766 | 25766 | identity |
+| Fields | 3586 | 3586 | 3586 | 3586 | identity |
+| PTT5 prefix | 3836 | 2919 | 3772 | 2919 | fixed 216 |
+| Kennedy | 12673 | 12673 | 9885 | 9885 | identity |
+
+```text
+original_k8q1_B=45861
+causal_est_B=44944
+prior_structural_est_B=43009
+union_est_B=42156
+causal_wins=1/4
+wins_over_prior=1/4
+causal_saved_B=917
+additional_union_saved_B=853
+causal_improvement_pct=1.9995%
+union_improvement_pct=8.0788%
+union_gap_to_zstd3_B=1783
+union_gap_to_zstd19_B=5561
+causal_broad_gate=NOT_MET
+```
+
+PTT5 fixed216 component counts: Q=2262, I=9038, Gamma=14186, Numeric=14107.
+
+Gamma estimate 2928; Numeric estimate 2919.
+
+PTT5 adaptive216 component counts: Q=2289, I=9157, Gamma=14309, Numeric=14234.
+
+Gamma estimate 2959; Numeric estimate 2949.
+
+Both fixed and adaptive neighboring lags 215 and 217 are much worse.
+
+Do not reconstruct exact control values from inconsistent transcribed secondary summaries; use saved `results.tsv`.
+
+All five baseline and causal inverse checks passed.
+
+Elapsed approximately 11 seconds.
+
+The broad gate failed again. The specialized dependency is real.
+
+## 9. M8-SR-3B: K8CP actual causal packet
+
+### 9.1 Format and mechanism
+
+Scratch directory:
+
+```text
+$TMPDIR/k8dnz-sr3b.YReBRdEb
+```
+
+`packet.rs` and `causal` executable.
+
+Magic `K8CP`, domain `K8DNZ-REVIEW-K8CP`.
+
+Maximum decoded bytes 65,536.
+
+Fixed width 216 bytes.
+
+Uses causal rank priority and the same combinatorial mask family.
+
+Encodes both Numeric and Gamma candidate bodies, chooses smaller; Numeric wins a tie.
+
+Uses raw when the best rounded body is not smaller than input.
+
+Canonical coded check re-encodes the selected mode.
+
+Frame overhead 25 bytes.
+
+### 9.2 Full PTT5 results
+
+| Chunk | N | Identity best | Prior XOR wrapper est | K8CP actual | Mode |
+|---:|---:|---:|---:|---:|---:|
+| 1 | 65536 | 3836 | 3793 | 2919 | 1 |
+| 2 | 65536 | 10338 | 9401 | 7098 | 3 |
+| 3 | 65536 | 17406 | 17289 | 13327 | 1 |
+| 4 | 65536 | 12855 | 12405 | 9443 | 3 |
+| 5 | 65536 | 9013 | 8211 | 6354 | 3 |
+| 6 | 65536 | 5478 | 4403 | 3199 | 3 |
+| 7 | 65536 | 12066 | 11432 | 8480 | 3 |
+| 8 | 54464 | 3292 | 3184 | 2485 | 3 |
+| Total | 513216 | 74284 | 70118 | 53305 | — |
+
+Mode 1 Numeric; mode 3 Gamma.
+
+All eight chunks beat both identity and prior wrapper estimate.
+
+```text
+causal_saved_vs_gamma_B=20979
+additional_union_saved_B=16813
+causal_reduction_pct=89.6135%
+causal_improvement_pct=28.2416%
+causal_gap_to_zstd3_B=864
+causal_gap_to_zstd19_B=9109
+specialized_gate=PASS
+advance_over_prior_gate=PASS
+```
+
+Whole-image exact reconstruction passed.
+
+Malformed packet rejection passed.
+
+Prefix size and determinism passed.
+
+Elapsed 5 seconds.
+
+Observed `M8_SR_3B_EXECUTION=PASS`.
+
+## 10. M8-SR-4A: two independent monochrome test files
+
+### 10.1 Acquisition and freeze
+
+Source URLs recorded in the run:
+
+```text
+https://nic.funet.fi/pub/sci/graphics/misc/test-images/ccitt1.pbm.gz
+https://nic.funet.fi/pub/sci/graphics/misc/test-images/ccitt2.pbm.gz
+```
+
+Both PBMs were parsed as 1,728×2,376 P4 images and their 513,216-byte rasters extracted.
+
+The P4 parser and dimensions were checked before scoring.
+
+The K8CP binary and source were frozen before observing these two scores.
+
+Both raw images are distinct from each other and from PTT5 by SHA-256.
+
+The documents may still be related benchmark material; do not claim fully independent sampling of a population or unrelated authorship.
+
+### 10.2 Exact hashes
+
+| Object | SHA-256 |
+|---|---|
+| ccitt1.bin | `b4de070c35e376e891d9da77a07f9f7e9bd269fd5ed51f79181fdc96b8367051` |
+| ccitt1.pbm | `da116849d3022f8731be6a0494bfd3542a9e47cfde81788ac6896220bce64df5` |
+| ccitt1.pbm.gz | `104763ff2a49f56dc782f8b61d5660e922ae3d5582956f0e5e52a9a721b225bb` |
+| ccitt2.bin | `36bef714ea315e8ce5fc521c31d3465f219f1c3c204c60ec75a2aefd17e1fd30` |
+| ccitt2.pbm | `e3843ffafe5e39774efe10dd7412677fffba86c169ce59d0980dda37309ed794` |
+| ccitt2.pbm.gz | `2961a86bf3fc2222b6c5457de0a0b34bb7e55af8f01d20be7a47f5f8f0070015` |
+
+Scratch directory:
+
+```text
+$TMPDIR/k8dnz-sr4a.j1liVxlR
+```
+
+Inputs stored under `inputs/`.
+
+The PBM parser source `pbm.rs` was preserved with the later permanent evidence.
+
+### 10.3 Chunked comparison
+
+| Image | Identity | K8CP | gzip9 | zstd3 | zstd19 | K8CP wins |
+|---|---:|---:|---:|---:|---:|---:|
+| ccitt1 | 37830 | 29501 | 29709 | 28333 | 24580 | 8/8 |
+| ccitt2 | 35593 | 21506 | 25025 | 25420 | 19160 | 8/8 |
+| Total | 73423 | 51007 | 54734 | 53753 | 43740 | 16/16 |
+
+Aggregate input 1,026,432 bytes.
+
+K8CP reduction 95.0306%; relative improvement over identity 30.5299%.
+
+Saved 22,416 bytes compared with identity.
+
+Beats chunked zstd3 by 2,746 bytes; trails chunked zstd19 by 7,267.
+
+Independent two-image gate PASS.
+
+Both images reconstructed exactly.
+
+Elapsed 13 seconds.
+
+Observed `M8_SR_4A_EXECUTION=PASS`.
+
+After this point all three images are development data for any further new model.
+
+## 11. M8-SR-4B: direct binary arithmetic coding (K8BP)
+
+### 11.1 What changed
+
+K8CP still predicts an entire byte and encodes its position in a 256-way ordering.
+
+This is often wasteful for a monochrome raster because two neighboring pixels can be highly predictable even when the packed byte pattern is a new rank.
+
+K8BP directly models each source bit given a small causal pixel neighborhood.
+
+No byte rank, Gamma tail, explicit mask or RGB pair is used.
+
+The experimental coder is closer in spirit to a small bilevel image codec than to the native Cadence schedule coder.
+
+The best KB12 model is descended directly from this design.
+
+### 11.2 Exact K8BP model parameters
+
+```text
+MAX=65536 bytes
+WIDTH=1728 bits
+HEADER=9
+TAG=16
+MAGIC=K8BP
+DOMAIN=K8DNZ-REVIEW-K8BP
+```
+
+Ten context offsets `(dy_back, dx)`:
+
+```text
+(2,-1), (2,0), (2,1),
+(1,-2), (1,-1), (1,0), (1,1), (1,2),
+(0,-2), (0,-1)
+```
+
+Every context has two integer counts, initially 1 and 1.
+
+There are 1024 possible contexts.
+
+Observed symbol increments its count.
+
+When the total reaches 256, round each count upward after halving.
+
+Arithmetic range uses 32-bit endpoints with sufficiently wide intermediates for products.
+
+MSB-first bit packing.
+
+Fixed arithmetic coding finish, bounded zero extension on decode, integrity tag and coded canonical re-encode.
+
+Raw fallback at body length >= original bytes.
+
+Details of the continuous 12-neighbor form are in section 14.
+
+### 11.3 Evidence
+
+Scratch directory:
+
+```text
+$TMPDIR/k8dnz-sr4b.0f5w8uut
+```
+
+Source `binary.rs`, executable `binary`.
+
+The earlier benchmark pinned executable SHA-256:
+
+```text
+faf95e3a5afa9f8052afc9149c920d360ec04379ca275b6f8d84a8855aaf820f
+```
+
+Minimal raw fallback check passed.
+
+Determinism and malformed packet rejection passed.
+
+All three whole-image concatenated replays passed.
+
+### 11.4 Results
+
+| Image | K8CP | K8BP actual | Per-chunk best selection | K8BP wins |
+|---|---:|---:|---:|---:|
+| PTT5 | 53305 | 29622 | 29622 | 8/8 |
+| CCITT1 | 29501 | 18933 | 18548 | 7/8 |
+| CCITT2 | 21506 | 12407 | 12339 | 7/8 |
+| Total | 104312 | 60962 | 60509 | 22/24 |
+
+The uniform K8BP total is 60,962 actual bytes.
+
+The mixed-method sum 60,509 is a calculated selection over existing packets, not a single deployable mixed archive.
+
+```text
+original_B=1539648
+prior_causal_B=104312
+binary_actual_B=60962
+selected_packet_sum_B=60509
+binary_saved_B=43350
+selected_saved_B=43803
+binary_reduction_pct=96.0405%
+binary_improvement_pct=41.5580%
+winning_images=3/3
+gzip9_B=107036
+zstd3_B=106194
+zstd19_B=87936
+binary_gap_to_zstd3_B=-45232
+binary_gap_to_zstd19_B=-26974
+binary_advance_gate=PASS
+```
+
+Elapsed 5 seconds.
+
+Observed `M8_SR_4B_EXECUTION=PASS`.
+
+### 11.5 Why the large improvement is plausible
+
+Fax/text raster pixels have a strong conditional dependency on previous rows and left neighbors.
+
+At an all-white background or inside a dark stroke, most bits can be predicted with very high probability.
+
+A binary arithmetic code assigns short fractional expected bit lengths to probable events and longer lengths to exceptions.
+
+The cumulative probability product determines the ideal length, not an integer codeword per pixel.
+
+This is particularly beneficial when conditional entropy is much less than one bit per pixel.
+
+The older byte mask coder spends explicit block structure bits and positive-rank tail bits.
+
+K8BP instead captures these dependencies in one conditional binary code.
+
+This explanation is a mathematical inference supported by the measured size improvement, not an independently recorded context histogram.
+
+## 12. M8-SR-4C: chunked speed benchmark
+
+### 12.1 Method
+
+Same 24 chunks across three images.
+
+One warm-up plus three measured rounds, rotated codec order.
+
+Every decode compared with original bytes.
+
+Used macOS `/usr/bin/time -p` wall times.
+
+The initial script used symlinked input files; zstd refused them. The recovery copied real files using `cp -L` and completed the missing warm-ups and all measured rounds.
+
+Do not repeat the failed symlink path.
+
+### 12.2 Results
+
+| Codec | Median enc s | Median dec s | Enc MB/s | Dec MB/s | Bytes |
+|---|---:|---:|---:|---:|---:|
+| K8BP | 0.710 | 1.220 | 2.17 | 1.26 | 60962 |
+| K8CP | 2.590 | 4.840 | 0.59 | 0.32 | 104312 |
+| gzip9 | 0.360 | 0.140 | 4.28 | 11.00 | 107036 |
+| zstd3 | 0.210 | 0.200 | 7.33 | 7.70 | 106194 |
+| zstd19 | 1.590 | 0.200 | 0.97 | 7.70 | 87936 |
+
+K8BP encoding was 2.239× zstd19 in this chunked run.
+
+K8BP encoding 3.648× K8CP; decoding 3.967× K8CP.
+
+K8BP decoding remained much slower than gzip and zstd.
+
+Do not attribute these chunked K8BP numbers to KB12.
+
+Elapsed 43 seconds in the resumed benchmark.
+
+Evidence `$TMPDIR/k8dnz-speed-resume.y642YRMP`.
+
+Observed `K8DNZ_SPEED_BENCHMARK=PASS`.
+
+## 13. M8-SR-4D/E/F: final compression experiments
+
+### 13.1 Row alignment
+
+Original chunks were 65,536 bytes, not divisible by 216 bytes per image row.
+
+Therefore a new K8BP packet's local row origin could be displaced relative to the actual raster row boundary.
+
+Set chunk size to `303*216=65,448` bytes to align every chunk start.
+
+Still eight independently decodable packets per image.
+
+The final chunk is 55,080 bytes and is also row-aligned.
+
+This is a modest geometry correction, not a new probability model.
+
+### 13.2 Whole-image continuity
+
+Increase original decoded bound from 65,536 to 524,288 bytes.
+
+Keep the ten-neighbor template unchanged.
+
+Encode one complete 513,216-byte image in one packet.
+
+Reset neither context counts nor the row origin at interior packet boundaries.
+
+Save seven 25-byte envelopes per image, exactly 175 bytes per image from framing alone.
+
+Use a new packet magic `KB10` and new domain so old packets cannot be mistaken for the new bound.
+
+### 13.3 Twelve-neighbor template
+
+Start with the continuous ten-neighbor codec.
+
+Add the two missing outer pixels in the row two above the current row: `(2,-2)` and `(2,+2)`.
+
+Context count rises from 1024 to 4096.
+
+Magic `KB12`; domain `K8DNZ-REVIEW-KB12`.
+
+Keep the arithmetic engine and probability update rule unchanged.
+
+No broad hyperparameter search was done.
+
+### 13.4 Actual measured results
+
+Evidence `$TMPDIR/k8dnz-sr-final.dQiNaf2B`.
+
+| Image | Prior K8BP | Row aligned | KB10 | KB12 |
+|---|---:|---:|---:|---:|
+| PTT5 | 29622 | 29596 | 28764 | 28267 |
+| CCITT1 | 18933 | 18923 | 18229 | 18068 |
+| CCITT2 | 12407 | 12391 | 11811 | 11617 |
+| Total | 60962 | 60910 | 58804 | 57952 |
+
+```text
+alignment_saved_B=52
+alignment_wins=3/3
+continuous_saved_B=2106
+continuous_wins=3/3
+extra_context_saved_B=852
+extra_context_wins=3/3
+full10_advance_gate=PASS
+full12_advance_gate=PASS
+context_expansion_gate=NOT_MET
+```
+
+The continuous saving is measured relative to the row-aligned reference, not all 60,962 original bytes.
+
+Total saving 3,010 bytes (4.9375% relative to K8BP).
+
+The extra context saving is 852/58,804=1.449% and fails the 2% expansion gate.
+
+Retain KB10 as a simpler qualified reference and KB12 as the best measured development candidate.
+
+Do not infer unlimited context expansion will improve compression.
+
+### 13.5 Framing versus model continuity attribution
+
+Row-aligned -> KB10 savings 2,106 bytes.
+
+Three images × seven removed envelopes ×25 bytes = 525 bytes.
+
+The remaining 1,581 bytes are attributable to combined body differences (persistent statistics, continuous neighborhood, stream termination/padding effects).
+
+Without an ablation separating those effects, do not claim the full 2,106 bytes arise from learned probability persistence alone.
+
+KB10 -> KB12 saves 852 bytes with same envelope count.
+
+This is evidence that the larger neighborhood helped these development samples, not a frozen holdout result.
+
+### 13.6 Checks
+
+Each experimental full-image decoder was copied to a clean per-model directory and invoked with its own packet.
+
+All replays compared equal to original.
+
+Repeated encode and truncation rejection passed for both KB10 and KB12.
+
+The complete run took 14 seconds.
+
+Observed `M8_SR_FINAL_EXECUTION=PASS`.
+
+## 14. Mathematical specification of the best observed codec KB12
+
+This section is intended to give the next model enough mathematics to analyze the current best approach without mistaking it for the native color generator.
+
+Exact code remains the permanent `full12.rs`.
+
+### 14.1 Raster representation
+
+For a byte array x of length N, define source bit `b_i` by
+
+```text
+b_i = (x[floor(i/8)] >> (7-(i mod 8))) & 1
+0 <= i < 8N
+```
+
+With `W=1728`:
+
+```text
+row(i)=floor(i/W)
+col(i)=i mod W
+```
+
+For the present images, `8N/W=2376` exactly.
+
+There is no padding row or sample interpolation.
+
+The bit order is MSB first.
+
+The data are original packed raster bytes; this indexing is an implicit image view.
+
+For arbitrary bytes, the same indexing is possible, but useful structure at this width is not guaranteed.
+
+### 14.2 Context neighborhood
+
+For offset `(dy,dx)`, let target neighbor have coordinate
+
+```text
+r'=row(i)-dy
+c'=col(i)+dx
+```
+
+If r'<0 or c' is outside [0,W), use constant zero.
+
+Otherwise use the already-known bit at `r'*W+c'`.
+
+The chosen template is causal: every interior referenced index is less than i.
+
+The twelve ordered offsets are
+
+```text
+(2,-2), (2,-1), (2,0), (2,1), (2,2),
+(1,-2), (1,-1), (1,0), (1,1), (1,2),
+(0,-2), (0,-1)
+```
+
+Diagram (X is current bit, dots are not consulted):
+
+```text
+                column offset
+              -2 -1  0 +1 +2
+row r-2        a  b  c  d  e
+row r-1        f  g  h  i  j
+row r          k  l  X  .  .
+```
+
+Construct the context integer by appending these twelve bits in the stated order:
+
+```text
+context = 0
+for bit in [a,b,c,d,e,f,g,h,i,j,k,l]:
+    context = (context << 1) | bit
+```
+
+The index lies in 0..4095.
+
+Changing offset order changes the numeric index but does not change the statistical partition if every context begins and updates identically.
+
+Changing which bits are included changes the model partition.
+
+This distinction matters for later field-label experiments.
+
+### 14.3 Adaptive conditional Bernoulli probability
+
+For each context c store counts `(n0[c],n1[c])`.
+
+Initialize every pair to (1,1).
+
+Before observing bit b at step i:
+
+```text
+P_i(0)=n0[c]/(n0[c]+n1[c])
+P_i(1)=n1[c]/(n0[c]+n1[c])
+```
+
+All probabilities are positive because the counts never reach zero.
+
+Use integer count ratios directly, not floating point probabilities in the implementation.
+
+After coding the actual b:
+
+```text
+n_b[c] += 1
+if n0[c]+n1[c] >= 256:
+    n0[c] = (n0[c]+1)/2  using integer floor division
+    n1[c] = (n1[c]+1)/2
+```
+
+The halving policy makes older observations gradually less influential.
+
+It is a simple deterministic adaptation mechanism, not a trained model.
+
+The initial pseudocounts avoid impossible symbols.
+
+Without rescaling this is a Beta(1,1) Bayesian sequential estimator, often called the Laplace rule.
+
+With rescaling it is an adaptive finite-memory approximation, no longer an exact global Beta posterior.
+
+Rare contexts can remain close to 1/2 even when a simpler parent context is highly informative.
+
+That statistical cold-start cost is a major potential improvement area.
+
+### 14.4 Worked context update
+
+Suppose context 0 is encountered for the first time and actual bit is 0.
+
+Its probability before coding is 1/2; counts become (2,1).
+
+On the next same context with bit 0, probability is 2/3; counts become (3,1).
+
+On the next same context with bit 1, probability is 1/4; counts become (3,2).
+
+The ideal sequential length of these three bits is
+
+```text
+-log2(1/2 * 2/3 * 1/4) = log2(12) approximately 3.585 bits
+```
+
+The actual integer arithmetic packet can differ slightly because of interval rounding, termination and byte padding.
+
+The encoder and decoder must agree on the count update timing, not on a decimal approximation of probability.
+
+### 14.5 Binary arithmetic coding intervals
+
+Reference constants:
+
+```text
+TOP  = 0xffffffff = 2^32-1
+HALF = 0x80000000
+Q1   = 0x40000000
+Q3   = 0xc0000000
+```
+
+The inclusive interval starts `lo=0, hi=TOP`.
+
+Let `R=hi-lo+1` in a widened integer.
+
+Let `z=n0[c]`, `o=n1[c]`, `T=z+o`.
+
+The zero subinterval ends at
+
+```text
+mid = lo + floor(R*z/T) - 1
+```
+
+For bit 0 set `hi=mid`.
+
+For bit 1 set `lo=mid+1`.
+
+Because the range is repeatedly renormalized and the counts are small and positive, the valid subintervals remain nonempty in the intended implementation.
+
+Check this invariant explicitly if the coder is changed.
+
+The product `R*z` needs a widened intermediate; do not compute it in u32.
+
+The exact range split gives a shared deterministic partition.
+
+### 14.6 Renormalization
+
+There are three standard renormalization cases.
+
+E1: if `hi<HALF`, emit 0 and then the complement 1 for every outstanding underflow bit.
+
+E2: if `lo>=HALF`, emit 1 and complement 0 for every outstanding underflow bit, then subtract HALF from both endpoints.
+
+E3: if `lo>=Q1 && hi<Q3`, increment outstanding underflow count and subtract Q1 from both endpoints.
+
+If no case applies, stop renormalization for this input bit.
+
+After any applicable case, shift:
+
+```text
+lo = 2*lo
+hi = 2*hi+1
+```
+
+Implement checked/widened or explicitly bounded arithmetic consistent with the reference.
+
+Pending bits resolve when the interval moves wholly into a half.
+
+After the last source bit, the reference finish increments pending and emits a final bit depending on whether lo<Q1, followed by the complements.
+
+Then pack the remaining bits into the final byte with the reference zero padding.
+
+The exact emitted termination syntax must be taken from saved `full12.rs` for compatibility.
+
+### 14.7 Decoder symmetry
+
+The decoder initializes lo and hi identically.
+
+It reads the reference code register from the bitstream, with bounded zero extension according to the saved implementation.
+
+For each source bit position i:
+
+1. Derive the context using only previously reconstructed bits.
+2. Read current counts and compute the identical mid.
+3. Decode 0 if code<=mid, else 1.
+4. Narrow to the corresponding subinterval.
+5. Renormalize code, lo and hi in the same cases.
+6. Append the recovered bit in MSB-first order.
+7. Update exactly the same count pair.
+
+The encoder performs its update at the equivalent point relative to the next symbol.
+
+The ordering of update versus renormalization within a single symbol can be refactored only if it preserves all subsequent state.
+
+Stop at the declared original length, not at an inferred terminal marker.
+
+Do not treat arbitrary absent input bytes as unlimited zeros.
+
+The reference used bounded zero extension (reported at most 32 bits); inspect exact saved code before making this a format guarantee.
+
+### 14.8 Inductive losslessness proof
+
+Base step: before bit zero, encoder and decoder have identical fixed parameters, empty decoded prefixes and all counts (1,1).
+
+Assume the decoded prefix through bit i-1 matches the original.
+
+Every causal context dependency for i is identical on both sides.
+
+The update history of all counts is therefore identical.
+
+The current arithmetic interval split is identical.
+
+A valid encoded code value belongs to the chosen subinterval, so the decoded bit equals the original bit.
+
+Both sides advance matching statistical state.
+
+By induction every bit through 8N-1 is reconstructed.
+
+Packing those bits in the inverse MSB-first order reconstructs the original N bytes.
+
+This establishes the abstract coder's invertibility under its syntax and arithmetic invariants.
+
+It is not a substitute for bounds checking or an exhaustive security audit of the parser.
+
+### 14.9 Ideal length and redundancy
+
+For a model assigning probabilities `p_i(b_i)` to the actual bits, ideal information length is
+
+```text
+Lideal = -sum_i log2 p_i(b_i)
+       = -log2 product_i p_i(b_i)
+```
+
+The implementation uses integer interval arithmetic rather than computing logarithms.
+
+The formula is for analysis and diagnostic comparisons only.
+
+If a predicted bit has probability 0.99, its ideal cost is about 0.0145 bits.
+
+An unexpected bit at probability 0.01 costs about 6.6439 bits.
+
+The average cost depends on both events; a high match rate alone is not sufficient to demonstrate a good model.
+
+For a stationary true Bernoulli rate q and predicted rate p, expected log loss per event is
+
+```text
+H(q) + D_KL(Bern(q)||Bern(p))
+```
+
+where H is binary entropy and KL divergence is nonnegative.
+
+A better-calibrated probability can reduce cost without changing the most likely bit.
+
+An overconfident wrong model can lose despite higher hard prediction accuracy.
+
+The next model should prioritize full coded cost and calibration diagnostics, not just percent prediction hits.
+
+### 14.10 Context count versus statistical efficiency
+
+Splitting an existing context by two extra bits yields up to four child contexts.
+
+Conditioning on more information cannot increase the true population conditional entropy.
+
+However a finite-sample adaptive model pays new estimation costs for each child.
+
+Therefore actual code length can increase with a larger neighborhood.
+
+For a context observed m times with n0 zeros and n1 ones and no rescaling, the Laplace sequence probability is
+
+```text
+P(sequence) = n0! n1! / (m+1)!
+```
+
+Its cost is
+
+```text
+log2(m+1) + log2 binomial(m,n1)
+```
+
+This explicitly charges uncertainty about the unknown context probability.
+
+A child with only a handful of observations may spend near one bit per event even when its parent estimates a highly skewed rate.
+
+The KB12 result gained only 852 bytes over KB10, despite quadrupling the count-table entries.
+
+This motivates hierarchical smoothing or mixing before uncontrolled template expansion.
+
+### 14.11 Framing and integrity
+
+Reported `KB12` format:
+
+```text
+byte 0..3     magic KB12
+byte 4        mode (0 raw, 1 arithmetic coded)
+byte 5..8     original N, big endian u32
+byte 9..end-17    body
+last 16 bytes     BLAKE3 prefix tag
+```
+
+Domain `K8DNZ-REVIEW-KB12`.
+
+Hash the domain, entire packet excluding tag, and recovered original bytes.
+
+Use raw if rounded arithmetic body is not smaller than N.
+
+The full packet costs `25+body_bytes`.
+
+Reference original bound 524,288 bytes; maximum packet 524,313 bytes.
+
+N must be positive.
+
+The width is fixed in the decoder, not explicitly transmitted.
+
+The tag is not keyed and should not be presented as adversarial authenticity.
+
+Coded packets use canonical re-encoding, approximately doubling the computation needed for decoding versus just decoding plus tag checking.
+
+Raw mode's optimality is not necessarily checked; the exact saved code governs accepted raw packets.
+
+Potential future optimization should preserve a strict validation mode and not silently weaken security checks.
+
+### 14.12 Accounting for the KB12 result
+
+Each of three packets carries 25 bytes overhead.
+
+The aggregate coded body bytes are
+
+```text
+57952 - 75 = 57877 bytes
+```
+
+Individual body sizes are 28,242, 18,043 and 11,592 bytes.
+
+Aggregate original pixels = `8*1539648 = 12317184`.
+
+Aggregate complete bits per original pixel are `57952/1539648`, approximately 0.03764 bits/pixel.
+
+The average complete bits per original byte are `8*57952/1539648`, approximately 0.3011 bits/byte.
+
+The body bytes alone do not identify arithmetic termination bit counts or exact context log loss.
+
+Do not infer those from a rounded packet length.
+
+For a target 97% reduction on these three images, the maximum integer total is floor(0.03*1539648)=46,189 bytes.
+
+To tie JBIG2, KB12 must save 9,174 bytes.
+
+To beat JBIG2 strictly, total must be at most 48,777, saving at least 9,175 bytes.
+
+To beat the historical PAQ PBM total strictly, total must be at most 33,205 bytes, saving at least 24,747 bytes.
+
+These are goals on the development dataset, not predicted improvements or evidence of a general capability.
+
+## 15. M8-SR-4G: whole-image stronger general-purpose comparison
+
+### 15.1 Permanent evidence preservation
+
+The temporary sources and strongest packets were copied outside macOS temporary storage.
+
+```text
+/Users/mymac/K8DNZ-evidence/m8-sr4g.NKFWzY3x
+```
+
+This is the primary archive for reproducing KB12.
+
+It includes the saved KB10 and KB12 sources/executables, K8BP source/executable, selected earlier scratch sources and results, frozen raster inputs, normalized PBM representations, per-image competitor packets, and SHA256SUMS.
+
+The copied earlier-stage files were selected by `.rs`, `.tsv` and `.txt` globs; do not assume every intermediate binary, script, or individual packet was retained.
+
+The speed summary, timing ledger and environment report were also copied.
+
+The script verified the final source/executable checksums before preserving them.
+
+No repository files were changed.
+
+### 15.2 Complete results
+
+| Codec | PTT5 | CCITT1 | CCITT2 | Aggregate | Reduction |
+|---|---:|---:|---:|---:|---:|
+| KB12 | 28267 | 18068 | 11617 | 57952 | 96.2360% |
+| gzip9 | 52233 | 29786 | 24952 | 106971 | 93.0522% |
+| zstd3 | 54424 | 29240 | 26434 | 110098 | 92.8491% |
+| zstd19 | 43644 | 24223 | 18723 | 86590 | 94.3760% |
+| zstd22 | 43541 | 24227 | 18657 | 86425 | 94.3867% |
+| LZMA2 -9e | 39860 | 23264 | 16840 | 79964 | 94.8063% |
+
+All 18 codec/image roundtrips were exact.
+
+KB12 is smaller than all five other configurations on each of the three images.
+
+The appropriate claim is 15/15 favorable **specific** comparisons on this development dataset.
+
+The appropriate denominator for relative savings versus a competitor C is `(C-57952)/C`.
+
+| Competitor | Bytes saved by KB12 | Relative saving |
+|---|---:|---:|
+| gzip9 | 49019 | 45.8246% |
+| zstd3 | 52146 | 47.3633% |
+| zstd19 | 28638 | 33.0731% |
+| zstd22 | 28473 | 32.9453% |
+| LZMA2 | 22012 | 27.5274% |
+
+Zstd level 22 is its standard CLI ultra endpoint, not a claim that every possible Zstd parameter configuration has been optimized.
+
+The LZMA2 test used `xz -T1 -9e`, the highest named preset with extreme modifier, not an exhaustive custom parameter search.
+
+Whole-image gzip and Zstd numbers differ from earlier 65,536-byte chunked measurements.
+
+Do not mix boundary configurations in a size comparison.
+
+JBIG and JBIG2 executables were not installed in this initial comparison.
+
+Observed elapsed 11 seconds and `M8_SR_4G_EXECUTION=PASS`.
+
+## 16. M8-SR-4H: repeatable wall time and RSS
+
+### 16.1 Host and environment
+
+```text
+Date UTC: Mon Dec 14 22:14:06 2026
+macOS 15.7.7, build 24G720
+x86_64
+Intel Core i5-8257U CPU @ 1.40GHz
+4 physical cores, 8 logical CPUs
+8,589,934,592 bytes installed memory (8 GiB)
+rustc 1.96.1 (31fca3adb 2026-06-26)
+Apple clang 17.0.0 (clang-1700.6.4.2)
+Apple gzip 457.140.3
+Zstandard 1.5.7
+XZ Utils/liblzma 5.8.3
+```
+
+The machine is a 2019 Intel MacBook Pro.
+
+Benchmark all three images independently, once per codec per round.
+
+One warm-up, followed by three measured rounds.
+
+Rotate codec ordering between rounds.
+
+Sum per-image wall times for each round, then take the median of the three sums.
+
+Do not take a median per image and sum those medians unless explicitly labeled as a different statistic.
+
+Report peak observed resident memory as the maximum across measured per-image invocations for each phase.
+
+Use decimal MB for throughput and binary MiB for memory.
+
+The wrapper used Perl Time::HiRes and macOS `/usr/bin/time -l`.
+
+The timer records CLI wall time including process startup and file operations, not just core codec loops.
+
+File comparisons and PBM conversions occur outside the timed codec operation.
+
+The decoder's own canonical re-encode is inside the timed KB12 operation.
+
+### 16.2 Main performance table
+
+| Codec | Encode s | Decode s | Enc MB/s | Dec MB/s | Enc RSS MiB | Dec RSS MiB |
+|---|---:|---:|---:|---:|---:|---:|
+| KB12 | 0.6564 | 1.2710 | 2.346 | 1.211 | 1.31 | 1.21 |
+| gzip9 | 0.2639 | 0.0475 | 5.834 | 32.418 | 0.89 | 0.67 |
+| zstd3 | 0.0661 | 0.0574 | 23.298 | 26.838 | 2.67 | 1.48 |
+| zstd19 | 1.0752 | 0.0570 | 1.432 | 26.997 | 10.54 | 1.45 |
+| zstd22 | 1.3117 | 0.0573 | 1.174 | 26.874 | 10.53 | 1.45 |
+| LZMA2 | 1.2768 | 0.0617 | 1.206 | 24.960 | 42.91 | 1.16 |
+
+All 54 measured roundtrips passed (6 configurations × 3 images × 3 rounds), plus warm-ups.
+
+KB12 reproduced its exact saved packet bytes in every checked run.
+
+Compared with the high-compression general-purpose configurations:
+
+| Competitor | KB12 relative encoding speed | KB12 relative decoding speed |
+|---|---:|---:|
+| gzip9 | 0.402× | 0.037× |
+| zstd3 | 0.101× | 0.045× |
+| zstd19 | 1.638× | 0.045× |
+| zstd22 | 1.998× | 0.045× |
+| LZMA2 | 1.945× | 0.049× |
+
+KB12 is simultaneously smaller and faster to encode than zstd19, zstd22 and xz -9e on the measured sample set.
+
+KB12 is slower to decode than all those established general-purpose codecs.
+
+This is a prototype tradeoff, not a universal speed claim.
+
+### 16.3 Individual measured wall rounds (seconds)
+
+| Codec | Enc1 | Dec1 | Enc2 | Dec2 | Enc3 | Dec3 |
+|---|---:|---:|---:|---:|---:|---:|
+| KB12 | 0.6546 | 1.2710 | 0.6590 | 1.2719 | 0.6564 | 1.2672 |
+| gzip9 | 0.2639 | 0.0474 | 0.2622 | 0.0476 | 0.2647 | 0.0475 |
+| zstd3 | 0.0627 | 0.0573 | 0.0686 | 0.0574 | 0.0661 | 0.0580 |
+| zstd19 | 1.0752 | 0.0577 | 1.0671 | 0.0570 | 1.0817 | 0.0567 |
+| zstd22 | 1.3112 | 0.0573 | 1.3187 | 0.0578 | 1.3117 | 0.0571 |
+| LZMA2 | 1.2768 | 0.0617 | 1.2750 | 0.0617 | 1.2801 | 0.0616 |
+
+Rounded values above are copied from console summaries; raw TSV retains higher timing precision.
+
+### 16.4 Setup blockers
+
+Homebrew JBIG-KIT install failed on the host's support configuration.
+
+Homebrew JBIG2ENC install failed with a `manifest_sha256` error in BottleSpecification for a dependency.
+
+Homebrew CMake installation also failed.
+
+PAQ was initially skipped because the build tool was unavailable.
+
+CMIX was deferred because the reference v21 build recommends at least 32 GB host RAM and this machine has 8 GiB.
+
+Do not conflate unavailable competitors with wins.
+
+Observed elapsed 45 seconds for actual benchmarking after setup.
+
+Evidence:
+
+```text
+/Users/mymac/K8DNZ-evidence/m8-sr4h.DCDovujy
+```
+
+Contains `benchmark-report.md`, `results.tsv`, `status.tsv`, `environment.txt`, executable hashes, per-operation `.time` and command logs, and retained first-measured-round packets.
+
+`M8_SR_4H_EXECUTION=PASS` means the available benchmarks completed.
+
+It does not mean all requested third-party codecs were tested.
+
+## 17. M8-SR-4H-R1: specialized JBIG comparison
+
+### 17.1 Recovery
+
+Compiled JBIG-KIT 2.2 directly from its official tarball with clang.
+
+Acquired Micromamba for Intel macOS in an isolated local directory.
+
+Installed JBIG2ENC 0.32 and JBIG2DEC in an isolated conda-forge environment.
+
+Installed CMake independently for PAQ.
+
+No need to repeat these acquisitions if the evidence directory remains intact.
+
+JBIG1 command used `pbmtojbg -q input.pbm packet.jbg`; decoder `jbgtopbm`.
+
+JBIG2 command used `jbig2 -d input.pbm` (generic mode with duplicate-line removal as intended by the run); decoder `jbig2dec -t pbm -o output.pbm packet.jb2`.
+
+Inspect the installed binaries/help or saved commands if reproducing a version-dependent option.
+
+The proof of losslessness is the actual decoded raster comparison, not an option name alone.
+
+The three PBM inputs were normalized representations of the exact frozen rasters.
+
+### 17.2 Compression results
+
+| Codec | PTT5 | CCITT1 | CCITT2 | Total | Reduction |
+|---|---:|---:|---:|---:|---:|
+| KB12 | 28267 | 18068 | 11617 | 57952 | 96.2360% |
+| JBIG1 | 25917 | 14761 | 8591 | 49269 | 96.8000% |
+| JBIG2 | 25414 | 14910 | 8454 | 48778 | 96.8319% |
+
+Both specialized implementations beat KB12 on every image.
+
+The tested JBIG2 configuration is smallest on the aggregate; JBIG1 is slightly smaller on CCITT1.
+
+KB12 is 17.6237% larger than JBIG1 using JBIG1 as denominator.
+
+KB12 is 18.8077% larger than JBIG2 using JBIG2 as denominator.
+
+To tie JBIG2, reduce current KB12 by `9174/57952`, approximately 15.83%.
+
+The percentage larger than a competitor and percentage reduction required to tie are not symmetric.
+
+### 17.3 Median performance
+
+| Codec | Encode s | Decode s | Enc MB/s | Dec MB/s | Enc RSS MiB | Dec RSS MiB |
+|---|---:|---:|---:|---:|---:|---:|
+| KB12 | 0.6523 | 1.2718 | 2.360 | 1.211 | 1.31 | 1.21 |
+| JBIG1 | 0.1301 | 0.1065 | 11.835 | 14.454 | 1.05 | 1.05 |
+| JBIG2 | 0.2397 | 0.1178 | 6.423 | 13.066 | 1.97 | 1.72 |
+
+| Codec | Enc1 | Dec1 | Enc2 | Dec2 | Enc3 | Dec3 |
+|---|---:|---:|---:|---:|---:|---:|
+| KB12 | 0.6501 | 1.2711 | 0.6523 | 1.2718 | 0.6547 | 1.2731 |
+| JBIG1 | 0.1301 | 0.1065 | 0.1306 | 0.1061 | 0.1296 | 0.1068 |
+| JBIG2 | 0.2397 | 0.1178 | 0.2400 | 0.1176 | 0.2391 | 0.1192 |
+
+The specialized warm-up times were much slower than measured rounds (JBIG1 warm-up 0.5503/0.4487 s; JBIG2 5.3814/0.8399 s). Use medians from measured rounds, not cold timings.
+
+KB12 repeat timing is close to the earlier 0.6564/1.2710 s reference.
+
+JBIG1 and JBIG2 are faster on both encoding and decoding in this run.
+
+JBIG1 is also slightly lower observed RSS than KB12.
+
+There is no claim of a dominant compression/speed/memory tradeoff against specialized codecs yet.
+
+### 17.4 Why JBIG is a better mathematical target
+
+JBIG and JBIG2 generic image coding use causal pixel templates with adaptive binary arithmetic coding, similar in broad modeling principle to KB12.
+
+They also have established techniques such as adaptive template pixels and typical prediction (including repeated scanline treatment), and highly optimized coding engines.
+
+These are research hypotheses for the KB12 gap, not measured attribution of that gap.
+
+Do not assume duplicate-row skipping alone accounts for 9,174 bytes.
+
+Perform controlled ablations to quantify row structure, template quality, probability estimation, and coding overhead separately.
+
+Do not compare JBIG2 lossy symbol substitutions with KB12 exact losslessness.
+
+### 17.5 Evidence and PAQ blocker
+
+Evidence:
+
+```text
+/Users/mymac/K8DNZ-evidence/m8-sr4h-r1.sPdZE5fM
+```
+
+`recovery-report.md`, `results.tsv`, `status.tsv`, installed JBIG sources and binaries, isolated environments, command logs and SHA256SUMS.
+
+All 27 measured roundtrips for KB12/JBIG1/JBIG2 passed, plus warm-ups.
+
+Elapsed 29 seconds for benchmark execution.
+
+PAQ8PX v218 configuration succeeded but compilation failed on GCC-specific flags unsupported by Apple Clang:
+
+```text
+-floop-strip-mine
+-fgcse-sm
+```
+
+This was a portability problem in the comparator, not a K8DNZ failure.
+
+Observed `M8_SR_4H_RECOVERY_EXECUTION=PASS` for completed subset.
+
+## 18. PAQ8PX historical reference — no further active runs
+
+### 18.1 Build history
+
+M8-SR-4H-R2 extracted v218 into
+
+```text
+/Users/mymac/K8DNZ-evidence/m8-sr4h-r2.ViIqWtNS/source
+```
+
+Removed the two GCC-only flags from CMakeLists.txt and saved a diff.
+
+Compilation then reached approximately 77%, failing on two ambiguous `min` calls under Apple's C++ type definitions.
+
+`SimilarityModel.cpp` needed explicit `std::min<size_t>(warmup, MAX_RECORD_LENGTH)`.
+
+`SimilarityModelPair.cpp` needed explicit `std::min<size_t>(warmup, MAX_MATCH_DISTANCE)`.
+
+The final recovery applied those two portability changes and resumed the existing build.
+
+Compilation passed.
+
+A small level-1 encode/decode compatibility control passed.
+
+The intended mathematical algorithm was not changed, but cross-platform equivalence to an unmodified upstream binary was not independently tested.
+
+PAQ v218 level 8 uses substantially more model memory than KB12, according to its own configuration documentation. Actual PAQ RSS is in the local logs if the user retains them; it has not been supplied in the conversation.
+
+Do not assert an observed PAQ memory number without extracting the log.
+
+### 18.2 Completed PBM evidence
+
+Evidence directory:
+
+```text
+/Users/mymac/K8DNZ-evidence/m8-paq-final.QrjPMKVy
+```
+
+The completed level-8 PBM runs produced:
+
+| Image | Compressed bytes | Round 1 enc s | Round 1 dec s | Round 2 enc s | Round 2 dec s | Round 3 enc s | Round 3 dec s |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| PTT5 | 16929 | 25.511061 | 25.373909 | 25.670276 | 25.391870 | 29.356637 | 25.565557 |
+| CCITT1 | 9952 | 22.793167 | 22.839664 | 22.675671 | 22.586906 | 22.454959 | 22.519880 |
+| CCITT2 | 6325 | 22.365927 | 22.023013 | 22.348072 | 22.696251 | 21.999683 | 22.020764 |
+| Total | 33206 | 70.670155 | 70.236586 | 70.694019 | 70.675027 | 73.811279 | 70.106201 |
+
+All nine PBM roundtrips passed exactly, including the PBM header bytes.
+
+The aggregate reduction relative to original raster bytes is 97.8433% (headers are included in the compressed PAQ archives).
+
+Median encoding wall 70.694019 seconds.
+
+Median decoding wall 70.236586 seconds.
+
+Approximate throughput 0.0218 MB/s encode and 0.0219 MB/s decode.
+
+Compared with the separate main KB12 run, the approximate wall-time ratios favor KB12 by 107.7× encode and 55.3× decode.
+
+The PAQ archive is 24,746 bytes smaller than KB12, 42.70% reduction relative to KB12 compressed size.
+
+This is a meaningful compression reference but a very different compute tradeoff.
+
+The PAQ recovery benchmark did not use a dedicated full-image warm-up round like the other benchmarks.
+
+It was not a simultaneous rotated benchmark against KB12, so speed comparisons are cross-run and indicative.
+
+The user reported the output after the three PBM rounds but before a final summary or raw-binary comparison.
+
+It is unknown whether the raw run continued, timed out or was manually stopped.
+
+Do not claim any raw PAQ result or final manifest that was not observed.
+
+The completed TSV rows and first-round packets should already exist if the working directory remains.
+
+Do not start another PAQ run to get a summary.
+
+### 18.3 Owner's scope decision
+
+The owner explicitly requests that additional PAQ runs be postponed for a while.
+
+Keep 33,206 bytes as the historical PBM compression reference.
+
+No PAQ tuning, new PAQ raw tests, or further portability fixes are planned now.
+
+CMIX v21 is out of active scope, not defeated.
+
+The next session should spend reasoning and execution budget on the K8DNZ mathematics, not on installing more codecs.
+
+## 19. CPU and memory resource report
+
+### 19.1 Recovery and evidence
+
+The first resource report extracted all timing rows, then failed at a multiline `median(` call under macOS AWK.
+
+The repair reused the saved TSV and split the three utilization expressions into separate scalar assignments.
+
+No codec was rerun.
+
+The completed report is at
+
+```text
+/Users/mymac/K8DNZ-evidence/m8-resource-final.kcYrRoB1/resource-report.md
+```
+
+The directory contains `resources.tsv` and SHA256SUMS.
+
+### 19.2 Observed resource table
+
+| Codec | Phase | Wall s | User CPU s | System CPU s | Total CPU s | CPU utilization | CPU s/MB | Peak RSS MiB |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| KB12 | encode | 0.6564 | 0.6000 | 0.0000 | 0.6000 | 91.65% | 0.3897 | 1.31 |
+| KB12 | decode | 1.2710 | 1.2200 | 0.0000 | 1.2200 | 95.99% | 0.7924 | 1.21 |
+| gzip9 | encode | 0.2639 | 0.2200 | 0.0000 | 0.2200 | 83.37% | 0.1429 | 0.89 |
+| gzip9 | decode | 0.0475 | 0.0000 | 0.0000 | below resolution | NA | NA | 0.67 |
+| zstd3 | encode | 0.0661 | 0.0000 | 0.0000 | below resolution | NA | NA | 2.67 |
+| zstd3 | decode | 0.0574 | 0.0000 | 0.0000 | below resolution | NA | NA | 1.48 |
+| zstd19 | encode | 1.0752 | 1.0000 | 0.0200 | 1.0200 | 95.59% | 0.6625 | 10.54 |
+| zstd19 | decode | 0.0570 | 0.0000 | 0.0000 | below resolution | NA | NA | 1.45 |
+| zstd22 | encode | 1.3117 | 1.2400 | 0.0300 | 1.2700 | 96.30% | 0.8249 | 10.53 |
+| zstd22 | decode | 0.0573 | 0.0000 | 0.0000 | below resolution | NA | NA | 1.45 |
+| LZMA2 | encode | 1.2768 | 1.1800 | 0.0400 | 1.2200 | 95.55% | 0.7924 | 42.91 |
+| LZMA2 | decode | 0.0617 | 0.0000 | 0.0000 | below resolution | NA | NA | 1.16 |
+| JBIG1 | encode | 0.1301 | 0.0800 | 0.0000 | 0.0800 | 61.50% | 0.0520 | 1.05 |
+| JBIG1 | decode | 0.1065 | 0.0500 | 0.0000 | 0.0500 | 46.94% | 0.0325 | 1.05 |
+| JBIG2 | encode | 0.2397 | 0.1700 | 0.0000 | 0.1700 | 71.10% | 0.1104 | 1.97 |
+| JBIG2 | decode | 0.1178 | 0.0700 | 0.0000 | 0.0700 | 59.40% | 0.0455 | 1.72 |
+
+The zero CPU time lines are genuine values printed by the coarse timer, not evidence of zero processor work.
+
+This handoff intentionally marks them as below resolution for interpretation.
+
+Independently computed medians of user, system, total and utilization may not algebraically sum or divide exactly.
+
+CPU utilization is relative to one logical CPU: approximately 100% denotes one fully occupied logical thread, not all eight logical CPUs.
+
+CPU seconds per MB are CPU time divided by 1.539648 decimal MB.
+
+Peak RSS is observed resident memory of a measured invocation, not worst-case allocation, total process tree memory, or proof of a memory cap.
+
+Do not confuse CPU time with power, energy, temperature, or battery use.
+
+### 19.3 Interpretation for future engineering
+
+KB12 encoding requires less reported CPU time than the high-compression Zstd and LZMA2 configurations on these images.
+
+JBIG is considerably more computationally efficient for these inputs.
+
+KB12 remains small in observed memory; there is no need to expand its model to gigabytes to pursue the next gains.
+
+The owner does not want a performance optimization detour now.
+
+Preserve low memory as a guardrail and report resource regressions when already measured.
+
+Defer detailed profiling, rolling context caches, vectorization, alternate arithmetic kernels, parallel tiles and canonicality optimization to a later performance-focused phase.
+
+Do not strip validation to make benchmark numbers look better.
+
+## 20. Consolidated competitive snapshot (not yet for README)
+
+The following joins sizes measured on the same three raster identities, but performance numbers from separate whole-image benchmark sessions.
+
+| Codec | Total B | Reduction | Enc s | Dec s | Enc RSS MiB | Status |
+|---|---:|---:|---:|---:|---:|---:|---|
+| PAQ8PX v218 -8 PBM | 33206 | 97.8433% | 70.6940 | 70.2366 | unknown here | Historical, parked |
+| JBIG2 generic | 48778 | 96.8319% | 0.2397 | 0.1178 | 1.97 | Verified |
+| JBIG-KIT 2.2 | 49269 | 96.8000% | 0.1301 | 0.1065 | 1.05 | Verified |
+| KB12 | 57952 | 96.2360% | 0.6564 | 1.2710 | 1.31 | Verified development candidate |
+| xz LZMA2 -9e | 79964 | 94.8063% | 1.2768 | 0.0617 | 42.91 | Verified |
+| zstd -22 | 86425 | 94.3867% | 1.3117 | 0.0573 | 10.53 | Verified |
+| zstd -19 | 86590 | 94.3760% | 1.0752 | 0.0570 | 10.54 | Verified |
+| gzip -9 | 106971 | 93.0522% | 0.2639 | 0.0475 | 0.89 | Verified |
+| zstd -3 | 110098 | 92.8491% | 0.0661 | 0.0574 | 2.67 | Verified |
+| CMIX v21 | NA | NA | NA | NA | NA | Excluded |
+
+The project has progressed from the three-image aggregate identity rank baseline of 147,707 bytes to 57,952 bytes.
+
+That is a saving of 89,755 compressed bytes, or approximately 60.77% of the former compressed size.
+
+The raw reduction grew from about 90.41% to 96.2360%.
+
+An increase of 5.83 percentage points in raw reduction is not the same as a 5.83% relative saving of compressed bytes.
+
+The owner explicitly wants to defer README changes until the project is further developed.
+
+Preserve the table in the handoff only.
+
+When a public comparison is eventually authorized, include unfavorable JBIG and PAQ results, all relevant caveats, source/data provenance and exact codec configuration.
+
+Do not report a scratch proof as a production feature.
+
+## 21. Reproduction and permanent evidence map
+
+### 21.1 Canonical paths
+
+All paths below are on the owner's Mac, not on the assistant's current runtime.
+
+Use quoted paths and avoid writing in the saved source directory.
+
+| Evidence | Location under `~/K8DNZ-evidence/` |
+|---|---|
+| Final compressor sources, initial frozen inputs, whole-image comparison | `m8-sr4g.NKFWzY3x` |
+| Main speed/RSS benchmark | `m8-sr4h.DCDovujy` |
+| JBIG recovery and isolated tool environment | `m8-sr4h-r1.sPdZE5fM` |
+| PAQ second source/build attempt | `m8-sr4h-r2.ViIqWtNS` |
+| PAQ completed PBM records | `m8-paq-final.QrjPMKVy` |
+| CPU resource report | `m8-resource-final.kcYrRoB1` |
+
+Temporary experiment paths were under the actual macOS TMPDIR (`/var/folders/nw/36byqj_s4_v5bz8zd_w52_680000gn/T/`).
+
+| Stage | Scratch basename |
+|---|---|
+| M8-SR-1 | `k8dnz-sr1.wwczQBgX` |
+| M8-SR-1B | `k8dnz-sr1b.DdBvGnYV` |
+| M8-SR-2A | `k8dnz-sr2a.0jphaBbd` |
+| M8-SR-2B | `k8dnz-sr2b.MetZd2fw` |
+| M8-SR-3A | `k8dnz-sr3a.2OO27tCZ` |
+| M8-SR-3B | `k8dnz-sr3b.YReBRdEb` |
+| M8-SR-4A | `k8dnz-sr4a.j1liVxlR` |
+| M8-SR-4B | `k8dnz-sr4b.0f5w8uut` |
+| Speed recovery | `k8dnz-speed-resume.y642YRMP` |
+| Continuous experiments | `k8dnz-sr-final.dQiNaf2B` |
+
+Additional historical data roots:
+
+```text
+/tmp/k8dnz-q1-holdout.GR813i
+/tmp/k8dnz-q1-holdout.GR813i/corpus/ptt5
+/tmp/k8dnz-q1.Yrc6gN
+```
+
+The pointer `/tmp/k8dnz-q1-holdout-current` formerly contained the holdout root path.
+
+Never assume these temporary directories survive a reboot or OS cleanup.
+
+### 21.2 Minimal read-only evidence verification
+
+This is a proposed command for the next session. It has not been executed in this handoff.
+
+It performs no encoding, no installation, no Git operation and no repository change.
+
+Run on the original Mac.
+
+```bash
+bash <<'BASH'
+set -euo pipefail
+export LC_ALL=C
+root="$HOME/K8DNZ-evidence"
+for stage in m8-sr4g.NKFWzY3x m8-sr4h.DCDovujy m8-sr4h-r1.sPdZE5fM m8-resource-final.kcYrRoB1; do
+    dir="$root/$stage"
+    test -d "$dir"
+    test -f "$dir/SHA256SUMS"
+    if (cd "$dir" && shasum -a 256 -c SHA256SUMS >/dev/null); then
+        printf '%s: PASS\n' "$stage"
+    else
+        printf '%s: manifest mismatch; stop and inspect\n' "$stage" >&2
+        exit 1
+    fi
+done
+base="$root/m8-sr4g.NKFWzY3x"
+ls -lh "$base/reference/full10.rs" "$base/reference/full12.rs" "$base/reference/full12"
+shasum -a 256 "$base/reference/full10.rs" "$base/reference/full12.rs" "$base/reference/full12"
+for sample in ptt5 ccitt1 ccitt2; do
+    printf '%s ' "$sample"
+    wc -c < "$base/inputs/$sample.bin"
+    shasum -a 256 "$base/inputs/$sample.bin"
+done
+printf 'M8_SR_EVIDENCE_CHECK=PASS\n'
+BASH
+```
+
+Do not add the incomplete PAQ manifest to this strict loop unless its existence and completion have been checked.
+
+A checksum mismatch is a reason to investigate, not overwrite the checksum list.
+
+### 21.3 Minimal exact KB12 reproduction
+
+This uses the preserved executable and three raw files rather than compiling anything new.
+
+The script is optional for the next session; the existing evidence already contains multiple exact replays.
+
+Run it only if re-establishing the reference is useful before a new experiment.
+
+It creates a fresh directory and leaves the original evidence untouched.
+
+```bash
+bash <<'BASH'
+set -euo pipefail
+export LC_ALL=C
+base="$HOME/K8DNZ-evidence/m8-sr4g.NKFWzY3x"
+codec="$base/reference/full12"
+test -x "$codec"
+(cd "$base" && shasum -a 256 -c SHA256SUMS >/dev/null)
+work=$(mktemp -d "${TMPDIR:-/tmp}/k8dnz-kb12-replay.XXXXXXXX")
+printf 'sample\toriginal_B\tpacket_B\treplay\n' > "$work/results.tsv"
+for sample in ptt5 ccitt1 ccitt2; do
+    case "$sample" in
+        ptt5) expected=28267; hash=0ec3a75089bb52342813496b17e51377bc9eba3cb519a444d67025354841d650 ;;
+        ccitt1) expected=18068; hash=b4de070c35e376e891d9da77a07f9f7e9bd269fd5ed51f79181fdc96b8367051 ;;
+        ccitt2) expected=11617; hash=36bef714ea315e8ce5fc521c31d3465f219f1c3c204c60ec75a2aefd17e1fd30 ;;
+    esac
+    raw="$base/inputs/$sample.bin"
+    test "$(shasum -a 256 "$raw" | awk '{print $1}')" = "$hash"
+    test "$(wc -c < "$raw" | tr -d '[:space:]')" -eq 513216
+    dir="$work/$sample"
+    mkdir -p "$dir/clean"
+    "$codec" encode "$raw" "$dir/packet.bin"
+    cmp -s "$dir/packet.bin" "$base/$sample/kb12.bin"
+    test "$(wc -c < "$dir/packet.bin" | tr -d '[:space:]')" -eq "$expected"
+    cp "$codec" "$dir/clean/decoder"
+    cp "$dir/packet.bin" "$dir/clean/packet.bin"
+    (cd "$dir/clean" && ./decoder decode packet.bin restored.bin)
+    cmp -s "$raw" "$dir/clean/restored.bin"
+    printf '%s\t513216\t%d\tPASS\n' "$sample" "$expected" >> "$work/results.tsv"
+done
+awk -F '\t' 'NR>1 {n+=$2;b+=$3;c++} END {if(c!=3||n!=1539648||b!=57952)exit 1;printf "Original=%d compressed=%d reduction=%.4f%%\n",n,b,100*(1-b/n)}' "$work/results.tsv"
+printf 'Evidence: %s\nKB12_REFERENCE_REPLAY=PASS\n' "$work"
+BASH
+```
+
+The clean directory test is evidence that the ordinary CLI needs only the decoder and packet. It is not an operating-system sandbox; inspect the code for any absolute file access when formally auditing independence.
+
+### 21.4 Rebuild the saved codec if necessary
+
+The actual scratch programs were compiled with `rustc --edition=2021 -O` and the BLAKE3 rlib available in the repository release dependency directory.
+
+Do not run a broad Cargo build just because a preserved executable works.
+
+If the executable is missing or a fresh variant is required, use the current toolchain and a matching BLAKE3 library.
+
+The proposed script below checks build success and then verifies the first image packet against the actual saved packet, rather than assuming that a compatible compile preserves behavior.
+
+Do not overwrite `full12` in the archive.
+
+```bash
+bash <<'BASH'
+set -euo pipefail
+root="$HOME/Desktop/K8DNZ"
+base="$HOME/K8DNZ-evidence/m8-sr4g.NKFWzY3x"
+deps="$root/target/release/deps"
+work=$(mktemp -d "${TMPDIR:-/tmp}/k8dnz-kb12-build.XXXXXXXX")
+cp "$base/reference/full12.rs" "$work/full12.rs"
+compiled=0
+for lib in "$deps"/libblake3-*.rlib; do
+    test -f "$lib" || continue
+    if rustc --edition=2021 -O -L "dependency=$deps" --extern "blake3=$lib" "$work/full12.rs" -o "$work/full12" > "$work/build.log" 2>&1; then
+        compiled=1
+        printf '%s\n' "$lib" > "$work/blake3-library.txt"
+        break
+    fi
+done
+if (( compiled == 0 )); then
+    printf 'BLOCKED: no compatible existing BLAKE3 rlib\n' >&2
+    if [[ -f "$work/build.log" ]]; then tail -n 15 "$work/build.log"; fi
+    exit 1
+fi
+"$work/full12" encode "$base/inputs/ptt5.bin" "$work/ptt5.kb12"
+cmp -s "$work/ptt5.kb12" "$base/ptt5/kb12.bin"
+"$work/full12" decode "$work/ptt5.kb12" "$work/ptt5.restored"
+cmp -s "$work/ptt5.restored" "$base/inputs/ptt5.bin"
+shasum -a 256 "$work/full12.rs" "$work/full12"
+printf 'Build and reference replay: PASS\nEvidence: %s\n' "$work"
+BASH
+```
+
+Compiler/target changes can alter executable hashes while preserving packet bytes. Record both separately.
+
+A failed source build does not disprove the saved benchmark.
+
+### 21.5 Commands for prior-stage reconstruction
+
+If the older scratch source remains, compile it separately rather than extracting new helpers blindly.
+
+The exact command-line interface for cost-only scratch drivers was not preserved in the terminal output here. Inspect their `main` functions and saved TSV instead of inventing arguments.
+
+Known K8Q1 interface:
+
+```text
+vision_m8_conditional encode numeric|pair|gamma|q0-numeric|q0-pair INPUT OUTPUT
+vision_m8_conditional decode PACKET OUTPUT
+```
+
+Known layout helper interface:
+
+```text
+layout forward|inverse 1|6 INPUT OUTPUT
+```
+
+Known K8CP, K8BP, KB10 and KB12 interface:
+
+```text
+codec encode INPUT OUTPUT
+codec decode PACKET OUTPUT
+```
+
+Known split driver includes `score INPUT` and actual encode/decode operations; inspect exact source for syntax.
+
+All original K8Q1 source references are provided in the appendix.
+
+The M8-SR-1 cost driver used extracted Binomial, History and mask helpers; it must pin the source hash before relying on private implementation functions.
+
+The earlier extraction of the conditional source excluded the final extra blank line before the closing Markdown fence.
+
+Reproducing the original K8Q1 conditional CLI should use the live repository's existing release example if available.
+
+Do not assume the new scratch codecs already exist inside `crates/k8dnz-core`.
+
+### 21.6 Compact next-session upload preparation
+
+The next Work model should receive actual saved scratch sources, not only this mathematical description.
+
+The following is an optional compact collection of evidence. It does not create a new codebundle or modify the repository.
+
+It excludes third-party build directories, full repetitive run logs, and raw inputs by default.
+
+The SHA-256 identities in this handoff permit the next model to verify the real files later on the Mac.
+
+The script has not been run here and intentionally skips missing optional earlier-stage files.
+
+```bash
+bash <<'BASH'
+set -euo pipefail
+export LC_ALL=C
+base="$HOME/K8DNZ-evidence/m8-sr4g.NKFWzY3x"
+root="$HOME/K8DNZ-evidence"
+work=$(mktemp -d "$root/m8-next-session.XXXXXXXX")
+mkdir -p "$work/sources" "$work/reports"
+cp "$base/reference/full10.rs" "$base/reference/full12.rs" "$base/reference/binary.rs" "$work/sources/"
+for dir in "$base/reference"/k8dnz-sr*; do
+    [[ -d "$dir" ]] || continue
+    name=$(basename "$dir")
+    mkdir -p "$work/sources/$name" "$work/reports/$name"
+    for file in "$dir"/*.rs; do
+        [[ -f "$file" ]] || continue
+        cp "$file" "$work/sources/$name/"
+    done
+    for file in "$dir"/*.tsv "$dir"/summary.txt; do
+        [[ -f "$file" ]] || continue
+        cp "$file" "$work/reports/$name/"
+    done
+done
+cp "$base/reference/results.tsv" "$work/reports/final-compression.tsv"
+cp "$base/reference/summary.txt" "$work/reports/final-compression.txt"
+cp "$base/results.tsv" "$work/reports/whole-image-comparison.tsv"
+cp "$base/summary.txt" "$work/reports/whole-image-comparison.txt"
+for entry in m8-sr4h.DCDovujy m8-sr4h-r1.sPdZE5fM m8-resource-final.kcYrRoB1 m8-paq-final.QrjPMKVy; do
+    dir="$root/$entry"
+    [[ -d "$dir" ]] || continue
+    mkdir -p "$work/reports/$entry"
+    for file in "$dir"/*.tsv "$dir"/*report.md "$dir"/environment.txt "$dir"/executables.sha256; do
+        [[ -f "$file" ]] || continue
+        cp "$file" "$work/reports/$entry/"
+    done
+done
+shasum -a 256 "$base/inputs/ptt5.bin" "$base/inputs/ccitt1.bin" "$base/inputs/ccitt2.bin" > "$work/input-hashes.txt"
+(cd "$work" && find sources reports -type f -exec shasum -a 256 {} \; && shasum -a 256 input-hashes.txt) > "$work/SHA256SUMS"
+tar -czf "$work.tar.gz" -C "$work" sources reports input-hashes.txt SHA256SUMS
+printf 'Compact handoff files: %s\nArchive: %s.tar.gz\n' "$work" "$work"
+BASH
+```
+
+A tarball may be less convenient for document indexing than separate `.rs` and `.tsv` files. Supply the important files separately when possible.
+
+If the next model lacks the ability to read a tarball, upload the `full12.rs` file directly.
+
+## 22. The central mathematical question: can arbitrary data be made more image-like?
+
+### 22.1 The information-theoretic boundary
+
+Let X be a discrete random variable representing an N-byte file and T a fixed bijection on N-byte strings.
+
+Then the distribution of Y=T(X) is a relabeling of the distribution of X.
+
+Consequently `H(Y)=H(X)`.
+
+An invertible transform does not reduce the total Shannon entropy of the complete random object.
+
+It can make the distribution more convenient for a particular restricted predictor or coding model.
+
+This is why residual prediction, bitshuffle, Burrows-Wheeler-like reordering, and color decorrelation can help a real compressor without violating information theory.
+
+For a data-dependent transform T indexed by a parameter theta, the complete decoder must know theta or derive it from already-known state.
+
+If theta is free per file, store it and charge it.
+
+If a learned table is source-specific, transmit it or derive it causally.
+
+If multiple candidate transforms are tried, count their selector and encoder search cost.
+
+The model may reuse fixed public algorithm code without charging its source length for every packet, provided the same convention applies to competitors.
+
+It may not hide input-specific information in an allegedly fixed decoder.
+
+### 22.2 Counting bound
+
+There are `2^(8N)` possible N-byte inputs.
+
+There are only `sum_{k=0..M} 2^k = 2^(M+1)-1` distinct binary strings of length at most M.
+
+For M substantially less than 8N, no injective encoder can send every N-byte input to at most M bits.
+
+For example at 95% reduction, M is around 0.05*8N; the count of short possible encodings is exponentially smaller than the count of arbitrary inputs.
+
+Lossless compression necessarily favors structured subsets and expands or bypasses some others.
+
+The research objective is to make more real data predictable under a compact decoder-side model, not to find a reversible representation that compresses all possible input strings.
+
+### 22.3 Why black-and-white can work so well
+
+The current input is a real one-bit document raster.
+
+Its background, repeated line patterns, text strokes and neighboring pixels have physical regularity.
+
+A causal neighborhood is a high-value description of the next bit.
+
+The conditional entropy `H(B_i|neighborhood)` can be far smaller than the marginal entropy `H(B_i)`.
+
+The ideal identity
+
+```text
+I(B_i;C_i) = H(B_i) - H(B_i|C_i)
+```
+
+shows the information supplied by context C_i.
+
+A text file interpreted as a raster at an arbitrary width has no necessary physical relation between neighboring rows.
+
+The byte bitplanes may still have structure (ASCII high bits, common values, repeated columns, record layouts).
+
+The next model should find those structures using causal statistical evidence rather than imposing a convenient image size.
+
+### 22.4 Reversible geometry is a graph over positions
+
+A virtual image is an assignment of source symbols to lattice positions.
+
+A context template is a graph of dependencies between already-visited positions and the next symbol.
+
+The same graph can be expressed directly using linear offsets; pixels are not required.
+
+For fixed row-major width W, a neighbor `(dy,dx)` often corresponds to lag `dy*W-dx`, with row-boundary handling.
+
+Reordering the source changes which dependencies become adjacent.
+
+If two layouts define identical causal dependencies, identical state transitions and equal metadata, they must have identical coding costs.
+
+A colored visualization that leaves those dependencies unchanged cannot supply a new information advantage.
+
+The meaningful optimization is choosing a dependency graph and predictor that match the source distribution with low description cost.
+
+### 22.5 Why color might still be useful
+
+A binary representation forces symbols into a sequence of yes/no decisions.
+
+A color-index representation permits a categorical alphabet of size K, whose states may have richer structure than individual bits.
+
+For K=4, each label represents two bits.
+
+For K=16, each label represents four bits.
+
+For K=256, each label can represent one byte.
+
+A color-pair representation can group related symbols and model their dependencies jointly.
+
+Color channels may offer common-mode and differential coordinates, useful if the underlying data actually obeys such relationships.
+
+Adaptive categorical probabilities can capture a distribution not conveniently represented by one isolated binary context per bit.
+
+None of these advantages comes from RGB magnitudes alone.
+
+A palette index can be encoded without materializing its RGB display values.
+
+If a color label is a deterministic function of already-known context, it provides no additional information in an ideal unrestricted model, but it can change finite model generalization and parameter sharing.
+
+This is a serious avenue to investigate using the original emission geometry.
+
+## 23. Exact candidate color representations
+
+All candidates in this section are PROPOSED. None has been implemented or measured in this session.
+
+Use the simplest useful candidates first. Do not turn this list into a huge grid of experiments.
+
+### 23.1 Indexed color from packed data
+
+Choose alphabet K=2^b for b in {1,2,4,8}.
+
+Partition original bits in MSB-first order into symbols S_i of b bits.
+
+For N original bytes and b dividing 8, there are exactly `8N/b` symbols with no padding.
+
+Assign each symbol a distinct fixed display label, possibly an authorized Cadence pair if K<=128 and the palette has at least K unique pairs.
+
+For b=8 the existing fixed 128-pair palette is insufficient; choose a different proven alphabet or use two seven-or-fewer-bit sublabels with full accounting.
+
+The payload remains the sequence of indices S_i.
+
+The RGB values need not appear in the packet.
+
+Inversion is direct index-to-bits.
+
+Baseline: the exact same numeric index sequence and same categorical predictor without RGB labels.
+
+Prediction: identical packet length under a mere bijective relabeling and a correspondingly relabeled model.
+
+A nonzero gain would have to originate in a feature that uses label geometry, in model parameter sharing, or in changed coding order, not the label's name.
+
+### 23.2 A categorical coder for a virtual color image
+
+For K=4 or 16, define a context C based on a bounded subset of already-known neighboring symbols.
+
+Maintain adaptive count vector `n[c][0..K-1]`, initialized positively.
+
+Compute cumulative frequency
+
+```text
+F_c(s) = sum_{j<s} n[c][j]
+T_c = sum_{j=0..K-1} n[c][j]
+```
+
+With arithmetic interval `[lo,hi]` and R=hi-lo+1, code symbol s into
+
+```text
+new_lo = lo + floor(R*F_c(s)/T_c)
+new_hi = lo + floor(R*(F_c(s)+n[c][s])/T_c) - 1
+```
+
+The decoder finds the unique subinterval containing its code register, then updates the same counts.
+
+Positive counts and a sufficiently large interval guarantee a nonempty subinterval.
+
+Bound cumulative totals and use wide integer intermediates.
+
+A naive full-neighbor categorical context has K^m possibilities for m neighbors.
+
+For K=16 and m=12, that is 2^48 contexts, clearly infeasible.
+
+Instead start with a small context or hashed/coarsened features and dense fallback.
+
+Example: K=4 and 3 neighboring labels produces 64 contexts ×4 counts, only 256 counters.
+
+Example: K=16 and 2 neighbors produces 256 contexts ×16 counts, 4096 counters.
+
+Test exact bytes and model memory, not only abstract entropy estimates.
+
+### 23.3 Binary decomposition versus native categorical coding
+
+For S=(b0,...,b_(k-1)), the chain rule is
+
+```text
+H(S|C)=sum_j H(b_j|C,b_0,...,b_(j-1))
+```
+
+A binary coder that conditions each next bit on the symbol prefix can represent the same joint probability law as a categorical coder.
+
+A naive binary model that omits the prefix may be weaker.
+
+Compare these two equivalent factorizations with matched probability parameters before attributing a gain to color.
+
+The initial binary reference uses physical neighbor bits, not a full categorical-symbol prefix tree.
+
+A grouped-symbol model may improve or worsen finite estimation efficiency.
+
+Use small K first; avoid allocating massive context tables.
+
+### 23.4 Pair labels representing two adjacent symbols
+
+Let U_i and V_i be adjacent 4-bit nibbles or two successive 8-bit bytes.
+
+A pair representation `P_i=(U_i,V_i)` preserves all information.
+
+For two nibbles, P_i has 256 possible labels.
+
+The existing fixed 128-pair palette cannot represent all 256 without an additional binary choice.
+
+A feasible small starting alphabet is two 3-bit symbols (64 pairs), but 3 does not divide 8, so a general packet needs precise tail-bit accounting.
+
+Alternatively use two 2-bit symbols (16 joint labels), which divides the byte stream cleanly.
+
+Or model two successive 4-bit symbols separately, keeping their joint statistical dependence instead of demanding one native label for each 8-bit pair.
+
+Measure `H(U,V|C)` relative to `H(U|C)+H(V|C)`; the potential saving from conditional dependence is `I(U;V|C)`.
+
+A simple exact pair coder uses
+
+```text
+P(U,V|C)=P(U|C)*P(V|U,C)
+```
+
+The decoder reconstructs U first and V second.
+
+This structure maps naturally to the ordered A/C notion, but is not itself a new physical emission mechanism.
+
+Compare against ordinary numeric pair conditioning with the same capacity and update budget.
+
+### 23.5 Common-mode and difference coordinates
+
+The physical WaveB seed shifts motivate a modular common/difference representation.
+
+For arbitrary numerical symbols u,v in Z/MZ, an invertible transform is
+
+```text
+s=u
+d=(v-u) mod M
+```
+
+Inverse:
+
+```text
+u=s
+v=(s+d) mod M
+```
+
+This transform is bijective for every positive M.
+
+It is useful if v is often close to u or has a predictable relation to it.
+
+Another reversible lifting transform is
+
+```text
+d=(v-u) mod M
+s=(u+floor(d/2)) mod M
+u=(s-floor(d/2)) mod M
+v=(u+d) mod M
+```
+
+Use d represented in a fixed canonical integer range; define floor consistently.
+
+By contrast the symmetric transform `(u+v,u-v) mod M` has determinant -2 and is not invertible over even M without a parity/branch bit or restricted domain.
+
+That is especially relevant when M is a power of two, as in fixed-point turns.
+
+Do not introduce an ambiguous half-turn coordinate and assume it is lossless.
+
+The physical seed-to-pair map can legitimately have aliases; a general-purpose data transform cannot discard their distinguishing information.
+
+### 23.6 Color decorrelation for actual RGB sources
+
+For real 8-bit RGB samples, one reversible transform is
+
+```text
+Y=G
+D_R=(R-G) mod 256
+D_B=(B-G) mod 256
+```
+
+Inverse adds G modulo 256 to both differences.
+
+If color channels are correlated, the differences may be more concentrated.
+
+There is no loss of chromatic information.
+
+Compare ordinary RGB direct coding, channel planes, and this transform using identical backend budgets.
+
+For genuine image data, row prediction and cross-channel conditioning may combine productively.
+
+For arbitrary byte triples treated as pseudo-RGB, correlation is not guaranteed.
+
+Do not claim this method creates natural chromatic structure in arbitrary bytes.
+
+### 23.7 Reversible hue-index mapping
+
+The accepted palette is based on exact integer RGB wheel quantization.
+
+For a valid saturated wheel color, use the existing `hue()` integer function, not approximate HSV conversion.
+
+The RGB wheel contains a restricted subset of RGB triples.
+
+A hue index cannot stand in for arbitrary 24-bit RGB data without extra residual information.
+
+A fixed finite table from unique authorized pairs to integer labels is exact within that table.
+
+If using nearest palette projection for arbitrary colors, transmit an exact residual and the selector.
+
+For example `(raw XOR palette_pair)` is invertible given the pair index and full residual.
+
+Its complete cost must beat directly coding raw data; otherwise reject the projection.
+
+Do not let a display colorspace conversion change codec bytes.
+
+### 23.8 A rank field with more than two values
+
+Earlier K8Q1 rank maps are a natural intermediate general-data representation.
+
+Instead of only binary correct/miss indicator, use categorical buckets such as
+
+```text
+bucket0: rank 0
+bucket1: rank 1
+bucket2: rank 2..3
+bucket3: rank 4..7
+bucket4: rank 8..15
+bucket5: rank 16..31
+bucket6: rank 32..63
+bucket7: rank 64..127
+bucket8: rank 128..255
+```
+
+For bucket k>0, emit the exact offset within its interval.
+
+For the example intervals, offset widths are 0,1,2,...,7 bits.
+
+Encode buckets adaptively with a small categorical model or a binary tree of choices.
+
+Encode offsets directly or using a conditional model if justified.
+
+This is related to Gamma coding but permits context-dependent probability estimates for each bucket.
+
+Colorize each bucket as one fixed pair label for visualization or as a model feature.
+
+The actual gain must be compared with an identical numeric bucket coder.
+
+A rank map of ordinary text or records may expose predictable structure not obvious in the original byte image.
+
+This is likely a more useful first general-data color experiment than expanding arbitrary bytes into six RGB bytes.
+
+### 23.9 Joint event/exception maps
+
+For causal rank sequence R, write the rank-zero indicator B and positive tail T.
+
+The exact factorization is
+
+```text
+P(R)=P(B)*P(T|B)
+```
+
+K8Q1 uses a weight-based combinatorial mask code for B and Gamma/Numeric tails.
+
+A structural binary model could replace only the mask backend while preserving the positive-rank grammar.
+
+Possible source-derived contexts:
+
+- previous indicators;
+- local rank classes;
+- preceding decoded byte classes;
+- repeated record position;
+- a causal lag chosen before the current symbol;
+- packet position class known to the decoder.
+
+For a colored event map, label more than two exception classes and encode them jointly.
+
+The decoder must recover the current rank (or exact tail symbol) before using the actual byte in future contexts.
+
+A design that compresses all B first and all T later cannot use future decoded bytes as mask contexts unless those bytes are already derivable.
+
+This causal dependency is a key potential pitfall.
+
+A block can use indicator-only causal contexts for its full mask, then decode tails and recover source bytes; or interleave mask and tail per rank.
+
+Compare both with full framing cost; do not allow unavailable contexts in the mask-only stream.
+
+### 23.10 Pair emissions as physical feature vectors
+
+Let P_t be an authorized emission at known time and fixed seed.
+
+Its exact hue coordinates or integer pair ID can serve as a deterministic feature F_t.
+
+A model may combine F_t with a data context C_t.
+
+A field feature may be useful as a parameter-sharing scheme or periodic phase prior if it correlates with source structure.
+
+If F_t is a fixed deterministic function of t, then conditioning on t already determines F_t.
+
+Thus no extra Shannon information is created; an improvement is due to the model's representation of time or data.
+
+A fair control replaces F_t by an equivalent closed-form integer calculation. It must give identical outputs.
+
+A second control uses generic periodic features with equal state and selector cost.
+
+If a fixed Cadence field beats those controls on fresh data, this would be evidence for a useful field-derived inductive bias, not a violation of entropy bounds.
+
+If it ties a simple generic phase feature, preserve the physical interpretation but do not claim unique compression improvement.
+
+## 24. Proposed primary mathematical work: improve KB12 efficiently
+
+The owner wants compression first. The following are bounded research candidates, not instructions to implement every variant immediately.
+
+The next model should independently assess them and select the smallest high-value experiment.
+
+### 24.1 First inspect context utilization
+
+The exact sizes are known; the cause of the remaining gap is not.
+
+Add a scratch-only diagnostic pass that uses the unchanged KB12 context extraction and count updates but accumulates a compact ledger.
+
+Record only aggregate or histogram-level information:
+
+- Total pixels.
+- Number of contexts visited.
+- Histogram of occurrence counts per context.
+- Number of contexts observed once, twice, 3–7, 8–31, 32–127, and more.
+- Total zero/one count per context.
+- Sum of approximate ideal log losses for KB10 and KB12.
+- Aggregate arithmetic output bytes for each model.
+- Cost by row class or fixed band (not full per-pixel log).
+- Number of repeated whole rows, blank rows, and rows identical to one of a few fixed prior rows.
+- Number of transitions per row and distribution of vertical XOR population.
+- Model count saturation/rescaling frequencies.
+- Marginal behavior at row boundaries.
+
+Analysis-only floating point logs may be used in a diagnostic evaluator if clearly outside core codec logic, but the implemented predictive path stays integer-only. If following the project no-float discipline strictly across experiments, use deterministic fixed-point log estimates or exact integer arithmetic cost.
+
+The strongest preference is to measure actual arithmetic-coded bytes with a count-only sink or ordinary packet output, not to rely exclusively on approximate log loss.
+
+This diagnostic should not change output packets.
+
+Run it once on the three development images before selecting model variants.
+
+Do not emit 12 million log lines.
+
+### 24.2 Hierarchical context smoothing (high priority)
+
+Define a full 12-bit context c and its 10-bit parent p obtained by removing the outermost two bits from the second prior row.
+
+Both models are updated causally after every bit.
+
+Let
+
+```text
+q12 = n1_12/(n0_12+n1_12)
+q10 = n1_10/(n0_10+n1_10)
+```
+
+A simple interpolation is
+
+```text
+q = (a*q12 + b*q10)/(a+b)
+```
+
+with small fixed positive integers a,b.
+
+A more adaptive interpolation uses the child count as reliability:
+
+```text
+q = (m*q12 + lambda*q10)/(m+lambda)
+```
+
+where m is a deterministic confidence count and lambda a fixed regularization weight.
+
+Do not naively use rescaled total count as lifetime occurrence count if the intended confidence is sample history; define which count is used and cap it.
+
+Represent probabilities using exact rational arithmetic or fixed denominator F (e.g. 4096).
+
+For an integer weight `w` in [0,F], a fixed-point mixture can be
+
+```text
+p12 = clamp(floor(F*n1_12/(n0_12+n1_12)),1,F-1)
+p10 = clamp(floor(F*n1_10/(n0_10+n1_10)),1,F-1)
+p = clamp(floor((w*p12+(F-w)*p10)/F),1,F-1)
+```
+
+Feed `(F-p,p)` to the arithmetic splitter.
+
+Use widened products; integer rounding must match both sides.
+
+A small predefined set of weights such as 1/2 and reliability-based child preference can be evaluated; choose at most two or three candidates first.
+
+Baseline: exact KB12 and exact KB10.
+
+Control: fixed weighting with the same extra table allocation.
+
+Metric: actual packet bytes including selector, with full exact replay for the finalist.
+
+Hypothesis: rare child contexts borrow statistical strength from the simpler parent; common child contexts specialize.
+
+This could improve coding without adding more raw context dimensions.
+
+### 24.3 Probability prior and rescaling (high priority)
+
+KB12 initializes `(1,1)` and halves counts at total 256.
+
+The Krichevsky–Trofimov estimator uses prior half counts, equivalent to odd integer counts `2n0+1`, `2n1+1` in an unrescaled model.
+
+Initialize effective counts (1,1) and increment the observed count by 2 instead of 1 to implement this initial prior shape with integers.
+
+When combining with rescaling, specify the threshold and how half-count behavior is preserved; this is a new adaptive heuristic rather than exact KT over the entire file.
+
+The two explicit questions are initial confidence and memory/forgetting horizon.
+
+Do not jointly sweep both over many values.
+
+Proposed first screen: current reference, KT-like prior with matched approximate memory horizon, and one alternate rescale threshold chosen before evaluation.
+
+Keep arithmetic coder and neighborhood fixed.
+
+If a gain appears, separate prior effect from rescale effect with a single follow-up ablation.
+
+A longer horizon might better learn a stationary document but adapt more slowly to changing regions.
+
+A shorter horizon might respond faster to local changes but repeatedly relearn stable probabilities.
+
+Use evidence by row band to choose the direction, not intuition alone.
+
+### 24.4 Repeated-row prediction (high priority)
+
+Let row R_j contain W bits.
+
+At the start of row j, previous rows are available to the decoder.
+
+A mode flag e_j can denote whether `R_j == R_(j-1)`.
+
+If e_j=1, reconstruct the complete row by copying.
+
+If e_j=0, code the row normally.
+
+The encoder has inspected the current row to choose e_j, so the flag must be transmitted or encoded in a shared grammar.
+
+The decoder cannot know equality before decoding the row unless the flag is present.
+
+If the row is copied, update pixel context counts as if its bits had been decoded, or define a deliberate skip-update policy used on both sides.
+
+These two policies need not have the same future model statistics.
+
+Measure them independently only if needed.
+
+For an equality fraction f, ideal flag cost is approximately `H_2(f)` bits per row with an adapted flag model.
+
+Savings arise when the removed pixel code cost of repeated rows exceeds flag and update/format overhead.
+
+If repeated white rows already cost almost nothing under KB12, explicit row flags might lose.
+
+Compute the exact theoretical opportunity before building a mode.
+
+Consider repeated previous row and all-zero row as distinct modes only if the diagnostic shows enough additional benefit to justify a selector.
+
+Do not include arbitrary longest-match searches across the image in the first experiment.
+
+### 24.5 Vertical residual context (medium priority)
+
+Let `e_i = b_i XOR b_(i-W)` with zero prior for the first row.
+
+The transform is causal and invertible.
+
+A context over residual bits may better distinguish edges and changes between scanlines.
+
+The existing raw-pixel context already incorporates the above bit, so a naive residual coding with identical transformed conditioning could be equivalent or worse.
+
+Test two separate variants:
+
+1. Predict residual e_i using causal residual neighbors.
+2. Keep raw bit b_i as coded symbol and add a feature summarizing already-known vertical differences.
+
+Variant 2 is not a separate transform; it changes probability conditioning.
+
+A predictor that simply swaps zero and one labels depending on the above bit, with exactly corresponding model states, may produce identical information lengths.
+
+Use an equal-state control to distinguish a label flip from a genuine model improvement.
+
+### 24.6 Edge and run context (medium priority)
+
+Instead of enumerating all large neighborhoods, define a small causal edge class.
+
+Examples:
+
+- whether left and above agree;
+- whether above and upper-left agree;
+- local transition count;
+- clipped current horizontal run length;
+- whether two previous rows agree in a small window;
+- a signed or categorical edge orientation computed from known bits.
+
+A run-length bucket may be `0,1,2,3,4–7,8–15,16+`.
+
+For a binary source, long runs can make one conditional probability very high.
+
+A separate run model can share information across rare 12-bit contexts.
+
+Mix with the local model only if it lowers actual bytes.
+
+Avoid multiplying all features into a Cartesian product that destroys sample efficiency.
+
+### 24.7 Adaptive template pixel (medium priority)
+
+JBIG-style coding uses selected local templates; an additional offset can capture patterns beyond a small stencil.
+
+A K8DNZ candidate could replace one existing offset with a single candidate from a short, predefined set (e.g. previous row farther left/right).
+
+Do not scan hundreds of offsets on these three images.
+
+If the encoder chooses an offset using the whole input, it must store a profile ID.
+
+If chosen adaptively, the choice must depend only on past decoded pixels and deterministic statistics.
+
+Use the same number of contexts and count cells across controls.
+
+A gain from exchanging a neighbor is different from a gain from adding more state.
+
+### 24.8 Context mixing without large models (medium priority)
+
+PAQ establishes a high compression reference using much more sophisticated context mixing.
+
+We need not reproduce PAQ's complexity or memory footprint to test a useful small mixture.
+
+Define perhaps three expert predictions:
+
+- local KB12 neighborhood;
+- coarser parent neighborhood;
+- run/vertical-change expert.
+
+Combine probabilities with deterministic integer weights, initially fixed.
+
+For adaptive weights, use a bounded update based on the error of each expert after seeing the actual bit.
+
+An example safe conceptual rule is choosing among a few experts based on a recent causal loss ledger.
+
+A Bayesian mixture or fixed-share update can be analyzed, but implement in fixed-point with explicit underflow and normalization bounds.
+
+If using gradient-like updates, define saturating integer weights and avoid instability at probabilities near zero.
+
+Do not build an elaborate neural network for this first research step.
+
+The target is measurable compression improvement with kilobytes to low megabytes of state.
+
+### 24.9 Change arithmetic coder only after attribution
+
+A different arithmetic/range implementation may improve speed or finite precision overhead.
+
+The current range coder is already close to information-theoretic cost on a well-modeled stream.
+
+The 9,174-byte gap to JBIG2 is unlikely to be explained solely by a few termination bits per complete packet; investigate probabilities first.
+
+Do not claim the model is superior from a faster implementation of the same probability law.
+
+If a later coder replacement changes rounding, compare actual lengths under the exact same probability sequence.
+
+## 25. A rigorous Cadence-specific research track
+
+The original vision remains the long-term purpose. The binary codec is a research discovery, not a replacement for the physical model.
+
+We should not drift into simply building a generic image compressor forever.
+
+The next model needs to identify a mathematically credible connection between ordered color emissions and data-conditioned probability structure.
+
+### 25.1 Separate three kinds of claims
+
+Claim A: a reversible ordinary transform improves a compressor.
+
+Claim B: a predictor or probability model improves a particular data type.
+
+Claim C: a construction derived specifically from Cadence emissions adds value over mathematically matched generic controls.
+
+A or B can succeed without C.
+
+The current best KB12 demonstrates B on monochrome data.
+
+The M8-SR-1/2 results demonstrate A for selected files, not a broad transform gate.
+
+The prior field-anchor test was a negative C result under its mask grammar.
+
+A successful new color representation needs clear attribution among these categories.
+
+### 25.2 Fixed field labels as context pooling
+
+Let `c` be a raw binary or categorical context, and `phi(c)` map it into a fixed field-derived feature class.
+
+Train/adapt counts for the coarse class `phi(c)` causally.
+
+This pools multiple raw contexts into the same statistical group.
+
+If grouped contexts share similar next-symbol probabilities, pooling can reduce estimation overhead.
+
+If they have different probabilities, pooling incurs bias.
+
+For any fixed partition g:
+
+```text
+H(X|g(C)) >= H(X|C)
+```
+
+because g(C) discards information.
+
+However finite-sample model loss can decrease through reduced complexity.
+
+The objective is not to reduce ideal conditional entropy by throwing information away, but to reduce adaptive estimation regret more than the conditional information loss.
+
+Field-derived groupings based on common hue/differential hue could be tested if each mapping is exact and cheap.
+
+Control: group by ordinary numeric categories with the same number of groups and comparable size distribution.
+
+Control: randomly permute group labels without changing membership (should tie).
+
+Control: one predeclared generic equal-size membership permutation (tests grouping structure).
+
+Do not tune many arbitrary seeds and then compare with one weak generic grouping.
+
+### 25.3 A meaningful use of opposite-side relationships
+
+The original field evaluates two opposite positions at the same absolute time.
+
+The Triangle2 pair exhibits coordinated common and differential components.
+
+A data model could map a pair of related ranks, residual classes or adjacent symbols into a shared/common coordinate and a difference coordinate.
+
+The question is whether the source has strong dependencies along that decomposition.
+
+The ordinary modular lifting transform from section 23.5 is a necessary numeric control.
+
+A field-derived pair mapping must be a bijection on the used alphabet or have explicitly coded alias distinctions.
+
+A static bijection alone cannot change an ideal joint model.
+
+Test whether the field coordinates make a restricted conditional model cheaper, e.g. one small model for common coordinate and one for differential coordinate.
+
+If a generic pair-difference map performs equally well, attribute the improvement to decorrelation rather than the specific field.
+
+### 25.4 Emission timing as a deterministic positional feature
+
+Use one-based authorized emission n as a position-class feature where appropriate.
+
+The reference `tick=256n` and Triangle2 phase laws are deterministic.
+
+A field feature might represent periodic structure in file records or bitplane positions.
+
+Compare to direct `i mod p` features with equal cardinality.
+
+Do not equate arbitrary data offset i with physical tick unless the recipe explicitly specifies the mapping.
+
+Do not call a nonlanding field sample an emission.
+
+A width/period choice needs selector cost if file dependent.
+
+If a common period is known from an input format or packet header, using it is legitimate if the decoder knows it too.
+
+The color sequence has finite period under the fixed recipe. Long input sequences repeat its features; they do not generate arbitrary unique addresses.
+
+### 25.5 Causal data-driven state without altering the physical reference
+
+It may be tempting to feed data directly into orbit velocities or field seeds at every step.
+
+That would change the machine's fixed calibrated behavior and could become a hidden data channel.
+
+Instead preserve the physical engine and use a separate codec adapter that derives a state feature from already decoded data.
+
+For example an allowed seed choice could be a deterministic function of prior symbols, if the rule and state are known to both sides and valid emissions are still authorized.
+
+But this is a new recipe family, not the original vision's confirmed motion.
+
+Do not begin such an extension without a clear mathematical reason and a control showing that an equivalent generic recurrence is less effective.
+
+If actual input information selects among seeds, charge that selection or prove it is derivable from past state.
+
+### 25.6 Native emission schedule versus probability coding
+
+A schedule of selected emission times can reconstruct symbols only when the schedule is transmitted or generated by a lawful shared rule.
+
+An increasing schedule with k positions among H candidates has at most `binomial(H,k)` choices, subject to symbol collisions and reachability.
+
+Its combinatorial selector cost is at least `log2 binomial(H,k)` in the worst fixed-width case when all such choices are used.
+
+Actual encoded data may concentrate on a much smaller subset, in which case an adaptive schedule model can be useful.
+
+But unrestricted first-future-hit schedule search cannot be treated as free time.
+
+The earlier native M8 results should remain a separate restricted-domain benchmark.
+
+The most useful bridge to KB12 may be conditional prediction of event/exception positions rather than replaying arbitrary byte strings from six-byte colors directly.
+
+### 25.7 A candidate falsification sequence
+
+Before any new native field codec:
+
+1. Derive exact finite alphabet size and aliases for the proposed recipe.
+2. Specify the source symbol domain.
+3. Specify one-to-one mapping or exact residual.
+4. List information available to decoder before each symbol.
+5. Specify probability model and packet grammar.
+6. Derive expected equality conditions for ordinary controls.
+7. Freeze finite profile choices and selector cost.
+8. Test one small generated positive control with a known dependency.
+9. Test the same control after a structure-destroying permutation.
+10. Evaluate original general-data cases without changing the rules.
+11. Compare actual complete bytes, not rendered color stream size.
+12. Stop if the field-specific part ties or loses after matched costs.
+
+This prevents returning to an uncontrolled seed hunt.
+
+## 26. General-data representation track
+
+### 26.1 Preserve the original objective
+
+A specialized monochrome codec alone does not achieve the user's original ambition of representing ordinary data with paired color emissions.
+
+The research question is whether a small general-purpose reversible transform can produce a predictably structured intermediate stream from ordinary inputs.
+
+The correct way to proceed is to compare multiple representations of the *same original data*, always with a valid inverse and complete cost.
+
+The earlier broad spatial profile test failed the three-of-four gate.
+
+Do not claim that the specialized success retroactively validates that broad hypothesis.
+
+### 26.2 Candidate representations to consider in order
+
+First: direct byte and bit context baselines, without any virtual image geometry.
+
+Second: packed bitplanes or causal byte-rank classes, already implemented and understood.
+
+Third: small categorical groups of rank classes and exact tail values.
+
+Fourth: virtual grids whose widths correspond to demonstrable format or period structure.
+
+Fifth: reversible pair-difference transforms and field-derived groupings.
+
+Sixth: more elaborate grammars, if a new causal or structural reason justifies them.
+
+The first screen should choose one or two of these, not all six at once.
+
+### 26.3 Natural byte structure
+
+Text often has restricted ASCII high bits, common whitespace patterns and recurring character sequences.
+
+Structured records can have periodic byte roles.
+
+Binary integer arrays can exhibit common high bytes and predictable differences.
+
+Already compressed or encrypted files typically lack exploitable low-order structure and should choose raw fallback.
+
+A reversible transform should not normalize text by discarding line endings, casing, punctuation or bytes.
+
+For text lanes, every separator location, original case, non-ASCII byte and reconstruction ordering must be encoded or derived exactly.
+
+The historical fixed phrase grammar failed; do not repeat it merely with colored labels.
+
+### 26.4 Width selection is not free
+
+Suppose a candidate decoder supports K fixed virtual widths.
+
+A fixed-width selector requires at least `ceil(log2 K)` bits if every candidate is selectable.
+
+A variable selector must be explicitly defined and accounted for.
+
+If the width is inferred causally from an initial decoded prefix, no separate width field may be needed, but that inference must be deterministic and identical on both sides.
+
+If the encoder finds a width by analyzing the whole file, the decoder cannot duplicate that analysis before recovering the file.
+
+Store the width or its table ID.
+
+A fixed width of 1728 is currently free in KB12 only because its profile definition fixes it universally, not because metadata has no cost in general.
+
+An arbitrary virtual raster width chosen per file cannot inherit that free assumption.
+
+### 26.5 A two-stage codec interface
+
+A modular research codec can have
+
+```text
+source bytes
+-> reversible representation profile T
+-> predictive model P
+-> entropy coder E
+-> packet framing
+```
+
+Decoder:
+
+```text
+packet
+-> verified framing
+-> entropy decoder/model inversion
+-> inverse representation T^-1
+-> original bytes
+```
+
+The pipeline must account for every bit of profile state.
+
+Some predictors are best fused with the transform to avoid destroying history, as K8CP demonstrated.
+
+Do not require writing a literal image file between stages.
+
+A virtual raster or categorical array in memory is enough.
+
+A fused causal model may produce residual symbols incrementally instead of materializing the full transformed data.
+
+If a backend accepts transformed input, it must not assume original data history unavailable until inversion.
+
+A clean interface should make those dependencies explicit.
+
+### 26.6 Model selection policy
+
+At most a few fixed eligible profiles per data class initially.
+
+Measure raw, unchanged baseline, and candidates with full metadata.
+
+Use deterministic tie breaking, preferring simpler known reference on ties.
+
+Raw wins equal-size raw/coded body comparison.
+
+Do not publish an oracle per-file or per-block minimum as a deployable packet unless its selector is actually transmitted.
+
+If the encoder tries multiple profiles, report search runtime separately from one-profile timing.
+
+The decoder should not have to rerun every candidate search to decode a signaled profile.
+
+The next session may use an oracle cost screen for research, provided it is clearly labeled estimate and not a measured format.
+
+## 27. Evaluation plan: prevent development overfitting
+
+### 27.1 Dataset strata
+
+Keep three separate result categories:
+
+1. Existing monochrome development images: PTT5, CCITT1, CCITT2.
+2. Existing ordinary-data development cases: Genesis1, Alice, Fields, Kennedy.
+3. Fresh independent evaluation data, selected before testing any finalist.
+
+The three monochrome images have been used repeatedly to guide the model. They are not fresh holdouts for future KB12 variants.
+
+The four Canterbury prefixes and Genesis have similarly been inspected many times.
+
+Do not use small samples from the same original file as independent validation of broad file-level generalization.
+
+### 27.2 Fresh monochrome holdout proposal
+
+Select two or three previously unseen complete bilevel images, preferably with differing dimensions or document characteristics.
+
+If the current prototype is limited to fixed width 1728, begin with at least two compatible new images for the fixed-profile claim.
+
+For variable-width support, define a new packet ID with explicit width and length, validate rows, and count width metadata.
+
+Do not crop or choose only the easiest image regions after inspecting compression results.
+
+If a public corpus source changes or becomes unavailable, record the replacement before scoring.
+
+Freeze file URLs, raw hashes, dimensions, bit order, and selected codec versions.
+
+The earlier Astra guide suggested fresh sources including a camera grayscale crop for a different general-representation experiment; grayscale is not bilevel and needs separate labeling.
+
+### 27.3 Fresh ordinary-data holdout proposal
+
+The earlier guide froze a candidate mixed set before any new broad evaluation:
+
+- Project Gutenberg Time Machine ebook 35, first 65,536 bytes.
+- zlib 1.3.1 `deflate.c`, first up to 65,536 bytes.
+- Canterbury `sum`, a distinct opaque binary case.
+- scikit-image camera image raw crop, rows 192–319, width 512, grayscale (not bilevel).
+
+The exact acquisition, preprocessing and hashes must be finalized before observing scores.
+
+The earlier document is an historical plan; confirm whether any of these were actually acquired or scored before calling them fresh.
+
+If unavailable, choose replacements without consulting candidate results.
+
+Use full files or predefined prefixes consistently across codecs.
+
+Genesis may remain a distinct historical research target; do not mix it into a broad aggregate without saying so.
+
+### 27.4 Synthetic controls
+
+Use only a few focused controls:
+
+- all-zero or constant data for positive predictability;
+- repeated scanlines for row-mode verification;
+- a known reversible pair relationship for the color/difference test;
+- a fixed deterministic pseudorandom input for fallback and negative control;
+- one structure-destroyed permutation with the same marginal histogram for attribution.
+
+Never include synthetic controls in real-data compression leaderboard totals.
+
+Use a fixed generator seed, not a search for easy controls.
+
+Do not confuse pseudo-random controls with cryptographic randomness or a proof of all-input behavior.
+
+### 27.5 Suggested gates for the next model to challenge
+
+These are proposed thresholds, not existing owner mandates.
+
+For a new KB12 probability candidate: require at least 2% aggregate development improvement over KB12 and at least two of three strict image wins before building a broader format.
+
+For a small additional candidate that fails 2% but costs almost nothing and wins consistently, record it as a possible reference rather than silently lowering the gate.
+
+For a fresh fixed-width holdout: require the predeclared frozen policy to improve aggregate bytes and both/two-of-three images depending on sample count.
+
+For a general representation: require at least 2% aggregate saving on the four ordinary development cases, with at least three of four strict wins; then confirm on a fresh set.
+
+For a field-specific candidate: require a strict complete-byte win over both numeric equivalent and a matched generic control where equivalence does not mathematically force a tie.
+
+An exact numeric equivalent is expected to tie; use it as a correctness oracle, not as an impossible superiority target.
+
+Where the field construction is provably just a relabeling, reject uniqueness claims without a pointless implementation run.
+
+For a candidate to earn "Cadence-specific advantage," it must beat the strongest non-equivalent matched generic control with a reproducible reason and frozen parameters.
+
+For all finalists: exact roundtrip, deterministic packet, one malformed-input rejection control, explicit byte accounting.
+
+Memory guardrail: do not intentionally exceed a modest consumer-hardware budget. A proposed active scratch ceiling of 64 MiB is generous relative to current KB12; discuss exceptions before implementing large state.
+
+Time guardrail: keep a cost screen bounded and short; the earlier 180-second screen budget is a reasonable upper bound, not an obligation to use all of it.
+
+No additional PAQ or CMIX runs are required for these gates.
+
+### 27.6 Metric definitions
+
+For original bytes N and complete compressed bytes C:
+
+```text
+reduction_pct = 100*(N-C)/N
+compression_ratio = N/C
+bits_per_original_byte = 8*C/N
+relative_saving_pct = 100*(B-C)/B
+```
+
+B is the comparison compressed baseline.
+
+For binary rasters, complete bits per pixel equal C/N because N is bytes packing eight pixels each.
+
+For target reduction r in [0,1], maximum allowed integer bytes are `floor(N*(1-r))`.
+
+Aggregate by summing N and C first, not averaging per-file percentages.
+
+Count strict wins, ties and losses separately.
+
+If a candidate expands the input, record the actual pre-fallback size and then the policy result.
+
+Do not report negative losses only after replacing all bad cases with a free oracle fallback.
+
+A deployed selector must be represented in packet overhead.
+
+## 28. Resource-conscious implementation design for the next phase
+
+### 28.1 Scope
+
+Do not modify the repository until explicitly authorized.
+
+Use a scratch directory with a copy of the verified KB12 source or extracted small modules.
+
+Keep experimental formats distinct and magic/version collisions checked.
+
+Do not use the same magic for changed probability rules.
+
+No new dependencies are needed for the initial count-based model experiments.
+
+BLAKE3 already exists in the project release dependencies for integrity framing.
+
+Use the actual saved source to preserve canonicality and parsing boundaries.
+
+### 28.2 Suggested modular split once a candidate is justified
+
+| Module | Responsibility |
+|---|---|
+| `bits.rs` | MSB-first packing/reading, bounded termination |
+| `arithmetic.rs` | Exact shared interval coder |
+| `context.rs` | Causal neighborhood/index extraction |
+| `model.rs` | Integer probabilities and update rules |
+| `representation.rs` | Reversible source-symbol mapping, if needed |
+| `packet.rs` | Versioned framing, limits, tag and raw fallback |
+| `main.rs` | Tiny encode/decode/diagnostic CLI |
+| `ledger.rs` | Compact cost and measurement summary, outside core decode |
+
+Keep these as scratch files first, not an immediate new crate hierarchy.
+
+For one variant, a single scratch Rust file may be simpler than seven modules.
+
+Modularize interfaces to isolate changes, not to create unnecessary scaffolding.
+
+A model trait or enum can expose `probability(context)` and `update(context,symbol)` with no filesystem access.
+
+The arithmetic coder should not know about the frustum, raster semantics or color labels.
+
+The field adapter should not know about entropy-coding state unless an explicit research design requires it.
+
+### 28.3 Determinism and safety invariants
+
+- Same source/profile/seed yields same packet bytes.
+- Encoder and decoder use identical initial state.
+- Every prediction reads only available past data.
+- Every model update occurs at the same logical event on both sides.
+- All modulo arithmetic and integer rounding are specified.
+- Every accepted input has a bounded declared decoded length.
+- Invalid modes, invalid lengths, and impossible arithmetic states fail.
+- Counts remain positive and bounded.
+- Interval endpoints remain ordered and within the defined range.
+- Fixed-point multiplication cannot overflow its widened type.
+- Padding and termination rules are canonical for coded packets.
+- Integrity is checked before publishing output.
+- Original output length and byte content match exactly.
+- Output path must be fresh; do not overwrite originals.
+- No hidden dictionary, target file, pretrained corpus, network lookup or secret decoder-side cache.
+- No dependence on wall-clock time, OS random state, pointer identity, HashMap iteration order, locale or rendering.
+
+### 28.4 Minimal focused tests
+
+The owner explicitly dislikes excessive testing and logs.
+
+A reasonable initial set for a new representation is:
+
+- one small hand-worked transform/inverse vector;
+- one boundary vector with a partial row/symbol if supported;
+- one deterministic repeated encode on a finalist;
+- one independent decoder process on each real sample selected for the test;
+- one invalid header/truncated packet rejection;
+- one raw fallback negative control.
+
+Avoid rerunning the entire historical workspace regression suite for a scratch-only experiment.
+
+Do not change any existing goldens to fit new behavior.
+
+If integration is later authorized, run targeted tests for the changed module and only necessary adjacent compatibility checks.
+
+A small smoke test with zero executed tests is not evidence.
+
+### 28.5 Avoid performance rabbit holes now
+
+Potential later optimization topics:
+
+- rolling neighborhood bit windows instead of repeatedly extracting all twelve neighbors;
+- row caches;
+- tighter count layout;
+- specialized hot all-zero contexts;
+- arithmetic renormalization optimizations;
+- fused canonical replay where demonstrably equivalent;
+- streaming I/O;
+- bounded memory for variable width;
+- optional parallel tiles with charged restart overhead.
+
+These are not current action items.
+
+The next session should retain enough instrumentation to identify severe regressions but should not spend the session squeezing milliseconds out of the existing code.
+
+## 29. Ranked next-session questions for Astra
+
+The next model is asked to perform independent reasoning rather than simply execute every idea above.
+
+### 29.1 First question: what actually caused KB12's gap to JBIG?
+
+Can the gap be decomposed with a small number of diagnostics into:
+
+- explicit repeated-row opportunities;
+- probability estimation regret;
+- template misspecification;
+- lack of long-range or pattern matching;
+- arithmetic-coding overhead;
+- framing and metadata differences?
+
+What is the mathematically strongest first experiment to reduce that gap without a large memory increase?
+
+Propose an exact integer formulation and one or two alternatives, not a broad combinatorial sweep.
+
+### 29.2 Second question: how to exploit higher-alphabet data?
+
+Can a 4/16-symbol virtual image, a rank-bucket field, or a paired common/difference coordinate expose useful conditional dependence in ordinary text/binary data?
+
+What model has the smallest state and side-information cost?
+
+Which candidate is likely redundant with a simple bitplane or numeric model?
+
+Which equivalence can be proved before coding?
+
+What evidence would justify a new categorical packet grammar?
+
+### 29.3 Third question: how can the original field become mathematically useful?
+
+Can a valid field-derived pair feature supply an inductive bias for a small adaptive model?
+
+Is the candidate label mapping genuinely different from an ordinary periodic permutation?
+
+What exact palette cardinality, aliases and sequence constraints apply?
+
+Can common/differential hue coordinates be used without losing arbitrary symbols or hiding correction data?
+
+What is the minimal matched generic control?
+
+Can the proposed field structure beat the controls on real holdouts, not just generated field data?
+
+### 29.4 Fourth question: generalization and selection
+
+Should the project retain separate bilevel and general-data modes instead of forcing every file into a fax-like image?
+
+How should width and symbol-group choices be signaled?
+
+What is the best order of representation experiments after the earlier broad gate failed?
+
+Can the successful Kennedy split or bitplane transformation be integrated with a more capable general rank backend without repeating its losing combination?
+
+How can a causal context learner exploit text structure while preserving exact bytes and avoiding a static corpus dictionary?
+
+### 29.5 Fifth question: what should be postponed?
+
+Identify experiments whose result follows from a mathematical invariance or counting bound.
+
+Identify proposed changes that only add complexity or increase memory.
+
+Identify any claims that are not yet supported by the evidence.
+
+Reject unpromising directions early rather than testing every possible permutation.
+
+Do not schedule further PAQ, CMIX, README edits, broad benchmark reruns or speed tuning.
+
+## 30. Proposed immediate action sequence
+
+### Step A — evidence and source audit
+
+Read this handoff, actual `full12.rs`, `binary.rs`, and the supplied fixed-frustum plan.
+
+Reconcile the stated constants, offset order, count rescaling and packet syntax with actual saved source.
+
+Verify source and input identities using the permanent manifests.
+
+If source differs, report the differences before implementation.
+
+Do not needlessly rerun every already-verified roundtrip.
+
+### Step B — choose one compact probability-model experiment
+
+Prefer a diagnostic-led choice between hierarchical smoothing and repeated scanline prediction.
+
+Maintain the KB12 baseline exact bytes.
+
+Use a distinct magic for any changed coded syntax.
+
+Measure actual cost on three development images.
+
+Report count-table memory, total bytes and per-image differences.
+
+Retain only one or two strongest candidates.
+
+### Step C — prepare one independent color/general-data experiment
+
+Choose a reversible small categorical representation or rank-bucket representation.
+
+Write the exact inverse before coding.
+
+Compare numeric equivalent, direct binary baseline, and one justified field-aware candidate if applicable.
+
+Use original ordinary-data cases first.
+
+Account for all selectors and metadata.
+
+Do not claim a generic success unless the predefined broad gate passes.
+
+### Step D — confirm a frozen finalist
+
+If a candidate wins sufficiently, freeze its source and parameters before opening a fresh holdout.
+
+Do not tune after seeing holdout results and then call the result independently validated.
+
+If a holdout fails, report it and choose a new development hypothesis.
+
+Retain the best previous KB12 source regardless of outcome.
+
+### Step E — decide whether integration is warranted
+
+Only after reproducible results should we discuss adding a research example to the repository.
+
+Resolve branch/no-Git instructions from the owner before changes.
+
+Keep the old frustum, existing accepted math and legacy APIs unchanged.
+
+Leave README untouched until the owner requests publication.
+
+## 31. Public reference pointers for the next model
+
+These are background references for mathematical comparison, not evidence of new K8DNZ performance.
+
+- ITU-T T.82 / ISO 11544 (JBIG bilevel image coding): https://www.itu.int/rec/T-REC-T.82
+- ITU-T T.88 / ISO/IEC 14492 (JBIG2): https://www.itu.int/rec/T-REC-T.88
+- JBIG-KIT distribution and documentation: https://www.cl.cam.ac.uk/~mgk25/jbigkit/
+- JBIG2 generic arithmetic context implementation, jbig2dec source: https://sources.debian.org/src/jbig2dec/0.19-3/jbig2_generic.c
+- PAQ8PX official source and documentation: https://github.com/hxim/paq8px
+- PAQ8PX tagged releases: https://github.com/hxim/paq8px/releases
+- LOCO-I / JPEG-LS paper abstract: https://pubmed.ncbi.nlm.nih.gov/18262969/
+- FFV1 lossless coding median predictor and reversible color transform: https://www.rfc-editor.org/rfc/rfc9043.html
+- Canterbury dataset descriptions: https://corpus.canterbury.ac.nz/descriptions/
+- Historical mirror: https://github.com/nabcouwer/cantrbry
+- Packed bitshuffle background: https://github.com/kiyo-masui/bitshuffle
+- PNG filter reference: https://www.w3.org/TR/png-3/#9Filters
+
+The current handoff checked public reference summaries for JBIG/JBIG2 context coding, PAQ context mixing and LOCO-I as relevant prior art. It did not reproduce or audit all their source code or the complete standards.
+
+No novelty, patentability, universal compression superiority, or security conclusion is implied by those comparisons.
+
+## 32. Copy-ready prompt for the advanced Work session
+
+> Continue K8DNZ / Cadence Algorithm research using the attached December 14 M8-SR carryover, updated build plan, codebundle, notes and saved scratch source. Apply the highest available reasoning effort. I want a deeply mathematical, independent review of the actual KB12 mechanism and a prioritized next plan that increases compression while maintaining exact lossless replay, deterministic integer math and modest consumer-hardware requirements. Correctly distinguish our successful monochrome raster codec from a hypothetical two-stage transformation of arbitrary data into black-and-white or colored images. Analyze whether reversible color indices, paired common/difference coordinates, causal rank classes, field-derived feature pooling or other structures can transfer the benefits to ordinary data and provide a demonstrable role for the original ordered color-pair emissions. Preserve the fixed frustum and valid landing rules. Prove equivalences and information bounds before recommending code. Explain what is promising, what is redundant, what previously failed, and what would falsify each new hypothesis. Use the real evidence: KB12 57,952 bytes from 1,539,648, JBIG2 48,778, JBIG1 49,269, PAQ8PX level-8 PBM 33,206 as a parked historical compression reference. PAQ and CMIX are not active benchmarks; do not run them. Do not change the README, repository or Git branches. No Python, no comments in Bash blocks, no excessive logs or regression tests. Use scratch-only bounded experiments and retain the best prior implementation. Prioritize a small high-value diagnostic and one probability-model improvement, plus a separate falsifiable Cadence/color representation path. Include all selector, seed, residual, framing, length and integrity costs. General-purpose performance and Cadence-specific benefit must be demonstrated independently. Give the most efficient complete next instructions, with concrete equations, controls, gates and exact ways to reproduce the evidence. If a proposed field transform is merely a relabeling, prove that and move on. Keep compression mathematics primary and speed tuning for later.
+
+## 33. Handoff completion checklist
+
+| Topic | Status |
+|---|---|
+| Fixed-frustum reference | Preserved, no change |
+| Earlier K8Q1 source | Included as appendix |
+| Five-case reversible transform screen | Completed, broad gate failed |
+| Actual transformed inner packets | Verified |
+| Outer wrapper format | Estimated only, not serialized |
+| Single-rank special mode | Actual Kennedy result verified |
+| Combined bitplane + special rank | Rejected |
+| Causal spatial predictor | Verified specialized improvement |
+| Two additional fax-like rasters | Verified on fixed K8CP before further tuning |
+| K8BP binary probability model | Verified |
+| Row-aligned packet experiment | Verified small gain |
+| Continuous KB10 | Verified |
+| Continuous KB12 | Best measured codec |
+| KB12 context expansion gate | Incremental gate not met |
+| Whole-image general-purpose baselines | Verified |
+| JBIG1 and JBIG2 lossless baselines | Verified |
+| CPU and RSS report | Completed, coarse CPU timing limitation |
+| PAQ8PX PBM comparison | Nine completed exact rows, parked |
+| PAQ raw comparison | Unknown/incomplete from conversation |
+| CMIX | Excluded from active scope |
+| General arbitrary-data color transform | Proposed, untested |
+| Cadence-specific gain from current KB12 | Not demonstrated |
+| Fresh holdout for next model | Not yet evaluated |
+| README update | Explicitly deferred |
+| Performance tuning | Deferred |
+| Repository integration | Not authorized in this session |
+
+The handoff is deliberately exhaustive, but the next experiment should be small.
+
+The central principle is to preserve exact evidence and choose the most informative next mathematical test, rather than merely adding more code.
+
+---
+
+## Appendix A. Earlier Astra M8-SR research guide (historical, supplied verbatim)
+
+The following is the supplied `Pasted text(20261214-203457).txt` from the prior Work session.
+
+It is included because it contains the original hypotheses, baseline cost definitions, negative controls and frozen selection rules.
+
+Its prospective actions are historical: M8-SR-1 through M8-SR-4H have since been performed as described above.
+
+In particular, do not restart its original cost screen, or treat its wrapper and integrated-mode proposals as already implemented.
+
+The earlier guide's source filenames may reflect a previous upload timestamp; the equivalent later supplied snapshots are identified in section 1.
+
+# K8DNZ · Two-stage lossless compression
+
+**M8-SR research decision and implementation guide · 14 December 2026 · Stevan White**
+
+## Decision
+
+**Test a reversible first stage. Give it the job of turning predictable relationships into zeros and cheap exceptions.** A rectangular view of a file is useful when it gives the decoder a good prediction from bytes it already has. Writing a picture file adds nothing to that process.
+
+Start with one small, isolated cost study. Its primary comparison is a 216-byte vertical XOR against the unchanged K8Q1 predictor, adjacent widths, and simple sequential controls. Include packed bitplanes as a serious challenger. Score a separate one-rank exception rule from the same measurements. Keep its result out of the spatial score.
+
+Three findings set the priorities.
+
+1. **The celebrated fax result is genuine and local.** The first 65,536 bytes of PTT5 replayed exactly from 3,836 bytes, a **94.1467%** reduction. Across all 513,216 bytes, eight independently decodable Gamma packets totaled 74,284 bytes, **85.5258%**. The hardest full chunk used 17,406 bytes. Quoting the first chunk for the entire fax would overstate the result.
+2. **There is a spatial signal worth testing.** In the prefix, copying the byte 216 positions back would get 1,655 positions right where the present top choice failed, and lose 267 where it succeeded. At 215 and 217 the advantage disappears in the aggregate match rate. This is evidence for a particular dependency. A lower final packet cost still needs to be demonstrated.
+3. **The strongest quantified opportunity on ordinary data is in the prediction errors.** On the spreadsheet, rank 227 alone costs 66,075 Gamma bits. A simple reversible binary split projects **9,933 bytes**, down from the better existing choice of 12,673. That number includes the proposed mode, the chosen rank, rounding and integrity. It is an estimate, pending a real packet and an independent decoder. No rank is to be hard-coded.
+
+The first stage can act on two different objects. It can expose a physical relation in the input, such as similar scanlines. It can also expose a statistical relation in the encoder's own prediction ranks. The second approach gives ordinary data a useful black-and-white interpretation even when its original bytes have no natural image width.
+
+**Current action boundary.** This review measured the existing code, analyzed its data and designed experiments. No new compressor, transform or packet mode was installed. Preserve the live checkout, work in a separate scratch directory for the proposed study, and make no Git changes. The project instructions name `vision/fixed-frustum-v1` for isolated development. The newer handoff describes a return to `main` and prohibits branch changes. This plan requires neither a branch change nor a repository edit. Resolve the development target from the owner's current instruction before any later integration. Keep ARK, ApexTrace, old fitting and timemap work parked.
+
+### How to read the evidence
+
+| Label | Meaning |
+|---|---|
+| Measured | Observed file bytes, fresh execution, or counts obtained from the identified inputs and implementation in this review |
+| Reported | Historical result or status from the notes or saved logs, without a new execution of that experiment |
+| Derived | Arithmetic or a proof with explicit conditions |
+| Estimate | Predicted cost of a specified representation without its own verified packet |
+| Proposed | Prospective experiment, limit or acceptance rule |
+| Unknown | Unverified provenance, generalization or implementation property |
+| Rejected | A particular tested hypothesis failed its specified comparison |
+
+**Quick navigation.** For the first build, read sections 3, 5 and 10. For the physical model and its negative result, read sections 7–8. Section 11 is a copy-ready task for the next session.
+
+## 1. What was verified
+
+### Sources and scope
+
+| Supplied document | How it informed this review |
+|---|---|
+| `UPDATED_BUILDPLAN(20261214-201344).MD` | Sections 01 and 04–08 fix the physical constraints, integer reference and original color model. The initial patches describe historical sequencing. |
+| `NOTES3(20261214-201345).MD` | The 42,521-line record includes earlier handoffs, duplicate archives, failed paths and acceptance boundaries. The December 14 material around lines 35,092, 39,550, 40,006 and 40,270 governs the comparison. |
+| `Pasted text(20261214-201402).txt` | The 2,253-line spatial handoff also occurs at the end of NOTES3, lines 40,269–42,521 including the opening blank line. Count it once. Its proposed 11 profiles have been narrowed and changed using the diagnostics below. |
+| `codebundle(20261214-201346).md` | The 320-file snapshot includes the conditional example at lines 67,445–67,799. Its extracted source matched the local example byte for byte. Relevant field and mathematical paths appear in section 10. |
+
+The existing review packet and real-data plan supplied the Q0 context. The current conditional example, the original run directories and the actual source bytes permitted a stronger check. Hashes of the local snapshots, selected source files and executable are in `project.sha256` in the accompanying evidence archive. The source examples in the project take precedence over earlier plans.
+
+**Measured.** I verified all four original mirror files and all four benchmark prefixes against the saved SHA-256 lists, checked that each prefix equals the recorded original's first `min(65,536,N)` bytes, and checked the 4,201-byte Genesis file. The release binary matched the saved isolated decoders. All four modes on all five samples decoded to the original bytes under external `cmp`. A fresh Gamma encode of the fax prefix produced the identical saved packet. A separate directory containing the decoder and that packet recovered the correct source. A truncated packet, a mode change and a damaged tag were rejected without a new output file. These focused checks do not establish a formal sandbox or a security guarantee.
+
+**Provenance.** Canterbury lists PTT5 as a 513,216-byte CCITT fax test file. The historical acquisition used the `nabcouwer/cantrbry` mirror after an official download failed. We have exact identities for the bytes tested. Equality to the official archive remains unverified. A 216-byte lag is consistent with 1,728 bits across and 2,376 rows because `216 × 2,376 = 513,216`. Treat it as an empirically supported byte lag. These tests need no assumed pixel polarity, bit order or orientation.
+
+| Object | SHA-256 |
+|---|---|
+| PTT5 prefix | `6f92cf1058301e2587b341498626e14f0cb5d5c9f8f9fd5cc5debc6e8846d506` |
+| PTT5 full mirror file | `0ec3a75089bb52342813496b17e51377bc9eba3cb519a444d67025354841d650` |
+| PTT5 prefix Gamma packet | `9dc4908257fb99a23a77f17c2adfe4a1acc66c503b4b431e5c1f331542d121e2` |
+| Genesis1.txt | `252523533a04e42e77e71d8d384fbcfffa8720f5d9cbd337b8722d3cc569af2a` |
+| Conditional Rust example | `9d5ef40b0a7bfff91905a5fb05356ba6908240671f9ff1a4c2eff875c07c60e4` |
+
+### Complete bytes on the original inputs
+
+K8Q1 packet sizes and replays were checked. The external prefix benchmarks are the saved comparison figures. The Q0 column is the Q0-style body under K8Q1 framing. All reductions below use original bytes as the denominator unless a packet-to-packet baseline is specified.
+
+| Input | Original | Q0 Pair | Q1 Pair | Q1 Numeric | Gamma | gzip −9 | zstd −3 | zstd −19 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Genesis1 | 4,201 | 1,596 | 1,495 | 1,495 | **1,414** | 1,226 | 1,329¹ | 1,212 |
+| Alice | 65,536 | 27,958 | 27,034 | 27,034 | **25,766** | 24,570 | 25,758 | 23,217 |
+| Fields | 11,150 | 4,047 | 3,820 | 3,820 | **3,586** | 3,127 | 3,384 | 3,019 |
+| PTT5 | 65,536 | 5,063 | 3,918 | 3,918 | **3,836** | 3,077 | 2,847 | 2,579 |
+| Kennedy | 65,536 | 22,414 | **12,673** | **12,673** | 16,867 | 14,182 | 8,384 | 7,780 |
+| Four Canterbury samples | 207,758 | 59,482 | 47,445 | 47,445 | 50,055 | 44,956 | 40,373 | 36,595 |
+
+¹ From the earlier full-Genesis comparison. Genesis stays separate from the four-file aggregate. Bold indicates the smaller existing conditional choice within each row.
+
+**Derived.** Choosing the smaller existing conditional packet for each of the four files gives **45,861 bytes**, a **77.9258%** reduction. The existing mode byte can carry that choice. The old CLI requires a requested mode, so the total is a calculation over actual packets. It trails gzip −9 by 905 bytes and zstd −19 by 9,266. Q1 beat Q0 on four files, but Kennedy supplied 9,741 of the 12,037 bytes saved. A win on one dominant sample needs its own explanation.
+
+The saved 32 per-process resource records for the four-prefix K8DNZ trial show maxima of 0.71 s wall time and 3,403,776 bytes maximum resident set size. The PTT5 Gamma encode and decode logged 0.10 s and 0.18 s. These historical Mac timings exclude multi-profile search.
+
+### Whole-fax check using the unchanged implementation
+
+**Measured.** The example accepts at most 65,536 bytes, so I split the original consecutively at that size, reset all history between chunks and encoded both Gamma and Numeric. Every packet decoded exactly. Concatenating the recovered chunks in order reproduced all 513,216 source bytes. gzip 457.140.3 and zstd 1.5.7 used the same boundaries. The table sums complete, separate files. A future single archive must also charge any ordering, lengths or directory it needs.
+
+| Byte offset | Source | Gamma | Q1 Numeric | gzip −9 | zstd −3 | zstd −19 |
+|---:|---:|---:|---:|---:|---:|---:|
+| 0 | 65,536 | 3,836 | 3,918 | 3,077 | 2,847 | 2,579 |
+| 65,536 | 65,536 | 10,338 | 11,264 | 6,966 | 6,913 | 5,762 |
+| 131,072 | 65,536 | 17,406 | 17,879 | 13,155 | 13,288 | 11,324 |
+| 196,608 | 65,536 | 12,855 | 13,546 | 9,513 | 9,576 | 8,183 |
+| 262,144 | 65,536 | 9,013 | 9,933 | 5,939 | 5,930 | 5,013 |
+| 327,680 | 65,536 | 5,478 | 6,484 | 2,851 | 2,963 | 2,261 |
+| 393,216 | 65,536 | 12,066 | 13,071 | 8,354 | 8,649 | 7,090 |
+| 458,752 | 54,464 | 3,292 | 3,471 | 2,447 | 2,275 | 1,984 |
+| **Total** | **513,216** | **74,284** | **79,566** | **52,302** | **52,441** | **44,196** |
+
+The third chunk saved only 73.44%. The prefix was the most compressible chunk by percentage. Gamma beat Numeric in all eight. For practical context, single-stream gzip −9 and zstd −19 used 52,233 and 43,644 bytes respectively. Compare chunked to chunked when attributing model effects. All eight chunks are now exploratory parts of one image.
+
+## 2. Why the fax compressed
+
+### A sparse source plus a good local prediction
+
+The analysis reuses the original Rust ranking, inverse, gamma and mask functions. `H₀` is the empirical marginal byte entropy, `−Σ p log₂ p`, computed from the histogram for diagnosis. It ignores order, model transmission and framing. It can exceed the observed cost of a context model. It is neither a universal lower bound for this file nor the entropy of the complete generating process.
+
+| Sample | Distinct bytes | 00 count | FF count | H₀ bits/byte | Longest run | Bytes in runs ≥128 | First choice correct |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Genesis1 | 49 | 0 | 0 | 4.283 | 2 | 0 | 62.79% |
+| Alice | 70 | 0 | 0 | 4.523 | 29 | 0 | 46.35% |
+| Fields | 90 | 0 | 0 | 5.008 | 6 | 0 | 63.69% |
+| PTT5 | 82 | 61,986 | 568 | 0.579 | 24,535 | 57,792 | 94.43% |
+| Kennedy | 237 | 29,817 | 0 | 3.469 | 7 | 0 | 83.83% |
+
+**Measured.** 94.58% of the prefix bytes are zero. There are 4,008 runs averaging 16.35 bytes, and 88.18% of all bytes belong to runs at least 128 long. Of the 61,886 correct first choices, 61,292 were predictions of zero. In 413 of 512 blocks the first choice was correct at every position. Those blocks cost **826 bits total**. The other 99 blocks account for 29,656 of 30,482 body bits. The source is sparse in value, tightly clustered in space and locally repeatable.
+
+A useful counterexample is Genesis. It has 2,638 first-choice hits, but only 58 of them equal the immediately preceding byte. A raster transform that breaks familiar suffixes may lose the strongest thing the encoder already does for text.
+
+### Holding the byte histogram fixed
+
+**Measured counts and derived packet equivalents.** One deterministic Fisher–Yates permutation per control, with the same fixed SplitMix64 starting state `0x4b38444e5a000001`, changes order without changing any byte count. The exact cost functions give the following lengths under the old 25-byte envelope. The shuffled controls were analyzed in memory. Only the original row represents saved packets here.
+
+| PTT5 order | Perfect 128-byte blocks | Indicator bits | Gamma tail bits | Gamma equivalent | Q1 equivalent |
+|---|---:|---:|---:|---:|---:|
+| Original | 413 | 10,798 | 19,684 | 3,836 | 3,918 |
+| Shuffle whole 128-byte blocks | 384 | 11,441 | 21,404 | 4,131 | 4,208 |
+| Shuffle within each block | 413 | 11,097 | 30,040 | 5,168 | 5,209 |
+| Shuffle all bytes | 1 | 35,825 | 30,775 | 8,350 | 9,774 |
+
+Shuffling globally still leaves a highly compressible source. It adds 4,514 Gamma bytes, largely because the exceptions spread across almost every block. Within-block scrambling preserves the number of perfect blocks and still adds 1,332 bytes. Most of that increase is the price of harder exceptions. Moving intact blocks costs 295 bytes. These interventions establish sensitivity to local order and clustering. They do not uniquely apportion causation among runs, prediction and image structure. The controls were chosen for diagnosis and never enter an acceptance total.
+
+### A specific spatial dependency
+
+For lag `w` compare each valid pair `x[i], x[i−w]`. Count equality again excluding matches where both are zero. The last column counts changed bits across the compared byte pairs. The initial `w` bytes are excluded from this diagnostic and must be included in a real packet.
+
+| w | Pairs | Equal | Equal, both nonzero | XOR H₀ | Changed bits |
+|---:|---:|---:|---:|---:|---:|
+| 1 | 65,535 | 93.89% | 230 | 0.721 | 14,740 |
+| 128 | 65,408 | 90.23% | 32 | 0.987 | 31,960 |
+| 215 | 65,321 | 93.74% | 217 | 0.734 | 15,315 |
+| **216** | **65,320** | **96.54%** | **1,517** | **0.400** | **4,251** |
+| 217 | 65,319 | 93.73% | 228 | 0.735 | 15,335 |
+| 432 | 65,104 | 95.54% | 1,070 | 0.522 | 7,504 |
+
+The 216-byte result survives a check against the zero background. It also recurs more weakly at twice that distance. Compare the simple lag predictor to the actual top-ranked byte on the same positions. Lag 216 recovers 1,655 misses and loses 267 hits, a net 1,388. On Genesis it recovers 94 and loses 2,323. On Kennedy it recovers 1,002 and loses 43,490. This is the case for selective use.
+
+**Important distinction.** Feeding XOR differences to K8Q1 makes it learn on the differences. Prepending the upper neighbor to the existing predictor keeps its history on original bytes. The measured hit comparison describes the latter's first choice. Neither approach is assured to save bytes. A one-lag rule is also a sequential predictor with a longer memory. Evidence for genuine two-dimensional modeling requires an additional interaction between neighbors.
+
+## 3. What the current encoder actually pays
+
+### Exact baseline contract
+
+**Source audit.** In `crates/k8dnz-core/examples/vision_m8_conditional.rs` the history is reset per file. For each byte, list distinct previous followers of suffixes of length 3, 2, 1 and 0, longest first and most recent first within each list. Skip unavailable suffixes and duplicates. Append missing bytes in ascending order. The resulting permutation maps the actual byte to its zero-based rank. Update every applicable list only after determining the true byte. Invert by selecting that rank from the identical order and then updating. The 128-position blocks do not reset history.
+
+For a mask of length `h` and weight `m` let `k = min(m,h−m)`. Define `g(r) = 1 + 2 floor(log₂ r)` for positive r and `w(h,k) = bit_length(C(h,k)−1)`. Use checked integer binomials, with width zero for a single choice.
+
+- `L(h,m) = 2` at weights zero and h. Tags 00 and 01 represent these constants.
+- Otherwise `L(h,m) = 2 + min(h, 1 + g(k) + w(h,k))`. Tag 10 stores h literal bits. Tag 11 stores polarity, gamma(k) and a fixed-width colex subset index. Take literal on a tie. Invert polarity only when ones are a strict majority.
+- Q0 pays eight L terms on the original ranks. Q1 and Gamma first pay `L(h,q)` for the mask of nonzero ranks. If `q=0` the block ends.
+- Q1 gathers positive ranks in source order, subtracts one and pays eight L terms on those q positions, most significant plane first. Reject shifted value 255. Gamma writes `Σg(r)` for the positive ranks in order.
+- Write one continuous MSB-first bitstream and round once. Raw wins if the rounded body is at least N bytes. Existing packet size is `25 + min(N, ceil(body_bits/8))` for `1 ≤ N ≤ 65,536`. A stored-raw packet expands the input by 25 bytes.
+- Header bytes 0–3 are `K8Q1`, byte 4 is mode, bytes 5–8 are big-endian original length. Mode IDs 0…5 mean Raw, Numeric, Pair, Gamma, Q0Numeric, Q0Pair. Integrity is the first 16 bytes of BLAKE3 over domain `K8DNZ-REVIEW-K8Q1`, header and serialized body, then reconstructed source. The tag checks integrity and is unkeyed. The reader also verifies canonical re-encoding of coded packets.
+
+| Source | Positive ranks | Indicator bits | Gamma tail bits | Q1 tail bits | Gamma bits per positive | Q1 bits per positive |
+|---|---:|---:|---:|---:|---:|---:|
+| Genesis1 | 1,563 | 4,126 | 6,983 | 7,628 | 4.47 | 4.88 |
+| Alice | 35,159 | 66,270 | 139,655 | 149,800 | 3.97 | 4.26 |
+| Fields | 4,049 | 10,687 | 17,801 | 19,670 | 4.40 | 4.86 |
+| PTT5 | 3,650 | 10,798 | 19,684 | 20,342 | 5.39 | 5.57 |
+| Kennedy | 10,595 | 42,871 | 91,863 | 58,313 | 8.67 | 5.50 |
+
+Every row reconciles to the existing packets. For the fax, `10,798 + 19,684 = 30,482` bits, six final pad bits, 3,811 body bytes, nine header bytes and a 16-byte tag. The first-choice hit rate of 94.43% and the reduction of 94.15% are different quantities.
+
+### Two inexpensive ways to eliminate poor directions
+
+**Derived, exact scope.** Permuting a fixed mask preserves h and m. Both branches and every field width in L therefore stay identical. Q1's tail uses the same q, shifted values and plane populations under a position relabeling. Consequently changing only the palette order saves **exactly zero bits**, for every input accepted by these modes. This remains true if a different permutation is chosen separately for each mask. Paying to identify a permutation can only add cost. Reordering before prediction, changing which items share a block, coding transitions, or changing the model can escape this proof.
+
+**Derived, optimistic bound.** Keep the present ranks, block boundaries and masks. Give the encoder a free choice of the smaller Gamma or Q1 tail on every block. No selector in this family can beat the sum of those per-block minima. The flagged column charges one choice bit for each nonempty tail and rounds once per file.
+
+| Input | Best present file | Free block choices | Charged block choices |
+|---|---:|---:|---:|
+| Genesis1 | 1,414 | 1,400 | 1,404 |
+| Alice | 25,766 | 25,696 | 25,760 |
+| Fields | 3,586 | 3,542 | 3,553 |
+| PTT5 | 3,836 | 3,763 | 3,775 |
+| Kennedy | 12,673 | 12,355 | 12,419 |
+| Canterbury total | 45,861 | 45,356 | 45,507 |
+
+Even free choices save only 505 bytes, **1.10%** on these four, and just 14 bytes on Genesis. A one-bit flag realizes an estimated 354 bytes. No implementation of selection alone can meet a 2% gate on these inputs under these fixed costs. This bound says nothing about a different tail alphabet or predictor.
+
+### What the earlier experiments ruled out
+
+- **Reported, native.** M8.3a remains the last accepted native milestone. The 272 matching M8.3b rows do not erase the stopped verification, exit 130. The native 5,160 → 770 byte K8J1 example is a real result on generated output. The 150 selector bytes alone omit 620 bytes. Both the joint index and the packed witness cost 117 bits for the cited nine-seed, 86-of-128 case. The 215-byte compact alternatives remain projections.
+- **Reported, independent.** Direct six-byte Genesis matching failed in the tested prefixes. The two earlier 516-byte representation trials expanded to 770 and 633 bytes. The static and temporal priors did not deliver a reliable advantage over their controls. Earlier hue-order differencing on predicted ranks also failed its relevant comparison. Preserve those results and their scope.
+- **Rejected, fixed grammar.** The recovered phrase ledger has all five rows despite the failed final awk summary. With nine-bit literals, 20-bit nonoverlapping references, a 4,096-byte window, up to 16 candidates and lengths 4…128, it estimated 74,236 bytes against 45,861, with zero wins. It covered 183,528 source bytes. Even erasing all 42,980 token flags cannot close a 28,375-byte gap. On Genesis, erasing 991 flags leaves `25 + ceil(11,734/8) = 1,492` bytes. Do not build that flag mode. This conclusion is specific to that grammar.
+- **Unknown.** Earlier ARK and Apex demonstrations, selector-only ratios and compression against expanded RGB intermediates cannot serve as these baselines. A source dictionary, original slices, an omitted schedule or an uncharged model invalidates a standalone result.
+
+## 4. The mathematical case for a second stage
+
+Let `T_p` be a reversible transformation selected from a fixed registry and `E_m` the primary encoding for mode m. The proposed pipeline is
+
+`x → T_p(x) → E_m(T_p(x)) → stored packet`
+
+`stored packet → verify structure → decode E_m → inverse T_p → verify original → publish x`
+
+A lossless transform must be one-to-one once all its metadata is specified. For a fixed bijection on N-byte strings, the probabilities of full strings are permuted, which gives `H(T(X)) = H(X)`. An order change can alter the patterns a restricted predictor sees. A value transform such as XOR can also change the marginal histogram. The chance of a gain comes from getting a better match to the model.
+
+For a source-dependent choice, charge its description. Compare actual bytes after `header + selector + parameters + payload + padding + integrity + any outer framing`. If a transform produces an expanded intermediate, always use the original N in the denominator. Expanding each bit into a byte would turn 65,536 input bytes into 524,288 bytes. A 90% saving measured on that expanded form leaves about 52,429 bytes, only about 20% saved against the real input before metadata.
+
+**Counterexamples and limits**
+
+- A row-major grayscale view serialized in row-major order is identity. It cannot change one predictor state. Sorting arbitrary bytes into a blank region and a busy region loses positions unless the inverse map is available. For a binary string with m ones in h slots, an unrestricted placement still has `C(h,m)` possibilities.
+- An alternating two-value string has few long constant runs but can be almost perfectly predicted from context. A noisy stream can look like a bitmap and remain unpredictable. A packed fax, a photograph and the compressed bytes of a PNG are different inputs.
+- A bitplane transpose can group identical high bits of ASCII, yet it also splits words and creates new adjacent byte values. For independent uniform bytes it is a permutation of equiprobable strings. Packing adjacent bits of one plane tests one model. Directly coding the bits with a spatial context tests another.
+- There are `256^N` possible N-byte inputs and only `(256^N−1)/255` shorter byte strings. An injective code cannot shrink them all. For uniformly random inputs, at most `(256^(M+1)−1)/(255×256^N)` can fit in at most M bytes. A raw path caps expansion within the format. Keeping the source unchanged is the external fallback if the application requires a net space saving.
+- A deterministic field supplies predictions or an ordering. An uncharged choice of phase, seed, width, exception map or search stopping point can hide the information that would make the answer look small. The decoder must recover all such choices without seeing x.
+
+### A second kind of black-and-white map
+
+**Measured.** The spreadsheet has 10,595 positive ranks. Of those, 4,951 cost 15 Gamma bits each. Rank 227 occurs **4,405 times**, accounts for 41.58% of all positives and alone costs 66,075 of 91,863 tail bits. The next most common value is 1 with 3,057 occurrences. Shifted 227 is 226, binary `11100010`. Repeated high ranks can have strong bit structure even when their magnitude is expensive. Plane counts and costs are in `planes.tsv`. A repeated rank identifies a position in a changing prediction list. Its original byte can vary.
+
+**Proposed single-rank split.** Retain the normal nonzero mask. For the entire file select one positive rank `a`. Pay one byte for a. For every positive rank, write 1 if equal to a, otherwise write 0 followed by its normal Gamma code. At decode, a flag of 1 supplies a directly. A zero consumes Gamma in 1…255 and must not encode a. Scatter into the indicated positions, invert the normal history and verify the original. No mask or dictionary is supplied by the input file.
+
+For counts `f(r)`, total positives Q, ordinary Gamma tail G and total nonzero indicators I, the exact proposed body length is
+
+`B(a) = I + 8 + Q + G − f(a)g(a)`.
+
+Choose the smallest a maximizing `f(a)g(a)`. This takes one histogram and at most 255 integer comparisons. This scores both frequency and code length. Skip when Q is zero. The split beats ordinary Gamma on bits only if `f(a)g(a) > Q + 8`. It must also beat the alternative Q1 packet after rounding and all overhead.
+
+**Estimate on Kennedy.** `42,871 + 8 + 10,595 + 91,863 − 4,405×15 = 79,262` body bits. Add two pad bits and the proposed 25-byte integrated envelope to get **9,933 bytes**. The existing best uses 12,673. The projected gain is 2,740 bytes or 21.62%. A replacement on that file alone would move the four-file sum from 45,861 to 43,121, still 6,526 above zstd −19. This arithmetic is conditional on a new self-contained syntax. It establishes no spatial or field advantage. The same rule cannot beat Gamma on the other four measured inputs. For example, the eight most frequent Genesis ranks avoid at most 612 bits each, and every other positive rank occurs at most 57 times, costing at most 15 bits each. Even 855 bits falls short of the 1,571-bit charge. The same top-eight check gives upper bounds of 16,812, 1,575 and 1,905 avoided bits on Alice, Fields and PTT5 against charges of 35,167, 4,057 and 3,658. Never force this mode.
+
+**Why this is worth testing alongside the raster.** The two binary questions are “Was the first prediction correct?” and “If it was wrong, was the exception the unusually costly recurring one?” Those questions can create useful masks on bytes that have never represented pixels. A later variant may encode the second flags with L or a causal context. That variant must pay all tags and compete against the one-bit rule. Do not add it to the first screen.
+
+## 5. First experiment to authorize
+
+**M8-SR-1 · Can a reversible representation lower the cost of the existing predictor?** This is a cost-only experiment with inverse checks. Freeze the following registry before collecting transform costs. Do not run all 23 ideas in the handoff.
+
+### Inputs and contrasts
+
+Use the five original inputs in section 1 with their frozen hashes. Compute the baseline from identity, with the smaller rounded size of Numeric and Gamma, and raw on a rounded tie with raw. Require the exact original indicator and tail bits in section 3. Stop on a mismatch. Use the other seven fax chunks only for a subsequent consistency check on a selected image rule. Never add the parent file and its prefix into the same aggregate.
+
+| ID | Transform on original bytes | Reason for inclusion |
+|---:|---|---|
+| 0 | Identity | Existing reference and bypass |
+| 1 | Packed byte bitplanes | Direct test of the suggested black-and-white representation |
+| 2 | XOR lag 1 | Short sequential control |
+| 3 | XOR lag 4 | Small stride control for text and records |
+| 4 | XOR lag 64 | Generic larger stride control |
+| 5 | XOR lag 215 | Left neighbor of the fax hypothesis |
+| 6 | XOR lag 216 | Primary fax hypothesis |
+| 7 | XOR lag 217 | Right neighbor of the fax hypothesis |
+| 8 | XOR lag 512 | Larger predeclared scanline control |
+| 9 | Median of left, above and gradient, width 216, XOR residual | Test a genuine two-neighbor interaction |
+| 10 | Same median rule, width 512 | Second fixed width, independent of PTT5 |
+
+The width belongs to the ID. A hidden per-source width search invalidates the test. Profiles 5 and 7 are diagnostics only and cannot win the deployable selector in this protocol. Report the best of all 11 only as an exploratory upper estimate of what this set might save. Use `{0,1,2,3,4,6,8,9,10}` for the eligible policy. In a separate column, evaluate the single-rank formula on profile 0 only. No compositions, rotations, per-block tuning, RGB grouping or fresh field parameters.
+
+#### Exact transform and inverse definitions
+
+For every transform, N is the original byte length. Index from zero. Allocate exactly N result bytes. A raster width w has valid cells `i=r×w+c < N` only. No alignment bytes, image headers, synthetic pixels or row-length words. A partial last row is read only up to its actual length.
+
+**Packed bitplanes.** Start y at zero. For planes `p=0…7` and indices `i=0…N−1`, set `j=pN+i`. Copy bit `7−p` of `x[i]` to bit `7−(j mod 8)` of `y[floor(j/8)]`. Invert by reading the latter bit and setting the former in a zeroed x. Every (p,i) has one distinct j in 0…8N−1, covering the entire output. Planes may straddle byte boundaries. The three hex bytes `41 42 43` give `1C 00 1D`. This tests an unaligned case.
+
+**Single-lag XOR.** For `i<w`, `y[i]=x[i]`. Otherwise `y[i]=x[i] XOR x[i−w]`. Decode left to right with `x[i]=y[i] XOR x[i−w]` after copying the prefix. Forward in-place operation would overwrite a dependency, so use a fresh buffer or walk backward. At w=2, `10 20 11 20 13` gives `10 20 01 00 02` in hex. A width at least N yields identity. Never wrap the first row onto the last.
+
+**Median residual.** In row-major order let a be left, b above, c upper-left. Use zero at the first cell, a on the rest of the first row, b in the first column of later rows. Else use `p = median(a,b,a+b−c)` evaluated with signed integers, equivalently clamp `a+b−c` between `min(a,b)` and `max(a,b)`. Emit `x[i] XOR p`. Decode with the identical predictor from already reconstructed x and XOR the residual. For w=2 the same five bytes above give `10 30 01 00 02`. The neighbor formula is an established predictor. Edge rules and XOR here are this experiment's choices. This is not a claim to implement JPEG-LS or FFV1.
+
+**Proof.** The first byte is recoverable in all predictive profiles. Assume the first i bytes have been reconstructed correctly. All predictor arguments at i are in that prefix, or fixed by the boundary rule. The encoder and decoder compute the same p and `(x XOR p) XOR p = x`. Induction gives exact recovery, including the ragged last row. A neighbor chosen using the current unknown x would require its own signaled choice.
+
+#### Cost calculation and fair comparisons
+
+For each profile compute y once, invert it immediately and require exact equality. Use a freshly initialized original history on y. Compute its ranks once, invert and check y. Derive both tail costs from that one rank stream. Count every mask and bit using the original functions or a cost equivalent that reconciles with all five baselines. Skip duplicate work on Pair during this screen because section 3 proves equal length. Repeat with actual authorized Pair only when making a claim about that representation.
+
+For every file keep four comparisons distinct.
+
+| Question | Required comparison | Interpretation |
+|---|---|---|
+| Does preprocessing help? | Each transform versus identity under the same tail mode | Change in the predictor's input |
+| Would we store fewer bytes? | Best eligible charged profile and backend versus the best unchanged conditional packet | Practical value on these inputs |
+| Is the gain spatial? | Lag 216 versus 1, 215 and 217. Then median versus same-width lag and equal-budget sequential controls | A lag win supports periodic dependence. A median win motivates a two-neighbor model. |
+| Is it Cadence-specific? | Field construction versus the identical arithmetic construction and separate, equally funded generic controls | Requires the later experiment in section 8 |
+
+For the two-neighbor comparison use exactly two widths on each side, `{216,512}` for both median and simple lag, and the same two backends. Also show an equal-size short-memory alternative `{1,4}`. A gain over the latter alone may just reflect access to longer history. On a finalist, a stronger sequential control uses `median(x[i−1], x[i−2], x[i−1]+x[i−2]−x[i−3])` with first-byte zero and predecessor fallback until i≥3. It has no row boundary. A model that reads the same three offsets with the same boundary rule is the arithmetic equivalent and must tie. Never award extra credit for calling the offsets coordinates.
+
+**Budget.** Five inputs × 11 profiles = 55 ranking passes, 110 conditional cost rows. Five additional rank-histogram scores need no new ranking passes. For a promising fixed image transform add seven new paired identity/candidate evaluations, at most 14 ranking passes. Stream one profile at a time. Use a 30 s watchdog per sample invocation, a 180 s cumulative screening cap and 256 MiB peak RSS per process. Report any overrun separately. A post-run RSS reading detects a breach only after execution. No concurrent sweep or workspace build. If the optional comparisons do not fit, record them as pending. One summary and one compact ledger suffice.
+
+### Exact stored-byte ledger
+
+Let `P=ceil(B/8)` for B serialized body bits, `pad=8P−B`. Include selection in exactly one place.
+
+| Design | Complete charge | Use |
+|---|---|---|
+| Existing unchanged K8Q1 | `25 + min(N,P)` | Measured reference. Identity is always available. |
+| Outer wrapper around one complete K8Q1 | `4 + 1 + inner_packet_bytes + 16` | Conservative compatibility experiment, +21 bytes. One packet occupies the file through EOF. |
+| Integrated proposed K8Q2 | `4 + 1 + 4 + P + 16` | New syntax, explicit selector already paid in the one byte. For the split rule the rank byte is inside B. |
+| Integrated raw | `25 + N` | Original bytes, profile 0 only. Always cheaper than wrapped raw. |
+
+**Wrapper.** Use a distinct proposed magic `K8XW`, one profile byte, the entire inner K8Q1 packet, then the first 16 bytes of BLAKE3 over `K8DNZ-REVIEW-K8XW` followed by outer header, inner packet and reconstructed original. Parse one file with a known end. N is already inside K8Q1 and all these transforms preserve N. The inner tag verifies y only. Never trust a bare appended profile. The wrapper cannot implement the new exception rule by relabeling an old packet. For transformed candidates, `46+P` must beat the best unchanged `25+P₀`, so the rounded body must save **at least 22 bytes** for a strict wrapper win. On a tie store the old file.
+
+**Proposed integrated packet.** Check for a magic collision again before adoption. In `K8Q2` use high nibble for the profile ID and low nibble for backend, `0=raw, 1=numeric, 2=pair, 3=gamma, 4=single-rank split`. Permit 4 only with profile 0. The rank byte immediately follows the big-endian u32 N, before the first mask. Nonzero raw profiles and unsupported combinations fail. Diagnostic-only profiles may be reserved and rejected for release. The comparison of the existing five cases uses the same 25 bytes. An integrated candidate needs at least one rounded body byte of savings. This is an **estimate** until the reader and writer exist.
+
+Four fixed bits can distinguish 11 profiles and three fixed bits can distinguish five backends. Alternatively, 22 profile/backend combinations plus raw and a split choice fit in five fixed bits if enumerated jointly. A fixed table can subsume width, traversal, field and phase only when each ID has one frozen meaning. A free choice among K settings outside the table needs an index such as `ceil(log₂ K)` bits under a fixed-width rule, or a fully specified variable code. A 32-bit free seed costs 32 bits if sent literally. A single static recipe costs no per-file seed only when universally fixed. Count a layout map, exceptions, a dictionary, a separate block index and additional integrity wherever actually present.
+
+**Deterministic selection.** Minimize complete bytes. Raw wins a tie with raw, unchanged identity wins a coded tie, then prefer lower profile ID, then lower eligible backend ID. For the split use the smallest maximizing rank. Pair may be forced for attribution but cannot earn a size win on a tie. Report the unforced selector as well. The encoder is allowed to try the frozen profiles. The decoder should read one choice, never repeat the search for every profile. Check canonical serialization for that chosen mode only.
+
+**Integrity and failure.** Under `K8Q2` bind domain `K8DNZ-REVIEW-K8Q2`, full header, all serialized parameters and padded body, then original x, into a single 16-byte truncated BLAKE3 tag. Parse length, size limits and reserved IDs before allocating. Reject zero or >65,536 decoded length, malformed counts, out-of-domain indices, rank zero in a positive tail, illegal repeated special rank, impossible codes, trailing bytes, nonzero padding, tag mismatch and noncanonical forms. For coded packets reject a rounded body at least N. Bound the integrated packet by 65,561 bytes, the wrapper by 65,582 bytes. Decode and validate entirely before publishing any file. Use a fresh output path and never overwrite a user's existing file.
+
+### Thresholds in actual bytes
+
+| Objective | Maximum total | Saving required | Maximum body bits with a 25-byte envelope |
+|---|---:|---:|---:|
+| PTT5 prefix ≥95% reduction | 3,276 | 560 from 3,836 | 26,008 |
+| PTT5 prefix beat gzip −9 | 3,076 | 760 | 24,408 |
+| PTT5 prefix beat zstd −19 | 2,578 | 1,258 | 20,424 |
+| Genesis beat present Gamma | 1,413 | 1 from 1,414 | 11,104 |
+| Genesis ≥70% reduction | 1,260 | 154 | 9,880 |
+| Genesis beat zstd −19 | 1,211 | 203 | 9,488 |
+| Genesis ≥80% reduction | 840 | 574 | 6,520 |
+| Genesis ≥85% reduction | 630 | 784 | 4,840 |
+| Genesis ≥95% reduction | 210 | 1,204 | 1,480 |
+
+Subtract 168 bits from the budget for the extra wrapper. Any individually charged rank, seed or map consumes part of the body budget. The prefix needs 4,474 fewer body bits for 95%. The 413 already perfect blocks cost only 826 bits together, so even removing their cost entirely would fail. The improvement has to reach the busy blocks. Genesis needs **1,621 fewer bits** to beat zstd. Its free block-selection opportunity is only 111 bits. An 800-byte aspirational target leaves 6,200 bits. None of these budgets predicts success.
+
+## 6. Ranked work queue
+
+Only item 1 belongs in the first authorized study. A negative answer is useful if it removes a family of experiments.
+
+| Priority | Question | Smallest discriminating test | Stop or advance |
+|---:|---|---|---|
+| 1 | Can a fixed reversible front end help K8Q1? | The 55-pass screen in section 5, with a separate calculated single-rank score | Retain only credible charged winners. Record the exact source classes and losses. |
+| 2 | Is the spreadsheet saving real and reusable? | Implement only the one-rank split in a separate candidate if the histogram calculation agrees. Keep a generic maximizing rule. | Require the predicted bytes and standalone decode. A loss outside Kennedy confines the claim to that example. |
+| 3 | Can we expose long-range repetition without breaking text history? | Prepend a causal lag candidate to the normal byte list and retain original history. Compare to XOR on exactly the same lag and budget. | Continue only on an independent conditional advantage or a clearly defined file type. |
+| 4 | Is the cost concentrated in binary structure that Q1 discards? | One matched, order-sensitive binary model on the same exception masks and one direct bit model if transpose fails despite predictable bits. | Compare against numeric order, a fixed alternate order and identity with complete coding cost. Stop if gains disappear after metadata. |
+| 5 | Does the actual field add a useful prior? | The mask construction in section 8 failed. Reopen only for a changed model on independent phase-indexed or paired observations with documented acquisition. | Arithmetic equivalent must tie. Seek a win over equally funded, non-equivalent ordinary models. |
+
+### A stronger path for prose and regular records
+
+For item 3 let F be the original 256-byte prediction permutation based on previously reconstructed **original** bytes. If i≥w, form F′ by placing `x[i−w]` first and traversing F in order omitting its duplicate. Otherwise use F. Encode the new rank and update the original histories with x. Decode by regenerating F′, indexing it with the rank and updating with the recovered x. If the neighbor was already first the two predictions coincide. Use the same width IDs and charge a distinct profile for the new meaning.
+
+A blind prepend is likely poor for Genesis. If justified by results, a separately registered causal choice can compare the last 128 completed positions where both predictors were available. Use lag first only when its hit count strictly exceeds the ordinary count, with ordinary first on ties or when there is no history. Update both counts after observing the true byte, regardless of which predictor was chosen. This decision is reproducible without a flag. Count the profile and width. Accuracy alone does not optimize rank cost, so evaluate the complete packet. Compare to an equally funded recency or longer-suffix predictor, for example suffixes 4…0 with the same update rules.
+
+For item 4, a first binary check can avoid a new arithmetic coder. For a numeric-order mask b, form `d[0]=b[0]` and `d[i]=b[i] XOR b[i−1]`. Inverse is prefix XOR. Compare L on d and b. A per-mask choice costs a flag on every eligible mask. Charge it or select the rule once per file. If trying direct bits, keep `8N` source bits in a known order, code separate segments of at most 128 bits using the same L, and account for every tag. A more capable causal binary context coder would be a new competing backend, best considered only if these counts identify a gap. Preserve model updates, termination bits, rescaling, state sizes and all emitted bytes in that comparison.
+
+**Park for now.** RGB/paired RGB grouping of unrelated bytes, Morton and helical traversals, quadtree dictionaries, unbounded width and seed searches, block-by-block transform search, new field families, GUI work, production packaging and further compression cascades. The 23-item registry remains a backlog. A stride-k channel split is just column traversal at width k. A serpentine or rotated readout only helps if it changes the effective model. A reversible color transform such as `(G,R−G,B−G) mod 256` with inverse additions may deserve a later trial on verified RGB. Preserve the final incomplete triple unchanged. No grouping converts a tuple into an authorized emission.
+
+## 7. Preserve the physical mechanism
+
+The account fixes three equal circumferences, a stationary frustum, opposite unequal free speeds, simultaneous transfer and landing, antipodal tandem motion and ordered local colors. Exact tangency, radii 128 and 256, height 640, timing, reset policy and wave family are calibration choices in this reference. A different field is a separate future hypothesis.
+
+Let `Q=2^32`, `H=Q/2`, `U=Q/256`. Use modular turns, deterministic integer ticks and wide intermediates. No floating point, π or rendering state enters the codec.
+
+- Free phases are `A(t)=H+5Ut` and `C(t)=−7Ut` modulo Q. At ticks 32 and 96 equal phases do not satisfy the two contacts. The first simultaneous `A=0,C=H` is t=128. At transfer the reference origin changes to B, giving local phases H and 0 at unchanged world positions −128 and +128.
+- At step j, `L=H+3Uj`, the opposite phase is `L+H`, radius `128+j` and height `5j`. At j=128 the phases are 0 and H. A missed gate emits nothing. There is no rescue turn. The accepted reset preserves absolute tick, giving tick `256n` for one-based emission n.
+- Use `ClosedForm::emission_at` to authorize each landing, then `WaveBField::sample_landing` on that record. A display sample at another height is a feature at most. Only valid landings are emissions. Preserve A before C and never sort the two channels inside the pair.
+
+### Actual Triangle2 law
+
+**Derived and independently checked.** For FixedV1, Triangle2, seed zero, put `r=n mod 256` and `f=min(r,256−r)`. In units of 1/128 turn the landing phases **after** the field shifts, before quantization, are
+
+`a_n = (32 + 40r + f) mod 128`
+
+`c_n = (96 + 40r − f) mod 128`
+
+The height contributes 32, the ordinary time shift contributes 40 per emission and beta 2 times the triangular wave contributes ±f. The second dot includes the additional half-turn. At the rim, the integer hue recovered by the example is `floor(1530×phase_index/128)`. Split this by 255 into sector and ramp, exactly as in the integer RGB wheel. The quantizer is injective on this grid because successive grid points are separated by more than eleven bins.
+
+For n=1…128 these are simply `(32+41n,96+39n) mod 128`. Both slopes are odd and therefore invertible modulo 128. For n=129…256 the slopes exchange. The formulas repeat after 256. A shift of 128 fails already at n=1 versus 129. Since the least period must divide 256 and every proper divisor divides 128, the least period is 256.
+
+Within the first half each dot visits 128 distinct grid positions. Within the other half it does the same. For a repeated ordered pair across halves with indices i,j modulo 128 the conditions reduce to `41i=39j` and `39i=41j` modulo 128. Eliminating j gives `160i=0 mod 128`, equivalent to i being a multiple of four. Each such i has exactly one j because 39 is invertible. Thus there are 32 shared pairs and **224 distinct ordered pairs per 256 emissions**. The existing Context uses only the first 128. No need to enlarge its limit.
+
+**Measured.** The independent formula agreed with 512 authorized emissions and all first 128 Context pairs. The first Triangle2 pair is `00 94 FF | FF 53 00`, distinct from the original simple field's `00 A0 FF | FF 5F 00`. The seed-zero difference key has 64 distinct values in the 128-position palette. Edges separated by 64 positions add half a turn to each dot and exactly 765 quantized hue units to each modulo 1,530. Their hue differences tie. Other residues differ by at least about 23 wheel units before difference rounding. Resolve each tie by the six actual RGB bytes. A single-dot hue order is an affine grid permutation. The two-dot difference order has a two-way tie within each group and requires that tie rule.
+
+For a general unmodulated seed let u be the upper 16 bits and v the signed lower 16. In units of 1/65,536 turn, add `u+v` and `u−v` respectively to the two seed-zero phase indices multiplied by 512, modulo 65,536. Flipping both half-word high bits aliases at these landings. A common half-turn is a rotation by 64 on the first 128-point grid. A rotation changes the boundary of a finite linear sequence. Do not transfer these conclusions to every recipe, to the reference spectrum, or to a modulated high-bit pulse beyond its proven range.
+
+### Why six arbitrary bytes cannot be a cheap native pair
+
+There are `2^48` six-byte strings. The fixed 128-pair palette can label at most 128 choices, or seven bits of choice, when an arbitrary one may be selected. A forced next emission at a known time carries no new choice. At fixed seed, at least one palette label would have to distinguish at least `2^41` different raw tuples if all tuples were covered. A fixed-width correction for that worst case needs 41 bits in addition to the seven-bit label. Increasing the horizon or adding seeds alters both reachability and the selector price.
+
+An 86-pair block has 4,128 raw bits. The reported nine-seed union needs only 117 bits to index its **restricted** set of increasing subsequences. Mapping all arbitrary 516-byte blocks into that domain would still require at least 4,011 additional fixed-width bits in the worst case if the selector had all 117 bits available. Many steps share one seed and an increasing schedule. Individual symbol reachability alone cannot guarantee a reachable sequence. A nearest-color projection must transmit an exact residual, for instance bytewise XOR, plus the selector and any segmentation. Never discard a color difference, pad a short tuple for free, assume independent seeds per symbol or count the 48-bit rendering as independent payload.
+
+## 8. A falsifiable Cadence-specific experiment
+
+**Rejected for the five exploratory inputs by an exact cost calculation.** The following explains how to test the physical idea without building a losing codec. Avoid repeating the earlier hue-ordered rank XOR. Target the *nonzero indicator* on full 128-position blocks. Use the existing `Context::new(RecipeId::FixedV1, WaveBField::Triangle2, 0, 128)?.generate()?` and the exact pair key `((hue(A)+1530−hue(C)) mod 1530, pair_bytes)`. For each authorized emission i compute its rank s(i) in the sorted key list. The physical mask is `v[i]=b[s(i)]`. This direction matters. An inverse permutation accidentally substituted here changes adjacency.
+
+One specific hypothesis is that **two positions with the same differential hue tend to agree more often than ordinary paired positions**. In the full palette the related emissions are i and i+64. Store the first 64 physical bits as anchors and the next 64 as `v[i+64] XOR v[i]`. Price the two masks independently with L. Decode anchors, invert the XOR, scatter by s, then use the **original** recovered mask to count positives and decode the ordinary tail. Last short block uses the old rule. Keep the rule global per file and charge its mode. A mask with q=0 is not a free omission unless the grammar says how to recognize it.
+
+**Try to disprove it first.** Sorting the difference keys puts each tied pair at adjacent logical ranks `2j,2j+1`. Inside each pair, the RGB tie rule merely chooses an anchor. Consequently the differential mask's population is *exactly* the count of differing adjacent logical pairs, whatever the ordering of the 64 groups. Its L cost must equal an ordinary adjacent-pair XOR. Under this cost function the only possible advantage over a fixed adjacent anchor is which member becomes anchor, affecting the anchor population. Calculate that one quantity before building anything. If even the maximum possible anchor saving cannot pay for the extra mask and mode, stop.
+
+Use these controls on the same ranks and same tail.
+
+1. Existing single L mask, then two simple 64-slot halves at the same two-mask overhead.
+2. Even-position anchors and adjacent XOR, then odd-position anchors with the identical XOR. Give comparable choice budgets to all methods.
+3. The exact arithmetic formula in section 7 including the RGB tie rule. It must match all pairs, s, anchors, masks and bits. Any mismatch is a bug.
+4. A fixed independent anchor schedule with the same count of even anchors, generated without consulting source bytes. Do not pick its seed after viewing costs. A fair example is a fixed cyclic shift of the original 64 anchor decisions by 17 groups.
+
+A useful inexpensive upper bound follows by letting d be the number of unequal adjacent pairs and t the number of pairs with both bits one. Any anchor rule has weight in [t,t+d]. Even an oracle choosing each anchor freely needs at least `L(64,d)+min_{m=t…t+d} L(64,m)` for this grammar. Sum the bound on full blocks plus unchanged costs elsewhere. This is an optimistic bound with free anchor choices. Failing it eliminates every such anchor schedule under the stated model.
+
+**Measured populations, estimated complete cost.** The actual authorized palette gives the 64 tie decisions `d9249b6c6db24936` in hex, least-significant bit for group zero, 0 choosing the even member. The audit first derives that word from the engine, then uses it solely to count the two mask weights. The comparison rotates it left by 17. No new field encoder or packet was built. All complete estimates below retain the existing best per-file tail and 25-byte envelope.
+
+| Source | Existing indicator bits | Best possible bits with free anchors | Even | Odd | Rotated | Field bits | Field packet vs current |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Genesis | 4,126 | 3,720 | 4,251 | 4,273 | 4,265 | 4,300 | 1,436 vs 1,414 |
+| Alice | 66,270 | 61,201 | 67,309 | 67,352 | 67,373 | 67,347 | 25,901 vs 25,766 |
+| Fields | 10,687 | 9,550 | 11,134 | 11,127 | 11,122 | 11,126 | 3,641 vs 3,586 |
+| PTT5 | 10,798 | 10,540 | 11,552 | 11,307 | 11,440 | 11,450 | 3,917 vs 3,836 |
+| Kennedy | 42,871 | 35,158 | 52,439 | 51,872 | 52,103 | 52,153 | 13,834 vs 12,673 |
+
+This particular field rule loses on **all five**. Even a different anchor at every pair chosen for free could save only 33 bytes on PTT5 and 51 on Genesis with this partition. Neither can reach its near-term target. Do not spend time implementing this grammar. This is stronger evidence than a palette tie because the alternative could have changed cost and actually made it worse.
+
+A win with a different model against ordinary controls would justify further testing of a field-derived rule. Exact equality to the arithmetic formula is required and leaves no claim of a physical computation advantage. A stronger claim requires independent replication against simple matched models and a mechanism whose useful dependency is actually present in the source. If the domain is two synchronized channels or rotational sensor data, preserve timestamps, missing samples, calibration, channel identity and acquisition metadata. Test against lag, half-period, channel difference, phase table and ordinary seasonal prediction, all with the same side information. Independently acquired periodic data is a stronger test of the physical idea than native output generated by the decoder. No such independent sensor dataset was verified here.
+
+## 9. Acceptance, falsification and independent confirmation
+
+### Decide before implementation
+
+These proposed engineering thresholds provide no statistical confidence guarantee. Record per-file gross wins and losses before bypass, selector results after bypass, and class totals. A policy with identity available can tie by declining every transform. Such a tie supplies no evidence of a useful transform.
+
+| Outcome | Decision |
+|---|---|
+| Baseline, inverse, external byte check, determinism, integrity or ledger mismatch | Stop. Retain the smallest failing case with its true length. Fix correctness before using any ratio. |
+| Timeout or memory rejection | Mark that row failed. Do not drop a hard file, select from an incomplete registry and claim a pass, or silently enlarge the cap. |
+| Same rounded size | Prefer identity and the simpler implementation. Keep the unrounded bits for diagnosis. |
+| Same-mode win, loss to the best existing mode | Record a model effect only. Do not promote the profile. |
+| Integrated estimate wins, wrapper loses | Report both. A wrapper cannot demonstrate this gain. Only justify an integrated proof if the fixed projected effect is meaningful across the intended class. |
+| No useful exploratory win | Stop that family. A negative transpose result leaves direct binary modeling unresolved. Reopen only for a different predictor or a source with a stated structural reason. |
+| Win concentrated in PTT5 or Kennedy | Make a specialized claim only. Check the remaining fax chunks or acquire an unrelated structured binary. No general-purpose claim. |
+| Credible multi-file win | Implement the smallest winning policy in isolation, with a new identifier as necessary. Freeze before opening fresh results. |
+
+**Exploratory hurdle.** For a broad track, aim for at least 2% fewer complete bytes against the 45,861-byte four-file minimum, or **44,943 bytes or less**, with at least three strict wins. For a specialized fax track, require at least 2% on the matched eight-packet sum, **72,798 bytes or less**, and at least five strict chunk wins. This is a consistency screen on one image only. Test the split rule independently if its projected 2,740-byte saving reconciles. A result from the split cannot be credited to preprocessing.
+
+**Controlled attribution.** Preserve four totals, including mode and parameter charges.
+
+- B is the best existing identity packet per file.
+- S allows eligible spatial transforms with the original backends.
+- R allows the proposed single-rank option on identity alongside B.
+- U chooses the smaller of S and R with all required signaling. A single integrated selector may already pay the choice. A wrapper-only implementation must charge its real cost.
+
+Report B−S and R−U for the spatial contribution before and after allowing better exceptions. Report B−R and S−U for the reverse comparison. Do not add the two separate savings when the same bytes are affected. Do not claim U until there is one deterministic, decodable policy.
+
+### Freeze a fresh four-source check
+
+**Proposed, pending acquisition and hashing.** These public source descriptions or release listings were verified. No fresh compression results were inspected. Check for previous project use before freezing. The following manifest excludes all five known samples and every PTT5 region.
+
+| Class | Intended source | Exact selection |
+|---|---|---|
+| Prose | Project Gutenberg, H. G. Wells, [The Time Machine, eBook 35](https://www.gutenberg.org/ebooks/35), [plain text](https://www.gutenberg.org/cache/epub/35/pg35.txt) | First 65,536 retrieved file bytes, no text rewriting, retain headers and line endings |
+| C source | [zlib fossil releases](https://zlib.net/fossils/), [zlib 1.3.1](https://zlib.net/fossils/zlib-1.3.1.tar.gz), member `zlib-1.3.1/deflate.c` | First min(65,536, member size) unmodified bytes |
+| Binary | [Canterbury collection](https://corpus.canterbury.ac.nz/descriptions/), `sum` | Whole 38,240-byte SPARC executable as opaque bytes. Never execute. This is a new file from a previously used collection. |
+| Natural grayscale | [Camera data description](https://scikit-image.org/docs/stable/api/skimage.data.html#skimage.data.camera), modern Lav Varshney CC0 image, release v0.24.0 asset `skimage/data/camera.png` | Require the 512×512 single-channel 8-bit source. Use decoded grayscale rows 192 through 319 inclusive, all columns, no profile conversion, rescaling or resampling. Exactly 65,536 sample bytes. Use a fixed Rust decoder and record its version and both hashes. The compression claim is for these raster bytes, never the PNG file. |
+
+Pin the source version, download time, resolved URL, full hash, exact member path, selection offsets, final length, sample hash and permitted use. If an asset, member, rights basis, version or expected shape is unavailable, mark the corresponding check pending. Do not substitute a different file after seeing a score. Verify the camera release path during acquisition. The source descriptions alone do not establish file identity. Treat the four as a small transfer test. They cannot validate generality across formats.
+
+For a separate bilevel test, acquire two independent raw one-bit documents from different originals before tuning any more widths. Record scanner, pixel pitch, bit order, row padding, polarity, source and hash. If a structured binary rule succeeds, confirm on two independently authored files with comparable record structure. No substitute was silently introduced for these still-pending specialized data.
+
+Before computing holdout scores, hash the profile registry, selector, tie rules, resource budget, compiler and exact command list. Keep the holdout out of development. Run once. For the broad spatial claim require at least 2% aggregate improvement and 3 of 4 strict wins for S versus B, plus byte-perfect replay for all files. Show the effect with the largest contributor removed. Report whether R−U remains positive. For a specialized claim require two independent examples with strict wins and ≥2% in aggregate for the declared class. Replicate on another frozen group before generalizing. If the broad gate fails, retire the general claim for this registry. A change after viewing the holdout creates a new development set.
+
+**Reference frames.** Run `gzip -n -9 -c < input`, `zstd -q -3 -c input` and `zstd -q -19 -c input` on the identical source, with the same file boundaries and no external dictionary. Save their versions, full output bytes and external decode checks. Those formats have different built-in checks. Preserve their real sizes for the practical comparison. For causal attribution compare variants of K8DNZ with the same integrity protection. If a preprocessing finalist also helps gzip or zstd, record it separately with real inverse metadata. This would indicate a portable transform.
+
+### Reporting rules
+
+For positive N, reduction is `100 × (N−C)/N`, compression factor is `N/C`, complete bits per input byte are `8C/N`, and relative packet improvement is `100 × (B−C)/B`. Aggregate by summing bytes first. Use integer comparisons such as `100 × sum(C) ≤ 98 × sum(B)`. Do not average percentages. For a desired fractional reduction r the strictly enforced limit is `floor(N × (1−r))`. Report the count of strict wins, ties and losses separately. Distinguish body bits from packed body bytes, envelope, selector, metadata, padding, tag and full storage.
+
+A simple TSV schema suffices. Use `NA` where a measurement is absent, including measured packet size for a cost-only candidate.
+
+~~~text
+source_id  sha256  N  family  profile_id  width  backend  indicator_bits  tail_bits  parameter_bits  body_bits  pad_bits  header_B  tag_B  wrapper_extra_B  estimated_B  measured_B  baseline_B  raw  inverse_ok  replay_ok  encode_ms  decode_ms  rss_B  status
+~~~
+
+Define body_bits to include parameter_bits, header_B to include an integrated selector and wrapper_extra_B to include only additional outer bytes. Reconcile `header_B + (body_bits+pad_bits)/8 + tag_B + wrapper_extra_B` against the actual file. Keep the selected packets and short summaries. Omit per-byte logs.
+
+## 10. Rust implementation instructions for the next authorized session
+
+### Read-only references
+
+| Path relative to `/Users/mymac/Desktop/K8DNZ` | What to preserve |
+|---|---|
+| `crates/k8dnz-core/examples/vision_m8_conditional.rs` | Existing CLI and K8Q1 syntax. Lines 39–150 provide bit and mask logic, 152–198 palette ordering, 200–245 history and rank inversion, 247–326 body and framing. |
+| `crates/k8dnz-core/src/vision/{recipe,dynamics,field,wave_b_field}.rs` | Integer geometry, tick and landing rules, exact RGB and Triangle2. |
+| `crates/k8dnz-core/src/vision/math/{descriptor,representation}.rs` | Recipe identity, existing formats and collision checks. In particular, K8S1 already exists. |
+| `docs/vision-evidence-m8/m8.2c/{context,selector}.rs` | One-based authorized emission schedules, rank checks and H≤128. |
+| `docs/vision-evidence-m8/m8.3a/joint_union.rs` and `m8.3b/joint_automaton.rs` under the same evidence root | Accepted and candidate mathematical evidence. No modification for spatial work. |
+| `crates/k8dnz-core/examples/vision_m8_*.rs`, `NOTES3.MD`, `text/Genesis1.txt`, fixtures and evidence | Preserve all local work, including untracked examples. Do not rewrite goldens or warnings. |
+
+### Minimal additive design
+
+After authorization, start outside the project at a fresh directory such as `$TMPDIR/k8dnz-sr-XXXXXXXX/` from `mktemp -d`. The supplied audit is a reusable source of counts. It compiles a temporary file from hash-pinned copies of the existing helpers. The example's implementation functions are private. Do not assume `use vision_m8_conditional::ranks` is public. A scratch-only extraction guarded by the exact source hash avoids changing APIs. If it differs, stop extraction and re-audit the relevant functions. Keep one scratch driver and at most two small modules until a winner exists.
+
+| Proposed file | Contract |
+|---|---|
+| `sr_cost.rs` | Parse the frozen manifest, guard lengths and hashes, loop profiles in fixed order, create one summary, enforce thresholds and return a nonzero exit on a mismatch. |
+| `layout.rs` | `Profile` enum with `id()` and fixed widths. `forward(profile, x) -> Vec<u8>` and `inverse(profile, y) -> Vec<u8>`. No model, file access or mutable globals. |
+| `cost.rs` | `measure(ranks) -> Costs` with I, Q, G, eight plane costs and histogram. `priced_bytes(bits, envelope)` and `choose(rows)` use checked integer arithmetic. Keep actual and hypothetical results in separate fields. |
+| `packet.rs`, later only | Serialize the authorized winner, parse the bounded input and invert one signaled profile. Leave the K8Q1 reader intact. Distinct CLI dispatch verifies magic, version and domain. |
+
+The candidate driver must perform the following in order.
+
+1. Verify the source manifest and pinned baseline. No dependency installation, branch operations or broad build. On this Mac the release example and matching Rust libraries were already available. The review used rustc 1.96.1.
+2. Run the identity computation and require the exact five component rows in section 3. Reuse the 129×129 checked Pascal table. Use u128 for binomial arithmetic, u64 or checked usize for file totals. Use integer division rounded up once.
+3. For each eligible and diagnostic profile in section 5, form y, invert, compare, rank y once, invert ranks, calculate both costs and discard y before the next profile. Keep only the ledger and current winner. Compute the independent single-rank estimate from identity counts. Leave that option outside the transform comparison.
+4. Check any survivor against the unchanged executable on the actual transformed bytes. Require its inner bytes and bit count to reconcile to the calculator. Treat `T⁻¹(decode(encode(T(x)))) = x` with an externally supplied ID as a development check only. It is not a standalone packet proof.
+5. Apply the gates. If an implementation is justified, build one bounded writer/reader in isolation and compare both complete sizes and external replay. Reuse the existing decoder convention of validating before creating output. The decoder may read the packet and fixed code only. It may not receive the original path, precomputed transform, environment-supplied recipe, source-specific dictionary or hash-to-file lookup.
+6. Freeze the qualified policy. Only then evaluate fresh data. Report the unequivocal results, including losing modes. If later asked to integrate, use one additive example under `crates/k8dnz-core/examples/` with helper modules in a subdirectory, after the user-approved branch is settled. Do not convert a scratch proof into a production format by renaming it.
+
+### Minimal verification
+
+- One table-driven check covers rejected N=0, N=1, the two hand vectors, all-zero and high bytes, a partial plane, and lengths around 128 and 216. Include one ragged final row and the maximum length. On an all-zero or all-hit block ensure no tail is read.
+- One representative packet per selected mode gets two identical encodes, then a separate decode in a fresh directory containing just a decoder and the packet. Use `cmp` and SHA-256 outside the decoder. Compare file length to the ledger. Inspect the decoder's inputs, since directory isolation alone cannot rule out hard-coded absolute reads.
+- One small malformed-input table covers an unsupported ID, truncation and integrity damage, with no successful output. Include a nonzero pad bit or invalid special rank when relevant. A structured positive control and a fixed pseudorandom negative control can check the expected bypass behavior. Exclude both from the real-data aggregate. No workspace-wide regression run is needed for the cost study.
+
+### Prior art and external reference points
+
+The field and all packet measurements come from the project, its artifacts and the present audit. The public sources below anchor the benchmark classification, proposed controls and sample selection. None is evidence that K8DNZ has a compression advantage.
+
+- [Canterbury Corpus descriptions](https://corpus.canterbury.ac.nz/descriptions/) and [the mirror recorded by the original run](https://github.com/nabcouwer/cantrbry) identify the benchmark family and acquisition route.
+- [Bitshuffle's algorithm description](https://github.com/kiyo-masui/bitshuffle) describes bit-level transposition for typed arrays. Our N-byte whole-array profile is a deliberately small control with its own packing convention.
+- [PNG Third Edition, filtering](https://www.w3.org/TR/png-3/#9Filters) provides established left, upper and Paeth byte predictors. An optional later Paeth control chooses the neighbor closest to `a+b−c` with ties left, above, upper-left. PNG's reconstruction uses modular addition. Do not call an XOR variant ordinary PNG filtering.
+- [RFC 9043, section 3.3](https://www.rfc-editor.org/rfc/rfc9043.html#section-3.3) gives the median predictor. [Weinberger, Seroussi and Sapiro on LOCO-I](https://pubmed.ncbi.nlm.nih.gov/18262969/) provide context on combining image prediction and coding. These are established techniques and no novelty or patentability conclusion is implied.
+
+## 11. Copy-ready direction for the next session
+
+> Continue K8DNZ M8-SR with the cost-only study in sections 3 and 5 of this guide, using the included evidence archive. Keep the checkout and accepted frustum untouched. Use Rust and comment-free Bash in a fresh scratch directory, with no Git operations, no Python and no broad builds or parameter sweeps. First reconcile the five input hashes, ranks, masks and tail costs. Then test the frozen 11 profiles and inverses against unchanged Numeric and Gamma. Report the primary 216-byte comparison against 215, 217 and ordinary lags. Keep diagnostic profiles out of the deployable selector. Score the single-rank exception formula separately without hard-coding 227. Show the measured identity packets, integrated estimates, fully charged wrapper estimates, exact losses before fallback and the remaining gap to the external codecs. Stop on any mismatch. Do not implement the rejected field-anchor or fixed phrase grammar. Do not begin a new packet format or open a fresh holdout until the evidence justifies it. End with one decision, the compact ledger and the smallest next action.
+
+**The test of success is smaller stored bytes that fully reconstruct the original in an independent process.** A useful ordinary transform, a useful exception model and a useful Cadence-specific prediction rule are three separate results. Keep the evidence for each visible.
+
+
+---
+
+## Appendix B. Frozen conditional codec source from the supplied codebundle
+
+This is the exact K8Q1 conditional example section in `codebundle(20261214-203520).md` beginning at line 67442.
+
+It is reference source, not a request to overwrite the live repository.
+
+The historical hash is for the extracted Rust file (excluding the Markdown heading, fences and separator blank line), not the entire appendix.
+
+## crates/k8dnz-core/examples/vision_m8_conditional.rs
+
+```rust
+#[allow(dead_code)]
+#[path = "../../../docs/vision-evidence-m8/m8.2c/context.rs"]
+mod context;
+
+use context::{Context, Pair};
+use k8dnz_core::vision::math::descriptor::RecipeId;
+use k8dnz_core::vision::wave_b_field::WaveBField;
+use std::collections::HashMap;
+use std::fs::{File, OpenOptions};
+use std::io::{Read, Write};
+
+const H: usize = 128;
+const MAX: usize = 65_536;
+const HEADER: usize = 9;
+const TAG: usize = 16;
+const MAGIC: &[u8; 4] = b"K8Q1";
+const DOMAIN: &[u8] = b"K8DNZ-REVIEW-K8Q1";
+type R<T> = Result<T, String>;
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum Mode { Raw = 0, Numeric = 1, Pair = 2, Gamma = 3, Q0Numeric = 4, Q0Pair = 5 }
+impl Mode {
+    fn parse(s: &str) -> R<Self> {
+        match s {
+            "numeric" => Ok(Self::Numeric), "pair" => Ok(Self::Pair),
+            "gamma" => Ok(Self::Gamma), "q0-numeric" => Ok(Self::Q0Numeric),
+            "q0-pair" => Ok(Self::Q0Pair), _ => Err("unknown encode mode".into()),
+        }
+    }
+    fn from_byte(b: u8) -> R<Self> {
+        match b { 0 => Ok(Self::Raw), 1 => Ok(Self::Numeric), 2 => Ok(Self::Pair),
+            3 => Ok(Self::Gamma), 4 => Ok(Self::Q0Numeric), 5 => Ok(Self::Q0Pair),
+            _ => Err("invalid packet mode".into()) }
+    }
+    fn uses_pairs(self) -> bool { matches!(self, Self::Pair | Self::Q0Pair) }
+    fn q0(self) -> bool { matches!(self, Self::Q0Numeric | Self::Q0Pair) }
+}
+
+#[derive(Default)]
+struct Bits { bytes: Vec<u8>, len: usize }
+impl Bits {
+    fn put(&mut self, v: u128, n: u32) {
+        for i in (0..n).rev() {
+            if self.len % 8 == 0 { self.bytes.push(0); }
+            let pos = self.len % 8;
+            *self.bytes.last_mut().unwrap() |= (((v >> i) & 1) as u8) << (7-pos);
+            self.len += 1;
+        }
+    }
+    fn gamma(&mut self, v: usize) {
+        assert!(v > 0);
+        let n = usize::BITS - v.leading_zeros();
+        self.put(0, n-1);
+        self.put(v as u128, n);
+    }
+}
+struct Reader<'a> { bytes: &'a [u8], pos: usize }
+impl<'a> Reader<'a> {
+    fn get(&mut self, n: u32) -> R<u128> {
+        if n > 128 || self.pos + n as usize > self.bytes.len()*8 {
+            return Err("truncated bitstream".into());
+        }
+        let mut v = 0;
+        for _ in 0..n {
+            v = (v << 1) | ((self.bytes[self.pos/8] >> (7-self.pos%8)) & 1) as u128;
+            self.pos += 1;
+        }
+        Ok(v)
+    }
+    fn gamma(&mut self, max: usize) -> R<usize> {
+        let limit = usize::BITS - max.leading_zeros();
+        let mut z = 0;
+        while self.get(1)? == 0 {
+            z += 1;
+            if z >= limit { return Err("gamma exceeds bound".into()); }
+        }
+        let v = (1usize << z) | self.get(z)? as usize;
+        if v > max { return Err("gamma exceeds bound".into()); }
+        Ok(v)
+    }
+    fn finish(&mut self) -> R<()> {
+        let left = self.bytes.len()*8-self.pos;
+        if left >= 8 || self.get(left as u32)? != 0 { return Err("noncanonical tail padding".into()); }
+        Ok(())
+    }
+}
+
+struct Binomial { c: Vec<Vec<u128>> }
+impl Binomial {
+    fn new() -> Self {
+        let mut c = vec![vec![0u128; H+1]; H+1];
+        for n in 0..=H {
+            c[n][0] = 1;
+            for k in 1..=n { c[n][k] = c[n-1][k-1].checked_add(c[n-1][k]).unwrap(); }
+        }
+        Self { c }
+    }
+    fn width(&self, n: usize, k: usize) -> u32 { 128-(self.c[n][k]-1).leading_zeros() }
+    fn rank(&self, selected: &[usize]) -> u128 {
+        selected.iter().enumerate().map(|(j,&i)| self.c[i][j+1]).sum()
+    }
+    fn unrank(&self, n: usize, k: usize, mut rank: u128) -> R<Vec<usize>> {
+        if k > n || rank >= self.c[n][k] { return Err("subset rank out of range".into()); }
+        let mut upper = n;
+        let mut out = vec![0; k];
+        for j in (1..=k).rev() {
+            let mut x = upper-1;
+            while self.c[x][j] > rank { x -= 1; }
+            if x+1 < j { return Err("invalid colex digit".into()); }
+            out[j-1] = x;
+            rank -= self.c[x][j];
+            upper = x;
+        }
+        if rank != 0 { return Err("colex remainder".into()); }
+        Ok(out)
+    }
+}
+fn mask_write(w: &mut Bits, mask: &[bool], c: &Binomial) {
+    let n = mask.len();
+    let m = mask.iter().filter(|&&x| x).count();
+    if m == 0 { w.put(0,2); return; }
+    if m == n { w.put(1,2); return; }
+    let polarity = m > n-m;
+    let k = m.min(n-m);
+    let sparse = 1 + (2*(usize::BITS-1-k.leading_zeros())+1) + c.width(n,k);
+    if sparse as usize >= n {
+        w.put(2,2);
+        for &b in mask { w.put(b as u128,1); }
+    } else {
+        w.put(3,2); w.put(polarity as u128,1); w.gamma(k);
+        let selected: Vec<_> = mask.iter().enumerate().filter_map(|(i,&v)| (v != polarity).then_some(i)).collect();
+        w.put(c.rank(&selected),c.width(n,k));
+    }
+}
+fn mask_read(r: &mut Reader<'_>, n: usize, c: &Binomial) -> R<Vec<bool>> {
+    match r.get(2)? {
+        0 => Ok(vec![false;n]), 1 => Ok(vec![true;n]),
+        2 => (0..n).map(|_| Ok(r.get(1)? != 0)).collect(),
+        3 => {
+            if n < 2 { return Err("invalid sparse mask length".into()); }
+            let polarity = r.get(1)? != 0;
+            let k = r.gamma(n/2)?;
+            let rank = r.get(c.width(n,k))?;
+            let mut mask = vec![polarity;n];
+            for i in c.unrank(n,k,rank)? { mask[i] = !polarity; }
+            Ok(mask)
+        }
+        _ => unreachable!(),
+    }
+}
+
+fn hue([r,g,b]: [u8;3]) -> R<u16> {
+    let (r,g,b) = (r as u16,g as u16,b as u16);
+    let h = if r == 255 && b == 0 { g }
+        else if g == 255 && b == 0 { 510-r }
+        else if g == 255 && r == 0 { 510+b }
+        else if b == 255 && r == 0 { 1020-g }
+        else if b == 255 && g == 0 { 1020+r }
+        else if r == 255 && g == 0 { 1530-b }
+        else { return Err("pair is not on saturated rim wheel".into()); };
+    Ok(h % 1530)
+}
+fn key(p: Pair) -> R<(u16,Pair)> {
+    let a = hue([p[0],p[1],p[2]])?;
+    let c = hue([p[3],p[4],p[5]])?;
+    Ok(((a+1530-c)%1530,p))
+}
+struct Palette { maps: Vec<Vec<usize>> }
+impl Palette {
+    fn new(mode: Mode) -> R<Self> {
+        let keys = if mode.uses_pairs() {
+            let pairs = Context::new(RecipeId::FixedV1, WaveBField::Triangle2, 0, H)?.generate()?;
+            if pairs.len() != H { return Err("short palette".into()); }
+            let mut unique = pairs.clone(); unique.sort_unstable(); unique.dedup();
+            if unique.len() != H { return Err("duplicate palette pair".into()); }
+            pairs.into_iter().map(key).collect::<R<Vec<_>>>()?
+        } else { Vec::new() };
+        let mut maps = vec![Vec::new()];
+        for n in 1..=H {
+            let mut order: Vec<_> = (0..n).collect();
+            if mode.uses_pairs() { order.sort_unstable_by_key(|&i| keys[i]); }
+            let mut map = vec![0;n];
+            for (rank, &emission) in order.iter().enumerate() { map[emission] = rank; }
+            maps.push(map);
+        }
+        Ok(Self { maps })
+    }
+    fn write(&self, w: &mut Bits, logical: &[bool], c: &Binomial) {
+        let physical: Vec<_> = self.maps[logical.len()].iter().map(|&i| logical[i]).collect();
+        mask_write(w,&physical,c);
+    }
+    fn read(&self, r: &mut Reader<'_>, n: usize, c: &Binomial) -> R<Vec<bool>> {
+        let physical = mask_read(r,n,c)?;
+        let mut logical = vec![false;n];
+        for (e,&i) in self.maps[n].iter().enumerate() { logical[i] = physical[e]; }
+        Ok(logical)
+    }
+}
+
+#[derive(Default)]
+struct History { followers: HashMap<(usize,u32),Vec<u8>> }
+impl History {
+    fn keys(prefix: &[u8]) -> Vec<(usize,u32)> {
+        let mut keys = vec![(0,0)];
+        let mut k = 0u32;
+        for n in 1..=3.min(prefix.len()) {
+            k |= (prefix[prefix.len()-n] as u32) << (8*(n-1));
+            keys.push((n,k));
+        }
+        keys
+    }
+    fn order(&self, prefix: &[u8]) -> [u8;256] {
+        let mut seen = [false;256]; let mut order = [0;256]; let mut n = 0;
+        for k in Self::keys(prefix).into_iter().rev() {
+            if let Some(list) = self.followers.get(&k) {
+                for &v in list {
+                    if !seen[v as usize] { seen[v as usize]=true; order[n]=v; n+=1; }
+                }
+            }
+        }
+        for v in 0..=255u8 { if !seen[v as usize] { order[n]=v; n+=1; } }
+        order
+    }
+    fn update(&mut self, prefix: &[u8], v: u8) {
+        for k in Self::keys(prefix) {
+            let list = self.followers.entry(k).or_default();
+            if let Some(i) = list.iter().position(|&x| x==v) { list.remove(i); }
+            list.insert(0,v);
+        }
+    }
+}
+fn ranks(src: &[u8]) -> Vec<u8> {
+    let mut h = History::default(); let mut out = Vec::with_capacity(src.len());
+    for (i,&b) in src.iter().enumerate() {
+        out.push(h.order(&src[..i]).iter().position(|&x| x==b).unwrap() as u8);
+        h.update(&src[..i],b);
+    }
+    out
+}
+fn invert_ranks(ranks: &[u8]) -> Vec<u8> {
+    let mut h = History::default(); let mut out = Vec::with_capacity(ranks.len());
+    for &r in ranks {
+        let b = h.order(&out)[r as usize]; h.update(&out,b); out.push(b);
+    }
+    out
+}
+fn planes_write(w: &mut Bits, values: &[u8], p: &Palette, c: &Binomial) {
+    for bit in (0..8).rev() {
+        let mask: Vec<_> = values.iter().map(|&v| v & (1<<bit) != 0).collect();
+        p.write(w,&mask,c);
+    }
+}
+fn planes_read(r: &mut Reader<'_>, n: usize, p: &Palette, c: &Binomial) -> R<Vec<u8>> {
+    let mut values = vec![0;n];
+    for bit in (0..8).rev() {
+        for (v,b) in values.iter_mut().zip(p.read(r,n,c)?) { if b { *v |= 1<<bit; } }
+    }
+    Ok(values)
+}
+fn body_encode(src: &[u8], mode: Mode) -> R<Bits> {
+    let p = Palette::new(mode)?; let c = Binomial::new(); let mut w = Bits::default();
+    for block in ranks(src).chunks(H) {
+        if mode.q0() { planes_write(&mut w,block,&p,&c); continue; }
+        let mask: Vec<_> = block.iter().map(|&v| v != 0).collect();
+        p.write(&mut w,&mask,&c);
+        let tail: Vec<_> = block.iter().copied().filter(|&v| v != 0).collect();
+        if tail.is_empty() { continue; }
+        if mode == Mode::Gamma {
+            for v in tail { w.gamma(v as usize); }
+        } else {
+            let shifted: Vec<_> = tail.into_iter().map(|v| v-1).collect();
+            planes_write(&mut w,&shifted,&p,&c);
+        }
+    }
+    Ok(w)
+}
+fn body_decode(body: &[u8], n: usize, mode: Mode) -> R<Vec<u8>> {
+    let p = Palette::new(mode)?; let c = Binomial::new();
+    let mut r = Reader { bytes: body, pos: 0 }; let mut ranks = Vec::with_capacity(n);
+    while ranks.len() < n {
+        let h = H.min(n-ranks.len());
+        if mode.q0() { ranks.extend(planes_read(&mut r,h,&p,&c)?); continue; }
+        let mask = p.read(&mut r,h,&c)?;
+        let q = mask.iter().filter(|&&v| v).count();
+        let tail: Vec<u8> = if q == 0 { Vec::new() }
+            else if mode == Mode::Gamma { (0..q).map(|_| Ok(r.gamma(255)? as u8)).collect::<R<_>>()? }
+            else { planes_read(&mut r,q,&p,&c)?.into_iter().map(|v| v.checked_add(1).ok_or_else(|| "invalid shifted exception".to_string())).collect::<R<_>>()? };
+        let mut it = tail.into_iter();
+        for b in mask { ranks.push(if b { it.next().ok_or("missing exception")? } else { 0 }); }
+        if it.next().is_some() { return Err("extra exception".into()); }
+    }
+    r.finish()?;
+    Ok(invert_ranks(&ranks))
+}
+
+fn digest(packet: &[u8], src: &[u8]) -> [u8;TAG] {
+    let mut h = blake3::Hasher::new(); h.update(DOMAIN); h.update(packet); h.update(src);
+    let mut tag = [0;TAG]; tag.copy_from_slice(&h.finalize().as_bytes()[..TAG]); tag
+}
+struct Encoded { packet: Vec<u8>, mode: Mode, bits: usize, candidate_bits: usize }
+fn encode(src: &[u8], requested: Mode) -> R<Encoded> {
+    if src.is_empty() || src.len() > MAX { return Err("source length outside 1..=65536".into()); }
+    let coded = body_encode(src,requested)?;
+    let candidate_bits = coded.len;
+    let (mode,body,bits) = if coded.bytes.len() >= src.len() { (Mode::Raw,src.to_vec(),src.len()*8) }
+        else { (requested,coded.bytes,coded.len) };
+    let mut packet = Vec::with_capacity(HEADER+body.len()+TAG);
+    packet.extend(MAGIC); packet.push(mode as u8); packet.extend((src.len() as u32).to_be_bytes()); packet.extend(body);
+    let tag = digest(&packet,src); packet.extend(tag);
+    Ok(Encoded { packet,mode,bits,candidate_bits })
+}
+fn decode(packet: &[u8]) -> R<Vec<u8>> {
+    if packet.len() < HEADER+TAG || packet.len() > MAX+HEADER+TAG || &packet[..4] != MAGIC { return Err("bad packet header or size".into()); }
+    let mode = Mode::from_byte(packet[4])?;
+    let n = u32::from_be_bytes(packet[5..9].try_into().unwrap()) as usize;
+    if n == 0 || n > MAX { return Err("bad decoded length".into()); }
+    let end = packet.len()-TAG; let body = &packet[HEADER..end];
+    let src = if mode == Mode::Raw {
+        if body.len() != n { return Err("bad raw length".into()); } body.to_vec()
+    } else {
+        if body.len() >= n { return Err("noncanonical coded length".into()); }
+        body_decode(body,n,mode)?
+    };
+    if digest(&packet[..end],&src).as_slice() != &packet[end..] { return Err("integrity mismatch".into()); }
+    if mode != Mode::Raw && encode(&src,mode)?.packet.as_slice() != packet { return Err("noncanonical coded packet".into()); }
+    Ok(src)
+}
+fn read_limited(path: &str, limit: usize) -> R<Vec<u8>> {
+    let f = File::open(path).map_err(|e| e.to_string())?;
+    let mut out = Vec::new(); f.take((limit+1) as u64).read_to_end(&mut out).map_err(|e| e.to_string())?;
+    if out.len() > limit { return Err("input exceeds limit".into()); } Ok(out)
+}
+fn write_new(path: &str, bytes: &[u8]) -> R<()> {
+    let mut f = OpenOptions::new().write(true).create_new(true).open(path).map_err(|e| e.to_string())?;
+    f.write_all(bytes).map_err(|e| e.to_string())?; f.flush().map_err(|e| e.to_string())
+}
+fn run() -> R<()> {
+    let a: Vec<String> = std::env::args().collect();
+    match a.get(1).map(String::as_str) {
+        Some("encode") if a.len() == 5 => {
+            let mode = Mode::parse(&a[2])?; let src = read_limited(&a[3],MAX)?;
+            let e = encode(&src,mode)?;
+            let body_bytes = e.packet.len()-HEADER-TAG;
+            write_new(&a[4],&e.packet)?;
+            println!("requested={mode:?} mode={:?} source_bytes={} candidate_bits={} body_bits={} padding_bits={} header_bytes={} body_bytes={} tag_bytes={} total_bytes={}",e.mode,src.len(),e.candidate_bits,e.bits,body_bytes*8-e.bits,HEADER,body_bytes,TAG,e.packet.len());
+        }
+        Some("decode") if a.len() == 4 => {
+            let packet = read_limited(&a[2],MAX+HEADER+TAG)?; let src = decode(&packet)?;
+            write_new(&a[3],&src)?; println!("verified_bytes={}",src.len());
+        }
+        _ => return Err("usage: vision_m8_conditional encode pair|numeric|gamma|q0-pair|q0-numeric IN OUT; or decode PACKET OUT".into()),
+    }
+    Ok(())
+}
+fn main() { if let Err(e) = run() { eprintln!("error: {e}"); std::process::exit(1); } }
+
+```
+
+---
+
+
+---
+
+## Appendix C. Fixed-frustum vision build plan (historical, supplied verbatim)
+
+This is `UPDATED_BUILDPLAN(20261214-203518).MD` preserved for physical context and calibration.
+
+The historical Patch 0/1 commands are not the next-session execution plan. The owner wants the accepted model preserved while investigating compression and color-pair representations separately.
+
+Do not recreate branches or rerun old workspace tests solely because the historical plan contains those commands.
+
+# K8DNZ | Fixed frustum build plan
+
+**Vision v1 · Rust · Design for implementation · December 11, 2026**
+
+**Build one complete, inspectable cycle.** Two dots orbit independently, meet the lower centerline together, spiral in tandem on opposite sides of a fixed frustum, reach the upper centerline and leave as a pair of colors. The cone keeps the same shape, dimensions and position throughout.
+
+### Recommended approach
+
+Use a local `vision/fixed-frustum-v1` branch in the existing K8DNZ repository. Add a small `vision` module to `k8dnz-core` and a `vision` binary to `k8dnz-cli`. Reuse the existing fixed-point turns, circular distance and RGB types. Preserve the existing simulator, tests and experiments unchanged.
+
+### What the first working version must demonstrate
+
+- In the test case, the dots pass two false alignments before reaching both contact points together.
+- The transfer preserves position. The dots share one angular motion and remain exactly half a turn apart through the climb.
+- At the top, each dot takes its own local surface color. A mistimed arrival produces no pair. One valid arrival produces exactly one ordered pair.
+- The same recipe and seed give identical event times and bytes with no target file.
+
+**First deliverable**  
+A one-cycle trace you can check by hand, a six-byte color pair and two tests for missed alignment. Verify the motion and the colors before resuming compression research.
+
+### Reading order
+
+Sections 1–3 establish the evidence. Sections 4–8 specify the mechanics and numerical example. Sections 9–13 give the implementation, tests and commands. Sections 14–15 cover visual review and the handoff to later research.
+
+## 01 | What the model must preserve
+
+Your latest clarification governs the geometry. The surface is stationary. A dot at a greater height travels around a larger cross-section that was there all along. Time changes the dots and the surface colors.
+
+### What came from the account
+
+| Feature | Requirement for the reconstruction |
+|---|---|
+| Setting | Use a black background. The hum was steady, loud and high-pitched. Its role is unknown. |
+| Arrangement | A is left, B is central, C is right. Their circumferences match. B is the small lower rim of a single upright truncated cone. |
+| Free orbit | A travels counterclockwise and C clockwise at unequal steady rates. Both circle several times before release in the demonstration. |
+| Lower alignment | A horizontal centerline was inferred from the motion. The two dots must reach the relevant positions together. Keep that line invisible in the normal view. |
+| Tandem motion | Travel upward along the surface with the same angular speed, height and fixed half-turn separation. Keep the identity of each dot. |
+| Color | The surface has changing, orderly waves of color. The two places reached at the same time determine the pair. |
+| Top and departure | Both dots reach the upper centerline, stop spiraling, take the local colors and float upward together. |
+| Timing | A small change can change the pair or prevent an emission. Test each possibility separately. |
+
+### What the first model supplies
+
+The account and image support the ring layout and opposite dots. Tangency, the exact release endpoints, starting phases, spin direction in tandem, number of turns, pitch, field formula, reset rule and the conversion of time to ticks are modeling choices. They remain open to correction.
+
+The hum remains part of the description. Its use as a timing signal is unconfirmed. The tick counter belongs to the simulation. Leave audio, clicks and any coupling between sound and movement out of v1.
+
+**Priority when sources disagree**  
+Use your explicit corrections first, then your own descriptions, then the reference image for spatial context. Treat old code and notes as evidence of what we tried. The image compresses several moments into one picture.
+
+## 02 | What the existing engine actually does
+
+The supplied `codebundle.md` was generated April 3, 2026 at 19:30:51 UTC. It contains 232 file sections, including 202 Rust files. This review targets that snapshot. Confirm the checked-out commit before implementation.
+
+### The useful parts and the gaps
+
+Paths in this table start at `crates/k8dnz-core/src/`.
+
+| Source | Finding and decision |
+|---|---|
+| `fixed/turn32.rs` and `fixed/math.rs` | Wrapping turns, half-turn and shortest circular distance are already available. Reuse them unchanged. |
+| `dynamics/free_orbit.rs` | A advances and C retreats. The alignment check compares their phases to each other. It can succeed anywhere around a ring. Require separate world-space targets. |
+| `dynamics/engine.rs` | Entry uses A’s phase as the shared phase. The step and statistics paths duplicate the transition logic. The new path gets one step function and passive observers. |
+| `dynamics/lockstep.rs` | Progress saturates. Completion tests only maximum progress. Keep the single angular state, derive height from the integer step count and check the actual final angle. |
+| `recipe/defaults.rs` | The default climb advances 1/256 turn for 128 ticks. This is exactly half a turn. It preserves the entry diameter but does not select the correct diameter. |
+| `dynamics/reset.rs` | The default reset reuses the exit angles. Freeze the legacy behavior. Make the new restart explicit and independent of color. |
+
+### A concrete counterexample
+
+Recalculating the old default schedule gives its first lock at tick **1,576**. The free phases are `0x94AB7FD0` and `0x94B6D47C`. Their distance is 742,572 units, inside the legacy tolerance of 1,048,576. Neither is at a horizontal endpoint.
+
+At tick **1,704** the legacy path emits at angles `0x14AB7FD0` and `0x94AB7FD0`. They are opposite, but the diameter is tilted. This is the first behavior worth changing in the new model.
+
+**Correction to the earlier description**  
+The bundled engine tracks traversal progress. I found no evidence that it resizes the cone with time. The phrase “expanding cone” was a description error. The new model makes fixed geometry explicit and testable.
+
+## 03 | What to reuse and what to set aside
+
+Reuse the small pieces that directly represent the motion or its output. The other experiments can still serve as comparisons.
+
+| Existing area | What the files establish | Action |
+|---|---|---|
+| `signal/token.rs` | `RgbPairToken` already preserves A then C, with three bytes each. | Reuse the type and its `to_bytes` method. |
+| `field/tri_wave.rs` | The private triangle folds a 16-bit ramp before subtracting 32,768. Its actual range is −32,768 through −1. | Keep old streams stable. Test the new color field directly at known coordinates. |
+| `signal/rgb_emit.rs` and `cmd/sim.rs` | The simulator offers palette mapping or a shared modulation derived from both readings, with drift and optional alternation. | Read each dot’s color separately from one surface function. |
+| `orbexp` | The modular experiment studies equality of phases. The new question has two specific targets. | Retain its arithmetic ideas for tests only. |
+| `timeexp` | The bundled generator mixes the tick and seed into a symbol on each tick. Its tests include file-existence checks. | Leave it intact. A future adapter can consume real emission events. |
+| ApexTrace, lanes, ARK, Merkle | These examine data representation, packing, fitting or reconstruction. | No imports, target files, fitted parameters or compressed objects in the new path. |
+
+### Why the old size figures stay separate
+
+The README records a 701-byte Genesis probe. Later `NOTES.MD` records a 1,529-byte standalone ARK1 result with 1,407 override bytes. These are different experiments. The bundle’s compact replay function reads a compressed materialization blob, beyond the older note describing an immediate failure. None establishes the new machine’s compression performance.
+
+The Time Experiment replay command reads a target file into an unused symbol variable in this snapshot. Replayed symbols come from ticks. Remove even that input dependency in any future standalone proof. The snapshot also declares the `timeexp` command module without exposing it in the main command enum. A dedicated binary avoids relying on that wiring.
+
+**Boundary for this build**  
+No new crate, second repository, dependency, recipe file format, optimizer or compression target. Existing commands and the old recipe version keep their current meanings.
+
+## 04 | Geometry and contact points
+
+Use a right-handed frame. Looking down from above, zero turns points right, a quarter turn points up the plan view, and positive motion is counterclockwise. The centerline is the x-axis in the base plane. At the upper rim it is the parallel diameter at full height.
+
+### A concrete spatial convention
+
+Use one base radius `r` for A, B and C. Place their centers at `(−2r,0)`, `(0,0)` and `(+2r,0)`. The circles are tangent and their interiors do not overlap. Set the upper radius `R = 2r` and height `Z = 5r` for the first model. These proportions are illustrative.
+
+| Dot | Free-orbit release | Same world point on B | World x at transfer |
+|---|---|---|---|
+| A | A’s right edge, 0 turns | B’s left edge, ½ turn | −r |
+| C | C’s left edge, ½ turn | B’s right edge, 0 turns | +r |
+
+**Why the angles change at transfer**  
+The center used to measure the angle changes. At A’s right edge, `−2r + r = −r`. At C’s left edge, `2r − r = r`. The new local angles preserve both physical positions. The change of speed and direction is instantaneous in this first model. It makes no claim about forces or smooth velocity through the handoff.
+
+### Surface rule
+
+For completed climb steps `j` out of `N`, the height is `Z × j/N` and the section radius is `r + (R − r) × j/N`. Keep the ratio exact until display. There is no time argument in the radius function. Revisiting a given height always gives the same radius.
+
+In the worked example, `r = 128`, `R = 256`, `Z = 640` and `N = 128`. The section radius is exactly `128 + j` and the height is `5j`. No trigonometry is needed to test these values.
+
+## 05 | Decide exactly when release occurs
+
+Work in unsigned 32-bit turns. For the equations, `Q = 2³²` is a full turn, `H = Q/2` and `U = Q/256`. Store phases as `Turn32`. Use a wider integer for Q itself. Every phase update wraps modulo Q.
+
+### Two simultaneous tests
+
+At the nth free tick use `A(n) = A₀ + n × vA` and `C(n) = C₀ − n × vC` modulo Q. Use the existing shortest circular distance `d`.
+
+**Both conditions must hold on the same tick for release.**
+
+`d(A(n), 0) ≤ ε` and `d(C(n), H) ≤ ε`.
+
+Use `ε = 0` for the reference run. The helper accepts a window smaller than a quarter turn for diagnostic tests. Keep nonzero windows out of the first user-facing recipe. A future tolerance policy must explain what happens to the physical gap at transfer. Do not move a near miss to a contact point silently.
+
+### A small solvable example
+
+Begin on the outer edges with `A₀ = H`, `C₀ = 0`. Give A a step of `5U` and C a step of `7U`, with C’s direction supplied by subtraction. The conditions reduce to `5n ≡ 128` and `7n ≡ 128` modulo 256. Both multipliers are odd, hence invertible modulo 256. Each equation first holds at **n = 128**. A travels 2½ turns and C travels 3½.
+
+At ticks 32 and 96 the two phases agree, respectively at `32U` and `96U`. Neither tick authorizes transfer. At tick zero both dots lie on the diameter but face outward. This is why a line test alone is insufficient under the contact hypothesis.
+
+### Why the old defaults cannot simply be copied
+
+The stored A step is 4,307,890, whose greatest common divisor with Q is 2. From zero, A reaches zero only at multiples of 2³¹ ticks. At those times the odd C step shifts its initial 613,566,756 by either zero or H modulo Q. Neither result is H. Exact simultaneous contact is impossible for those inputs.
+
+With the old tolerance of 1/4096 turn applied separately to the two proposed contact points, the first qualifying sample is tick 3,970,055 by independent enumeration. That is a different experiment. The small example keeps the first run easy to inspect.
+
+## 06 | Specify one tick at a time
+
+Use two active modes, `Free` and `Climb`. Transfer and emission are events. A failed landing terminates the attempt. There is no hidden wait, third orbit or extra tick for transfer, output or reset.
+
+### One call to step
+
+1. **Advance time once.** Tick zero describes the initial state. A request for a step increments a checked `u64` clock. Only angular arithmetic wraps.
+2. **If free, advance both dots.** Check the lower gate on the updated phases. A failed test leaves the machine free. A successful test records both pre-transfer angles and initializes `j = 0`, `L = H` on B. End this tick immediately.
+3. **If climbing, advance once.** Increment `j` and update `L = L + vL` modulo Q. A has phase L and C always has `L + H`. Both share the same height. There is no separate C integrator.
+4. **At j = N, test the actual endpoint.** Accept only `L = 0` or `L = H`. C then occupies the other endpoint. If this fails, return `RimMiss` with the phase and tick, emit zero bytes for the attempt and stop. Never rotate in place to rescue it.
+5. **On a valid landing, sample and emit once.** Capture the terminal positions and both RGB readings before resetting. Keep A first even if it is now on the right.
+6. **Start the next cycle.** Restore the initial free phases for the next tick. Preserve the global clock, seed and emission count. A one-pair request returns immediately after the emission event.
+
+### Guarantee the intended landing by construction
+
+Set `vL = 3U` counterclockwise and `N = 128` for the example. The turn count is `128 × 3/256 = 1½`. Starting at H, A reaches zero and C reaches H. In general, a turn step that satisfies `N × vL ≡ 0 (mod H)` lands on the required diameter. Use this as an independent test of the loop. Keep the runtime check too.
+
+**No unbounded runs**  
+Consume at most the requested tick budget. Process the last permitted tick before deciding whether the request succeeded. Return a distinct limit outcome if the pair count is still short. The limit alone cannot establish that a later alignment is impossible.
+
+## 07 | Make the moving color field observable
+
+Start with a single traveling spectrum on the fixed surface. A pure function takes an angle, height, global tick and seed and returns RGB. Call it at each dot’s position at landing. A viewer can ask for the color at any other point or time without advancing the engine.
+
+### One proposed field, fully specified
+
+Treat the seed `s` as an unsigned 32-bit starting hue in turns. Use the integer definitions from section 5. Let `p` be a surface phase, `j/N` the height fraction and `t` the absolute tick.
+
+```text
+height_shift = floor(Q × j / (4 × N))
+time_shift   = (t mod 4096) × 5 × (Q / 4096)
+hue          = (p + height_shift + time_shift + s) mod Q
+brightness   = 128 + floor(127 × j / N)
+sector       = floor(6 × hue / Q)
+fraction     = (6 × hue) mod Q
+up           = floor(brightness × fraction / Q)
+down         = brightness − up
+```
+
+Write `b` for brightness. Use the row selected by the sector. This produces a sequence of adjoining color ramps, sampled with integer rounding.
+
+| Sector | Red | Green | Blue | Starts at |
+|---|---|---|---|---|
+| 0 | b | up | 0 | Red |
+| 1 | down | b | 0 | Yellow |
+| 2 | 0 | b | up | Green |
+| 3 | 0 | down | b | Cyan |
+| 4 | up | 0 | b | Blue |
+| 5 | b | 0 | down | Magenta |
+
+Use widened unsigned arithmetic for products and divisions, with explicit floor rounding. A `u128` intermediate suffices. Construct phases with raw integer units, keep `j ≤ N` and reject `N = 0`. Clock overflow is an error. No platform colorspace conversion, random lookup, π, floating point or wall time enters the calculation.
+
+**Deliberate simplification**  
+The quarter-turn shift with height and increase in brightness are candidate interpretations of the moving colors. Only the two landing samples affect output. The path does not accumulate color. Opposite samples in this field are complementary, which limits the variety of pairs. That property belongs to the example formula.
+
+## 08 | A cycle you can check by hand
+
+Use recipe `fixed-v1` with seed zero. Each phase in the table is measured in 256ths of a turn. Radius and height use the coordinates in section 4. At transfer the free and climb rows refer to the same instant.
+
+| Tick | Observation | A | C | Radius | Height | Result |
+|---|---|---|---|---|---|---|
+| 0 | Initial | 128 | 0 | 128 | 0 | Facing outward |
+| 32 | Free | 32 | 32 | 128 | 0 | No transfer |
+| 96 | Free | 96 | 96 | 128 | 0 | No transfer |
+| 127 | Free | 251 | 135 | 128 | 0 | No transfer |
+| 128 | Contact | 0 | 128 | 128 | 0 | Both at B |
+| 128 | Enter B | 128 | 0 | 128 | 0 | Climb step 0 |
+| 160 | Climb | 224 | 96 | 160 | 160 | Step 32 |
+| 192 | Climb | 64 | 192 | 192 | 320 | Step 64 |
+| 224 | Climb | 160 | 32 | 224 | 480 | Step 96 |
+| 255 | Climb | 253 | 125 | 255 | 635 | No emission |
+| 256 | Upper rim | 0 | 128 | 256 | 640 | One pair |
+
+### Byte-level checks
+
+| Pair | Tick | A, then C in RGB hex |
+|---|---|---|
+| 1 | 256 | `00 A0 FF` · `FF 5F 00` |
+| 2 | 512 | `FF 00 C0` · `00 FF 3F` |
+| 3 | 768 | `E0 FF 00` · `1F 00 FF` |
+| 4 | 1,024 | `00 FF FF` · `FF 00 00` |
+
+The 16-pair binary is 96 bytes long. Compare its SHA-256 against this value.
+
+```text
+e912e64067b89d53f0bd11e9c32eede2f426aae692a0d4e096401544dcec5aa6
+```
+
+These are calculated reference values for the proposed recipe, independent of a future Rust implementation. The geometry and bytes can be tested separately. A change to the field must leave the geometry trace intact.
+
+## 09 | A small Rust change set
+
+Keep all new behavior under one namespace. A separate CLI binary needs no new workspace member or changes to the old command enum in the supplied layout. Confirm auto-discovery in the actual checkout.
+
+### Production files
+
+Core paths below are relative to `crates/k8dnz-core/src/`.
+
+| Path | Responsibility |
+|---|---|
+| `lib.rs` | Add only `pub mod vision;`. Keep the legacy exports and engine untouched. |
+| `vision/mod.rs` | Export the public recipe, machine and event types. Keep internal helpers private. |
+| `vision/recipe.rs` | Define `VisionRecipe::fixed_v1()`, immutable geometry, a name for the model version and validation. The seed is separate. |
+| `vision/dynamics.rs` | Own both modes, clock, lower contact, transfer, shared rotation, height, upper test, reset and snapshots. Include the two-endpoint predicate here. |
+| `vision/field.rs` | Pure `color_at` using the six ramps. Its inputs describe one surface location. It has no access to dot identity or output history. |
+| `vision/emission.rs` | Sample two coordinates at one tick. Return the existing `RgbPairToken`. Keep it a small function with no mutable state. |
+| `crates/k8dnz-cli/src/bin/vision.rs` | From repository root. Parse arguments with existing Clap, drive one loop, stream output, report errors. No separate physics or color formulas. |
+
+### Runtime contract
+
+- `VisionMachine::new(recipe, seed)` validates the fixed geometry and parameters. A read-only snapshot exposes the initial state.
+- `step()` returns a tick record with its mode, positions and event. Capture the locked state at landing before the internal reset. The caller may observe records without changing the trajectory.
+- Model the events as ordinary motion, transfer, successful emission or terminal miss. Represent an absent color as absence, never as black or zero bytes.
+- Pass the same record to logging, tests and output. A callback, iterator or simple caller loop is sufficient. Retain only the current state and counters.
+
+Keep the first recipe in Rust. Its name fixes all choices except the seed. The CLI needs no arbitrary recipe parser or flags for individual velocities. Unit tests can construct controlled variants internally. Preserve the old `.k8r` format and all existing hashes.
+
+## 10 | Simulator command and output
+
+The following is the **proposed CLI contract**. These commands become available after the implementation patches. Run them from the repository root.
+
+```bash
+cargo run -q -p k8dnz-cli --bin vision -- --pairs 1 --trace
+cargo run -q -p k8dnz-cli --bin vision -- --pairs 2 --seed 0
+```
+
+| Option | Default and behavior |
+|---|---|
+| `--pairs` | Positive decimal count, default 1. Stop as soon as the requested count is met. |
+| `--seed` | Decimal `u32`, default 0. Changes initial hue only. |
+| `--max-ticks` | Positive decimal `u64`, default 65,536. Budget applies to the entire invocation. |
+| `--trace` | Write initial, transfer and terminal records plus each intervening step to stderr. Trace is off by default. |
+| `--raw` | Write six bytes per completed pair to stdout. The default is one human-readable line per pair. |
+
+### Expected first line
+
+```text
+pair=1 tick=256 a=00A0FF c=FF5F00
+```
+
+Use uppercase two-digit hex per RGB byte, A followed by C. Send the model identifier, seed, total ticks, transfers, emissions and final status to stderr. Do not include filenames, local times or timing benchmarks in deterministic output.
+
+### Trace details
+
+Use stable integer fields for tick, cycle, stage, A phase, C phase, climb step, total climb steps and event. Print raw unsigned turn units. On transfer include the two free phases and the two B phases in a **single** tick record. On emission include both RGB values and both terminal phases. Use fixed geometry plus `j/N` to reconstruct the view. A complete one-pair trace has 257 state records including tick zero, excluding the summary.
+
+### Exit behavior
+
+Exit 0 only for the exact requested count. Use 2 for argument or validation errors, 3 for budget exhaustion, 4 for a terminal rim miss and 1 for I/O or internal failure. Reject invalid inputs before writing output. Check flush errors. A failed multi-pair stream may contain complete earlier pairs. Treat all output from a failing invocation as incomplete. Never invent a missing pair or silently return success after a short run.
+
+## 11 | Implementation sequence
+
+### Patch 0 · Protect the old work
+
+Review the current branch and tracked changes. Record the commit and toolchain. Capture the existing workspace test results before editing. Use a separate worktree for the proposed branch to leave the local working directory alone. The new worktree starts at the committed HEAD. It excludes any uncommitted or untracked files.
+
+```bash
+git status --short --branch
+git rev-parse HEAD
+git worktree list
+rustc --version
+cargo --version
+git worktree add -b vision/fixed-frustum-v1 ../K8DNZ-vision HEAD && cd ../K8DNZ-vision
+cargo metadata --no-deps --format-version 1
+unset UPDATE_GOLDENS
+cargo test -p k8dnz-core --test cadence_ticks_stable --test golden_stream
+```
+
+Check for an existing branch or worktree first. Reuse an existing matching worktree if present. Never force a checkout or discard edits. Record any baseline failure before changing code. The file-dependent tests may need a local `text/Genesis1.txt` fixture. Keep the vision tests independent of it.
+
+### Patch 1 · Get the motion right
+
+Add the module export, recipe and dynamics. Internally separate the motion step from its eventual color readout. Write the two false-alignment tests, the positive transfer, and the exact landing test first. Implement a single cycle through a terminal landing record.
+
+**Stop here for the first inspection.** A test should show ticks 0, 32, 96, 128, 192 and 256 with the positions from section 8. Perturb one velocity and prove a pair cannot be authorized at a tilted rim diameter. No color work is needed to make this decision.
+
+### Patch 2 · Add the surface and pair
+
+Implement the pure field and emission functions, connect them to valid landings, then add the reset. Prove that the first two pairs differ and that the global clock survives reset. Verify the bytes independently of the trace text.
+
+### Patch 3 · Make it inspectable
+
+Add the binary and focused integration tests. Verify seed zero, nonzero seed, exact budget, short budget, trace equivalence, clean-directory operation and the 16-pair checksum. Document the commands in `docs/vision-v1.md`. This completes the minimal Rust build.
+
+### Patch 4 · Review visually
+
+Use a read-only view of a captured trace. Compare it with the remembered motion and revise only the smallest assumption that fails. Leave compression and parameter tuning outside this patch.
+
+## 12 | Tests that can disprove the model
+
+Put private helper tests beside the Rust functions. Use `crates/k8dnz-core/tests/vision_cycle.rs` for the public trajectory and `crates/k8dnz-cli/tests/vision_cli.rs` for process behavior. Assertions must check positions, events and bytes.
+
+| Test | Specific failure it must catch |
+|---|---|
+| Geometry remains fixed | Compare geometry at start, transfer, every climb tick and reset. Verify both endpoint radii and the same radius on repeat visits to a height. |
+| Free direction and speed | First phases are `133U` and `249U`. Verify the constant signed modular changes on every free tick, including wraps. |
+| Wrong point or time | Reject the outward start, equal phases at ticks 32 and 96, and contacts on adjacent ticks. Confirm exact simultaneous release at 128. |
+| Circular tolerance | For a diagnostic window of 1 raw unit, accept `Q−1` near zero and `H+1` near H together. Reject either distance 2. Zero tolerance accepts only exact hits. |
+| Handoff and climb | Compare physical contact points before and after transfer. Assert no climb step at the transfer tick, identical heights and exact half-turn separation for all 129 climb states. |
+| Early or false landing | At 255 no pair exists. With `vL = 3U + 1` raw unit, the final A phase is 128 raw units past zero. Require a terminal miss with no output. |
+| Shift both starts one tick | Use `A₀ = H + 5U`, `C₀ = 0 − 7U` modulo Q. Release at 127 and emit at 255. Expect `00A2FF` and `FF5D00`. |
+| Shift only A | Keep C at zero. A needs tick 127 modulo 256 and C needs 128. Observe a complete 256-tick period with no transfer. |
+| Field and identity | Check the six sectors, wrap, brightness endpoints, height and time dependence. Change seed by H to swap the example colors while leaving times unchanged. |
+| Determinism and reset | Check 17 cycles, verify pair 17 equals pair 1. Compare debug and release builds. Verify trace on and off yields the same raw stream. |
+| Malformed or partial runs | Reject zero speeds, equal free speeds, zero climb duration, invalid geometry and bad arguments. Test last-tick success, short budget, checked clock overflow and write failure. |
+
+On a 16-position circle, enumerate every starting pair and all ordered, unequal step sizes 1–7. Scale positions and steps by Q/16. Compare the first contact over ticks 1–16 with the direct modular equations. Independent enumeration gives **624 hits and 10,128 misses across 10,752 cases**. Assert each tick or miss individually.
+
+## 13 | Verification in a clean directory
+
+Run the following after the new files exist. These are Bash commands for the Mac development workflow. They use a fresh temporary directory and leave the original files untouched.
+
+```bash
+(
+set -euo pipefail
+unset UPDATE_GOLDENS
+cargo test -p k8dnz-core --lib vision
+cargo test -p k8dnz-core --test vision_cycle
+cargo test -p k8dnz-cli --test vision_cli
+cargo test -p k8dnz-core --test cadence_ticks_stable --test golden_stream
+cargo build -p k8dnz-cli --bin vision
+cargo build --release -p k8dnz-cli --bin vision
+target_dir=${CARGO_TARGET_DIR:-target}
+proof_dir=$(mktemp -d)
+mkdir "$proof_dir/dbg" "$proof_dir/opt"
+cp "$target_dir/debug/vision" "$proof_dir/dbg/"
+cp "$target_dir/release/vision" "$proof_dir/opt/"
+cd "$proof_dir"
+(cd dbg && ./vision --pairs 16 --seed 0 --raw) > a.bin
+(cd opt && ./vision --pairs 16 --seed 0 --raw --trace) > b.bin 2> trace.txt
+cmp a.bin b.bin
+test "$(wc -c < a.bin)" -eq 96
+expected=e912e64067b89d53f0bd11e9c32eede2f426aae692a0d4e096401544dcec5aa6
+test "$(shasum -a 256 a.bin | cut -d ' ' -f 1)" = "$expected"
+code=0
+(cd opt && ./vision --pairs 1 --max-ticks 255 --raw) > short.bin || code=$?
+test "$code" -eq 3
+test ! -s short.bin
+(cd opt && ./vision --pairs 1 --max-ticks 256 --raw) > one.bin
+test "$(wc -c < one.bin)" -eq 6
+cmp one.bin <(head -c 6 a.bin)
+printf 'Verified in %s\n' "$proof_dir"
+)
+```
+
+These commands assume the usual host layout. If Cargo relocates the binaries, use the target directory reported by `cargo metadata`. Each binary runs in a separate folder with no data files. The comparison happens outside both folders.
+
+### Before merging
+
+Run `cargo test --workspace` with the usual fixtures, compare against baseline failures and inspect `git diff --stat` plus `git status --short`. Check formatting on changed files. Keep old golden values intact. Record command results, model version, seed, commit and checksum.
+
+The legacy checks expect 993,399 ticks for 256 pairs and 16,335,504 ticks for 4,201 pairs. Those values belong to the old engine only.
+
+## 14 | Review the motion before adding complexity
+
+A short read-only viewer is the best way to catch a mathematically consistent misunderstanding of the account. Begin with still frames from the approved trace. Add playback only when the still frames make sense.
+
+### What to show
+
+| Frame | What to inspect |
+|---|---|
+| 0, 32 and 96 | Use a top view for the individual orbits. The dots travel in opposite directions. A matching angular phase away from the contact points does nothing. |
+| 127 and 128 | Freeze immediately before and at release. Show the same two dots touching B with no position jump. A diagnostic overlay may identify their original circles. |
+| 160, 192 and 224 | Use an oblique view. Show the two points going around the same stationary surface, always opposite, with the color bands moving underneath. |
+| 255 and 256 | Check that both dots arrive on the upper diameter together. Stop their angular motion and show the exact two sampled colors. |
+| After 256 | In single-cycle playback, lift the pair straight upward with horizontal positions and captured RGB values held fixed. End the shot. |
+
+### Representation rules
+
+- Default to a black background, a stationary camera and a fixed mesh. Omit labels and the inferred centerline in the normal view. Allow a separate diagnostic view with labels, axes and tick numbers.
+- Draw only two active dots. The reference image depicts both starting and finishing positions. Avoid suggesting that four dots are active simultaneously.
+- Use the captured trajectory. For wall shading, export a sampled grid from the same Rust field function at selected ticks. A renderer has no authority over the alignment, clock or emitted colors.
+- Render-only floating-point projection may use a configurable turn-to-angle scale. Keep π and trigonometry outside the engine. The optional rise and any visual hold consume zero simulation ticks.
+
+### Questions for visual review
+
+1. Which positions on A and C best match the instant they came free?
+2. Which direction and how many turns best match the shared climb?
+3. Did the color stay on the wall until landing, or did each dot visibly gather color on the way up?
+4. What was visible after the pair floated away?
+
+Record each answer as a correction, a confirmed detail or an open question. Preserve uncertainty when the original memory does not settle it. A replay demonstrates the chosen interpretation.
+
+## 15 | Completion and the next experiment
+
+### Accept the reconstruction when
+
+- The first cycle follows the reference geometry, all contact and miss controls pass, and the fixed mesh stays unchanged at every tick.
+- Seed and clock reproduce the expected bytes in an empty directory. The new simulator has no target input or implicit file lookup.
+- The original simulator and its existing reference streams are preserved. Every intentionally revised assumption is documented with its test consequences.
+- A visual comparison records the points of agreement and any remaining discrepancies. Keep numerical verification distinct from personal confirmation.
+
+### The limit we can already predict
+
+The reference cycle lasts 256 ticks. The moving field advances `5/16` of a turn between landings. Since 5 and 16 are coprime, the phase recurs after 16 cycles. The example produces **16 distinct pairs** and then repeats. Each dot’s channels complement the other’s at the rim.
+
+This makes a useful calibration sequence. It also rules out treating the six output bytes as six independent bytes of information. A one-tick shift can change a pair, but this smooth field cannot guarantee a dramatic change on every tick. No compression ratio follows from this build.
+
+### First research question after visual review
+
+Measure how many genuinely different pairs the confirmed mechanism can produce, and at what times. Change one supported assumption at a time. If the observed field needs richer movement, compare the single traveling wave with one additional wave. Compare their periods, repeated pairs and timing sensitivity before discussing data fitting.
+
+If the Sequential Rim Timemap experiment resumes, index actual emissions separately from clock ticks. Keep empty ticks empty. Count every recipe, seed, index, correction and header byte. Decode in a fresh directory with the original file absent and verify exact byte equality outside the decoder. A short stored schedule alone cannot establish compression.
+
+### Evidence and scope
+
+The review used `VISUAL.jpeg`, `NOTES.MD`, `NOTES2.MD`, `TODO2.MD`, `BLUEPRINT.MD`, `README.md` and `codebundle.md`. The personal accounts are dated November 18, 2023 and February 10, 2026. The fixed-shape clarification takes precedence over all earlier wording.
+
+Independent integer calculations checked the old timing counts and the proposed test vectors. No Rust build, repository change or branch creation was performed for this plan.
+
+**Start with Patch 0 and Patch 1.** Get the two false alignments, the exact handoff and the upper-centerline landing right before adding color or compression.
+
+
+---
+
+**End of M8-SR handoff.**
+
+
+### END NOTES - DECEMBER 14 2026 - 16:55 CST
