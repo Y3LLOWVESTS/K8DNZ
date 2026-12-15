@@ -51893,3 +51893,16292 @@ Independent full-page confirmation and a compression advantage attributable spec
 
 
 ### END NOTES - DECEMBER 14 2026 - 17:25 CST
+
+
+### BEGIN NOTES - DECEMBER 14 2026 - 18:00 CST
+
+Yes, that makes perfect sense. In fact, I think you are identifying one of the most important unresolved relationships in the entire K8DNZ architecture:
+
+**Should the first encoder prepare the data for the frustum's color field, or should the frustum's color field adapt to the representation produced by the first encoder? Or should both be designed together?**
+
+So far, we have primarily explored the first approach. I believe the second and third approaches deserve much more attention.
+
+## **1. Do we always start with the same color map?**
+
+Under the original fixed-frustum reference model, yes, provided we use the same field recipe, seed and initial time.
+
+However, there is an important distinction between a fixed **color-field formula** and a fixed **color map**.
+
+Our frustum has three separate properties:
+
+- **Geometry:** permanently stationary and unchanged.
+- **Color-field formula:** deterministic and configurable.
+- **Color distribution:** continuously evolves across the surface as time advances.
+
+Our updated build plan explicitly separates these properties. Changing the initial hue seed can alter the emitted colors without changing the geometry, motion or landing times.&#x20;
+
+UPDATED_BUILDPLAN.MD
+
+
+
+So we do not necessarily need to start every file with the same initial color distribution. We only need the decoder to be able to reproduce whatever initial state and evolution rules the encoder uses.
+
+## **2. How our two stages currently relate**
+
+In our recent experiments, the first stage uses historical data to convert ordinary bytes into more predictable numerical ranks.
+
+When we tested the frustum's color pairs in K8R3-C and K8R3-D, we used a predetermined palette derived from the Triangle2 field with a fixed seed.
+
+Essentially, we were doing this:
+
+**Original file**
+
+Text, image or binary data
+
+**Stage 1 — Predictive representation**
+
+Expose repetition and statistical relationships
+
+**Stage 2 — Experimental fixed color mapping**
+
+Same predetermined field recipe and palette for different inputs.
+
+**Arithmetic encoding**
+
+Final compressed packet
+
+The limitation is that we are asking the first encoder to produce something compatible with a predetermined color representation.
+
+To be precise, our strongest current compression modes, including the new probability-mixing experiment, do not actually require the physical frustum to reconstruct the data. They are establishing the statistical foundation for that eventual integration.
+
+## **3. What I think you are suggesting**
+
+Instead of treating the two stages independently, what if the first stage determines how the color field should behave?
+
+**Text input**
+
+Language and repetition
+
+**Image input**
+
+Spatial relationships
+
+**Stage 1**
+
+Text-oriented prediction
+
+**Stage 1**
+
+Spatial prediction
+
+**Field configuration A**
+
+Same geometry, different color-wave behavior
+
+**Field configuration B**
+
+Same geometry, different color-wave behavior
+
+Proposed architecture, not an implemented or measured result.
+
+This would allow the first encoder and the second encoder to become complementary rather than independent.
+
+## **4. What aspects of the color field could change?**
+
+There are several mathematical variables we could investigate without changing the physical geometry.
+
+| Field property               | Potential purpose                                |
+| ---------------------------- | ------------------------------------------------ |
+| Initial hue                  | Align the starting field with the representation |
+| Wave frequency               | Exploit recurring patterns                       |
+| Wave velocity                | Control how colors evolve over time              |
+| Relative wave phase          | Change relationships between emitted colors      |
+| Wave amplitude               | Adjust color variation                           |
+| Height-dependent color shift | Change spatial relationships                     |
+| Joint A/C color distribution | Model relationships between paired symbols       |
+| Historical feedback          | Adapt to previously reconstructed data           |
+
+The original vision requires orderly, continuously changing color waves. It does not specify an exact mathematical equation for those waves. Our current equations are engineering interpretations.
+
+That leaves us considerable mathematical freedom while preserving the original mechanism.
+
+## **5. The deeper mathematical opportunity**
+
+What interests me most is making the first-stage predictive distribution influence the second-stage field.
+
+Suppose the first encoder determines that four possible symbols have the following probabilities.
+
+Symbol A
+
+**80%**
+
+Symbol B
+
+**12%**
+
+Symbol C
+
+**6%**
+
+Symbol D
+
+**2%**
+
+Rather than giving each symbol an equally weighted color representation, could we develop a field and emission-selection system whose effective coding intervals correspond to those probabilities?
+
+**Uniform representation**
+
+Equal probability regions
+
+**Probability-shaped representation**
+
+Regions reflect predicted likelihood
+
+Conceptual coding intervals, not a proposed change to the frustum's physical shape.
+
+This example has an ideal entropy of approximately **0.963 bits per symbol**, compared with two bits for an equally weighted four-symbol representation.
+
+Ordinary arithmetic coding already exploits that principle. The novel research question is whether our paired color field and its temporal evolution can express a useful probability model or coding mechanism more effectively.
+
+Simply increasing the amount of a particular color would not, by itself, produce compression. We would need a reversible relationship between the probabilities, legal landing pairs and encoded choices.
+
+## **6. Three approaches we should investigate**
+
+| Approach           | Description                                                                                    |
+| ------------------ | ---------------------------------------------------------------------------------------------- |
+| Fixed field        | Every file uses the same initial field recipe and seed, as our recent palette experiments did. |
+| Selectable field   | The encoder selects a compact field recipe suited to the first-stage representation.           |
+| **Adaptive field** | The field evolves according to deterministic rules using previously reconstructed information. |
+
+I am particularly interested in the third approach.
+
+If the encoder and decoder can independently calculate the same field adjustments from already reconstructed data, we could potentially adapt the field without storing those adjustments individually.
+
+Mathematically:
+
+\\[ F_i(\theta,z,t)=F(\theta,z,t;S_i) \\]
+
+Where \\(S_i\\) represents the synchronized model state.
+
+After reconstructing a symbol:
+
+\\[ S\_{i+1}=U(S_i,x_i) \\]
+
+Both sides execute the same update function \\(U\\).
+
+We would preserve the fixed frustum, exact alignment, half-turn separation and simultaneous landing. We would also need to ensure that the adaptive field evolves continuously rather than abruptly repainting the surface.
+
+Any file-specific parameters that cannot be independently reconstructed must be included in the compressed packet.
+
+## **7. Why your question matters**
+
+Consider our monochrome image compression achievement:
+
+Original raster data
+
+# **1,539,648 bytes**
+
+Compressed data
+
+# **44,339 bytes**
+
+# **97.1202% reduction**
+
+We achieved that because the statistical model was particularly compatible with the underlying structure of monochrome images.
+
+What if we could establish a similarly productive relationship between the first-stage representation and the frustum's field?
+
+That is a substantially different hypothesis from our previous experiments, which largely assigned existing numeric ranks to predetermined colors.
+
+## **8. My recommendation**
+
+Complete the current probability-mixing experiment, but afterward I would seriously investigate a new dedicated research phase:
+
+**Adaptive Frustum Field and Joint Encoder Optimization (AFF-JEO).**
+
+Its objective would be to jointly minimize:
+
+\\[ L\_{\text{total}} = L\_{\text{recipe}} + L\_{\text{seed}} + L\_{\text{encoded choices}} + L\_{\text{corrections}} + L\_{\text{header}} \\]
+
+We would compare a fixed field, a selectable field, a causally adaptive field and an equivalent numeric control. Every comparison would require exact reconstruction and complete byte accounting.
+
+This is a proposed research direction, not something we have yet implemented or proven to improve compression.
+
+I think you are absolutely thinking along the right lines. **We have spent considerable effort trying to make the data compatible with the frustum. Perhaps we should also investigate making the frustum's color waves compatible with the data.**
+
+The ultimate objective would be to design both encoders as one mathematical system rather than two independent compression stages.
+
+### END NOTES - DECEMBER 14 2026 - 18:00 CST
+
+### BEGIN NOTES - DECEMBER 14 2026 - 18:15 CST
+
+# K8DNZ / THE CADENCE ALGORITHM
+
+# Comprehensive Research Carryover and Joint Encoder–Adaptive Frustum Mathematical Research Directive
+
+**Date:** December 14, 2026  
+**Project:** K8DNZ  
+**Mechanism:** The Cadence Algorithm  
+**Implementation language:** Rust  
+**Current research milestone:** AFF-01  
+**Latest experimental packet format:** K8RB  
+**Next session:** GPT-6.3 Astra Work  
+**Primary objective:** Discover the mathematically optimal relationship between the first-stage data representation and the continuously evolving color field of the fixed frustum.
+
+---
+
+# PART I — EXECUTIVE HANDOFF
+
+## 1. Read this first
+
+We have reached an important turning point in the K8DNZ project.
+
+Over the course of the recent research sessions, we have made substantial progress in several areas:
+
+- Faithful reconstruction of the original Cadence mechanism.
+- Exact mathematical characterization of its motion.
+- Deterministic color-field generation.
+- Exact simultaneous lower and upper alignment.
+- Characterization of legal ordered color-pair emissions.
+- Closed-form generation and inversion of certain emission families.
+- Reversible data representations based on emission pairs.
+- Predictive first-stage encoding.
+- Highly effective monochrome raster compression.
+- Historical sequence prediction.
+- Persistent historical match continuation.
+- Adaptive probability mixing.
+- Initial integration of an adaptive frustum color field.
+
+Our strongest full-raster result remains:
+
+**1,539,648 original bytes → 44,339 compressed bytes.**
+
+This represents approximately:
+
+- 97.1202% lossless size reduction.
+- 34.72:1 compression.
+- 23.49% reduction in packet size relative to the prior KB12 baseline.
+
+Our strongest recent general-data model is mode 34, introduced in K8R3-I.
+
+It compressed the four-file non-raster development panel from 146,423 bytes to 33,538 bytes.
+
+AFF-01 subsequently introduced a reversible adaptive frustum interface without increasing that compressed size.
+
+Its additional calibration mechanism, mode 37, reduced the aggregate to 33,440 bytes.
+
+The calculated best combination of modes 35 and 37 is 33,434 bytes.
+
+However, the central research problem remains unresolved:
+
+**We have not yet established a unique compression advantage attributable to the mathematical structure of the frustum's color field itself.**
+
+The strongest compression improvements have primarily originated from statistical prediction, adaptive probability estimation, historical repetition and arithmetic encoding.
+
+The user has now identified what we believe is a particularly important research vector:
+
+Instead of continually attempting to prepare data for a predetermined frustum color field, investigate whether the first-stage representation and the frustum color field should be mathematically designed together.
+
+This is the primary objective of the next Astra session.
+
+Do not immediately begin another series of incremental predictor experiments.
+
+Conduct the profound mathematical analysis first.
+
+Reconsider the relationship between both stages from first principles.
+
+Identify the strongest mathematical architecture before committing to further substantial implementation.
+
+---
+
+## 2. The user's latest conceptual observation
+
+The user asked:
+
+> Curious do we always start with the same color map for the frustum? Curious the relationship between our first encode and the color map for the frustum in the second encode process — does that make sense? Am I thinking along the right lines?
+
+This question led to the realization that our recent experiments have primarily treated the first-stage representation and the physical color field as separate components.
+
+The first stage attempts to expose statistical structure in ordinary data.
+
+The second stage, where present, maps the representation into an existing color-pair system.
+
+The question is whether this relationship should instead be reciprocal.
+
+Potentially:
+
+- The source data influences the first-stage representation.
+- The representation influences the appropriate color-field evolution.
+- The color-field structure influences which representation is most efficient.
+- Both stages are optimized according to the same total description-length objective.
+
+The user subsequently confirmed:
+
+> I think that is the most important vector for next research.
+
+The user also expressed that Astra could help discover the mathematics of the ideal algorithm for such a relationship.
+
+That is the direction of this handoff.
+
+---
+
+## 3. What the next session should accomplish
+
+The next session should produce a comprehensive mathematical research document and staged implementation roadmap.
+
+The objective is not merely to optimize the next version of the existing codec.
+
+The objective is to determine whether a fundamentally stronger relationship exists between:
+
+1. The statistical structure of the original data.
+2. A reversible first-stage representation.
+3. The initial frustum color field.
+4. The evolution of the color field.
+5. The legal motion of the two dots.
+6. Their ordered emitted color pairs.
+7. The information needed to control or reconstruct the trajectory.
+8. The final compressed artifact.
+
+The next session should consider entirely different mathematical formulations where appropriate.
+
+Do not assume that a rank tree, a 16 × 16 hue grid, Triangle2, arithmetic coding or the current adaptive field implementation is necessarily the final architecture.
+
+These are working research components and reference models.
+
+They are not inviolable mathematical requirements.
+
+The original physical vision is the requirement.
+
+The mathematical interpretation of its color field remains open.
+
+---
+
+# PART II — PROJECT IDENTITY AND ORIGINAL VISION
+
+## 4. The Cadence mechanism
+
+K8DNZ is a deterministic experimental compression system inspired by the user's original vision.
+
+The physical mechanism must remain central to the research.
+
+The scene consists of a black background, a stationary truncated cone and three equal-circumference circles.
+
+The circles are identified as A, B and C.
+
+Circle B forms the small lower rim of the frustum.
+
+The frustum is fixed in shape, dimensions and position.
+
+It does not expand as the dots climb.
+
+Its wider upper circumference exists throughout the entire process.
+
+During the free-orbit stage:
+
+- Dot A travels around circle A.
+- Dot C travels around circle C.
+- Their directions are opposite.
+- Their angular velocities are unequal.
+- Their movement remains steady within the free-orbit stage.
+- They may complete multiple revolutions before the required alignment occurs.
+
+A horizontal centerline is inferred from the motion.
+
+The line itself is not necessarily a visible physical object.
+
+The two dots must reach their respective inward contact positions simultaneously.
+
+When the correct alignment occurs:
+
+- Both dots transfer to the frustum.
+- Their positions remain continuous.
+- They begin moving in perfect tandem.
+- Their angular separation is exactly half a turn.
+- They remain on opposite sides of the frustum.
+- They climb together through the same sequence of heights.
+
+The frustum contains orderly, continuously changing waves of color.
+
+At the upper centerline:
+
+- Both dots arrive simultaneously.
+- Each dot assumes the local color of the field at its location.
+- Their identities remain distinct.
+- An ordered color pair is emitted.
+- The next cycle begins according to the chosen reset law.
+
+Incorrect timing can produce:
+
+- A different valid color pair.
+- No valid emission.
+
+The original account also includes a steady high-pitched hum.
+
+Its mathematical significance is unknown.
+
+Do not assume that the hum supplies an additional information channel.
+
+It may motivate future timing hypotheses, but none has been established.
+
+---
+
+## 5. Original vision versus engineering interpretation
+
+The following distinction is essential.
+
+### Original requirements
+
+- One fixed frustum.
+- Three equal-circumference base circles.
+- Oppositely rotating free-orbit dots.
+- Unequal free-orbit velocities.
+- Simultaneous alignment.
+- Perfect tandem climbing.
+- Opposite-side separation.
+- Continuously changing surface colors.
+- Simultaneous upper arrival.
+- Ordered color-pair emission.
+- Timing-dependent success or failure.
+
+### Provisional engineering interpretations
+
+- Exact normalized geometric proportions.
+- Discrete tick duration.
+- Initial orbit phases.
+- Numerical velocities.
+- Climb duration.
+- Exact number of spiral turns.
+- Specific field equations.
+- Hue quantization resolution.
+- Triangle-wave parameters.
+- Initial hue seeds.
+- Color-field phase offsets.
+- Reset behavior.
+- Probability-based field-control mappings.
+- The number of data symbols represented per cycle.
+
+The next session may investigate alternative engineering interpretations, provided it does not violate the original requirements.
+
+In particular, do not mistake the current color-field formula for the original vision itself.
+
+The vision specifies the existence and orderly evolution of the color field.
+
+It does not prescribe the mathematical equations governing it.
+
+This distinction gives us a legitimate research space.
+
+---
+
+## 6. Project engineering requirements
+
+All new experimental work must follow these requirements:
+
+- Rust implementation.
+- Fixed-point integer core mathematics.
+- Deterministic tick progression.
+- Modular arithmetic for turns.
+- No floating-point operations in the codec core.
+- No dependence on irrational π in the core.
+- Optional configurable π or tau exclusively for visualization.
+- Exact lossless reconstruction.
+- Explicit mathematical invariants.
+- Independent decoder operation.
+- No original input required during decoding.
+- No hidden target corpus.
+- No unaccounted model parameters.
+- No external dictionary required for reconstruction.
+- Complete byte accounting.
+- Reproducible inputs and source hashes.
+- Preserve the existing codebase.
+- No unnecessary dependencies.
+- No unnecessary architectural complexity.
+- Avoid excessive logs.
+- Avoid excessive regression tests.
+- Prefer focused tests that directly establish mathematical and behavioral correctness.
+- Do not use Python.
+- Use Bash for scripts.
+- Bash code blocks must contain no comments.
+
+Do not perform Git operations without explicit authorization from the user.
+
+Do not update the README or unrelated repository files.
+
+New research prototypes have recently been conducted in scratch directories outside the repository.
+
+Any subsequently authorized repository integration must preserve the existing implementation and remain isolated appropriately.
+
+ARK, ApexTrace, legacy timemap work and unrelated historical experiments remain parked unless the user specifically authorizes reopening them.
+
+---
+
+# PART III — ESTABLISHED PHYSICAL MATHEMATICS
+
+## 7. Fixed-point turn representation
+
+Use:
+
+Q = 2^32
+
+for one complete revolution.
+
+A half turn is:
+
+H = Q / 2
+
+Define:
+
+U = Q / 256
+
+The reference model uses unsigned modular phases.
+
+All angular calculations wrap modulo Q.
+
+Widen intermediate values where necessary.
+
+The absolute tick counter does not wrap silently.
+
+No trigonometry is needed to establish orbit alignment or synchronized motion.
+
+---
+
+## 8. Reference free-orbit model
+
+The illustrative fixed-v1 reference uses:
+
+A0 = H
+
+C0 = 0
+
+vA = 5U
+
+vC = 7U
+
+The free-orbit phases after n ticks are:
+
+A(n) = (A0 + n vA) mod Q
+
+C(n) = (C0 − n vC) mod Q
+
+Under the chosen contact geometry, release requires:
+
+A(n) = 0
+
+C(n) = H
+
+Both equalities must hold on the same tick.
+
+The equations reduce to:
+
+5n ≡ 128 mod 256
+
+7n ≡ 128 mod 256
+
+The first simultaneous solution is:
+
+n = 128
+
+The dots pass false alignments before reaching the required inward contact points.
+
+At tick 32, their local phases agree, but the required inward contact does not occur.
+
+The same is true at tick 96.
+
+This establishes why mutual angular equality is insufficient.
+
+The physical positions must satisfy the correct simultaneous contact geometry.
+
+---
+
+## 9. Reference lockstep model
+
+At transfer:
+
+- A enters B at phase H.
+- C enters B at phase 0.
+- Their world positions remain continuous.
+
+The reference climb uses:
+
+vL = 3U
+
+N = 128 climb ticks
+
+The shared angular phase is:
+
+L(j) = (H + j vL) mod Q
+
+Dot A occupies:
+
+A_climb(j) = L(j)
+
+Dot C occupies:
+
+C_climb(j) = (L(j) + H) mod Q
+
+Their angular separation is exactly H throughout the climb.
+
+The landing condition is:
+
+N vL ≡ 0 mod H
+
+For the reference configuration:
+
+N vL = 128 × 3U
+
+This corresponds to one and a half turns.
+
+The valid landing occurs at absolute tick 256.
+
+The geometry remains fixed throughout.
+
+---
+
+## 10. Reference geometry
+
+The reference normalized dimensions are:
+
+- Lower radius: 128.
+- Upper radius: 256.
+- Height: 640.
+
+At climb step j:
+
+r(j) = 128 + j
+
+z(j) = 5j
+
+The more general formulas are:
+
+r(j) = r0 + (r1 − r0)j/N
+
+z(j) = Zj/N
+
+The radius is a function of height, not a function of time.
+
+This is a central distinction.
+
+The cone itself does not grow.
+
+The dots travel through larger cross-sections of an already fixed surface.
+
+These specific numerical proportions are illustrative engineering choices.
+
+---
+
+## 11. Physical reference field
+
+The original fixed-v1 build plan specified a deterministic traveling hue field as one candidate interpretation.
+
+For phase p, height index j, climb length N, absolute tick t and seed s:
+
+height_shift = floor(Qj / (4N))
+
+time_shift = (t mod 4096) × 5 × (Q / 4096)
+
+hue = (p + height_shift + time_shift + s) mod Q
+
+brightness = 128 + floor(127j/N)
+
+The field converts hue into RGB using six adjoining integer color ramps.
+
+The first few seed-zero reference emissions are:
+
+| Emission | Tick | A RGB | C RGB |
+|---|---:|---|---|
+| 1 | 256 | 00A0FF | FF5F00 |
+| 2 | 512 | FF00C0 | 00FF3F |
+| 3 | 768 | E0FF00 | 1F00FF |
+| 4 | 1024 | 00FFFF | FF0000 |
+
+This reference field produces complementary opposite-side colors.
+
+Its first sequence repeats after 16 emissions.
+
+That restriction arises from the chosen field and timing equations.
+
+It is not a universal limitation of the original frustum mechanism.
+
+Later wave-field families were investigated to increase the diversity of legal pair emissions.
+
+The physical fixed-v1 model must be distinguished from the later Triangle2 palette and the AFF adaptive field.
+
+---
+
+# PART IV — INFORMATION CAPACITY AND LEGAL COLOR PAIRS
+
+## 12. Triangle2 mathematical findings
+
+Earlier research established a useful closed-form representation for a Triangle2 emission family.
+
+For the relevant seed-zero fixed landing sequence, the hue-grid coordinates are:
+
+A(n) = (32 + 41n) mod 128
+
+C(n) = (96 + 39n) mod 128
+
+These formulas were checked against the 256 authorized emissions in the relevant period.
+
+The full period contains 224 distinct ordered pairs.
+
+The first 128 emissions contain 128 distinct ordered pairs.
+
+This provides a useful fixed legal palette.
+
+It does not provide 256 independent color-pair symbols without additional information.
+
+---
+
+## 13. Reversible representation of a byte rank
+
+For rank r between 0 and 255:
+
+bank = r >> 7
+
+n = 1 + (r mod 128)
+
+Select the Triangle2 landing pair at the corresponding legal emission index n.
+
+The relative coordinate is:
+
+d = ((A − C + 64) mod 128) / 2
+
+Substituting the closed-form equations gives:
+
+A − C + 64 ≡ 2n mod 128
+
+Therefore:
+
+d = n mod 64
+
+This contains six bits.
+
+The relative coordinate alone cannot distinguish n from n + 64.
+
+A branch bit recovers that distinction.
+
+An external bank bit recovers which half of the original rank alphabet was selected.
+
+The complete representation contains:
+
+- Six bits of relative coordinate.
+- One branch bit.
+- One external bank bit.
+
+Total:
+
+8 bits.
+
+An explicit inverse is:
+
+a0 = (32 + 41d) mod 128
+
+branch = (A XOR a0) >> 6
+
+m = d + 64 × branch
+
+index = (m + 127) mod 128
+
+r = 128 × bank + index
+
+This mapping was checked across all 256 possible ranks.
+
+It is a bijection when the required components are included.
+
+---
+
+## 14. Important implications
+
+A six-byte RGB pair does not automatically convey 48 independent bits.
+
+The relevant information capacity is determined by the number of distinguishable reachable outcomes under the allowed controls.
+
+If there are M distinguishable legal outcomes, the maximum fixed-event alphabet information is:
+
+log2(M)
+
+This must be interpreted in the context of the actual reachable states and sequences.
+
+If the emission alphabet depends on prior state, the number of possible legal sequences may be much smaller than the naive product of individual alphabet sizes.
+
+If two apparently different controls lead to the same observed pair, they may be indistinguishable to the decoder.
+
+Conversely, two trajectories with the same immediate pair could affect future field states differently.
+
+That distinction is only useful if the decoder can determine which state transition occurred from the encoded information.
+
+Do not count unobservable trajectory variation as freely available information.
+
+Do not count the two RGB triples as independent without proving their joint reachability.
+
+Do not count a deterministic generated stream as unknown source information.
+
+These constraints are central to the next mathematical investigation.
+
+---
+
+# PART V — THE EARLIER COMPRESSION BREAKTHROUGH
+
+## 15. Monochrome raster compression
+
+The strongest established raster results use three complete monochrome raster inputs.
+
+Each raster has:
+
+- Width: 1728 pixels.
+- Height: 2376 pixels.
+- One bit per pixel.
+- Packed size: 513,216 bytes.
+
+Combined original size:
+
+1,539,648 bytes.
+
+The inputs are:
+
+- PTT5.
+- CCITT1.
+- CCITT2.
+
+These are packed raster payloads.
+
+The reported results do not imply preservation of arbitrary PBM headers, comments or original container metadata.
+
+---
+
+## 16. Full raster benchmark history
+
+All sizes below are bytes.
+
+| Model | PTT5 | CCITT1 | CCITT2 | Total |
+|---|---:|---:|---:|---:|
+| KB12 | 28,267 | 18,068 | 11,617 | 57,952 |
+| K8R2 mode 2 | 25,979 | 15,136 | 8,325 | 49,440 |
+| K8R2 mode 3 | 25,593 | 14,812 | 8,210 | 48,615 |
+| K8R2 mode 4 | 24,562 | 14,284 | 7,856 | 46,702 |
+| K8R2 mode 5 | 23,171 | 13,640 | 7,528 | 44,339 |
+
+The strongest model uses hierarchical spatial prediction and extended probability memory.
+
+The improvement from retaining probability information longer in the empty-neighborhood context alone saved 8,512 bytes.
+
+This accounts for approximately 62.53% of the total 13,613-byte improvement from KB12 to mode 5.
+
+This finding matters enormously.
+
+The strongest improvement was not caused by a more complicated symbol representation.
+
+It came from discovering that a highly predictable region was being modeled with insufficient statistical memory.
+
+A relatively small mathematical adjustment exposed a substantial compression opportunity.
+
+---
+
+## 17. Preserved competitor raster results
+
+| Codec or configuration | PTT5 | CCITT1 | CCITT2 | Total |
+|---|---:|---:|---:|---:|
+| gzip −9 | 52,233 | 29,786 | 24,952 | 106,971 |
+| zstd −19 | 43,644 | 24,223 | 18,723 | 86,590 |
+| zstd −22 | 43,541 | 24,227 | 18,657 | 86,425 |
+| LZMA2 archived run | 39,860 | 23,264 | 16,840 | 79,964 |
+| KB12 | 28,267 | 18,068 | 11,617 | 57,952 |
+| JBIG1 archived run | 25,917 | 14,761 | 8,591 | 49,269 |
+| JBIG2 archived run | 25,414 | 14,910 | 8,454 | 48,778 |
+| K8R2 mode 5 | 23,171 | 13,640 | 7,528 | 44,339 |
+
+The JBIG comparisons refer to the precise archived configurations.
+
+They are not claims of universal superiority over all JBIG implementations or settings.
+
+Different formats have different metadata and integrity requirements.
+
+Keep these distinctions in any future comparison.
+
+---
+
+## 18. The 98% raster milestone
+
+To achieve at least 98% size reduction on the combined original raster payload, the complete compressed size must be at most:
+
+30,792 bytes.
+
+Current best:
+
+44,339 bytes.
+
+Additional reduction required:
+
+13,547 bytes.
+
+This represents approximately 30.55% of the remaining compressed size.
+
+The 98% milestone is ambitious.
+
+It should not be assumed achievable through one additional small predictor adjustment.
+
+The objective is to discover additional structural modeling gains.
+
+Do not claim achievement until complete packets and independent exact reconstruction establish it.
+
+---
+
+## 19. Why monochrome compression matters to AFF research
+
+The user previously suggested transforming ordinary data into a representation that exposes properties comparable to the successful monochrome representation.
+
+That suggestion remains relevant.
+
+However, the lesson should not be reduced to converting arbitrary bytes into an artificial image.
+
+The important question is what statistical and mathematical properties made the monochrome data exceptionally compressible.
+
+Potential properties include:
+
+- Large uniform regions.
+- Highly predictable local neighborhoods.
+- Sparse deviations.
+- Repeated horizontal structures.
+- Repeated vertical structures.
+- Asymmetric transition probabilities.
+- Strongly recurring contexts.
+- Low-entropy conditional distributions.
+- Long periods of stable probability behavior.
+
+The next session should investigate whether a first-stage transform can expose similar properties in arbitrary data.
+
+It should then investigate whether the frustum color field can be designed to complement those properties.
+
+The correct objective is to expose existing redundancy, not merely rearrange data into something that visually resembles a monochrome image.
+
+---
+
+## 20. Important negative raster findings
+
+A row-copy experiment was previously conducted.
+
+It encoded a repeat flag for each row.
+
+The pixel model still learned from every reconstructed repeated pixel.
+
+The result was a small aggregate regression of 30 bytes when combined with the improved long-zero-context model.
+
+Most repeated rows were blank.
+
+The existing improved probability estimator already captured much of their redundancy.
+
+This demonstrates that two individually reasonable mechanisms may exploit the same underlying information.
+
+Their gains cannot be assumed additive.
+
+Similarly, merging complementary pixel-context counts is not automatically valid.
+
+The observed white-to-black and black-to-white transition probabilities were asymmetric.
+
+Any future field architecture should respect this lesson.
+
+Mathematical symmetry is useful only when the source statistics justify imposing that symmetry.
+
+---
+
+# PART VI — GENERAL-DATA COMPRESSION FOUNDATION
+
+## 21. Development inputs
+
+Our recent non-raster development panel consists of:
+
+| Input | Original bytes |
+|---|---:|
+| Genesis1.txt | 4,201 |
+| Alice29 prefix | 65,536 |
+| Fields.c | 11,150 |
+| Kennedy.xls prefix | 65,536 |
+| Total | 146,423 |
+
+A fifth sample is frequently included for cross-domain diagnostics:
+
+PTT5 prefix: 65,536 bytes.
+
+The PTT5 prefix must not be included in the four-file non-raster totals unless explicitly stated.
+
+The full PTT5 raster and its 65,536-byte prefix are different benchmark inputs.
+
+Do not confuse them.
+
+The earlier specialized raster mode compressed the PTT5 prefix to 1,507 bytes.
+
+The general-data predictor results on that prefix were substantially larger.
+
+This reinforces the importance of specialized representations when genuine structural information is available.
+
+---
+
+## 22. What the first-stage encoder actually does
+
+The first-stage encoder in the recent general-data research does not ordinarily produce a separately stored compressed file.
+
+It produces a reversible predictive representation of the next byte.
+
+The predictor examines previously decoded bytes.
+
+It constructs an ordering of possible next-byte values.
+
+The actual next byte is represented by its rank within that ordering.
+
+If the predictor is correct, the rank is frequently zero.
+
+If the actual byte is not the strongest prediction, it receives another rank.
+
+The complete ordering remains reversible.
+
+The decoder independently reconstructs the same ordering using its already reconstructed prefix.
+
+It then converts the decoded rank back into the original byte.
+
+The statistical encoder estimates the probabilities of the rank symbols and encodes them using arithmetic coding.
+
+The rank representation does not itself eliminate information.
+
+It reorganizes the conditional distribution into a form that the subsequent statistical model may encode more efficiently.
+
+This distinction must be preserved in future theoretical work.
+
+---
+
+## 23. Earlier predictor structure
+
+The recent byte-model research uses combinations of:
+
+- Causal context history.
+- Suffixes of previously reconstructed bytes.
+- Recency-ordered follower lists.
+- Reversible rank permutations.
+- Previous-rank magnitude groups.
+- Adaptive binary probability counts.
+- Hierarchical parent/child probability refinement.
+- Exact historical match detection.
+- Persistent match continuation.
+- Explicit match-success events.
+- Adaptive probability mixtures.
+
+Earlier versions used short suffix contexts of approximately zero through three bytes.
+
+The successful historical match predictor additionally identifies previous occurrences of the immediately preceding six-byte sequence.
+
+The historical candidate is verified by comparing the actual prefix bytes.
+
+Hash collisions must not be accepted as exact historical matches.
+
+Historical candidates are derived exclusively from already reconstructed data.
+
+The future source is not available to the decoder.
+
+---
+
+# PART VII — COMPLETE RECENT EXPERIMENTAL HISTORY
+
+## 24. K8R2 baseline
+
+The earlier Astra research produced the following ordinary-data development results.
+
+| Input | Earlier best K8Q1 | K8R2 selected |
+|---|---:|---:|
+| Genesis1 | 1,414 | 1,216 |
+| Alice29 prefix | 25,766 | 22,972 |
+| Fields.c | 3,586 | 3,089 |
+| Kennedy.xls prefix | 12,673 | 7,453 |
+| PTT5 prefix | 3,836 | 1,507 |
+
+The four-file non-raster selected total was:
+
+34,730 bytes.
+
+The four-file mixed panel excluding Genesis1 but including the PTT5 prefix totaled:
+
+35,021 bytes.
+
+Do not compare these totals directly without checking panel membership.
+
+---
+
+## 25. K8R3-A — Historical match-promotion ablation
+
+This experiment separated two mechanisms that had previously been combined.
+
+Mode 11:
+
+Original causal rank predictor.
+
+Mode 18:
+
+Historical match promotion plus a modified confidence-bank mechanism.
+
+Mode 19:
+
+Historical match promotion without the modified confidence bank.
+
+Mode 20:
+
+Modified confidence bank without historical match promotion.
+
+Results:
+
+| Input | C11 | C19 | C20 | C18 |
+|---|---:|---:|---:|---:|
+| Genesis1 | 1,235 | 1,188 | 1,287 | 1,216 |
+| Alice29 | 23,731 | 22,859 | 24,080 | 22,972 |
+| Fields.c | 3,148 | 3,017 | 3,304 | 3,089 |
+| PTT5 prefix | 3,297 | 3,304 | 3,177 | 3,184 |
+| Kennedy.xls | 7,453 | 7,262 | 7,851 | 7,625 |
+
+Non-raster totals:
+
+- Mode 11: 35,567 bytes.
+- Mode 18: 34,902 bytes.
+- Mode 19: 34,326 bytes.
+- Mode 20: 36,522 bytes.
+
+Mode 19 improved all four non-raster samples relative to mode 11.
+
+The new best non-raster total was 34,326 bytes.
+
+The improvement relative to the prior selected K8R2 total was 404 bytes.
+
+Verification:
+
+- 20 exact roundtrips.
+- Two frozen-body comparisons.
+- Source and input hashes verified.
+- Truncation rejected.
+
+Research conclusion:
+
+Historical match promotion was independently beneficial.
+
+The modified confidence-bank mechanism was detrimental on the non-raster development panel.
+
+Preserve mode 19.
+
+---
+
+## 26. K8R3-B — Adaptive reliability
+
+This experiment attempted to decide whether to promote a historical match according to its learned reliability relative to the ordinary rank-zero prediction.
+
+The candidate was mode 21.
+
+Results:
+
+| Input | Mode 19 | Mode 21 |
+|---|---:|---:|
+| Genesis1 | 1,188 | 1,189 |
+| Alice29 | 22,859 | 22,859 |
+| Fields.c | 3,017 | 3,017 |
+| PTT5 prefix | 3,304 | 3,303 |
+| Kennedy.xls | 7,262 | 7,265 |
+
+Non-raster totals:
+
+- Mode 19: 34,326 bytes.
+- Mode 21: 34,330 bytes.
+
+Regression:
+
+4 bytes.
+
+Strict wins:
+
+0 of 4.
+
+Relevant diagnostic statistics:
+
+| Input | Historical match correct | Ordinary prediction correct | Neither correct | Promotions |
+|---|---:|---:|---:|---:|
+| Genesis1 | 203 | 42 | 141 | 377 |
+| Alice29 | 5,011 | 1,791 | 5,648 | 12,437 |
+| Fields.c | 640 | 100 | 438 | 1,178 |
+| PTT5 prefix | 206 | 218 | 80 | 29 |
+| Kennedy.xls | 998 | 694 | 1,807 | 3,056 |
+
+For the four non-raster samples:
+
+- Historical predictor correct: 6,852.
+- Ordinary predictor correct: 2,627.
+- Neither correct: 8,034.
+- Total disagreement events: 17,513.
+
+When one of the two disagreeing predictors was correct, the historical predictor won approximately 72.28% of the time.
+
+The adaptive decision overwhelmingly favored the same predictor already selected by mode 19.
+
+Research conclusion:
+
+Park this exact reliability-adjustment mechanism.
+
+The experiment does not rule out more sophisticated probability mixtures.
+
+---
+
+## 27. K8R3-C — Static color-coordinate factorization
+
+This experiment investigated whether the verified Triangle2 color-pair coordinates provided a useful factorization of the ordinary rank alphabet.
+
+The existing binary tree contained 255 active probability nodes per context.
+
+The proposed shared factorization contained 66 active nodes per context.
+
+The allocated tables themselves were not reduced correspondingly in the experimental implementation.
+
+The new modes were:
+
+- Mode 22: Numeric factorization.
+- Mode 23: Physical color-coordinate factorization.
+- Mode 24: Fixed permuted coordinate control.
+- Mode 25: Exact numeric equivalent of mode 23.
+
+Results:
+
+| Input | C19 | C22 | C23 | C24 | C25 |
+|---|---:|---:|---:|---:|---:|
+| Genesis1 | 1,188 | 1,206 | 1,206 | 1,762 | 1,206 |
+| Alice29 | 22,859 | 22,873 | 22,878 | 35,140 | 22,878 |
+| Fields.c | 3,017 | 3,039 | 3,035 | 4,443 | 3,035 |
+| Kennedy.xls | 7,262 | 9,756 | 9,767 | 12,052 | 9,767 |
+| PTT5 prefix | 3,304 | 3,322 | 3,318 | 4,812 | 3,318 |
+
+Non-raster totals:
+
+- Mode 19: 34,326 bytes.
+- Numeric factorization: 36,874 bytes.
+- Physical factorization: 36,886 bytes.
+- Permuted control: 53,397 bytes.
+
+The physical factorization increased packet size by 2,560 bytes.
+
+Kennedy accounted for 2,505 bytes of that regression.
+
+Verification:
+
+- 20 exact roundtrips.
+- Five physical/reduced numeric body comparisons.
+- Frozen baseline body exact.
+- Truncation rejected.
+
+Research conclusions:
+
+- Rank ordering contains significant predictive information.
+- Randomized ordering can destroy that information.
+- Excessive probability sharing can destroy important statistical distinctions.
+- Physical and algebraic representations produced identical compressed bodies.
+- No unique compression advantage arose from the tested static coordinate factorization.
+
+Park this exact factorization.
+
+Do not infer that all possible color-field models are thereby disproven.
+
+---
+
+## 28. K8R3-D — Temporal color-pair prediction
+
+This experiment preserved the ordinary rank tree.
+
+It introduced a supplementary predictive feature based on the joint circular distance between previously selected color pairs.
+
+For a 128-position hue grid:
+
+D(a,b) = min(|a−b|, 128−|a−b|)
+
+The joint transition distance was:
+
+J = D(A_previous,A_current) + D(C_previous,C_current)
+
+The distance was classified into eight context groups.
+
+The temporal refinement was limited to the first three levels of the existing probability tree.
+
+Modes:
+
+- 26: Ordinary numeric rank-transition magnitude.
+- 27: Joint physical hue-transition distance.
+- 28: Fixed bit-reversed palette control.
+- 29: Exact algebraic equivalent of mode 27.
+
+Results:
+
+| Input | C19 | C26 | C27 | C28 | C29 |
+|---|---:|---:|---:|---:|---:|
+| Genesis1 | 1,188 | 1,189 | 1,189 | 1,189 | 1,189 |
+| Alice29 | 22,859 | 22,942 | 22,944 | 22,947 | 22,944 |
+| Fields.c | 3,017 | 3,033 | 3,035 | 3,032 | 3,035 |
+| Kennedy.xls | 7,262 | 7,204 | 7,208 | 7,207 | 7,208 |
+| PTT5 prefix | 3,304 | 3,331 | 3,328 | 3,332 | 3,328 |
+
+Non-raster totals:
+
+- Mode 19: 34,326 bytes.
+- Mode 26: 34,368 bytes.
+- Mode 27: 34,376 bytes.
+- Mode 28: 34,375 bytes.
+
+The physical candidate regressed by 50 bytes.
+
+The physical and reduced numeric models produced identical bodies.
+
+Research conclusion:
+
+This specific temporal feature does not provide a useful aggregate advantage.
+
+The modest Kennedy improvement was also achieved by ordinary numeric controls.
+
+Suspend this exact palette-feature research family.
+
+The later adaptive-field research is a different hypothesis.
+
+---
+
+## 29. K8R3-E — Four-lane structural transformation
+
+This experiment investigated a reversible first-stage representation inspired by potential interleaved binary record structure.
+
+For input sequence X, define four lanes:
+
+L0 = x0, x4, x8, ...
+
+L1 = x1, x5, x9, ...
+
+L2 = x2, x6, x10, ...
+
+L3 = x3, x7, x11, ...
+
+The transformed sequence concatenates the four lanes.
+
+The transformation preserves every byte.
+
+The original length determines the inverse lane boundaries.
+
+The experimental mode 30 applied the transformed representation to mode 11.
+
+Results:
+
+| Input | Mode 11 | Mode 19 | Mode 30 |
+|---|---:|---:|---:|
+| Genesis1 | 1,235 | 1,188 | 2,112 |
+| Alice29 | 23,731 | 22,859 | 39,715 |
+| Fields.c | 3,148 | 3,017 | 5,837 |
+| Kennedy.xls | 7,453 | 7,262 | 12,509 |
+
+Totals:
+
+- Mode 11: 35,567 bytes.
+- Mode 19: 34,326 bytes.
+- Mode 30: 60,173 bytes.
+
+The new transform increased aggregate packet size by approximately 75.30% relative to mode 19.
+
+Verification:
+
+- Four exact development roundtrips.
+- Focused lane inverse test.
+- Frozen mode 11 body exact.
+- Truncation rejected.
+
+Research conclusion:
+
+A fixed global stride of four is unsuitable for the tested inputs and predictor.
+
+Do not conduct arbitrary exhaustive stride sweeps.
+
+This failure does not rule out transforms selected from meaningful source structure.
+
+It does establish that preserving useful sequential relationships is essential.
+
+---
+
+## 30. K8R3-F — Predictive sequence continuation
+
+This was the next significant positive result.
+
+Mode 31 introduced explicit match-success probability coding.
+
+Instead of encoding every predicted continuation through the entire ordinary rank tree, the model could encode a separate success/failure event.
+
+Mode 32 additionally carried successful historical matches forward.
+
+The predictor could follow a previously encountered sequence rather than independently selecting a historical location at every byte.
+
+The model classified matching history into five lengths:
+
+- Exactly 6 bytes.
+- 7–11 bytes.
+- 12–23 bytes.
+- 24–47 bytes.
+- 48–64 bytes.
+
+Results:
+
+| Input | C19 | C31 | C32 |
+|---|---:|---:|---:|
+| Genesis1 | 1,188 | 1,193 | 1,158 |
+| Alice29 | 22,859 | 22,973 | 22,737 |
+| Fields.c | 3,017 | 3,029 | 2,927 |
+| Kennedy.xls | 7,262 | 7,169 | 7,036 |
+
+Totals:
+
+- Mode 19: 34,326 bytes.
+- Mode 31: 34,364 bytes.
+- Mode 32: 33,858 bytes.
+
+Mode 32 saved 468 bytes relative to mode 19.
+
+Additional reduction:
+
+1.363%.
+
+Strict wins:
+
+4 of 4.
+
+The formal 2% development gate was not met.
+
+The consistency of improvement justified preserving the result.
+
+Diagnostic match statistics:
+
+| Input | Mode | Opportunities | Hits | Carried | Carried hits |
+|---|---:|---:|---:|---:|---:|
+| Genesis1 | 31 | 2,303 | 1,820 | 0 | 0 |
+| Genesis1 | 32 | 2,307 | 1,890 | 1,889 | 1,597 |
+| Alice29 | 31 | 30,593 | 18,593 | 0 | 0 |
+| Alice29 | 32 | 31,688 | 19,695 | 19,694 | 13,011 |
+| Fields.c | 31 | 6,581 | 5,250 | 0 | 0 |
+| Fields.c | 32 | 6,600 | 5,470 | 5,469 | 4,642 |
+| Kennedy.xls | 31 | 40,880 | 33,468 | 0 | 0 |
+| Kennedy.xls | 32 | 41,006 | 30,527 | 30,527 | 21,740 |
+
+Persistent carried predictions totaled:
+
+57,579.
+
+Correct carried predictions totaled:
+
+40,990.
+
+The carried prediction accuracy was approximately 71.19%.
+
+Kennedy is particularly interesting.
+
+Mode 32 achieved better compression despite having a lower overall historical match hit rate than mode 31.
+
+Research conclusion:
+
+Prediction accuracy is not the optimization objective.
+
+The complete probability distribution and the actual cost of encoding correct and incorrect outcomes matter.
+
+Persistent sequence continuation should be retained.
+
+---
+
+## 31. K8R3-G — Carry ablation
+
+This experiment completed the two-factor ablation.
+
+The two mechanisms were:
+
+- Explicit success gating.
+- Persistent historical continuation.
+
+Mode 33 used persistent continuation without the explicit gate.
+
+Results:
+
+| Input | C19 | C31 | C32 | C33 |
+|---|---:|---:|---:|---:|
+| Genesis1 | 1,188 | 1,193 | 1,158 | 1,153 |
+| Alice29 | 22,859 | 22,973 | 22,737 | 22,620 |
+| Fields.c | 3,017 | 3,029 | 2,927 | 2,913 |
+| Kennedy.xls | 7,262 | 7,169 | 7,036 | 8,408 |
+
+Totals:
+
+- Mode 19: 34,326 bytes.
+- Mode 31: 34,364 bytes.
+- Mode 32: 33,858 bytes.
+- Mode 33: 35,094 bytes.
+
+Mode 33 improved all three textual development samples relative to mode 32.
+
+However, it regressed substantially on Kennedy.
+
+The calculated best combination of modes 32 and 33 totaled:
+
+33,722 bytes.
+
+Verification included four identical match-statistic comparisons.
+
+The match choices of modes 32 and 33 were identical under the tested inputs.
+
+Their compressed size differences therefore arise from their different probability encoding architectures, not different historical prediction choices.
+
+---
+
+## 32. The interaction revealed by Kennedy
+
+For Kennedy:
+
+Neither mechanism:
+
+7,262 bytes.
+
+Success gate only:
+
+7,169 bytes.
+
+Persistent continuation only:
+
+8,408 bytes.
+
+Both mechanisms:
+
+7,036 bytes.
+
+The measured interaction is:
+
+7,169 + 8,408 − 7,262 − 7,036
+
+= 1,279 bytes.
+
+This is a substantial interaction effect.
+
+The mechanisms should not be independently optimized under the assumption that their gains are additive.
+
+This observation is directly relevant to the new AFF research.
+
+An individually inferior representation or field component might become beneficial when combined with a complementary mathematical component.
+
+The appropriate research objective is joint performance.
+
+---
+
+## 33. K8R3-H — Mac-local transfer validation
+
+Before further model changes, modes 19, 32 and 33 were frozen.
+
+They were tested against a small separate local panel.
+
+The selected files were:
+
+- /usr/share/dict/words
+- /etc/services
+- /bin/ls
+- /System/Library/Fonts/Menlo.ttc
+
+Each sample contained the first 65,536 bytes.
+
+Total input:
+
+262,144 bytes.
+
+Results:
+
+| Input | Mode 19 | Mode 32 | Mode 33 | Selected 32/33 | Zstd −19 |
+|---|---:|---:|---:|---:|---:|
+| Words | 17,098 | 17,451 | 17,559 | 17,451 | 18,653 |
+| Services | 16,721 | 15,967 | 15,966 | 15,966 | 15,864 |
+| ls | 17,272 | 16,965 | 17,141 | 16,965 | 16,019 |
+| Menlo.ttc | 36,436 | 35,553 | 36,150 | 35,553 | 34,957 |
+
+Totals:
+
+- Mode 19: 87,527 bytes.
+- Mode 32: 85,936 bytes.
+- Mode 33: 86,816 bytes.
+- Selected modes 32/33: 85,935 bytes.
+- Zstd −19: 85,493 bytes.
+
+Selected reduction:
+
+67.2184%.
+
+Improvement over mode 19:
+
+1.819%.
+
+Strict wins:
+
+3 of 4.
+
+The frozen validation gate required at least 2% aggregate improvement and three strict wins.
+
+The gate was not met.
+
+All 12 exact roundtrips passed.
+
+The expanded selector including mode 19 would have produced a calculated total of:
+
+85,582 bytes.
+
+This is only 89 bytes above the recorded Zstd −19 total.
+
+However, that expanded selection policy was identified after observing the transfer results.
+
+It cannot retroactively pass the original validation gate.
+
+It requires fresh validation.
+
+The Mac-local transfer panel must now be treated as previously observed data.
+
+Do not repeatedly tune new models on this panel and continue calling it an independent holdout.
+
+---
+
+## 34. K8R3-I — Adaptive probability mixing
+
+The complementary behavior of modes 32 and 33 motivated a new mathematical architecture.
+
+Instead of selecting an entire-file model, combine the probability distributions at the next-symbol level.
+
+Mode 34 implements this mixture.
+
+For conditional probability distributions PA and PB:
+
+PM(r | h) = w PA(r | h) + (1−w) PB(r | h)
+
+After reconstructing the actual rank r:
+
+w_post = w PA(r | h) / PM(r | h)
+
+A fixed-share adjustment permits recovery when the preferred expert becomes less effective:
+
+w_next = lambda + (1−2lambda)w_post
+
+The provisional coefficient was:
+
+lambda = 1/1024
+
+Implementation characteristics:
+
+- Complete 256-symbol probability distributions.
+- Independent model learning states.
+- Shared historical prediction.
+- Persistent sequence continuation.
+- 24-bit integer probability mass.
+- 16-bit mixture weights.
+- Initial 50/50 weighting.
+- No new serialized model metadata.
+- No floating-point operations.
+
+Results:
+
+| Input | Previous best | Mode 34 | Saved |
+|---|---:|---:|---:|
+| Genesis1 | 1,153 | 1,147 | 6 |
+| Alice29 | 22,620 | 22,564 | 56 |
+| Fields.c | 2,913 | 2,893 | 20 |
+| Kennedy.xls | 7,036 | 6,934 | 102 |
+
+Totals:
+
+- Previous best combination: 33,722 bytes.
+- Mode 34: 33,538 bytes.
+
+Improvement:
+
+184 bytes.
+
+Additional size reduction:
+
+0.546%.
+
+Strict wins:
+
+4 of 4.
+
+The new development gate required 2% improvement relative to the previous best combination.
+
+That gate was not met.
+
+However, mode 34 improved every individual input.
+
+It also surpassed the earlier 2% improvement objective against mode 19.
+
+Verification:
+
+- Four exact roundtrips.
+- Focused mixture test.
+- Two frozen-body comparisons.
+- Source and input integrity.
+- Truncation rejection.
+
+Mode 34 is the strongest single pre-AFF general-data development baseline.
+
+Its unseen-data performance has not yet been established.
+
+---
+
+## 35. Mathematical significance of probability mixing
+
+An exact Bayesian mixture of two sequential probability models with equal initial weights assigns:
+
+P_mix(X) = 0.5 PA(X) + 0.5 PB(X)
+
+Consequently:
+
+P_mix(X) ≥ 0.5 max(PA(X),PB(X))
+
+Taking negative base-two logarithms gives:
+
+L_mix(X) ≤ min(LA(X),LB(X)) + 1
+
+This is an ideal coding bound.
+
+It does not automatically apply to mode 34 because mode 34 uses:
+
+- Fixed-point quantization.
+- A fixed-share adjustment.
+- Finite-precision distributions.
+- Actual arithmetic coder termination.
+- Complete packet framing.
+
+Nevertheless, the mathematical result demonstrates why mixing complementary models is an attractive research direction.
+
+It is also relevant to AFF.
+
+Potentially, the frustum field could express a mixture of structurally complementary predictive regimes.
+
+That possibility should be investigated, not assumed.
+
+---
+
+# PART VIII — ADAPTIVE FRUSTUM FIELD RESEARCH
+
+## 36. Why AFF was introduced
+
+The user asked whether we always start with the same color map for the frustum.
+
+The question exposed a limitation of our previous research.
+
+The strongest first-stage predictor was primarily optimized independently of the physical field.
+
+Previous palette experiments then derived secondary representations or features from a predetermined field.
+
+AFF investigates the reverse relationship.
+
+Potentially, the data representation should influence how the field evolves.
+
+Potentially, the field's mathematical structure should influence how the first-stage representation is chosen.
+
+The ultimate goal is to discover a jointly optimized architecture.
+
+AFF stands for:
+
+Adaptive Frustum Field.
+
+The broader research objective can also be described as:
+
+Adaptive Frustum Field and Joint Encoder Optimization.
+
+---
+
+## 37. AFF-01 — Initial architecture
+
+AFF-01 introduces a reversible interface between the mode 34 predictor and a controlled evolving field.
+
+The experiment uses a provisional hue alphabet of:
+
+16 distinguishable hue positions for A.
+
+16 distinguishable hue positions for C.
+
+Joint ordered alphabet:
+
+16 × 16 = 256 possible pairs.
+
+This is sufficient to represent all 256 possible byte ranks if the outcomes are distinguishable and reachable under the specified field-control model.
+
+The two dot colors are not simply assumed independent.
+
+The experimental control law establishes the available pair outcomes.
+
+This is distinct from the earlier fixed Triangle2 first-half palette.
+
+The implementation uses an adaptive field-control mechanism rather than claiming that a fixed autonomous Triangle2 field independently emits all 256 combinations.
+
+---
+
+## 38. AFF-01 probability-guided mapping
+
+Mode 34 provides a complete conditional rank probability distribution.
+
+AFF-01 orders candidate ranks according to their predicted probabilities.
+
+Candidate hue-pair displacements are ordered relative to a predicted field anchor.
+
+The most likely ranks are assigned to candidate outcomes requiring smaller circular grid displacement.
+
+Less probable ranks are assigned to progressively more distant outcomes according to the deterministic ordering.
+
+The mapping is reconstructed by both encoder and decoder.
+
+The field state is carried from one cycle to the next.
+
+The control corrections are designed to evolve gradually over the next 256 deterministic ticks.
+
+The experimental implementation uses a closed-form landing schedule rather than integrating every physical motion tick.
+
+The decoder reconstructs the selected field-control choice, obtains the corresponding ordered pair through the mathematical field interface and reverses the mapping.
+
+All source-dependent control choices remain accounted for in the arithmetic-coded body.
+
+No source information is supplied for free by the color field.
+
+---
+
+## 39. AFF-01 conceptual state equations
+
+Let:
+
+h_i = already reconstructed source history
+
+F_i = current field state
+
+P_i = predicted conditional rank distribution
+
+M_i = reversible mapping between ranks and field-control choices
+
+u_i = selected field-control choice
+
+E_i = emitted ordered color pair
+
+A general conceptual formulation is:
+
+P_i = Predict(h_i)
+
+M_i = Map(P_i,F_i)
+
+u_i = M_i(r_i)
+
+E_i = Emit(F_i,u_i)
+
+F_(i+1) = Update(F_i,u_i)
+
+The decoder reconstructs u_i from the coded stream.
+
+It regenerates E_i through the same field law.
+
+It reverses the mapping to obtain r_i.
+
+It reconstructs the original source symbol.
+
+The same history and field update functions then determine the next synchronized state.
+
+The mathematical opportunity is to discover a better formulation of these interacting functions.
+
+The existing AFF-01 equations are a starting point, not a proven optimum.
+
+---
+
+## 40. AFF-01 experimental modes
+
+Mode 34:
+
+Frozen probability-mixture baseline.
+
+Mode 35:
+
+Adaptive field and probability-ordered mapping.
+
+Mode 36:
+
+Exact numeric equivalent of mode 35.
+
+Mode 37:
+
+Adaptive field with additional probability calibration.
+
+Mode 38:
+
+Exact numeric equivalent of mode 37.
+
+There were two independent objectives.
+
+### Architectural objective
+
+Prove that the first-stage predictor can participate in a reversible adaptive-field interface while preserving exact reconstruction.
+
+### Compression objective
+
+Determine whether the additional probability-calibration mechanism improves complete packet sizes.
+
+The physical/numeric comparisons were essential.
+
+They establish whether the physical mapping and its reduced mathematical implementation are equivalent.
+
+---
+
+## 41. AFF-01 actual terminal output
+
+The latest user-executed experiment produced:
+
+Run directory:
+
+/Users/mymac/K8DNZ-evidence/k8aff01.z5Pv2F7O
+
+Source verification:
+
+codec_rb.rs: OK
+
+Frozen prior source:
+
+codec_ra.rs: OK
+
+Input verification:
+
+Genesis1.txt: OK
+
+alice29.txt: OK
+
+fields.c: OK
+
+kennedy.xls: OK
+
+ptt5: OK
+
+Focused test:
+
+1 passed.
+
+Frozen mode 34 body:
+
+Exact.
+
+Results:
+
+| Sample | C34 | C35 bridge | C37 calibrated | Bridge gain | Calibration gain |
+|---|---:|---:|---:|---:|---:|
+| Genesis1 | 1,147 | 1,147 | 1,148 | 0 | −1 |
+| Alice29 | 22,564 | 22,564 | 22,568 | 0 | −4 |
+| Fields.c | 2,893 | 2,893 | 2,894 | 0 | −1 |
+| Kennedy.xls | 6,934 | 6,934 | 6,830 | 0 | +104 |
+
+Totals:
+
+- Mode 34: 33,538 bytes.
+- Mode 35 bridge: 33,538 bytes.
+- Mode 37 calibrated: 33,440 bytes.
+
+Bridge gain:
+
+0 bytes.
+
+Calibrated gain:
+
+98 bytes.
+
+Additional reduction:
+
+0.292%.
+
+Strict wins:
+
+1 of 4.
+
+Compression gate:
+
+NOT MET.
+
+Bridge gate:
+
+PASS.
+
+Verification:
+
+- Eight exact development roundtrips.
+- Eight physical/numeric body comparisons.
+- Focused field contract.
+- Frozen mode 34 body comparison.
+- Truncation rejected.
+
+This is the current research endpoint.
+
+---
+
+## 42. What AFF-01 establishes
+
+AFF-01 establishes an initial working mathematical interface between the first-stage predictor and an adaptive color-field representation.
+
+It preserves exact reconstruction on the tested panel.
+
+It preserves the compressed size of mode 34 through mode 35.
+
+It introduces no measured packet-size penalty for the bridge on these inputs.
+
+Its additional probability calibration improves the aggregate result modestly.
+
+It provides an additional new Kennedy development record.
+
+It passes the physical/numeric equivalence checks.
+
+These are valuable achievements.
+
+---
+
+## 43. What AFF-01 does not establish
+
+AFF-01 does not establish that the physical field uniquely causes a compression improvement.
+
+The physical and numeric equivalents produce identical compressed bodies.
+
+The calibration gain can therefore be explained through its mathematically equivalent statistical representation.
+
+AFF-01 does not establish that:
+
+- The chosen field is optimal.
+- The initial color map is optimal.
+- The 16 × 16 hue grid is optimal.
+- Distance ordering is optimal.
+- The first-stage representation is optimal.
+- One cycle per symbol is optimal.
+- The field can autonomously regenerate arbitrary source data.
+- The frustum replaces arithmetic coding.
+- The complete moving surface has been independently verified at every point and tick under all future conditions.
+- Mode 37 generalizes to unseen data.
+- The compression gate has been met.
+
+The focused field-contract test passed.
+
+That is evidence for the implemented contract.
+
+It is not a universal proof of every possible field evolution.
+
+Preserve this distinction.
+
+---
+
+## 44. AFF-01 interpretation
+
+AFF-01 should be classified as:
+
+**Architectural success.**
+
+**Initial positive calibration result.**
+
+**Unproven field-specific compression benefit.**
+
+This is a foundation for deeper research.
+
+Do not allow the zero-cost bridge result to be mistaken for a major compression breakthrough.
+
+The bridge establishes that we can connect the systems without losing the existing statistical gains.
+
+The next challenge is determining whether their relationship can create meaningful additional gains.
+
+---
+
+# PART IX — CURRENT COMPRESSION RECORDS
+
+## 45. Strongest recent individual results
+
+| Input | Original | Best recent packet | Reduction |
+|---|---:|---:|---:|
+| Complete raster panel | 1,539,648 | 44,339 | 97.1202% |
+| Genesis1 | 4,201 | 1,147 | 72.70% |
+| Alice29 prefix | 65,536 | 22,564 | 65.57% |
+| Fields.c | 11,150 | 2,893 | 74.05% |
+| Kennedy.xls prefix | 65,536 | 6,830 | 89.58% |
+| PTT5 prefix, specialized mode | 65,536 | 1,507 | 97.70% |
+
+These are the strongest relevant recent scratch-codec results.
+
+They do not all come from one universal profile.
+
+Older historical repository experiments used different artifact formats and reconstruction architectures.
+
+Do not silently combine those figures with the present research series.
+
+---
+
+## 46. Current non-raster aggregate records
+
+Original development total:
+
+146,423 bytes.
+
+Earlier K8R2 selector:
+
+34,730 bytes.
+
+Mode 19:
+
+34,326 bytes.
+
+Mode 32:
+
+33,858 bytes.
+
+Best combination of modes 32 and 33:
+
+33,722 bytes.
+
+Mode 34:
+
+33,538 bytes.
+
+Mode 35 adaptive field bridge:
+
+33,538 bytes.
+
+Mode 37 calibrated adaptive field:
+
+33,440 bytes.
+
+Calculated best combination of modes 35 and 37:
+
+33,434 bytes.
+
+The last value is a calculated selector total, not a separately benchmarked integrated selector execution.
+
+The winning combination is:
+
+- Genesis1: 1,147.
+- Alice29: 22,564.
+- Fields.c: 2,893.
+- Kennedy.xls: 6,830.
+
+This totals 33,434 bytes.
+
+It represents approximately 77.17% reduction from the original four-file total.
+
+---
+
+## 47. Benchmark evolution summary
+
+| Research phase | Non-raster total | Decision |
+|---|---:|---|
+| K8R2 selector | 34,730 | Preserve |
+| K8R3-A mode 19 | 34,326 | Retain |
+| K8R3-B mode 21 | 34,330 | Park |
+| K8R3-C physical factorization | 36,886 | Park |
+| K8R3-D physical temporal model | 34,376 | Park |
+| K8R3-E structural lanes | 60,173 | Park |
+| K8R3-F mode 32 | 33,858 | Retain |
+| K8R3-G mode 33 | 35,094 | Retain as complementary model |
+| K8R3-G calculated selector | 33,722 | Preserve reference |
+| K8R3-I mode 34 | 33,538 | Retain |
+| AFF-01 mode 35 | 33,538 | Retain architectural bridge |
+| AFF-01 mode 37 | 33,440 | Preserve candidate |
+| AFF-01 calculated selector | 33,434 | Preserve reference |
+
+The positive and negative results must both inform the next research session.
+
+---
+
+# PART X — SOURCE, EVIDENCE AND REPRODUCTION
+
+## 48. Environment
+
+The user works on a 2019 Intel MacBook Pro.
+
+The local repository is:
+
+$HOME/Desktop/K8DNZ
+
+The permanent research-evidence root is:
+
+$HOME/K8DNZ-evidence
+
+The recent experiments use standalone Rust scratch codecs.
+
+They are not necessarily integrated into the repository source bundle.
+
+The code bundle must not be assumed to contain the latest scratch implementations.
+
+This is particularly important for the next Astra session.
+
+Attach the latest scratch source archive separately.
+
+The existing offline Cargo environment already supported the BLAKE3 dependency.
+
+The initial attempt to locate a precompiled BLAKE3 library failed.
+
+Using the existing cached Cargo dependencies with an offline build resolved the problem.
+
+Do not unnecessarily introduce new dependencies or modify the main workspace.
+
+---
+
+## 49. Latest source archives
+
+The recent session supplied the following archives:
+
+- K8R3_ablation.zip
+- K8R3B_reliability.zip
+- K8R3C_coordinates.zip
+- K8R3D_temporal.zip
+- K8R3E_stride4.zip
+- K8R3F_match_sequences.zip
+- K8R3G_carry_ablation.zip
+- K8R3I_probability_mixing.zip
+- K8AFF01_adaptive_field.zip
+
+The user downloaded and extracted these archives on the Mac.
+
+The latest archive contains:
+
+- codec_rb.rs
+- run.sh
+- source.sha256
+- input.sha256
+
+The latest source file is:
+
+$HOME/Downloads/k8aff01_trial/codec_rb.rs
+
+A permanent evidence directory also contains the experimental run artifacts.
+
+The latest format magic is:
+
+K8RB.
+
+---
+
+## 50. Experimental evidence directories
+
+The following temporary paths are expressed relative to TMPDIR where practical.
+
+K8R3-A:
+
+${TMPDIR%/}/k8r3-ablation.rcWl4ZMp
+
+K8R3-B:
+
+${TMPDIR%/}/k8r3b.M964XtX3
+
+K8R3-C:
+
+${TMPDIR%/}/k8r3c.QOY5bZpT
+
+K8R3-D:
+
+${TMPDIR%/}/k8r3d.iyaCTYXZ
+
+K8R3-E:
+
+${TMPDIR%/}/k8r3e.iOAb0Gzs
+
+K8R3-F:
+
+${TMPDIR%/}/k8r3f.PbCm42CG
+
+K8R3-G:
+
+${TMPDIR%/}/k8r3g.h2wulfvE
+
+K8R3-I:
+
+${TMPDIR%/}/k8r3i.47F8i01f
+
+Permanent K8R3-H validation evidence:
+
+$HOME/K8DNZ-evidence/k8r3h.Ynj0dymI
+
+Permanent AFF-01 evidence:
+
+$HOME/K8DNZ-evidence/k8aff01.z5Pv2F7O
+
+Temporary directories may eventually be removed by macOS.
+
+Do not assume they remain accessible indefinitely.
+
+Prefer permanent evidence directories and original downloaded source archives for future reproduction.
+
+No new preservation commands were executed during the preparation of this handoff.
+
+---
+
+## 51. Important earlier source references
+
+The earlier full-raster reference source was recorded at:
+
+$HOME/K8DNZ-evidence/m8-sr4g.NKFWzY3x/reference/full12.rs
+
+Recorded SHA-256:
+
+4e413fd31d5c5b50eaf80f19d4f1a1968c2a938101f1916599b3aa1216a1f71d
+
+Earlier full raster inputs were located under:
+
+$HOME/K8DNZ-evidence/m8-sr4g.NKFWzY3x/inputs/
+
+Earlier text fixtures were recorded under:
+
+$HOME/K8DNZ-evidence/m8-sr4g.NKFWzY3x/reference/k8dnz-sr1.wwczQBgX/
+
+Earlier temporary holdout files were recorded under:
+
+/tmp/k8dnz-q1-holdout.GR813i/samples/
+
+These paths are historical observations.
+
+Their current availability must be verified before use.
+
+The source and input manifests accompanying the actual experimental archives remain authoritative for their respective versions.
+
+---
+
+## 52. Earlier packet format reference
+
+The K8R2 packet grammar contained:
+
+- Four-byte format magic.
+- One-byte mode.
+- Four-byte unsigned big-endian original length.
+- Variable arithmetic-coded or raw body.
+- Sixteen-byte integrity tag derived from BLAKE3.
+
+The fixed packet overhead in that format was 25 bytes.
+
+The earlier domain string was:
+
+K8DNZ-REVIEW-K8R2
+
+Later scratch versions changed their format magic and corresponding integrity domain.
+
+Do not assume that packets are interchangeable between versions.
+
+Check the actual source of each format.
+
+Existing byte-model experiments were bounded to 65,536-byte inputs.
+
+The complete raster profiles allowed larger inputs.
+
+These are implementation limits, not theoretical limits of the mechanism.
+
+The current codecs use canonical reconstruction and corruption-rejection mechanisms as defined by their respective implementations.
+
+Inspect the actual latest source before making claims about any particular internal verification path.
+
+---
+
+## 53. Attachments recommended for Astra
+
+Provide the following materials to the next session:
+
+1. This entire carryover document.
+2. UPDATED_BUILDPLAN.MD.
+3. The latest available codebundle.md.
+4. NOTES3.MD or the latest comprehensive notes version.
+5. The earlier Astra K8R2 research handoff.
+6. VISUAL.jpeg, if needed to preserve the original spatial interpretation.
+7. K8AFF01_adaptive_field.zip.
+8. K8R3I_probability_mixing.zip.
+9. Relevant source and input integrity manifests.
+10. Benchmark result tables and evidence ledgers when available.
+
+The latest source archives are particularly important because the earlier repository code bundle may not include the scratch codec experiments.
+
+Do not ask Astra to assume that all of the latest implementation details are already present in the repository snapshot.
+
+---
+
+# PART XI — THE CENTRAL UNRESOLVED MATHEMATICAL PROBLEM
+
+## 54. The new research question
+
+We have investigated several ways to make ordinary data compatible with a predetermined color field.
+
+The results suggest that this is insufficient.
+
+We now want to determine whether the following can be jointly optimized:
+
+- The first-stage representation.
+- The predicted symbol alphabet.
+- The joint probability distribution.
+- The initial color-field state.
+- The color-field evolution equations.
+- The legal control space.
+- The emitted ordered color pairs.
+- The temporal relationship between emissions.
+- The entropy-coding or native coding mechanism.
+
+The research question is:
+
+**What mathematical relationship between these components minimizes the total information required for exact reconstruction?**
+
+Do not assume the answer must resemble our current implementation.
+
+---
+
+## 55. Three distinct forms of field adaptation
+
+Astra should rigorously distinguish three approaches.
+
+### Approach A — Fixed field
+
+Every input begins with the same field recipe and initial state.
+
+The field evolves according to a universal deterministic law.
+
+The encoder maps input symbols into legal outcomes or encoded choices.
+
+Advantages:
+
+- Minimal field metadata.
+- Simple reproducibility.
+- Strong controls.
+- Easy independent verification.
+
+Limitations:
+
+- The field may not be statistically compatible with the input.
+- The first-stage transform may bear the entire burden of compatibility.
+- A fixed bijective color relabeling may provide no additional coding benefit.
+
+### Approach B — Selectable field
+
+The encoder chooses from a bounded family of field recipes.
+
+The selected recipe is communicated to the decoder.
+
+Parameters may include:
+
+- Initial phase.
+- Wave frequency.
+- Relative phase.
+- Wave velocity.
+- Amplitude.
+- Height dependence.
+- Coupling coefficients.
+
+Advantages:
+
+- Potential adaptation to different source classes.
+- Compact recipe identifiers may be inexpensive.
+
+Limitations:
+
+- Every noncausal recipe choice has an information cost.
+- Large parameter searches may overfit development inputs.
+- The field-selection cost may eliminate the coding gain.
+
+### Approach C — Causally adaptive field
+
+Every file begins with a shared initial state.
+
+The field evolves according to information that both encoder and decoder already know.
+
+This may include:
+
+- Reconstructed source history.
+- Previously reconstructed ranks.
+- Previous emitted color pairs.
+- Predictor confidence.
+- Historical match state.
+- Spatial context.
+- Learned probability counts.
+
+Advantages:
+
+- No individual serialization of deterministically reproduced adaptations.
+- Potential adaptation to changing data regimes.
+- Possible coupling with the first-stage predictor.
+
+Limitations:
+
+- Causal state cannot reveal unknown future source information.
+- Complex adaptation may introduce excess modeling cost or latency.
+- State synchronization is mandatory.
+- Deterministic adaptation alone does not guarantee compression improvement.
+
+Investigate all three.
+
+A hybrid architecture may be superior.
+
+Do not select one purely on conceptual attractiveness.
+
+---
+
+## 56. Universal initial field versus data-dependent initial field
+
+The user's question about the starting color map deserves direct mathematical treatment.
+
+Potential architectures include:
+
+1. Universal fixed starting field.
+2. Small shared family of starting fields.
+3. Explicitly selected initial seed.
+4. Initial field derived from known metadata.
+5. Initial field derived from a decoded prefix.
+6. Initial field learned causally during reconstruction.
+7. Initial field described by a compact source-specific law.
+8. Hierarchical initialization followed by local adaptation.
+
+For each architecture, determine:
+
+- What the decoder knows before decoding.
+- What must be serialized.
+- What can be recomputed causally.
+- What statistical benefit is theoretically available.
+- Whether the initialization creates a synchronization dependency.
+- Whether the initial field needs to be unique.
+- Whether different parameter sets produce equivalent observable fields.
+- Whether seed symmetries reduce the effective parameter space.
+
+A source-dependent initial field is legitimate if its necessary description is included in the compressed object.
+
+A causally derived initial or intermediate field may be legitimate without separate metadata.
+
+A source-dependent field that the decoder cannot reproduce is not a valid compression mechanism.
+
+---
+
+## 57. Fixed geometry and adaptive color waves
+
+The geometry should remain fixed.
+
+The motion should obey the original invariants.
+
+The field itself can be represented mathematically as:
+
+F(theta,z,t;S)
+
+where:
+
+theta = surface angle
+
+z = normalized height
+
+t = absolute deterministic time
+
+S = synchronized field state
+
+The two emitted colors at an authorized landing are:
+
+EA = F(theta_A,z_top,t;S)
+
+EC = F(theta_A + H,z_top,t;S)
+
+The ordered emission is:
+
+E = (EA,EC)
+
+Astra should investigate the strongest possible field families consistent with these requirements.
+
+Do not assume that ordinary traveling hue waves are necessarily optimal.
+
+Potential candidates may include:
+
+- Coupled modular waves.
+- Multiple interacting wave components.
+- Integer triangle-wave families.
+- Piecewise-linear periodic fields.
+- Finite-state wave evolution.
+- Common-mode and differential-mode color components.
+- Controlled phase modulation.
+- Context-dependent wave velocities.
+- Structured amplitude modulation.
+- Hierarchical periodic fields.
+- Integer-valued recurrence relations.
+
+These are proposed search directions, not accepted solutions.
+
+The purpose is to determine which mathematical families are actually useful.
+
+---
+
+## 58. Mathematical distinction between position, field and control
+
+The following three quantities must remain separate.
+
+Physical motion state:
+
+M_i
+
+Color-field state:
+
+S_i
+
+Encoded control:
+
+u_i
+
+The next emission can be represented abstractly as:
+
+E_i = G(M_i,S_i,u_i)
+
+The next motion and field states are:
+
+M_(i+1) = V(M_i,S_i,u_i)
+
+S_(i+1) = U(M_i,S_i,u_i)
+
+In the simplest architecture, the motion is independent of the encoded control.
+
+The legal cycle duration remains fixed.
+
+Only the color field changes.
+
+More elaborate architectures might permit legal timing choices or recipe variants.
+
+However, each such choice must preserve the original physical invariants and be explicitly accounted for.
+
+The next session should determine whether the simplest decoupled motion architecture is already sufficient.
+
+Do not unnecessarily reintroduce old timing experiments.
+
+---
+
+# PART XII — INFORMATION-THEORETIC REQUIREMENTS
+
+## 59. Reversible mapping does not itself create compression
+
+Let X be the original symbol.
+
+Let h be previously reconstructed history.
+
+Let T_h be an invertible representation transform.
+
+Define:
+
+R = T_h(X)
+
+For a one-to-one transform on the conditional alphabet:
+
+H(R | h) = H(X | h)
+
+A reversible mapping can reorganize the distribution.
+
+It does not reduce the true conditional entropy by itself.
+
+The same principle applies to a reversible color relabeling.
+
+Suppose:
+
+E = M_h(R)
+
+where M_h is bijective and known to both encoder and decoder.
+
+Then:
+
+H(E | h) = H(R | h)
+
+If the probability distribution is transported exactly through that bijection, the ideal coding cost remains unchanged.
+
+This is consistent with AFF-01 mode 35 preserving the mode 34 packet sizes.
+
+The mapping becomes useful only if it enables something additional, such as:
+
+- A better probability model.
+- Better statistical generalization.
+- More efficient parameter sharing.
+- More effective temporal prediction.
+- Reduced finite-precision loss.
+- Reduced model complexity.
+- Lower serialized description cost.
+- A different legal variable-length coding construction.
+
+The next session must investigate these possibilities explicitly.
+
+---
+
+## 60. A source-independent deterministic generator is not an extra information channel
+
+A deterministic field may generate an arbitrarily long sequence from a compact recipe and seed.
+
+That does not mean it can represent every arbitrary source sequence without additional information.
+
+If the source is not determined by the recipe and seed, unknown source information must enter through another channel.
+
+That channel may include:
+
+- Field-control choices.
+- Initial seed.
+- Recipe selection.
+- Timing choices.
+- Emission selection.
+- Corrections.
+- Residual symbols.
+- Encoded intervals.
+- Other decoder-essential information.
+
+All of these channels must be counted.
+
+A long deterministic trajectory does not imply a large amount of independently controllable information.
+
+This distinction is essential.
+
+---
+
+## 61. Description-length objective
+
+The optimization objective should be formulated as minimum total description length.
+
+For a given source X, let:
+
+T = first-stage representation
+
+F = field family
+
+theta = field parameters
+
+s = initial state or seed
+
+u = encoded controls
+
+r = residual or correction information
+
+The total description length is conceptually:
+
+L_total = L_header + L_T + L_F + L_theta + L_s + L_u + L_r + L_termination + L_integrity
+
+Some components may be fixed by the format and require no per-file serialization.
+
+Other components may be derived causally.
+
+Any noncausal, source-dependent decoder-essential information must be counted.
+
+For a collection of inputs, the research objective should include both expected description length and robustness across source classes.
+
+The next session should investigate formal optimization of:
+
+min over T,F,theta,s,control policy of L_total
+
+subject to:
+
+Decode(Encode(X)) = X
+
+and the physical invariants.
+
+Do not ignore the cost of selecting the model family itself.
+
+---
+
+## 62. Why there may not be one universal ideal algorithm
+
+No lossless compressor can make every possible input shorter.
+
+For any finite input length, an injective encoding into strictly shorter binary strings cannot represent all inputs.
+
+Likewise, a field family cannot guarantee arbitrary source compression merely by increasing its nominal state space.
+
+The mathematical objective should therefore be framed carefully.
+
+Possible legitimate objectives include:
+
+- Optimality for a specified source class.
+- Low expected code length for a distribution.
+- Low regret relative to a model family.
+- Effective compression on broad structured data.
+- Strong adaptation with bounded overhead.
+- A better joint model under a fixed complexity budget.
+- Improved representation of specific types of dependency.
+
+Astra should identify which form of optimality is realistically meaningful for K8DNZ.
+
+The user wants maximum achievable honest compression.
+
+Do not interpret that objective as permission to evade information-theoretic limits.
+
+---
+
+## 63. Native capacity of the physical mechanism
+
+A particularly important theoretical problem is determining the capacity of the actual allowed controlled system.
+
+The simple one-event alphabet size may be insufficient.
+
+Define a reachable-state graph.
+
+Each node represents a decoder-distinguishable state.
+
+Each edge represents a legal control and resulting emission.
+
+The graph must account for:
+
+- Legal lower alignment.
+- Legal climb.
+- Exact upper landing.
+- Distinguishable emitted pairs.
+- Field-state transitions.
+- Reset behavior.
+- Any permitted timing variation.
+
+For n cycles, determine the number of distinguishable legal emission or state-transition sequences.
+
+Investigate whether an appropriate growth-rate limit can be established.
+
+For a finite-state constrained system, adjacency-matrix methods and spectral-radius analysis may be relevant.
+
+However, they are only valid under the appropriate graph construction and observability assumptions.
+
+Astra should derive those conditions rather than directly equating the number of graph paths with usable coding capacity.
+
+This research may reveal:
+
+- Redundant controls.
+- Unreachable states.
+- Ambiguous emissions.
+- Useful constrained coding structures.
+- Alternative legal trajectories.
+- Efficient multi-cycle codebooks.
+
+The purpose is to understand the true mathematical coding capacity of the mechanism.
+
+---
+
+# PART XIII — PROPOSED MATHEMATICAL RESEARCH VECTORS
+
+## 64. Vector 1 — Joint source representation and field optimization
+
+This is the primary research vector.
+
+The earlier first-stage encoder primarily optimizes prediction independently of the field.
+
+Investigate a first-stage representation selected specifically to complement the structure of a family of fields.
+
+Conversely, investigate a field family selected specifically to complement the statistical structure of the first-stage representation.
+
+The two components should be optimized according to a common objective.
+
+Questions:
+
+- Should the representation consist of ranks?
+- Should it consist of prediction residuals?
+- Should it consist of match events and literals?
+- Should it consist of variable-length source phrases?
+- Should it consist of hierarchical symbols?
+- Should it consist of multiple dependent lanes?
+- Should it consist of sparse exceptions?
+- Should it consist of local structural tokens?
+- Should different source classes use different representations?
+- Can the field's natural factorization improve the statistical model?
+- Can the field guide the choice between representations?
+- Can the representation be adapted without additional metadata?
+
+Develop mathematically rigorous candidate architectures.
+
+Do not merely propose a different static permutation.
+
+---
+
+## 65. Vector 2 — Common-mode and differential-mode pair mathematics
+
+The physical dots are always separated by half a turn.
+
+That introduces a natural structure in the pair of field observations.
+
+Investigate mathematical decompositions such as:
+
+- Common-mode component.
+- Differential-mode component.
+- Relative hue.
+- Circular midpoint.
+- Relative phase.
+- Shared brightness.
+- Contrast.
+- Joint amplitude.
+- Symmetric and antisymmetric field components.
+
+For a field decomposed into angular modes, half-turn sampling may separate even and odd angular harmonics.
+
+Astra should derive this relationship rigorously.
+
+For an angular harmonic indexed by k, a half-turn shift contributes a factor of:
+
+(−1)^k
+
+under an appropriate Fourier formulation.
+
+Even angular modes may contribute equally at opposite points.
+
+Odd angular modes may contribute with opposite signs.
+
+This suggests a mathematically natural decomposition of the field into shared and differential information.
+
+Investigate whether that decomposition can support:
+
+- Efficient pair representations.
+- Separate probability models.
+- Hierarchical field control.
+- Independent or conditionally dependent data channels.
+- Better modeling of correlated source structures.
+
+Do not assume it produces independent bits.
+
+The number of independent controllable components and their reachable quantized outcomes must be proved.
+
+Fourier analysis may be used for theoretical investigation.
+
+The actual core implementation must remain integer and deterministic.
+
+---
+
+## 66. Vector 3 — Probability-shaped color fields
+
+The first-stage encoder already produces useful conditional distributions.
+
+Investigate whether the frustum field can be constructed to express those distributions in a mathematically meaningful way.
+
+For example, candidate legal outcomes might correspond to intervals whose measures are proportional to predicted probabilities.
+
+More probable events could occupy a larger portion of the appropriate coding state space.
+
+Less probable events could occupy smaller portions.
+
+However, ordinary arithmetic coding already exploits this principle.
+
+Therefore, Astra must identify what, if anything, is genuinely gained by the frustum construction.
+
+Possible benefits might arise from:
+
+- More structured probability estimation.
+- Efficient correlated pair factorization.
+- Temporal coupling.
+- Reduced model redundancy.
+- Native variable-length state transitions.
+- A compact probability parameterization.
+
+A field merely visualizing an existing cumulative distribution is not a new compression mechanism.
+
+A native coder with equivalent probability intervals may be architecturally valuable, but any claimed compression benefit requires an additional mathematical reason.
+
+---
+
+## 67. Vector 4 — Optimal transport and representation geometry
+
+AFF-01 assigned high-probability ranks to small circular displacement outcomes.
+
+This was a reasonable initial hypothesis.
+
+It was not derived as an optimal mapping under a rigorous coding-cost objective.
+
+Investigate whether optimal transport, assignment methods or other discrete optimization frameworks can identify better mappings.
+
+Let p(r) be the predicted source distribution.
+
+Let U(S) be the legal control alphabet for field state S.
+
+Let c(r,u,S) be the actual or predicted coding cost.
+
+One candidate assignment objective is:
+
+min over bijections M of sum over r of p(r)c(r,M(r),S)
+
+The critical issue is the definition of c.
+
+Geometric distance is not necessarily proportional to compressed bit cost.
+
+A displacement that is geometrically small may be statistically expensive.
+
+A displacement that is geometrically large may be predictable in a particular context.
+
+Astra should investigate:
+
+- Coding-aware assignment.
+- Dynamic transport.
+- Context-conditioned cost functions.
+- Efficient approximate assignments.
+- Structured low-complexity mappings.
+- Whether any mapping changes the future state in a beneficial manner.
+- Whether assignment benefits survive exact numeric controls.
+
+Avoid an expensive generic assignment solver unless there is a compelling mathematical reason.
+
+---
+
+## 68. Vector 5 — Dynamic optimization across multiple emissions
+
+AFF-01 primarily operates at the next-symbol level.
+
+The optimal immediate field-control choice may not be the optimal choice for an entire sequence.
+
+If several legal controls represent the same current source information but lead to different future states, the encoder might have useful trajectory flexibility.
+
+This is an important possibility.
+
+Investigate a state-dependent sequential objective:
+
+min sum of coding costs along a legal trajectory
+
+subject to exact source reconstruction.
+
+Potential mathematical frameworks:
+
+- Dynamic programming.
+- Shortest-path coding.
+- Finite-state transducers.
+- Viterbi-style sequence optimization.
+- Model predictive control.
+- Bounded lookahead.
+- Minimum-cost legal path selection.
+
+However, the selected path must remain decodable.
+
+A noncausal choice is allowed only if the decoder can recover the necessary path decisions from the compressed object.
+
+The encoder cannot choose a favorable path based on future data and assume the decoder knows that choice.
+
+The useful research question is whether legal trajectory redundancy can be exploited to reduce actual code length.
+
+Astra should provide explicit encoding and decoding constructions.
+
+---
+
+## 69. Vector 6 — Field-driven repeated-sequence representation
+
+Persistent sequence continuation is one of our strongest established mechanisms.
+
+The next session should investigate whether entire repeated sequences can be represented through structured field evolution rather than independent symbol-level controls.
+
+Potential concepts:
+
+- A compact trajectory continuation.
+- A field state that follows an already reconstructed phrase.
+- A recurrent law describing repeated rank sequences.
+- A controlled transition between phrase regimes.
+- A sparse interruption mechanism.
+- A variable-duration field evolution.
+- A sequence-level predictive distribution.
+
+For a previously observed sequence, the decoder may already know its contents.
+
+The encoder needs only enough information to identify and delimit the appropriate recurrence, subject to exact reconstruction.
+
+Investigate whether the frustum mechanism can express this relationship naturally.
+
+Do not claim that a known sequence continuation eliminates all coding cost automatically.
+
+The start, identity, duration and termination of a repeated sequence may contain information.
+
+Those choices must be modeled or serialized.
+
+The goal is to minimize their combined description.
+
+---
+
+## 70. Vector 7 — Native Cadence coding
+
+The strongest current codecs use conventional arithmetic coding.
+
+A major research question is whether the frustum could eventually implement a native coding mechanism.
+
+Do not assume this is possible.
+
+Investigate it rigorously.
+
+A native Cadence coder would require:
+
+- A well-defined set of legal state transitions.
+- An exact correspondence between coded information and legal outcomes.
+- Reversible decoding.
+- Positive and complete probability support where necessary.
+- Unambiguous termination.
+- Bounded integer arithmetic.
+- Error and malformed-stream handling.
+- Efficient state normalization.
+- Correct information accounting.
+
+Potential mathematical relationships to investigate:
+
+- Arithmetic coding.
+- Range coding.
+- Asymmetric numeral systems.
+- Enumerative coding.
+- Constrained coding.
+- Finite-state entropy coding.
+- Mixed-radix systems.
+- Interval dynamical systems.
+
+A mathematical equivalence to an existing coding family is not inherently a failure.
+
+It may provide a rigorous native interpretation of the original mechanism.
+
+However, equivalence should be recognized.
+
+Do not claim superior compression merely because an arithmetic interval is represented geometrically.
+
+If a distinct advantage exists, identify its precise mathematical source.
+
+---
+
+## 71. Vector 8 — Hierarchical field models
+
+Investigate whether the color field can express structure at multiple scales.
+
+Possible scales:
+
+- Individual bit.
+- Byte rank.
+- Pair of symbols.
+- Short historical sequence.
+- Repeated phrase.
+- Block.
+- Spatial neighborhood.
+- File-level statistical regime.
+
+A low-frequency field component might describe a slowly changing regime.
+
+A higher-frequency component might describe local variation.
+
+A differential component might represent exceptions.
+
+These are speculative correspondences.
+
+Astra should determine whether they can be turned into a rigorous low-description-length architecture.
+
+Important questions:
+
+- Are different scales statistically identifiable?
+- Can their parameters be learned causally?
+- Can the hierarchy reduce model fragmentation?
+- Does it create unnecessary additional degrees of freedom?
+- Does the encoded field law remain compact?
+- Are there identifiable conditions under which a hierarchical representation wins?
+
+Avoid aesthetically appealing but statistically meaningless analogies.
+
+---
+
+## 72. Vector 9 — Frustum adaptation to monochrome spatial structure
+
+The monochrome raster architecture provides our strongest existing compression evidence.
+
+Investigate whether it can be integrated with a field model designed specifically for sparse spatial transitions.
+
+Possible relationships:
+
+- Blank neighborhoods correspond to highly stable predictive field regimes.
+- Boundary transitions correspond to changes in differential field state.
+- Repeated line structures correspond to persistent field trajectories.
+- Local edge orientation corresponds to a context-dependent field component.
+- Long homogeneous regions correspond to low-cost continuation events.
+
+These are possible research interpretations.
+
+The existing raster estimator must remain a frozen control.
+
+The field-based model must compete against the complete current raster packet size.
+
+Do not add a field interface that merely duplicates the existing raster model and call that a compression improvement.
+
+The objective is to discover a mathematical factorization or predictive structure that reduces the current remaining coding cost.
+
+The 98% milestone remains an important target.
+
+---
+
+## 73. Vector 10 — Learnable field parameters and model complexity
+
+A more complex color field can express a wider variety of trajectories.
+
+That does not guarantee improved compression.
+
+Larger parameter spaces may increase:
+
+- Model-description cost.
+- Learning complexity.
+- Runtime memory.
+- Search time.
+- Overfitting risk.
+- State ambiguity.
+- Numerical sensitivity.
+- Decoder complexity.
+
+Investigate the tradeoff between field expressiveness and minimal description length.
+
+A useful field family may need only a few adaptable degrees of freedom.
+
+Astra should identify candidate parameterizations whose effective complexity remains low.
+
+For each family, determine:
+
+- Number of parameters.
+- Actual independent degrees of freedom.
+- Symmetries and aliases.
+- Quantization behavior.
+- Reachable pair diversity.
+- Temporal capacity.
+- Description-length cost.
+- Causal update feasibility.
+- Stability.
+- Computational requirements.
+
+The mathematically optimal field is not necessarily the most complicated field.
+
+It is the field whose useful structure pays for its complexity.
+
+---
+
+# PART XIV — CONDITIONS FOR A VALID FUTURE ARCHITECTURE
+
+## 74. Causality contract
+
+For symbol index i, define the decoder-known history:
+
+h_i = (x0,...,x_(i−1))
+
+The encoder and decoder may both calculate:
+
+T_i = T(h_i)
+
+S_i = S(h_i,previous controls)
+
+P_i = P(h_i,S_i)
+
+The next coded event must provide sufficient information to distinguish the correct source outcome.
+
+The update for future state occurs only after the current outcome is known.
+
+Avoid target leakage through:
+
+- Future source bytes.
+- Source-derived field parameters not serialized.
+- File names used as hidden identifiers.
+- External dictionaries.
+- Precomputed source-specific probability tables.
+- Hashes used as reconstruction hints.
+- Uncounted side-channel state.
+- Unrecorded parameter-search outcomes.
+
+A fixed algorithm may be shared by encoder and decoder.
+
+A source-specific selected algorithm or parameter set must be accounted for if required for decoding.
+
+---
+
+## 75. Reversibility contract
+
+For every reachable state S and legal event alphabet U(S), specify:
+
+- Forward source representation.
+- Forward field-control mapping.
+- Emission calculation.
+- State transition.
+- Inverse mapping.
+- Source reconstruction.
+- State synchronization.
+
+If the system relies on a bijection, prove it over the relevant domain.
+
+If it relies on a variable-length code, establish unique decodability or the appropriate interval-coding invariant.
+
+If it relies on a state-dependent alphabet, establish how the decoder reconstructs that alphabet before reading the corresponding event.
+
+If multiple controls produce the same pair, establish whether the ambiguity affects reconstruction.
+
+If it affects future state, establish how the decoder distinguishes the controls.
+
+Every promising architecture must include explicit encoding and decoding algorithms.
+
+---
+
+## 76. Field continuity contract
+
+The original description contains continuously changing orderly waves.
+
+Adaptive control should not silently replace that property with arbitrary instantaneous repainting.
+
+Investigate continuity at:
+
+- Cycle boundaries.
+- Changes in field parameters.
+- Phase wraps.
+- Free-to-lockstep transitions.
+- Emission boundaries.
+- Adaptive model changes.
+
+Since the implementation is discrete and integer-valued, define the appropriate discrete continuity or bounded-change invariant.
+
+Where continuous mathematical interpolation is used conceptually, identify the exact fixed-point sampling rule.
+
+Distinguish the underlying field from its quantized RGB representation.
+
+RGB quantization may produce discrete color changes even when the underlying hue law evolves smoothly.
+
+Do not require mathematically impossible continuous output from a finite discrete color alphabet.
+
+Instead, specify a rigorous field-evolution contract compatible with the vision.
+
+---
+
+## 77. Geometry preservation contract
+
+The field optimization must not inadvertently modify:
+
+- The frustum dimensions.
+- The spatial contact points.
+- Dot identity.
+- Free-orbit direction.
+- The required unequal free-orbit speeds.
+- Simultaneous lower alignment.
+- Half-turn separation.
+- Shared climbing height.
+- Upper-centerline landing.
+- The condition for a valid emission.
+
+If a proposed coding architecture requires choosing among multiple legal motion recipes, clearly distinguish that research from the simpler fixed-motion adaptive-field approach.
+
+Do not modify the physical mechanism merely to obtain a more convenient numerical coding system.
+
+---
+
+## 78. Complete accounting contract
+
+Report actual compressed artifact size.
+
+Include:
+
+- Format identifiers.
+- Model identifiers.
+- Source length.
+- Mode selection.
+- Field parameters.
+- Seed.
+- State initialization.
+- Mapping metadata.
+- Timing information.
+- Encoded controls.
+- Residuals.
+- Termination.
+- Integrity information.
+- Any other decoder-essential data.
+
+If a value is fixed by the public format, explain that.
+
+If a value is recomputed causally, explain how.
+
+If a value is selected by the encoder using the full source, count its description.
+
+If a result depends on a previously shared model, state whether the model is universal or target-specific.
+
+Do not compare arithmetic-body sizes alone when the compared models have different actual packet overhead.
+
+---
+
+# PART XV — RESEARCH METHODOLOGY FOR ASTRA
+
+## 79. Do not immediately implement
+
+The user is opening a dedicated Astra Work session for mathematical research.
+
+The next session should prioritize:
+
+1. Examination of the supplied evidence.
+2. Formal problem definition.
+3. Information-theoretic analysis.
+4. Identification of architectural alternatives.
+5. Mathematical derivation.
+6. Reversibility analysis.
+7. Comparative evaluation.
+8. Falsification.
+9. Ranking of candidate architectures.
+10. A staged implementation roadmap.
+
+Do not immediately generate another archive containing an incremental mode.
+
+The user wants to understand the ideal relationship before proceeding further.
+
+---
+
+## 80. Required architectural comparison
+
+At minimum, compare the following families:
+
+### Family A
+
+Fixed physical field with ordinary predictive representation and arithmetic coding.
+
+This serves as a reference architecture.
+
+### Family B
+
+Selectable field recipe with compact metadata.
+
+### Family C
+
+Causally adaptive field with synchronized predictor state.
+
+### Family D
+
+Jointly optimized representation and field-control mapping.
+
+### Family E
+
+Multi-cycle constrained trajectory coding.
+
+### Family F
+
+Hierarchical field model for repeated sequences and structural tokens.
+
+### Family G
+
+Native Cadence entropy-coding construction.
+
+### Family H
+
+Hybrid architecture retaining arithmetic coding while exploiting a mathematically useful field-derived predictive structure.
+
+For each family, determine whether it is genuinely distinct or merely a mathematical reparameterization of another family.
+
+Combine equivalent families where appropriate.
+
+Avoid producing a large collection of superficial architectural variations.
+
+---
+
+## 81. Required analysis for every serious candidate
+
+For each candidate architecture, provide:
+
+- Precise mathematical definition.
+- Source representation.
+- Encoder algorithm.
+- Decoder algorithm.
+- State variables.
+- Field equations.
+- Legal control alphabet.
+- Emission equations.
+- State-transition equations.
+- Causality conditions.
+- Reversibility proof or proof obligations.
+- Information-capacity analysis.
+- Description-length model.
+- Expected computational complexity.
+- Memory complexity.
+- Parameter complexity.
+- Quantization requirements.
+- Physical fidelity analysis.
+- Potential compression advantage.
+- Comparison with established coding methods.
+- Counterexamples.
+- Failure modes.
+- Falsification experiment.
+- Suitable numeric controls.
+- Suggested minimal Rust implementation.
+- Explicit conditions for retaining or rejecting the candidate.
+
+Do not merely state that a candidate is promising.
+
+Explain why it should work mathematically and what would disprove it.
+
+---
+
+## 82. Required information-theoretic analysis
+
+Investigate relevant mathematics including:
+
+- Shannon entropy.
+- Conditional entropy.
+- Cross-entropy.
+- Mutual information.
+- Kullback–Leibler divergence.
+- Sequential probability models.
+- Model redundancy.
+- Bayesian mixtures.
+- Fixed-share adaptation.
+- Universal coding.
+- Minimum description length.
+- Finite-state information capacity.
+- Constrained sequence coding.
+- Enumerative coding.
+- Reversible transforms.
+- Sufficient statistics.
+- Model identifiability.
+- Source-dependent representation selection.
+
+Apply these mathematical tools specifically to K8DNZ.
+
+Do not produce a generic textbook survey disconnected from the actual mechanism.
+
+---
+
+## 83. Required field mathematics
+
+Investigate the relevance of:
+
+- Modular arithmetic.
+- Finite groups.
+- Coupled oscillators.
+- Integer recurrence relations.
+- Periodic fields.
+- Phase modulation.
+- Amplitude modulation.
+- Common-mode and differential-mode decomposition.
+- Symmetry under a half-turn.
+- Discrete harmonic analysis.
+- Finite-state dynamical systems.
+- State observability.
+- Reachability.
+- Controllability.
+- Quantization.
+- Structured dynamical trajectories.
+
+The physical field should be treated as a precise mathematical object.
+
+Determine which properties can actually contribute to compression.
+
+Reject properties that merely make the visualization more interesting.
+
+---
+
+## 84. Required optimization analysis
+
+Investigate:
+
+- Joint optimization of representation and field law.
+- Minimum expected coding cost.
+- State-dependent assignment.
+- Dynamic trajectory optimization.
+- Optimal transport where relevant.
+- Constrained optimization.
+- Complexity regularization.
+- Model-family selection.
+- Low-dimensional parameterization.
+- Adaptive switching between regimes.
+- Hierarchical modeling.
+- Global versus local optimization.
+
+The key is that the first-stage representation and field should be optimized jointly.
+
+However, mathematical complexity is not an objective in itself.
+
+Prefer the simplest architecture that preserves the strongest useful mathematical relationship.
+
+---
+
+## 85. Matched controls
+
+Future physical-field experiments must include appropriate controls.
+
+Potential controls:
+
+- Frozen statistical baseline.
+- Exact numeric equivalent.
+- Fixed field with the same predictor.
+- Adaptive field with the same predictor.
+- Numeric adaptive representation with the same state budget.
+- Fixed permutation control.
+- Equal-budget alternative probability model.
+- No-feedback control.
+- Identical architecture without the proposed field-specific feature.
+
+The exact numeric equivalent is primarily a correctness control.
+
+If two mathematical implementations are equivalent, identical output is expected.
+
+A physical implementation cannot legitimately outperform its own exact mathematical equivalent under the same coding operations.
+
+Therefore, the scientific comparison for a field-derived modeling advantage must also include alternative non-equivalent numeric models with comparable resources.
+
+This distinction is important.
+
+We want to discover a useful mathematical inductive structure, not an impossible advantage over an identical calculation.
+
+---
+
+## 86. Avoid overfitting
+
+The four original non-raster development inputs have been used repeatedly.
+
+They are useful for controlled ablations.
+
+They are not sufficient to establish generalization.
+
+The Mac-local transfer panel has now also been observed.
+
+Do not treat it as permanently untouched.
+
+A future research protocol should distinguish:
+
+- Development inputs.
+- Transfer inputs already observed.
+- Independent confirmation inputs.
+- Synthetic mathematical sanity cases.
+- Specialized source-class benchmarks.
+- Already compressed or high-entropy controls.
+
+Freeze the candidate architecture before examining independent confirmation results.
+
+If the model is modified after observing the confirmation results, a new independent validation set is required.
+
+Do not perform extensive parameter sweeps on the same four files.
+
+---
+
+## 87. Pending independent raster confirmation
+
+Earlier research proposed obtaining:
+
+- CCITT3.
+- CCITT4.
+
+The acquisition attempt was blocked by DNS resolution.
+
+Both inputs should be complete, correctly normalized rasters of the same specified dimensions.
+
+The earlier frozen confirmation objective required:
+
+- Both individual files smaller than the KB12 baseline.
+- At least 2% aggregate improvement.
+
+Do not substitute more favorable files after examining results.
+
+This validation remains pending unless independently completed outside the current recorded session.
+
+The raster results are impressive development evidence.
+
+They are not yet a completed independent confirmation on those predeclared inputs.
+
+---
+
+## 88. Proposed future evaluation gates
+
+Astra should propose appropriate gates based on the actual candidate architecture.
+
+Possible requirements include:
+
+- Exact reconstruction on every tested input.
+- Source and input integrity.
+- Deterministic reproduction.
+- Correct legal landing behavior.
+- Exact numeric-control equivalence where applicable.
+- No hidden decoder-essential state.
+- Complete packet-size accounting.
+- Meaningful development improvement.
+- Independent confirmation.
+- No unacceptable worst-case regression.
+- Appropriate raw fallback.
+- Bounded computational resources.
+
+The recent experiments commonly used a 2% aggregate improvement gate.
+
+This is a provisional engineering decision, not an information-theoretic threshold.
+
+Architectural validation may have a separate gate.
+
+A small improvement can justify further research without being declared a formal compression-gate pass.
+
+Do not retroactively change a frozen gate after seeing results.
+
+---
+
+## 89. Current comparison baselines
+
+For general-data architecture research, preserve:
+
+- Mode 19: 34,326 bytes.
+- Mode 32: 33,858 bytes.
+- Mode 34: 33,538 bytes.
+- AFF-01 mode 35: 33,538 bytes.
+- AFF-01 mode 37: 33,440 bytes.
+- Calculated best AFF combination: 33,434 bytes.
+
+For full raster research, preserve:
+
+- KB12: 57,952 bytes.
+- K8R2 mode 5: 44,339 bytes.
+
+For reference against existing compressors, preserve the exact earlier benchmark configurations.
+
+A new architecture should be compared against the strongest appropriate baseline.
+
+Do not selectively compare it against an outdated weaker model.
+
+---
+
+# PART XVI — QUESTIONS ASTRA MUST ANSWER
+
+## 90. First-stage representation questions
+
+What is the strongest theoretically justified reversible representation for the intended field architecture?
+
+Should the representation be designed around source prediction errors?
+
+Should it be designed around historical repetition?
+
+Should it use a hierarchy of source symbols?
+
+Should the representation expose conditional independence?
+
+Should it expose sparse transitions?
+
+Can different source classes share a common representation architecture?
+
+Can the field itself influence the selection of the representation?
+
+What information must be communicated to reconstruct the selected representation?
+
+What source structures are lost by the representation?
+
+How can the architecture preserve important sequential dependencies?
+
+---
+
+## 91. Initial field questions
+
+Should every file start with the same color map?
+
+Would a small family of initial maps outperform a universal map?
+
+Can a source-dependent map pay for its initialization cost?
+
+Can a field be initialized from a decoded prefix?
+
+Can initialization and adaptation be unified?
+
+What degrees of freedom are useful?
+
+Which degrees of freedom are redundant?
+
+Can different seeds generate observationally equivalent fields?
+
+What is the minimal mathematical description of the effective starting state?
+
+---
+
+## 92. Color-wave questions
+
+What field equations are most compatible with reversible data encoding?
+
+Should the field contain one wave or multiple coupled waves?
+
+Should common-mode and differential-mode components be separated?
+
+What is the role of the half-turn separation in the field mathematics?
+
+Can wave velocity express temporal source structure?
+
+Can wave frequency express recurring source patterns?
+
+Can relative phase express correlated symbol information?
+
+Can the field adapt without discontinuities?
+
+Can the field's evolution be represented by a small deterministic recurrence?
+
+Does a proposed field family supply useful predictive structure beyond a generic numerical model?
+
+---
+
+## 93. Emission questions
+
+What is the true reachable emission alphabet?
+
+How many distinguishable ordered pairs exist under each proposed law?
+
+How does the alphabet depend on prior state?
+
+Can pairs encode variable amounts of source information?
+
+Can multiple legal trajectories represent the same symbol?
+
+Can sequence-level emission selection improve compression?
+
+Can a single emission correspond to a repeated sequence rather than one byte rank?
+
+What is the actual cost of the necessary selection information?
+
+How should absent emissions be interpreted without creating hidden channels?
+
+---
+
+## 94. Statistical questions
+
+Can field-derived probability models outperform the current rank-tree and mixture architecture under comparable complexity?
+
+Can the field reduce context fragmentation?
+
+Can the field express a useful shared prior?
+
+Can different field components model complementary data structures?
+
+Can the field help distinguish predictable and unpredictable regions?
+
+Can the system exploit different memory timescales?
+
+Can it adapt to nonstationary data more effectively?
+
+Can the field improve calibration?
+
+Can the field support a stronger hierarchical probability model?
+
+What would establish that such an improvement is genuinely attributable to the proposed mathematical structure?
+
+---
+
+## 95. Native coding questions
+
+Can the legal physical mechanism implement an exact entropy coder?
+
+Can its state space implement interval subdivision?
+
+Can it implement a mixed-radix code?
+
+Can it implement a constrained finite-state code?
+
+Can the legal pair sequence provide a reversible alternative to conventional arithmetic normalization?
+
+What mathematical equivalences exist?
+
+What are the termination requirements?
+
+What is the finite-precision overhead?
+
+Can native coding equal or exceed the existing coder on complete packet size?
+
+If it cannot exceed the existing coder, does it provide a useful faithful architectural implementation?
+
+---
+
+## 96. Joint optimization questions
+
+How should the first-stage transform and field family be selected together?
+
+What objective function captures the complete coded cost?
+
+Can the optimization be solved analytically for useful restricted families?
+
+Can an efficient causal approximation be derived?
+
+Does the optimal representation depend on the field's current state?
+
+Does the optimal field depend on the representation's probability structure?
+
+Can adaptation create a beneficial closed feedback loop?
+
+What conditions prevent unstable or redundant feedback?
+
+Can joint optimization reveal gains that independent component optimization misses?
+
+Which experimental design would establish this conclusively?
+
+---
+
+# PART XVII — RECOMMENDED RESEARCH PRIORITIZATION
+
+## 97. Provisional priorities entering the Astra session
+
+These priorities are recommendations to evaluate, not predetermined conclusions.
+
+### Highest priority
+
+Joint representation and adaptive-field mathematics.
+
+The user specifically identified this as the central research opportunity.
+
+### High priority
+
+Common-mode and differential-mode field decomposition.
+
+The half-turn relationship may impose useful mathematical structure.
+
+### High priority
+
+Sequence-level field evolution.
+
+Persistent historical continuation has established positive compression evidence.
+
+### High priority
+
+Coding-aware field-control assignment.
+
+AFF-01's geometric distance ordering was provisional.
+
+### High priority
+
+Information capacity and causal synchronization.
+
+Any candidate must satisfy these before meaningful implementation.
+
+### Medium-to-high priority
+
+Native Cadence coding.
+
+Potentially important for fidelity, but mathematical feasibility and coding efficiency must be established.
+
+### Medium priority
+
+Adaptive field integration with the successful raster representation.
+
+Potentially valuable, particularly toward the 98% target.
+
+### Lower immediate priority
+
+Additional generic predictor tuning.
+
+This has produced gains, but it is no longer the primary research objective.
+
+### Parked
+
+Repeated static color-coordinate substitution.
+
+### Parked
+
+Simple temporal palette-distance experiments.
+
+### Parked
+
+Arbitrary fixed-stride data rearrangement.
+
+### Deferred
+
+Cascading compression.
+
+---
+
+## 98. Why generic predictor tuning should temporarily pause
+
+The recent ordinary-data experiments have improved compression significantly.
+
+However, they increasingly resemble the development of a conventional statistical codec.
+
+That work is valuable as a foundation.
+
+It does not by itself resolve the original research question.
+
+We now possess:
+
+- A strong causal predictor.
+- Persistent sequence continuation.
+- Complementary probability models.
+- A functioning adaptive mixture.
+- A reversible adaptive-field bridge.
+
+This is sufficient to conduct a serious mathematical investigation into the relationship between the statistical representation and the frustum.
+
+We should not indefinitely postpone that investigation while seeking another fraction of a percent through conventional predictor tuning.
+
+The objective is to discover a mathematically meaningful joint architecture.
+
+---
+
+# PART XVIII — PROVISIONAL AFF RESEARCH LADDER
+
+## 99. AFF-01
+
+Status:
+
+Completed.
+
+Objective:
+
+Establish a reversible adaptive-field interface.
+
+Architectural gate:
+
+PASS.
+
+Compression gate:
+
+NOT MET.
+
+Preserve the implementation and results.
+
+---
+
+## 100. AFF-02
+
+Provisional objective:
+
+Develop a mathematically justified joint representation and field-state optimization.
+
+This is not yet an approved specific implementation.
+
+The Astra session should determine the correct mathematical candidate.
+
+---
+
+## 101. AFF-03
+
+Provisional objective:
+
+Investigate temporal and sequence-level field structure.
+
+Use persistent sequence continuation as a positive reference.
+
+Determine whether the field can naturally express useful sequence-level predictive structure.
+
+---
+
+## 102. AFF-04
+
+Provisional objective:
+
+Investigate adaptive field equations.
+
+Potential parameters:
+
+- Common phase.
+- Relative phase.
+- Wave frequency.
+- Wave amplitude.
+- Field memory.
+- Coupling coefficients.
+
+Do not perform arbitrary parameter sweeps.
+
+Derive candidate laws mathematically.
+
+---
+
+## 103. AFF-05
+
+Provisional objective:
+
+Investigate controlled multi-cycle trajectories and variable-length representations.
+
+Establish legal trajectory capacity and decoding invariants.
+
+---
+
+## 104. AFF-06
+
+Provisional objective:
+
+Integrate the strongest mathematically justified field architecture with monochrome spatial prediction.
+
+Preserve the current full-raster benchmark.
+
+---
+
+## 105. AFF-07
+
+Provisional objective:
+
+Investigate native Cadence coding.
+
+Determine whether an exact integer state-machine coder can arise from the physical mechanism.
+
+Compare it with conventional entropy coders fairly.
+
+---
+
+## 106. AFF-08
+
+Provisional objective:
+
+Freeze and independently validate the strongest complete architecture.
+
+Include broad structured data, relevant specialized data and appropriate high-entropy controls.
+
+The next Astra session may reorganize this ladder.
+
+The numbering is provisional.
+
+Do not assume these are necessarily the correct final implementation phases.
+
+---
+
+# PART XIX — REQUIRED DELIVERABLE FROM ASTRA
+
+## 107. Comprehensive mathematical research document
+
+Produce an exhaustive mathematical research document of at least 2,000 substantive lines.
+
+The document should be suitable for carrying into subsequent implementation sessions.
+
+The line requirement is intended to encourage depth and completeness.
+
+Do not satisfy it through filler, repetition or artificially fragmented sentences.
+
+The analysis should include:
+
+- Executive summary.
+- Review of all supplied experimental evidence.
+- Formal statement of the problem.
+- Original vision constraints.
+- Mathematical characterization of the existing architecture.
+- Information-theoretic limitations.
+- Candidate first-stage representations.
+- Candidate field families.
+- Candidate feedback architectures.
+- Native coding possibilities.
+- Joint optimization formulations.
+- Explicit encoding and decoding constructions.
+- Reversibility proofs or proof obligations.
+- Complexity analysis.
+- Failure analysis.
+- Mathematical controls.
+- Ranked recommendations.
+- Minimal implementation prototypes.
+- Experimental roadmap.
+- Validation protocol.
+- Conditions for abandonment.
+- Conditions for further research.
+
+The user wants profound mathematical reasoning rather than a superficial brainstorm.
+
+---
+
+## 108. Candidate ranking
+
+Rank the strongest serious candidate architectures according to:
+
+1. Potential compression benefit.
+2. Fidelity to the original vision.
+3. Mathematical rigor.
+4. Reversibility.
+5. Expected generalization.
+6. Model complexity.
+7. Decoder simplicity.
+8. Encoder computational burden.
+9. Memory requirements.
+10. Experimental falsifiability.
+11. Implementation practicality.
+12. Risk of merely reproducing conventional coding without a distinct benefit.
+
+Do not pretend that speculative compression gains can be quantified precisely before experiments.
+
+Separate proven bounds from hypothetical benefits.
+
+Explain the evidence supporting each ranking.
+
+---
+
+## 109. Select the strongest research candidate
+
+After conducting the mathematical comparison, identify the architecture that should be investigated first.
+
+Explain:
+
+- Why it is stronger than the alternatives.
+- What underlying source redundancy it exploits.
+- What useful role the field performs.
+- What mathematical relationship joins both stages.
+- Why the relationship is not merely decorative.
+- What information must be encoded.
+- What the decoder can regenerate.
+- Which physical assumptions remain provisional.
+- What the smallest falsifiable experiment looks like.
+
+Provide a concrete staged implementation plan.
+
+Do not immediately propose a massive new framework.
+
+The initial implementation should be small enough to establish or falsify the central hypothesis.
+
+---
+
+## 110. Required distinction between evidence and speculation
+
+Clearly classify important claims into the following categories:
+
+### Established mathematical fact
+
+A result justified by an appropriate mathematical proof or standard theorem.
+
+### Verified project result
+
+A result supported by actual recorded experiments.
+
+### Engineering assumption
+
+A provisional implementation choice that is not established by the original vision.
+
+### Research hypothesis
+
+A claim requiring a future experiment or proof.
+
+### Speculative possibility
+
+An idea whose feasibility is presently uncertain.
+
+This classification is essential.
+
+Do not present a speculative architecture as a verified mathematical breakthrough.
+
+---
+
+## 111. Required treatment of existing failures
+
+Explain what the following experiments actually ruled out:
+
+- Adaptive reliability gating.
+- Static coordinate factorization.
+- Simple temporal hue-distance context refinement.
+- Fixed four-byte lane transformation.
+
+Then explain what they did not rule out.
+
+In particular:
+
+A failed fixed-palette feature does not establish that all adaptive field laws are useless.
+
+A failed fixed-stride transform does not establish that all reversible representation transforms are useless.
+
+A failed individual probability model does not establish that its combination with another model is useless.
+
+The Kennedy interaction experiment is direct evidence of the last distinction.
+
+The next mathematical investigation must take interaction effects seriously.
+
+---
+
+## 112. Required treatment of the AFF-01 bridge
+
+Inspect the actual codec_rb.rs source if supplied.
+
+Determine precisely:
+
+- How probabilities are generated.
+- How ranks are ordered.
+- How field-control choices are assigned.
+- How the field state is represented.
+- How color coordinates are calculated.
+- How the physical and numeric implementations differ.
+- How encoded choices are represented.
+- How the decoder reverses the mapping.
+- How continuity is tested.
+- How the calibration expert is learned.
+- Why mode 35 preserves the mode 34 packet sizes.
+- Why mode 37 produces a modest improvement on Kennedy.
+- Which properties are implementation artifacts.
+- Which properties could support a fundamentally stronger architecture.
+
+Do not infer missing details from the conceptual diagrams alone.
+
+The actual latest source is required for source-level conclusions.
+
+---
+
+## 113. Required treatment of the original field
+
+Review the updated fixed-frustum build plan.
+
+Review the later verified field families.
+
+Identify which aspects of the field were introduced merely to establish a deterministic reference.
+
+Identify which aspects have mathematical significance for compression.
+
+Investigate whether the current field laws accidentally impose restrictions that prevent a more effective joint representation.
+
+Examples of possible restrictions include:
+
+- Small effective period.
+- Complementary opposite-side colors.
+- Limited independent field components.
+- Redundant seed parameters.
+- Quantization aliases.
+- Unreachable pair combinations.
+- Unhelpful temporal correlations.
+- Inadequate adaptive state.
+
+Do not replace one set of arbitrary parameters with another without a mathematical justification.
+
+---
+
+## 114. Required treatment of the monochrome results
+
+Investigate why the monochrome raster model achieved 97.1202% reduction.
+
+Identify the structural properties responsible for those results.
+
+Determine whether those properties can inform a more general first-stage representation.
+
+Investigate whether the field can provide a mathematical model specifically suited to sparse spatial transitions and persistent homogeneous regions.
+
+Do not simply assert that arbitrary data should be converted into a black-and-white image.
+
+Prove or experimentally establish that any proposed representation exposes useful structure.
+
+The specialized raster baseline is already strong.
+
+Any proposed field-based improvement must compete with that baseline.
+
+---
+
+## 115. Final research questions
+
+The next Astra session should ultimately answer the following:
+
+What is the most mathematically effective architecture we can presently formulate for K8DNZ?
+
+What should the first-stage encoder produce?
+
+What should the frustum color field represent?
+
+How should the field evolve?
+
+How should the two systems influence one another?
+
+What is the precise relationship between predicted probabilities and legal field outcomes?
+
+What mathematical structure can be exploited that our current codec does not already exploit?
+
+Can the frustum become more than a reversible label system?
+
+Can it become an effective component of the predictive model itself?
+
+Can it eventually become an exact native coding mechanism?
+
+What is the strongest falsifiable experiment we should conduct next?
+
+What are the realistic theoretical limits?
+
+What evidence would justify continuing the chosen research direction?
+
+What evidence would justify abandoning it?
+
+---
+
+# PART XX — FINAL INSTRUCTIONS AND RESUME POINT
+
+## 116. Current frozen status
+
+The physical reference mechanism remains accepted.
+
+The raster compression record remains:
+
+44,339 bytes from 1,539,648 bytes.
+
+The strongest pre-AFF general-data baseline remains:
+
+Mode 34 — 33,538 bytes.
+
+The initial adaptive-field bridge is:
+
+Mode 35 — 33,538 bytes.
+
+The calibrated candidate is:
+
+Mode 37 — 33,440 bytes.
+
+The calculated best AFF combination is:
+
+33,434 bytes.
+
+AFF-01 passed its architectural bridge gate.
+
+AFF-01 did not pass its compression gate.
+
+No unique compression advantage attributable to the physical field has yet been demonstrated.
+
+The latest experimental evidence is stored at:
+
+$HOME/K8DNZ-evidence/k8aff01.z5Pv2F7O
+
+The latest source archive is:
+
+K8AFF01_adaptive_field.zip
+
+---
+
+## 117. Immediate next action
+
+Perform the dedicated mathematical investigation.
+
+Do not immediately conduct another run.
+
+Do not simply generate an AFF-02 source archive.
+
+First establish the strongest mathematical research direction.
+
+The user specifically wants Astra to help discover the ideal relationship between:
+
+- The first-stage data representation.
+- The initial and evolving color map.
+- The frustum's legal field trajectories.
+- The ordered emitted color pairs.
+- The final minimal self-contained compressed representation.
+
+The existing research must serve as empirical guidance.
+
+It must not artificially constrain the solution.
+
+Preserve the original physical vision.
+
+Challenge our mathematical assumptions.
+
+Search for a genuinely complementary architecture.
+
+---
+
+## 118. Closing directive
+
+K8DNZ began with a specific geometric and temporal mechanism.
+
+We have successfully reconstructed that mechanism mathematically.
+
+We have also developed a statistical compression foundation with substantial verified results.
+
+The challenge now is to join those achievements in a way that is mathematically meaningful.
+
+The goal is not to attach color labels to an ordinary compressor and declare the original vision fulfilled.
+
+The goal is to determine whether the original Cadence mechanism, an appropriately designed reversible first-stage representation and an adaptive color field can operate as one coherent mathematical coding system.
+
+We want the first-stage encoder and frustum field to complement one another as effectively as possible.
+
+Investigate this problem from first principles.
+
+Use profound mathematical reasoning.
+
+Attempt to falsify every promising hypothesis.
+
+Respect information theory.
+
+Preserve deterministic lossless reconstruction.
+
+Maintain the original physical invariants.
+
+Prioritize meaningful compression gains over superficial novelty.
+
+Provide the most rigorous, exhaustive and useful mathematical research plan possible.
+
+This is the most important current research direction in the K8DNZ project.
+
+**End of carryover document.**
+
+### END NOTES - DECEMBER 14 2026 - 18:15 CST
+
+
+### BEGIN NOTES - DECEMBER 14 2026 - 19:05 CST
+
+# K8DNZ · Can four bytes choose a better frustum field?
+
+**AFF-02 research decision and implementation handoff · 14 December 2026 · Rust**
+
+**Decision.** Build a reversible 16 × 16 map of candidate bytes at every legal landing.
+Use one 32-bit word per file to choose a reference color pair and change the coding probabilities of groups of pairs.
+Keep the best existing predictors intact.
+First test whether the adaptive map earns its four bytes.
+Then test how much the moving wave contributes when the statistical model has exactly the same budget.
+
+**Current status.** I analyzed saved AFF-01 packets and fit a mathematical model to their probability traces.
+No AFF-02 packet has been encoded or timed.
+No project source, saved evidence, branch, build plan or running notes were changed.
+The proposed format and the research decisions below are provisional.
+
+## 1. Paste this request into the next implementation session
+
+> Work on K8DNZ AFF-02 using the December 14 seed handoff and its reference kit.
+> Start with the frozen K8RB source whose SHA-256 begins 72ae2d9f.
+> Implement the H, A and P decisions in sections 8–12 first, with the last three seed bits zero.
+> Preserve the original predictor updates even when the field changes the cost of coding an event.
+> Read the fitted seed from the packet during decoding. Fit it from the current input during encoding.
+> Never dispatch on a filename, expected seed, input hash, sample identity or saved probability trace.
+> Keep the old decoder and both frozen predictor profiles intact.
+> First reproduce the diagnostic seed words on the four development files without hardcoding them.
+> Build complete K8RC packets and decode them in a clean directory with no input, tables or sidecar available.
+> Use one exact numerical twin and one genuinely different, equally funded control.
+> Measure the full packet, including the seed and tag, and compare against the per-file minimum of 35 and 37.
+> Once H/A/P works, add the isolated eight-cycle differential test and the flat transport control.
+> Report the unselected candidates as well as fallback. Do not count the mathematical bound as measured savings.
+> Use Rust and comment-free Bash, fixed-point arithmetic and the existing offline BLAKE3 dependency.
+> Keep experiments in a fresh research directory. Isolate any authorized project integration on `vision/fixed-frustum-v1`.
+> Preserve the working checkout, old fixtures and evidence. Keep ARK, ApexTrace and timemaps parked.
+> Return complete files with relative paths, one short verification table and a decision against the frozen gates.
+
+### Read in this order
+
+| Need | Sections |
+|---|---|
+| What just changed | 2–3 |
+| Existing physical mechanism and source contracts | 4–6 |
+| Mathematical rationale | 7–10 |
+| Encoder, decoder, format and tests | 11–15 |
+| Architectural alternatives, raster work and stopping rules | 16–20 |
+| Reproducible source and quantitative checks | Appendices |
+
+## 2. The most important result
+
+A starting hue by itself has **zero influence on the arithmetic body** in the inspected AFF-01 physical path, provided the modified path still inverts every chosen slot.
+That is stronger than observing equal packet sizes.
+The dependency order in `AffModel::code` proves it.
+The arithmetic coder finishes choosing a likelihood slot before the physical field receives the slot.
+The field confirms that it can recover the chosen slot, and the predictor learns from that same recovered rank.
+There is no input from the field to a future probability calculation other than the already known slot.
+Consequently a different initial correction can move every visible color and still leave every coded bit unchanged.
+
+There is a measurable opportunity before that slot decision.
+An ordinary source byte carries information about **which values** the predictor has confused.
+The model knows a great deal about the frequency of rank zero, low ranks and matches.
+Its final calibration operates on likelihood slots.
+It can underprice several bytes that occupy very different ranks but share a feature in source space.
+A field can group those outcomes before coding.
+This is the specific reason to design the first representation and the map together.
+
+### The observed prediction errors
+
+Let `b` be the first byte in the history order **after** any verified promotion.
+A miss means the observed byte differs from `b`.
+At those positions, sum the model's conditional probabilities that the upper four bits still agree, excluding `b` from the denominator.
+Compare that expected count with the actual count.
+The following values come from reading the saved mode 37 streams.
+
+| Input | Misses | Same high nibble observed | Model expectation | Excess |
+|---|---:|---:|---:|---:|
+| Genesis1.txt | 1,335 | 560 | 452.7 | +107.3 |
+| alice29.txt prefix | 31,344 | 13,709 | 11,589.9 | +2,119.1 |
+| fields.c | 3,300 | 1,094 | 796.5 | +297.5 |
+| kennedy.xls prefix | 13,349 | 10,161 | 8,246.0 | +1,915.0 |
+
+This comparison already conditions on the miss.
+Counting correct predictions would make the apparent high-nibble agreement much less informative.
+For the lower nibble on those same misses the signed discrepancies are about −8.6, −136.0, −31.1 and −164.4.
+The two sides warrant different statistical treatment even though the dots have symmetric positions.
+The cumulative forecasts are diagnostics on dependent observations.
+No independent Bernoulli assumption or significance claim is required.
+
+On Alice, the observed byte was a space 13,064 times.
+The summed mode 37 probabilities assigned to that byte total roughly 8,851.
+After conditioning on a miss and on the high-nibble decision, the relevant space event occurs 3,310 times against about 2,026 expected.
+The second comparison is the one used by the proposed tree.
+A permanent space rule would overfit text.
+The proposed encoder considers all 256 possible reference bytes for every file.
+Its best reference on Kennedy is `01`, with a **downward** correction.
+This is a useful falsification of the idea that the most frequent byte should always determine the map.
+
+### What the new calculation establishes
+
+I replayed the probability decisions of the eight saved physical packets using a read-only derivative of the frozen decoder.
+The diagnostic reconstructed the bytes, checked their tags and compared them with the corresponding inputs.
+It accumulated integer summaries of forecast errors and evaluated a lower bound on changes in ideal log loss.
+All fitting used the four already studied files.
+The method is described and supplied so another session can check every figure.
+
+| Underlying distribution | H + A | P | Seed charge | Lower bound on net ideal gain | Byte equivalent |
+|---|---:|---:|---:|---:|---:|
+| Mode 35 | 5,782.41 bits | 1,319.03 | 128 | 6,973.44 bits | 871.68 |
+| Mode 37 | 5,033.95 bits | 1,303.72 | 128 | 6,209.68 bits | 776.21 |
+
+Values are displayed rounded. Conservative whole-bit floors are 6,973 and 6,209.
+The comparison for each row uses the same underlying mode for every file.
+These are lower bounds on **ideal** coding gains for the fitted words under the specified factorization.
+They do not bound the size of a completed packet without accounting for finite precision and termination.
+They also do not bound results on a new file.
+The stronger-looking change over mode 35 begins from a weaker baseline on Kennedy.
+Subtracting these byte equivalents from an old packet size would create an unverified result.
+
+The additional moving-wave branch raised the mode 37 score by about **29.23 bits across all four files**.
+The simple lag control raised its score by about 0.18 bits.
+The difference of lower bounds is not a lower bound on the difference of true gains.
+Two files selected a neutral wave factor.
+A gain of a few ideal bytes can disappear at packet boundaries.
+Treat the phase term as a small falsification experiment.
+The evidence favors spending most implementation effort on the joint map and its honest accounting.
+
+### Interpreting the four bytes
+
+The seed selects one member of a public family of maps.
+One byte locates the reference color cell.
+Three bytes encode eight small odds adjustments.
+The same probabilities and legal color pair can be regenerated from that word, the public equations and the already decoded prefix.
+The coded path through the map still conveys every unknown byte.
+This is a content-dependent recipe with an explicit cost.
+It needs no search through a pseudorandom sequence of four billion images.
+
+## 3. Evidence, provenance and frozen comparisons
+
+### The materials used
+
+| Material | Locator or revision | What it settles |
+|---|---|---|
+| `UPDATED_BUILDPLAN(20261215-001945).MD` | sections 04–08 and 15, 34,095 bytes | Motion, geometry, color and scope of the example |
+| `codebundle(20261215-002211).md` | 320 files, generated 00:13:23 UTC, 3,615,993 bytes | Current reference implementation and experiments |
+| `NOTES3(20261215-002152).MD` | 2,421,190 bytes, final directive begins at line 52,113 | Decisions, failure cases, frozen evidence |
+| `Pasted text(20261215-002023).txt` | 4,222 rendered lines | Same concluding research directive, one source of claims |
+| `K8DNZ_K8R2_Handoff.md` | Prior handoff, especially 9.5–9.8 | Distinct labels, seed aliases and rank inverse |
+| `$HOME/K8DNZ-evidence/k8aff01.z5Pv2F7O` | Source, manifests, packets, stored outputs, protocol | Actual AFF-01 behavior |
+| `$HOME/K8DNZ-evidence/k8r3h.Ynj0dymI` | Results and protocol | Previously observed transfer comparison |
+| `$HOME/K8DNZ-evidence/m8-sr4g.NKFWzY3x/reference` | KB12 source and results | Whole-raster comparator |
+
+The build plan's section 02 describes an older April snapshot.
+Use its geometry and contract with the December source.
+The current bundle lacks `codec_rb.rs`.
+The saved evidence supplied that missing program.
+Reading only the bundle would miss the probability mixture, steering order and actual tag rules.
+The pasted directive and the final notes tell the same story and contribute no independent replication.
+
+### Integrity and limits of this review
+
+I checked the saved AFF source and all five input hashes against their recorded manifests.
+I checked the sizes, headers, stored modes and SHA-256 entries of the 16 packets in `packets.tsv`.
+All eight physical versus numeric payload comparisons matched after removing the nine-byte header and sixteen-byte tag.
+All eight stored physical decoder outputs matched the corresponding source bytes.
+The diagnostic separately reconstructed those eight physical streams with the original model logic.
+Its reader bypasses production canonical re-encoding to expose statistics and has a restricted input contract.
+The official canonical decoder check is still required for any new packet.
+The mode 34 per-file values come from the ledger. Only one standalone `control.34` was present among the AFF packets.
+Historical raster and transfer claims below are attributed to their records.
+I did not re-run the old compressor benchmark suite.
+
+| Local reference | SHA-256 |
+|---|---|
+| `codebundle.md` | `b4aa2036ad0c1d78766e2736fce38655f2b95d48fd4ec4868a8436915b402127` |
+| `NOTES3.MD` | `cfee31e4fa2a1ab3d9a0e5ab3ba9b059df87e7b7b6acb858f00169db545dec6c` |
+| `UPDATED_BUILDPLAN.MD` | `273306fbb1f7019e75654cfd023e5634c86ff1459b566dcf5034a567e8cf813a` |
+| `codec_rb.rs` | `72ae2d9f47d8bcceb9c15e93b03cb02885442fe28c909a8e09fefba333966f21` |
+| KB12 `full12.rs` | `4e413fd31d5c5b50eaf80f19d4f1a1968c2a938101f1916599b3aa1216a1f71d` |
+| New `moments.tsv` | `5c34535441df9be015e1f4e647bb19fae2c4347f332c58d2b4b54a67a6f6d8b8` |
+| New `bounds.tsv` | `001ae0e1cd1ec9823924316f34e44d667c1073b2b540ac06451a9d8b5929bbd6` |
+
+Local reference hashes identify the local copies used for line-oriented inspection.
+The three corresponding attachments had matching byte counts and sampled content.
+I verified the AFF source directly against its saved SHA-256 manifest.
+
+### General-data packet ledger
+
+| Sample | Original B | 34 | 35 | 37 | Smaller of 35 and 37 |
+|---|---:|---:|---:|---:|---:|
+| Genesis1.txt | 4,201 | 1,147 | 1,147 | 1,148 | 1,147 |
+| alice29.txt | 65,536 | 22,564 | 22,564 | 22,568 | 22,564 |
+| fields.c | 11,150 | 2,893 | 2,893 | 2,894 | 2,893 |
+| kennedy.xls | 65,536 | 6,934 | 6,934 | 6,830 | 6,830 |
+| Total | 146,423 | 33,538 | 33,538 | 33,440 | 33,434 |
+
+The last column is a calculated minimum over actual packets.
+Implement the selector before reporting it as a timed method.
+The difference of 98 bytes for mode 37 includes 104 saved on Kennedy and six lost on text.
+The previous test required 2% and three wins against mode 34.
+AFF-01 passed the reversible interface check and missed that compression target.
+The specialized PTT5 prefix is excluded from this total.
+The separate 1,507-byte result applies only to that 65,536-byte prefix with the specialized profile.
+
+### Experiments that constrain the design
+
+| Experiment | Measured outcome | Consequence for AFF-02 |
+|---|---|---|
+| K8J1 generated RGB | 96→70, 1,032→153, 5,160→770 | Native generator redundancy is useful for testing inverses |
+| K8E1 schedule on Genesis prefix | 516→770 at best, rank bytes alone 595 | Changing schedule costs cannot repair that example alone |
+| K8E2 distinct-output rank | 516→633 | Removing duplicate witnesses matters even when packets still expand |
+| K8P1 static prior | 4-bit Genesis 363 plain, 364 with Cadence | Generated frequencies can misfit ordinary symbols |
+| K8T1 temporal | Three slices 1,081 plain, 1,082 temporal, 1,085 scrambled | A positive native calibration does not establish transfer |
+| M8-SR spatial | K8CP 104,312 to K8BP 60,962 on chunked pages | Code local events directly where the geometry is real |
+| K8R2 | 34,730 ordinary bytes | Preserve the specialized path and separate test panels |
+| K8R3-A | 19 saved 404 over K8R2 | Keep verified promotion and leave the extra confidence bank out |
+| K8R3-B | 34,330 versus 34,326 | The reliability switch rarely changed the decision |
+| K8R3-C | 36,886 physical versus 34,326 | Reducing context nodes from 255 to 66 lost predictive distinctions |
+| K8R3-C permuted | 53,397 | A permutation can be expensive under a mismatched model |
+| K8R3-D | 34,376 physical, 34,368 numeric, 34,375 scrambled | A previous-distance bucket did not isolate useful wave structure |
+| K8R3-E | 60,173 versus 35,567 on the matched mode 11 | Fixed four-lane reordering disrupted sequential evidence |
+| K8R3-F | 33,858, four wins versus 19 | Preserve sustained match continuation |
+| K8R3-G | 35,094 for carry without gate, 33,722 calculated pair minimum | Different cases favor different risk models |
+| K8R3-H | 85,935 versus 87,527, three wins, 85,493 zstd −19 | The 1.819% result missed its gate, and this panel is now observed |
+| K8R3-I | 33,538, four wins against 33,722 | Keep probability mixing even though the 2% target was missed |
+| AFF-01 | 33,538 bridge, 33,440 calibrated | Introduce the new field before the next probability decision |
+
+The order of comparisons matters.
+Mode 30 was built on mode 11. Its direct transform penalty was 24,606 bytes.
+Comparing to mode 19 instead rolls a second design change into the figure.
+The failed static coordinate experiment lost 2,505 of its 2,560 bytes on Kennedy.
+That result rules against excessive sharing under that mapping.
+It leaves open an exact hierarchy retaining all the prior conditional masses.
+The separate reliability experiment selected a winner instead of reallocating partial probability.
+A weak hard decision can coexist with profitable soft calibration.
+
+### The useful interaction in the historical ablation
+
+| Kennedy configuration | Gate absent | Gate present |
+|---|---:|---:|
+| No carry | 7,262 | 7,169 |
+| Carry | 8,408 | 7,036 |
+
+In savings units the interaction is `7169 + 8408 − 7262 − 7036 = 1279` bytes.
+It is an observed interaction on one development input.
+It argues for crossed controls when two operations can address the same error.
+The analogous comparison here crosses representation geometry with learned odds.
+Count the side information in every arm and retain all four values.
+A large interaction can justify a combined experiment even when a component appears poor alone.
+A large selected total can also conceal a single-file dependency.
+Always show the four per-file values.
+
+## 4. Preserve the physical mechanism
+
+### Original constraints and engineering choices
+
+Preserve equal circumferences for A, B and C.
+B is the lower rim of a single stationary frustum.
+A travels counterclockwise and C clockwise at different steady speeds.
+The lower event is simultaneous.
+In lockstep the two dots share the climb and stay half a turn apart.
+The geometry is fixed at every height.
+The local field changes while they move.
+Only the two valid terminal samples produce the ordered A then C pair.
+An incorrect landing produces no emission.
+The visible ascent after emission is separate from the next computational cycle.
+
+The tangencies, exact release phases, speed integers, height, reset, RGB ramp and one byte per cycle are model choices.
+The audio description supplies no clock data.
+The proposed ability to steer the field using decoded symbols is an additional assumption.
+Keep an autonomous reference run separate from controlled emission.
+A literal autonomous field with a fixed seed and fixed timing cannot be silently treated as a channel with 256 fresh choices per landing.
+
+### Reference equations that the codec may specialize
+
+Use full turn `Q=2^32`, half turn `H=2^31`, unit `U=2^24`.
+For the free stage, use phases `H+5Un` and `−7Un`, both reduced modulo Q.
+Release requires A at zero and C at H on the same updated tick.
+Since 5 and 7 are odd, multiplication by either is invertible modulo 256.
+Both congruences have the first positive solution 128.
+Equal phases at free ticks 32 and 96 do not authorize release.
+A zero-width window makes the handoff position exact.
+With centers at −256, 0 and +256 and radii 128 the transfer points are −128 and +128.
+Changing circle coordinates sets A to H and C to zero on B while preserving their world positions.
+No climb step occurs on the release tick.
+
+The climb begins with `j=0` and ends at `j=128`.
+At step j the common phase is `H+3Uj` and C adds H.
+The radius is `128+j` and the height `5j`.
+Increasing j visits a larger section of the same fixed surface.
+The general upper gate is `N vL = 0 mod H` given this starting phase.
+For this recipe the upper phases are zero and H at tick 256.
+Check the gate before sampling or updating any emission-driven state.
+An invalid phase or unfinished climb cannot be repaired by steering the field.
+The reset restores free phases and preserves the absolute clock.
+At one-based emission n, `t=256n`.
+This permits a checked closed-form implementation for fixed-v1.
+Never substitute the same closed form for the shifted recipe or a modified speed.
+
+### Reference field
+
+At phase p, height j/N and tick t the reference hue is the sum modulo Q of
+
+- p and a constant seed,
+- `floor(Qj/(4N))`,
+- `5(t mod 4096)Q/4096`.
+
+Brightness is `128+floor(127j/N)`.
+Use the exact six-sector ramp and full brightness at the upper rim.
+A half turn gives complementary colors under this field.
+The landing phase advances by 5/16 turn per emission.
+The coprime numerator and denominator give a 16-emission hue cycle.
+The default top samples distinguish all 16.
+Shifting the initial hue changes that sequence's origin and leaves the phase period fixed.
+
+| Emission | Tick | A | C |
+|---:|---:|---|---|
+| 1 | 256 | 00A0FF | FF5F00 |
+| 2 | 512 | FF00C0 | 00FF3F |
+| 3 | 768 | E0FF00 | 1F00FF |
+| 4 | 1,024 | 00FFFF | FF0000 |
+
+Keep the reference vectors under their own recipe ID.
+A controlled Triangle2 run has different endpoint hues.
+A successful reference vector establishes timing and color conversion.
+It says nothing about compression.
+
+### Where to inspect the code bundle
+
+| Bundle line | Source under `crates/k8dnz-core/` | Responsibility |
+|---:|---|---|
+| 70,519 | `examples/vision_m8_seed_overlap.rs` | Ordered prefix intersections |
+| 70,674 | `examples/vision_m8_seed_symmetry.rs` | Pulse boundary at emission 129 |
+| 71,030 | `examples/vision_m8_temporal_predictive.rs` | Earlier temporal comparator |
+| 78,964 | `src/vision/dynamics.rs` | Updated-tick release, climb, emission and miss |
+| 79,517 | `src/vision/emission.rs` | Ordered color capture |
+| 79,572 | `src/vision/field.rs` | Reference hue ramp |
+| 79,734 | `src/vision/math/alignment.rs` | Simultaneous congruences |
+| 80,106 | `src/vision/math/capacity.rs` | Reachability bounds |
+| 80,746 | `src/vision/math/closed_form.rs` | Emission indexing |
+| 84,388 | `src/vision/math/wave_b_inverse.rs` | Seed constraints |
+| 84,733 | `src/vision/math/wave_b_sequence.rs` | Sequence equivalence |
+| 85,984 | `src/vision/recipe.rs` | Fixed-v1 parameters |
+| 86,126 | `src/vision/wave_b_field.rs` | Triangle and modulated families |
+| 86,317 | `src/vision/wave_field.rs` | Common and differential seed components |
+| 95,046 | `tests/vision_wave_b_observation_schedules.rs` | Observation schedule checks |
+
+## 5. What is identifiable in the color field
+
+### Opposite samples and seed aliases
+
+For an integer-valued lifted deviation f define `Jf(p)=f(p+H)`.
+Since `J²=I`, the doubled symmetric and antisymmetric parts are `f+Jf` and `f−Jf`.
+Adding H preserves the first and negates the second.
+In a Fourier basis, an angular component of order k acquires the factor `(−1)^k`.
+Even modes agree at the two points. Odd modes reverse sign.
+This argument concerns the underlying phase deviation before RGB quantization.
+It does not authorize averaging modular angles by a right shift.
+Perform it on a specified lift, or retain the original coordinates.
+A fixed terminal diameter samples only two angular values.
+Distinct interior waves with identical terminal samples and state updates are indistinguishable to this codec.
+
+Wave A splits the seed into a common unsigned high half u and signed low half v.
+At the reference endpoints the seed shifts are `u+v` and `u−v` modulo 65,536.
+The determinant is −2.
+Adding 32,768 to both components produces the same endpoint pair modulo a full turn.
+The kernel has two elements because equality requires `2v=0` and `u=−v`.
+The image has at most 2³¹ endpoint combinations before RGB quantization.
+This argument alone does not give a 31-bit bound on arbitrary full-surface observations.
+The high-bit pulse in modulated Wave B can reveal a distinction later.
+The plain seed-zero and `80008000` alias persists in the unmodulated family at the fixed endpoints.
+On fixed-v1 the modulated term begins distinguishing the recorded probes at emission 129, tick 33,024.
+Its pulse was zero at 32,768 and 256 at 33,024.
+The analogous shifted probe had ticks 32,640 and 32,895 with pulse 127 at the latter.
+The nine-probe overlap study found one identical ordered pair of prefixes, three reorders, 24 partial overlaps and eight disjoint pairs of prefixes.
+Those 36 comparisons are observations about that finite sample.
+
+On a 16 × 16 grid, `(a+c,a−c)` also has a kernel of size two.
+For example `(0,0)` and `(8,8)` map to the same result.
+Use `(a,(c−a) mod 16)` when an invertible coordinate pair is needed.
+Its inverse is `c=(a+d) mod 16`.
+Testing a difference predicate is safe as long as the remaining information is still coded.
+No universal decoder may throw away the branch bit of a noninvertible transform.
+
+### Correct the Triangle2 formula before implementing anything
+
+The final carryover quotes a linear law as though it covers a full period.
+The slopes 41 and 39 are valid for the first half.
+Extending them to emission 129 would predict a duplicate of emission one and only 128 distinct pairs in a full period.
+That contradicts the recorded 224.
+Use the folded wave from `landing` and `field_base_hue`.
+
+```text
+r = n mod 256
+f(n) = min(r, 256−r)
+A128(n) = (32 + 40r + f(n)) mod 128
+C128(n) = (96 + 40r − f(n)) mod 128
+```
+
+At n=1 the grid indices are (73,7).
+At n=128 they are (32,96).
+At n=129 they are (71,9), whereas the incorrect extension predicts (73,7).
+At n=256 the sequence returns to (32,96).
+The second half reverses the two slopes modulo 128.
+Each half has 128 distinct pairs since the slopes are odd.
+An overlap solves `41i=39j` and `39i=41j` modulo 128.
+Elimination yields `160i=0 mod 128`, hence i is a multiple of four.
+There are 32 such residues, each fixing j uniquely.
+The union size is `128+128−32=224`.
+A deterministic progression through those labels provides no free choice at a known time.
+
+For the old first-half rank mapping, `n=1+(rank mod 128)`.
+The relative value `d=((A−C+64) mod 128)/2` equals `n mod 64`.
+Recover `a0=(32+41d) mod 128`.
+The most significant bit of `A xor a0` distinguishes n from n+64.
+Restore `m=d+64·branch`, then `index=(m+127) mod 128`.
+The extra bank bit recovers the other half of the byte.
+Six relative bits plus branch and bank give exactly eight.
+The new design uses controlled endpoints and does not assume that the old palette had 256 independent labels.
+
+### Why ordinary AFF-01 steering loses the small wave at the grid
+
+Let `G=Q/16`, and suppose the last endpoint hue lies exactly on a grid cell.
+Holding its correction fixed changes the unsteered endpoint hue by `(40±1)Q/128` at the next emission.
+The sign reverses at the triangular turning point.
+Rounding to the nearest sixteenth maps both 39/8 and 41/8 to 5.
+Modulo wrap does not change this result.
+Thus after an exact endpoint the next ordinary AFF-01 anchor is simply the previous cell plus five on both sides.
+With the same correction grid the initial zero-correction top reference is (4,12).
+Its first anchor is (9,1).
+For the old slot offset pair u, the endpoint recurrence is `g_n=g_(n−1)+(5,5)+u_n mod 16`.
+This concerns terminal coordinates and the one-cycle anchor only.
+The continuous phase residual and interior field still follow the folded law.
+An implementation can draw dramatically different interior colors without changing this anchor recurrence.
+
+This quantization is the reason to inspect a longer transport before rounding.
+Eight emissions on the same slope accumulate exactly one grid cell of differential motion per dot.
+The common component advances 40 grid cells over that span.
+The opposite components yield a two-cell change in their difference away from a turn.
+Use the exact folded increment near the turn.
+Rounding one step eight times would erase the very effect under test.
+Eight is the shortest all-one-slope span producing one **whole** grid cell on each side. It is not the earliest possible rounding change.
+
+## 6. How the saved K8RB program works
+
+All line numbers in this section refer to the verified 1,098-line `codec_rb.rs`.
+These are implementation observations, separate from the proposal below.
+
+### Data path
+
+1. `History::keys` and `order`, lines 352–403, read suffixes of length zero through three.
+   The longest matching follower list contributes first.
+   Follower lists have move-to-front order. Duplicates are suppressed.
+   Missing byte values enter in ascending numeric order.
+   Strength is twice the first matching suffix length plus a singleton flag, or zero if no match exists.
+2. `mix_bytes_mode`, lines 787–845, hashes the preceding six bytes to one of 65,536 entries.
+   A candidate requires an earlier valid index and exact equality of those six bytes.
+   A verified carried pointer takes priority over a fresh hash match.
+   The chosen earlier successor moves to the front.
+   Capture its origin before clearing `carry`.
+3. `match_bucket` uses history lengths 6, 7–11, 12–23, 24–47 and 48–64.
+   The gate key is `8·bucket+strength`.
+   The normal rank key is `8·group(19,previous_rank)+strength`.
+   The magnitude group is the bit length of the preceding rank, capped at seven.
+4. `RankModel` and `gated_mass`, lines 700–756, allocate total mass `M=2^24`.
+   Child counts refine a parent estimate with eight prior observations.
+   Each subtree reserves at least one unit per remaining legal leaf.
+   A present gate reserves explicit hit mass for rank zero and makes the failure model omit it.
+   The plain expert always models all ranks.
+5. `aff_masses` combines the experts at integer weight scale `W=65,536`.
+   The initial weight is 32,768.
+   Each rank receives `floor((w·a+(W−w)·b)/W)` with a minimum of one.
+   Because both inputs are positive and sum to M, the mixed total lies between M−255 and M.
+   Use the actual total at every split.
+6. `next_weight` computes `post=floor(W·wa/(wa+wb))` with `wa=w·a[r]` and `wb=(W−w)·b[r]`.
+   The next weight is `64+floor(post·(W−128)/W)`.
+   This permits recovery after a poor run.
+   It also prevents treating the whole method as a static equal-weight Bayesian mixture.
+7. Mode 34 encodes the rank distribution in rank order via eight binary subdivisions.
+   Modes 35–38 sort ranks by decreasing mixed mass, then by increasing rank.
+   The sorted position is the likelihood slot.
+   The first likelihood slot need not contain rank zero.
+   Kennedy mode 37 has 52,187 rank-zero events and 56,363 slot-zero events.
+8. In modes 37 and 38 the sorted mass vector is normalized by cumulative floors.
+   A third independent rank tree predicts likelihood slots using the same normal key.
+   Another fixed-share weight mixes the slot prediction with the normalized mass vector.
+   After the slot is known, the inner weight and calibration tree learn that slot.
+   Mode 35 bypasses this inner model.
+9. `aff_code_mass` uses eight binary calls to the same interval coder.
+   `AffModel::code` invokes `emit` only after those calls.
+   Modes 36 and 38 return the slot without a physical field.
+   Physical modes require that the field inverse return that identical slot.
+10. The slot maps back through `ranked` to a rank and through `order` to a byte.
+    Update the outer weight from the original rank experts.
+    When the gate is present a hit updates gate counts and carries j+1.
+    On a miss update the gated failure tree with rank zero excluded.
+    Without a candidate update the gated expert normally.
+    Always update the plain expert, previous rank and follower lists once.
+
+### What the calibration result means
+
+Reordering a distribution with its symbols preserves each ideal probability.
+Finite-precision interval cuts and final padding can still change bytes.
+The equality of the sizes of modes 34 and 35 on this panel is empirical.
+Do not require their bodies to match.
+The bodies of 35 versus 36 and 37 versus 38 should match exactly.
+The only difference inside each physical versus numeric pair is an identity check after coding.
+The Kennedy gain is consistent with better likelihood-slot calibration for that stream.
+The observed difference between the counts of slot zero and rank zero helps explain why separate models can behave differently.
+It does not by itself assign 104 bytes to one feature.
+
+### The old surface implementation
+
+At construction the two lifted corrections and tick are zero.
+A 16-color table is `wheel(8·k)` for k from 0 through 15.
+The 256 offsets are sorted by circular Manhattan distance from zero, then A then C.
+The anchor rounds old correction plus the uncorrected terminal hue independently on each side.
+The slot picks a translated offset.
+Each new lifted correction adds the shortest signed modular change to its selected target.
+The signed range is `[−H,H)`, including the negative half-turn tie.
+Interpolate both corrections over 256 ticks.
+Interpolate between them around the frustum by distance from phase zero.
+The upper samples recover the grid indices, subtract the anchor, and invert the layout.
+This verifies a selected control. It does not create that control.
+
+The saved test checks 256 base landings and all 256 controls from the first state.
+It follows one ordered 256-step control sequence.
+It checks correction bounds and the boundary at four phases at height zero.
+It rejects one mistimed field call.
+It also checks a normalization example and physical versus numeric synthetic bodies.
+It does not independently step both free-orbit trajectories for each coded byte.
+The mathematical endpoint proof below closes the all-state inversion question for the new map.
+A small joint check with the existing motion machine should guard the specialization.
+
+### Packet and arithmetic constraints
+
+The old format uses `K8RB`, one mode byte, a four-byte big-endian length and a 16-byte tag.
+The tag is the first 16 bytes of BLAKE3 of the old domain, packet prefix and original bytes in that order.
+The domain is `K8DNZ-REVIEW-K8RB`.
+Raw mode zero is used when the body is at least the input length.
+For nonraw packets the decoder checks the tag and re-encodes under the specified mode.
+A raw packet must contain exactly the declared bytes.
+The reader allows at most 32 zero extension bits.
+The general-data branch is limited to 65,536 bytes.
+The wider 524,288-byte limit serves the raster and general packet envelope.
+The CLI uses exclusive output creation.
+The tag is a consistency check. The decoder cannot rely on it to infer omitted data.
+
+## 7. What a seed can buy
+
+### A precise objective
+
+Let X be the source file and F a published format.
+Choose the smallest complete legal packet that the specified encoder actually constructs.
+Freeze the candidate set and order before confirmation.
+Evaluate the raw alternative in the same envelope.
+
+```text
+packet_bytes = magic + profile + length + seed + coded_body + tag
+coded_body   = all interval outputs, pending bits, finish bits and padding
+winner       = argmin (packet_bytes, public_tie_priority)
+```
+
+The proposed profiles have no separate image, dictionary, correction file, trajectory, probability table or final state.
+Adding one of those requires a format revision and an adjusted comparison.
+The representation selector is part of the profile byte.
+One four-byte seed per file costs 32 bits even when most bits are zero.
+With identical other framing a seeded body must save at least five whole bytes to win strictly.
+If it saves four, select the old packet.
+A four-byte seed per 4,201-byte file costs about 0.00762 bits per source byte.
+At 65,536 bytes it costs 0.00048828125 bits per source byte.
+If a future design restarts per block, multiply the seed count and add boundaries and lost state.
+
+### The useful entropy identity
+
+For any known prefix h and bijection T, every probability is attached to exactly one transformed outcome.
+Thus `H(T(X)|h)=H(X|h)`.
+Transporting the predictor through T preserves ideal log loss point by point.
+A seed chosen only to permute labels has no ideal payoff.
+For a true distribution p and coded distribution q, expected loss equals `H(p)+D_KL(p||q)`.
+The proposed map tries to reduce the second term by sharing evidence across outcomes whose numeric ranks are unrelated.
+It cannot reduce the true source entropy by moving colors.
+
+For a transmitted seed S chosen deterministically from X, `H(S|X)=0`.
+Then `H(S)+H(X|S)=H(X)` and `I(X;S)=H(S)≤32` bits.
+A modeled improvement larger than 32 bits is perfectly possible.
+The original predictor was imperfect, so a small instruction can fix repeated systematic mispricing.
+The gain above 32 bits comes from reducing modeling redundancy against that baseline.
+It is not an extra information channel.
+
+For a uniform distribution over all n-byte files at most `2^32` files can be recovered from a fixed-length seed alone for a given public decoder and n.
+For n greater than four there must be collisions.
+A decoder given a stored input hash instead of the missing choices has the same finite-message problem.
+Every body still has to account for which outcome occurred.
+A random seed sweep can appear profitable on development data through extreme-value selection.
+For K fixed normalized candidate laws the uniform mixture dominates each by a factor 1/K.
+Its ideal regret relative to the best single candidate is at most `log2 K`.
+That is also why an index is an honest cost for explicit model selection.
+The exact mixture guarantee does not carry over unchanged to quantized, switching, independently terminated streams.
+
+### What causality permits
+
+The encoder may inspect the entire file to choose a paid seed.
+Conditioned on that seed, every next distribution must be a deterministic function of the prefix and fixed public constants.
+It must be defined for every prefix, including prefixes the optimizer would rarely choose with that seed.
+The decoder has no need to fit the seed.
+It learns the source through the conditional body.
+Conditional on a fixed seed, the adaptive event tree gives a normalized sequential law.
+A uniform four-byte seed prefix supplies the 1/2³² charge for that family.
+A fixed profile byte carries the model choice in both old and new envelopes.
+The encoder may keep only the winning representation of a file.
+The requirement for deterministic tie breaking is stronger than unique source reconstruction.
+
+The public seed may also be derived from an already decoded prefix.
+Then encode the prefix under a known bootstrap model, use a fixed boundary and charge its actual bytes.
+Predictive feedback must start after that boundary.
+Do not derive a new seed from the unknown suffix and omit it from the packet.
+A causal alternative deserves comparison if it approaches the paid seed on fresh sources.
+
+## 8. The proposed joint representation
+
+### Two related maps
+
+**Physical map.** A deterministic hue at any point of the fixed frustum at any tick during a selected cycle.
+Its terminal samples represent the selected byte.
+The seed places a chosen reference byte at the center of a traveling color coordinate system.
+
+**Probability map.** A distribution over all 256 legal ordered endpoint pairs before the next byte is known.
+Its values set the interval widths for coding controls.
+The seed assigns the relative weights of regions in that map.
+The two maps use the same endpoint coordinates and can be evaluated without rendering pixels.
+An angular location and a probability are distinct mathematical quantities.
+A visualization can show probability as an overlay without changing the physical brightness equation.
+
+The first stage should expose a 256-cell table in memory.
+A cell has a source byte, original rank, likelihood slot and positive integer mass.
+The ranking is rebuilt after every decoded byte.
+The table is logically an image of alternatives at a single instant.
+It does not require writing a file or coding a second copy of the input.
+Scattering slot masses back to byte coordinates is what makes source identity accessible to the field.
+Keep a side-by-side diagnostic view of the original order and the cell map for one event only.
+
+### Variables
+
+| Symbol | Definition |
+|---|---|
+| i | Zero-based byte index |
+| n | One-based emission number i+1 |
+| b | Promoted first prediction `order[0]` |
+| x | The eventual source byte |
+| z | A candidate byte from 0 to 255 |
+| h(z), l(z) | Upper and lower four bits, respectively |
+| m(z) | Unmodified slot mass scattered back to z |
+| T | Sum of m over the current eligible set |
+| V | Sum over the yes subset of that set |
+| P | The eight-bit reference byte, also called the pole |
+| k | Match origin, 0 absent, 1 fresh, 2 carried |
+| a, c | A and C grid indices in the range 0 through 15 |
+| G | Q/16 raw turn units per grid step |
+| H decision | Exact promoted hit, separate from H as half-turn constant |
+| A decision | Upper-nibble agreement on a miss |
+| P decision | Reference-byte selection within the surviving group |
+| D decision | Optional transported differential agreement |
+
+Use `HALF_TURN` and `hit` in code to avoid the two meanings of H.
+Use `TURN_UNIT` and `MASS` even though both happen to equal 2²⁴ here.
+
+### Fixed 32-bit layout
+
+Store an unsigned word in big-endian order.
+The highest eight bits select the pole P.
+The remaining 24 bits hold small indices into one constant rational odds table.
+This is a structured generator recipe. There is no pseudorandom key expansion.
+
+| Inclusive bits | Shift | Values | Meaning |
+|---|---:|---:|---|
+| 31–24 | 24 | 256 | Reference byte P |
+| 23–21 | 21 | 8 | Hit gain, no candidate |
+| 20–18 | 18 | 8 | Hit gain, fresh candidate |
+| 17–15 | 15 | 8 | Hit gain, carried candidate |
+| 14–12 | 12 | 8 | Same A on miss, no candidate |
+| 11–9 | 9 | 8 | Same A on miss, fresh candidate |
+| 8–6 | 6 | 8 | Same A on miss, carried candidate |
+| 5–3 | 3 | 8 | Pole gain |
+| 2–0 | 0 | 8 | Transported difference gain, zero in the first experiment |
+
+| Index | Multiplier | Yes numerator scale | No numerator scale |
+|---:|---:|---:|---:|
+| 0 | 1 | 1 | 1 |
+| 1 | 9/8 | 9 | 8 |
+| 2 | 5/4 | 5 | 4 |
+| 3 | 3/2 | 3 | 2 |
+| 4 | 2 | 2 | 1 |
+| 5 | 3 | 3 | 1 |
+| 6 | 4/5 | 4 | 5 |
+| 7 | 1/2 | 1 | 2 |
+
+This small asymmetric table is an engineering choice informed by the observed underprediction.
+Its endpoints cap the effect of any one decision.
+Use it unchanged for this trial, including numerical controls.
+Index zero is the identity.
+No current word is an unknown external dictionary.
+In H/A/P only 29 bits vary, but four bytes are charged.
+Packing the remaining bits differently would require a new rule.
+In the no-D profile reject nonzero bottom bits.
+In a seeded profile with a neutral pole gain the pole may still affect D's eligible set.
+Do not universally canonicalize such poles to zero without checking that dependence.
+
+### Proposed coordinate equations
+
+Let `qA=4+5n` and `qC=12+5n` in sixteenth-turn units.
+Reduce every grid expression with Euclidean remainder modulo 16.
+At an authorized landing choose targets for each candidate z by
+
+```text
+a_n(z) = qA + h(z) − h(P)    mod 16
+c_n(z) = qC + l(z) − l(P)    mod 16
+h(z)   = a_n(z) − qA + h(P)  mod 16
+l(z)   = c_n(z) − qC + l(P)  mod 16
+z      = 16·h(z) + l(z)
+```
+
+The offsets 4 and 12 are the top reference shift and its opposite.
+The carrier advances by the observable five-cell step.
+The unsteered Triangle2 base still retains its smaller differential component.
+It enters the steering corrections and the later transport experiment.
+Each coordinate is a translation on the cyclic group of order 16.
+Their product is a bijection on all 256 bytes.
+Every x reaches exactly one pair. Each pair has a unique x in that state.
+The physical positions remain opposite even when the two colors are equal.
+
+The pole itself lands on `(qA,qC)`.
+The promoted prediction b marks another pair.
+A hit selects that exact pair.
+On a miss, preserving its A color groups the 15 alternative C colors in that same row.
+The other branch contains 240 cells.
+A pole decision singles out one of those cells only if it is still present.
+This hierarchical grouping preserves the original conditional distribution within every remaining group.
+It exposes a correlation the old rank-only labels hid.
+
+### Initial surface and controlled evolution
+
+Use the lifted initial endpoint correction
+
+```text
+old = [signed_turn(−h(P)G), signed_turn(−l(P)G)]
+signed_turn(v) = (v+H) rem_euclid Q − H
+```
+
+This fixes the actual initial surface even before the first control.
+For example, changing P from 0 to 32 shifts the initial A endpoint correction by −2G while leaving C unchanged.
+The other seed bits change control probabilities.
+Given a fixed P and a fixed source path, changing only the gains leaves that path's colors unchanged.
+The optimizer selects a probability field plus a hue reference.
+Describing all 32 bits as independent physical wave phases would be false.
+
+Use the source `field_base_hue` formula without its final modulo until sampling.
+Define `w(t)=min(t mod 65536,65536−(t mod 65536))`.
+Define `L(p)=H−2 min(p,Q−p)` for canonical p.
+For climb height j out of 128 use
+
+```text
+B(p,j,t) = p + floor(Qj/512) + 5(t mod 4096)(Q/4096)
+           + trunc0(2 w(t) 65536 L(p) / H)
+```
+
+At the next valid terminal tick t compute
+
+```text
+newA = oldA + signed_turn(G a_n(x) − B(0,128,t) − oldA)
+newC = oldC + signed_turn(G c_n(x) − B(H,128,t) − oldC)
+```
+
+These are absolute endpoint targets.
+Adapt `trajectory` to accept them directly or subtract the ordinary anchor and use the old inverse layout.
+Never interpret a byte as an AFF-01 distance-sorted slot.
+Do not add the old anchor twice.
+One explicit target helper is simpler and easier to verify.
+
+For elapsed e from 0 to 256 let `lerp(u,v,e,N)=u+trunc0((v−u)e/N)`.
+Use widened signed integer products and division toward zero.
+Set `CA(e)=lerp(oldA,newA,e,256)` and likewise for CC.
+Interpolate around the surface using
+
+```text
+C(p,e) = lerp(CA(e),CC(e),min(p,Q−p),H)
+hue = (B(p,j,start+e) + C(p,e)) rem_euclid Q
+```
+
+Apply the inherited RGB ramp at the actual height.
+Corrections operate during the entire cycle, including the free interval.
+The hypothetical field exists at every surface point while the dots are still orbiting outside.
+The selected control becomes available by decoding the current event, before replaying its cycle.
+No part of the current realized trajectory may be needed to compute the distribution from which that event is decoded.
+This is a controlled replay interpretation. The arithmetic body supplies the unknown decisions.
+
+### Continuity and exact recovery
+
+At e=0 the interpolant is exactly old and at e=256 it is exactly new.
+The next cycle begins with the preceding new values.
+At equal absolute tick the base field has the same value at every point.
+The angular interpolation therefore agrees everywhere across that boundary.
+The circular distance from phase zero is continuous through the modular seam in the lifted model.
+Do not reduce each endpoint independently modulo Q before spatial interpolation.
+A whole-turn change at one endpoint could change interior colors despite identical terminal colors.
+Keep lifts, or subtract a common integral multiple of Q from both together.
+Under the packet cap the absolute lift never exceeds 65,537 half turns per side.
+i64 is ample for the lifts. Use i128 for interpolation products.
+
+Each endpoint correction changes by at most H per cycle.
+An endpoint interpolation step changes by at most `ceil(H/256)=2^23` units.
+The spatial blend contributes at most two extra raw units to a difference of such bounds due to truncation.
+At a fixed point the common time component changes by `5·2^20` per tick on the circle.
+The triangle contributes at most `2·65536` plus rounding slack.
+A conservative circular bound for fixed p and j is `2^23+5·2^20+2·65536+4`.
+This bound covers a stationary point. A moving dot has additional phase and height changes.
+Discrete RGB channels can remain constant for several ticks or jump between adjacent quantized values.
+There is no promise of continuous velocity at a corner.
+Lift differences may produce steep spatial winding over long sequences.
+A separate spatial smoothness requirement would need a bound on that winding.
+Record the maximum lift difference with one counter if visual fidelity becomes a decision.
+
+At p=0 and p=H, the spatial interpolant gives the appropriate endpoint correction exactly.
+At e=256 its sum with B is congruent to the desired target multiplied by G.
+At brightness 255, the sixteen exact grid colors are `wheel(8k)`.
+They are distinct because successive hue positions are spaced by more than one ramp code and the six ramps traverse the perimeter without repeating a vertex.
+An inverse can check all sixteen entries per side.
+Reject a missing entry or a recovered byte different from the coded control.
+Commit the new field and predictor state only after a valid landing.
+A failed timing check emits nothing and fails this fixed-length packet.
+
+### Concrete hand check
+
+Use n=1, P=32, promoted b=97, actual x=101.
+The carrier is (9,1).
+P maps to (9,1), b maps to (13,2), x maps to (13,6).
+The hit is false, A agreement is true, and P is outside that row.
+The inverse computes `(13−9+2) mod 16=6` and `(6−1+0) mod 16=5`.
+The recovered byte is `16·6+5=101`.
+At the first Triangle2 landing the uncorrected grid is (73,7) in 128ths.
+The desired grid is (104,48) in 128ths.
+Old corrections in those units are (−16,0).
+The required increments are (47,41), both inside the signed half-turn range.
+New corrections are (31,41).
+Adding them to (73,7) gives (104,48) exactly.
+This is a local mapping example with an assumed prediction. A real empty-prefix order starts at zero.
+
+## 9. Give the map an actual coding cost
+
+### Binary decisions using the existing range coder
+
+Construct `m[order[ranked[j]]]=mass[j]` for j from 0 through 255.
+Store the inverse maps from byte to rank and from rank to slot.
+Let the initial eligible set contain every byte.
+For a nontrivial yes subset of base mass V and parent mass T, with odds ratio r=a/b, define
+
+```text
+q_yes = aV / (aV + b(T−V))
+q_no  = b(T−V) / (aV + b(T−V))
+```
+
+Use bit 1 for yes.
+Call `Stream::symbol(b·(T−V), a·V, want_yes)`.
+On decode, the third argument is a dummy zero.
+The split is determined completely by the current eligible set and seed.
+Choose the indicated subset, then return to its **original** masses for the next conditional split.
+Multiplying all child masses by the previous scale again would double count the adjustment.
+With a ratio of one the conditional probability equals V/T.
+A forced branch requires no arithmetic call.
+If a forced encoder decision contradicts the actual byte, stop with an invariant error.
+Ensure the same skip policy on both paths.
+
+### Decision order
+
+1. **H** selects z=b against all other bytes using gain `hit[k]`.
+   A yes finishes the byte.
+2. **A** selects `h(z)=h(b)` from the miss set using `same_a[k]`.
+   A yes leaves 15 cells. A no leaves 240.
+3. **P** selects z=P only when P belongs to that surviving group.
+   If P is absent, do nothing.
+   If selected, finish the byte.
+   If declined, remove P even when its multiplier is one.
+4. **D** is disabled in the first profile.
+   In an active D profile use section 10 with the group remaining after P.
+   If fewer than eight previous emissions exist, skip it.
+   Treat empty and complete subsets as forced.
+5. **Leaf** uses the unchanged conditional masses among the remaining cells.
+   Enumerate survivors in original likelihood-slot order.
+   Split the ordered list by count at `mid=lo+(hi−lo)/2` until one survivor remains.
+   Use bit zero for the left subset, bit one for the right.
+   Both masses must be positive.
+   The largest remaining list contains 240 cells. Eight splits suffice.
+6. **Observe** the recovered byte through its original slot and rank.
+   Run the physical inverse check and update the frozen models exactly once.
+
+A seeded H/A/P packet uses at most eleven binary decisions per byte.
+The D profile uses at most twelve.
+An immediate hit needs one decision.
+The existing code used eight subdivisions every time even when rank zero was nearly certain.
+That change in work does not imply the same factor of change in compressed bits.
+
+### Worked probability example
+
+Suppose the base total is 1,000, the promoted byte has mass 600 and the same-A miss group has 100.
+The other miss group has 300.
+A pole of mass 30 lies in the other group.
+Use H odds 3/2, A odds 2 and P odds 3.
+The adjusted hit probability is `1800/(1800+800)=9/13`.
+The miss probability is 4/13.
+The conditional A probability on a miss becomes `200/(200+300)=2/5`.
+The other group receives 3/5 of miss probability.
+The pole receives `90/(90+270)=1/4` of that group.
+Its final probability is `(4/13)(3/5)(1/4)=3/65`.
+Its former probability was 30/1000.
+The other nonpole cells of that group preserve their relative shares of the 270 remaining base units.
+The four outcome masses 9/13, 8/65, 3/65 and 9/65 sum to one.
+Increasing these odds cannot help every outcome.
+Wrong decisions become more expensive, and the denominator pays for the new mass.
+
+### Normalization and evidence preservation
+
+Every split partitions its incoming probability into two nonnegative values summing to it.
+Each nonempty child has strictly positive mass.
+The leaf subdivision is the same operation with ratio one.
+Induction over the finite tree gives a normalized distribution with all 256 outcomes reachable.
+If all ratios equal one, conditional base masses telescope to `m(x)/sum m`.
+That gives an exact ideal-cost control even when the finite-precision byte stream differs.
+Within a final leaf group the predictor's distinctions survive because each pair of probabilities retains its base mass ratio.
+This avoids the excessive sharing tested in K8R3-C.
+
+### Range bounds
+
+The mixed total is at most 2²⁴.
+The largest scaled total is at most `9·2^24=150,994,944`.
+This fits u32 and is below the renormalized interval width of the existing coder.
+With no pending renormalization the interval either straddles half with one side beyond a quarter or would have triggered the middle-half rule.
+Its inclusive width exceeds 2³⁰.
+Both nonempty children therefore receive positive integer width.
+The largest range times scaled count is below 2⁶⁰.
+Use u64 multiplication in the coder, and perform checked arithmetic for lengths.
+Keep `Stream::finish`, bit order and the exhausted-input limit unchanged.
+A source model that violates these mass bounds needs a new proof before using this coder.
+
+## 10. Fit the seed from the first representation
+
+### Derive the quantity to optimize
+
+For one binary event let p be the original conditional probability of yes.
+Let y be one for an observed yes and zero otherwise.
+Multiplying the odds by r changes the realized probability by the factor `r^y/(1+(r−1)p)`.
+The corresponding saving in ideal bits is
+
+```text
+g(y,p,r) = y log2(r) − log2(1+(r−1)p).
+```
+
+The sum of g over visited decisions equals the change in ideal log loss for the complete stream.
+This follows by multiplying conditional probabilities along the observed branches.
+Unchanged leaf probabilities cancel.
+No claim of statistical independence is needed.
+The factorization works because the original predictor is updated from the reconstructed source in the original order.
+It would fail if a chosen seed affected the rank experts, changed the input order or altered the future match decisions.
+It would also fail if later probabilities used the adjusted masses as their base without accounting for that change.
+
+Write θ=ln r for analysis only.
+The derivative with respect to θ of cumulative natural-log gain is `sum(y−q_θ)`.
+Its second derivative is `−sum q_θ(1−q_θ)`.
+For any nondegenerate observations the curve is strictly concave.
+The optimum in a continuous interior interval equates observed and adjusted expected counts.
+If the derivative is positive at the upper endpoint, the bounded optimum is that endpoint.
+A run with every outcome identical could otherwise demand an infinite log odds shift.
+The eight public ratios avoid that instability.
+They also make the fitted values completely reproducible.
+No logarithm or exponential from the platform math library is needed.
+
+### Why the encoder can fit all possible words efficiently
+
+For each file, each underlying model and each candidate transport family, define eight gains.
+Three hit gains and three same-A gains depend only on the match status and branch observations.
+A seventh gain depends on the chosen reference cell.
+An eighth depends on that same cell because P may already have removed it.
+Let `s_Hk(j)` and `s_Ak(j)` be the sums for odds index j.
+Let `s_P(p,j)` be the sum for pole p and `s_D(p,j)` the transport sum after that pole.
+Each of these can be either the exact ideal sum or the specified conservative score.
+The parameter-separation statement holds for both.
+
+```text
+best = sum_k max_j s_Hk(j)
+     + sum_k max_j s_Ak(j)
+     + max_p { max_j s_P(p,j) + max_l s_D(p,l) }.
+```
+
+Proof. Holding the pole fixed, each parameter occurs in exactly one summand.
+Setting that parameter to a maximizing index cannot reduce any other summand.
+Choose the maximizing index for each, then maximize the sum over all 256 poles.
+No coordinate descent or convergence assumption enters.
+This is global optimality for this **restricted separable score**.
+It does not establish optimality among other field laws, across all transforms or even over byte-rounded packets.
+The program maximizes the conservative score. The exact log sums could rank candidates differently.
+A candidate with a slightly lower score could serialize smaller.
+The proposed encoder does not claim an exhaustive search over arithmetic coder states.
+
+This reduces the full model from 2³² words to 6·8 + 256·(8+8) = 4,144 scalar choices after accumulation.
+The H/A/P-only version requires 2,096.
+The three variants share the six head tables and the per-pole table.
+They can share a single pass through the frozen distributions.
+The input pass still touches candidate cells.
+Calling the entire fit a 4,144-operation algorithm would omit the main cost.
+
+### Conservative integer scoring
+
+The supplied fitter uses 16 bins for each conditional forecast.
+Keep the bins fixed in this reproduction.
+For an eligible event with `0<V<T` make the following updates.
+
+```text
+M = 16777216
+bucket = floor(16 V/T)
+n[bucket] += 1
+y[bucket] += observed_yes
+upper[bucket] += ceil(M V/T)
+```
+
+Use exact quotient arithmetic for the bin.
+Rounding to the nearest sixteenth first would change the group.
+No row is required for a forced event because its gain is zero.
+For a bin with n observations, pbar is their unknown mean forecast.
+Let F be the sum of the upward-rounded fixed-point forecasts.
+Their actual sum is between `max(0,F−n)/M` and `F/M`.
+Since `−log2(1+(r−1)p)` is convex in p, Jensen gives the following lower bound.
+
+```text
+sum g >= y log2 r − n log2(1+(r−1)pbar).
+```
+
+For r>1 substitute the upper endpoint of the mean interval.
+For r<1 substitute its lower endpoint.
+Both substitutions can only lower the score.
+For r=1 return exactly zero.
+If r=a/b and Vstar is the selected sum endpoint in units of M, the second logarithm is of the rational number
+
+```text
+(a Vstar + b(n M − Vstar)) / (b n M).
+```
+
+Calculate the log of r from below and the log of the normalizer from above.
+Subtracting an upper estimate is essential.
+Avoid subtracting two signed rounded forecasts and calling the result a lower bound.
+Sum in signed Q28 units.
+Each score entry is reproducible across architectures using only integer shifts, products and divisions.
+
+### Why the supplied logarithm is conservative
+
+The `lower` helper first scales the positive rational into [1,2) by exact powers of two.
+It records the corresponding signed integer exponent.
+It floors the normalized value to 60 fractional bits.
+Successive squaring reveals the next binary logarithm digit by comparing the squared mantissa with two.
+When the squared value reaches two, divide it by two and record that bit.
+It performs 28 steps, always flooring, with u128 intermediates.
+The initial exponent accounts for ratios below one as well as those above one.
+
+For a normalized mantissa at least one, a floor error smaller than 2⁻⁶⁰ changes its binary log by less than 2·2⁻⁶⁰.
+After each normalization the error in the mantissa is still less than one final mantissa unit relative to the exact normalized square of the stored input.
+The log recurrence tracks the recorded bit plus the new log, divided by two.
+Thus errors contribute with geometric weights to the original log.
+Even when the stored value falls just below a digit threshold the identity with the recorded bit remains valid.
+The accumulated internal error is bounded by 4·2⁻⁶⁰.
+The omitted tail contributes less than 2⁻²⁸.
+Therefore `lower(n,d) ≤ 2^28 log2(n/d) ≤ lower(n,d)+2` on the stated domain.
+The conservative endpoint adjustment of two Q28 units in `Score::best` covers both effects.
+The first scaling never shifts a value near the u128 limit under the n and multiplier caps.
+Normalized mantissas lie below 2⁶¹ before squaring.
+Their squares lie below 2¹²².
+The largest nM is 2⁴⁰, and multiplying by the maximum ratio component is safe in u64.
+Signed score totals fit in i64 even across all decisions on one file.
+
+The optimizer uses this approximation only while selecting a model.
+The decoder never calculates logs.
+The body uses exact integer interval counts from section 9.
+Increased bin count may tighten the lower bound but is outside the frozen experiment.
+A neutral result from a conservative score does not prove zero possible gain.
+
+### Per-pole accumulation without a simulation per seed
+
+For a miss, form the observed A group B, excluding b.
+Let W be its base mass.
+For each reference byte p take v=m(p) if p belongs to B and zero otherwise.
+When v>0, accumulate the pole score using v/W and the observation x=p.
+If p=x there is no D event for that candidate.
+For all other p the D parent mass is W−v.
+Let Z be the mass in B matching the D predicate.
+For each p subtract v from Z only if p matches D.
+The D yes mass is therefore `Z−v·1_D(p)`.
+This accounts for every repeated evaluation through two sums and a constant-time exclusion.
+It does not read a future token in a decoder.
+The encoder knows x for accumulating realized decisions. The decoder discovers the group one split at a time.
+
+Use k=2 for a valid carried candidate even if a fresh lookup happens to point at the same source position.
+Use k=1 only when a verified candidate exists without accepted carry.
+Use k=0 for no verified candidate.
+The carried pointer must pass the same six-byte check as the existing code.
+If an instrumented reader checks `candidate==carry` before clearing carry, require `candidate.is_some()` as well.
+Two absent options do not indicate a carry.
+
+### Optional D branch explained physically
+
+At n≥9 take the actual terminal pair from emission n−8.
+Transport it to tick 256n as if its old correction had stayed fixed.
+Do not apply any of the seven intermediate controls to this hypothetical reference.
+Continue applying them normally to the real trajectory.
+The forecast depends on a past observation and the public folded wave.
+The calculation does not select from future outcomes.
+
+Let `δ=f(n)−f(n−8)` using the full formula in section 5.
+In grid cells the unquantized carrier increments are `40+δ/8` and `40−δ/8`.
+At an exact old grid endpoint, rounding to the nearest cell with half ties upward gives
+
+```text
+u = floor((4+δ)/8)
+v = floor((4−δ)/8)
+predA = oldA + 40 + u             mod 16
+predC = oldC + 40 + v             mod 16
+D(z) = [a_n(z) − c_n(z) = predA − predC mod 16]
+```
+
+The symbols oldA and oldC in this formula denote stored **grid indices**. Lifted corrections are separate state.
+When using signed Rust arithmetic write `.div_euclid(8)`.
+For δ=8, u=1 and v=−1.
+For δ=−8, u=−1 and v=1.
+For δ=4 the pair is (1,0).
+For δ=−4 the pair is (0,1).
+For δ=0 neither side receives a differential increment.
+The constant carrier and pole cancel from the difference.
+The exact numerical twin tests
+
+```text
+d(z) = (h(z)−l(z)) mod 16
+D(z) = [d(z) = d(x[i−8])+u−v mod 16].
+```
+
+The flat control uses u=v=0 with the same lag and the same number of gains.
+It still uses the original physical base for actual emission.
+Only the forecasting transport is flattened.
+The physical path should compute the forecast from past observed colors and the unrounded base difference.
+The numerical path should compute it from the earlier decoded byte and f.
+Equality proves both implement the same law.
+The flat control asks whether the differential change, as opposed to just a remembered class, helps.
+At a threshold, test the two endpoints individually before subtracting them.
+Rounding a difference directly can change the result.
+
+### Reproduction targets from the saved streams
+
+HAP denotes the hit, A and pole model.
+Wave adds the D branch. Flat uses the same branch with no differential drift.
+Each hexadecimal word includes all four bytes.
+The numeric columns show **net ideal lower scores in bits**, including the 32-bit charge per file.
+Displayed decimals are rounded to two places.
+
+| Base | Sample | HAP seed | Net | Wave seed | Net | Flat seed | Net |
+|---:|---|---|---:|---|---:|---|---:|
+| 35 | Genesis1 | `2005B8E8` | 117.01 | `2005B8EE` | 118.15 | `2005B8E8` | 117.01 |
+| 35 | Alice | `200936E0` | 1,519.61 | `200936E0` | 1,519.61 | `200936E0` | 1,519.61 |
+| 35 | Fields | `2029B728` | 337.17 | `2029B728` | 337.17 | `2029B728` | 337.17 |
+| 35 | Kennedy | `01ACCB78` | 4,999.65 | `01ACCB7B` | 5,026.74 | `01ACCB78` | 4,999.65 |
+| 37 | Genesis1 | `2005B8E8` | 120.34 | `2005B8EE` | 121.55 | `2005B8E8` | 120.34 |
+| 37 | Alice | `200936E0` | 1,575.78 | `200936E0` | 1,575.78 | `200936E1` | 1,575.95 |
+| 37 | Fields | `2029B728` | 344.91 | `2029B728` | 344.91 | `2029B728` | 344.91 |
+| 37 | Kennedy | `01A54B78` | 4,168.65 | `01A54B7B` | 4,196.68 | `01A54B78` | 4,168.65 |
+
+Treat the words as diagnostic outputs only.
+Never embed them in an encoder rule or pass a file index to the decoder.
+The first three HAP words agree across base models.
+The differing Kennedy word is a concrete reason to fit against the exact distribution that is coded.
+Across mode 37 the Kennedy row accounts for about two thirds of the score.
+Also report the three text files without Kennedy and the result with the largest contributor removed.
+A positive score built mainly on one spreadsheet prefix is weak generalization evidence.
+
+### Worked word
+
+For Alice, `20 09 36 E0` splits into P=32 followed by indices `0,2,2,3,3,3,4,0`.
+The no-candidate hit odds are unchanged.
+Fresh and carried hits use 5/4.
+All three A branches use 3/2 on misses.
+The surviving pole gets double odds.
+D is neutral.
+For Kennedy over 37, `01 A5 4B 78` gives P=1 and indices `5,1,2,4,5,5,7,0`.
+The absent-candidate hit odds triple.
+The fresh and carried hit factors differ.
+The pole's conditional odds are halved.
+The field can represent systematic overestimation as well as underestimation.
+
+### Resource cost
+
+The current 256-symbol sort and model update dominate much of the frozen path.
+Call their combined cost per byte C.
+The fit needs O(n(C+256)) time with a small fixed set of variant summaries.
+The final table search is O((6+256·families)·8·16).
+Do not allocate a 256-by-n probability trace or store RGB trajectories by default.
+One bin uses three u64 values.
+With 16 bins and 6+3·256 score rows, the joint diagnostic needs 297,216 bytes for bins.
+HAP alone uses 100,608 bytes for 262 rows.
+A production decoder needs none of those rows.
+D needs eight prior grid pairs, or the decoded byte ring in its numerical twin.
+The underlying dictionary and match buffers keep their existing bounds.
+A two-pass encoder can build baseline bodies while accumulating the fit, then encode seeded bodies in one shared second pass.
+A one-profile implementation can use separate passes for clarity until correctness is established.
+Report actual runtime including model selection and any canonical re-encoding.
+Use an optimized build and one measured development run. Avoid benchmarking debug builds.
+
+## 11. Proposed packet contract and decoder
+
+Use a separate prototype magic `K8RC` and tag domain `K8DNZ-REVIEW-K8RC`.
+These identifiers are proposed for the experiment.
+Check for a collision when starting work.
+Keep `K8RB` untouched and dispatch separately by magic.
+If an old packet wins, emit that existing envelope unchanged.
+This avoids changing its body, version or header charge.
+No outer container or selector byte is needed when each alternative is already self-identifying.
+
+| Offset | Length | Seeded K8RC |
+|---:|---:|---|
+| 0 | 4 | ASCII K8RC |
+| 4 | 1 | Profile ID |
+| 5 | 4 | Original length in big-endian order |
+| 9 | 4 | Seed in big-endian order |
+| 13 | variable | Arithmetic body including final padding |
+| Last 16 | 16 | First 16 BLAKE3 bytes over new domain, bytes before tag, original x |
+
+The seeded fixed cost is 29 bytes.
+Do not apply the old body offset of nine to a K8RC packet.
+A physical versus numeric comparison uses the same version-specific body offsets.
+The numerical twin is an implementation switch with no additional packet metadata.
+It must reproduce the same packet for the same profile and seed.
+The physical implementation remains the reference.
+
+| Proposed ID | Base | D behavior | Evaluation role |
+|---:|---:|---|---|
+| 39 | 35 | Off, low bits zero | HAP bridge baseline |
+| 40 | 37 | Off, low bits zero | Primary calibrated HAP |
+| 41 | 35 | Folded transport | Research comparison |
+| 42 | 37 | Folded transport | Primary wave comparison |
+| 43 | 35 | Flat transport | Matched control |
+| 44 | 37 | Flat transport | Matched control |
+
+An active transport profile with neutral D may still partition its remaining group.
+To isolate the wave cleanly, specify that **when the D gain index is zero, skip D entirely**.
+This gives the exact HAP body for that same seed and base.
+For nonzero D with fewer than eight previous emissions, skip D as well.
+A profile with D off rejects a nonzero D index.
+The scoring code treats a neutral branch as zero regardless of layout.
+These wire semantics remove an avoidable finite-coder confound.
+Profiles 41–44 are diagnostic until promoted by a separately frozen policy.
+Use isolated diagnostic IDs for additional controls if they are serialized. Do not redefine 39–44.
+
+### Raw and existing alternatives
+
+For n between 1 and 65,536 the raw fallback is the old legal K8RB mode zero, costing n+25.
+Seeded body length B qualifies only when `B+4<n`.
+Equality chooses raw over an expanded candidate.
+Compare old nonraw modes as well.
+The primary selector order for equal totals is old 35, old 37, raw, 39, 40.
+Deduplicate identical raw fallbacks.
+Keep the wave variants out of that primary selector.
+The shared decoder accepts whichever winning magic it reads.
+For comparing forced candidate costs, calculate the entire hypothetical length even if expansion prevents writing that packet.
+Retain expanded candidates only inside a bounded test harness.
+Never present a fallback roundtrip as coverage of a candidate path.
+Reject empty and oversized byte-profile requests consistently.
+The raster profile remains separate and retains its existing length limits.
+
+### Safe decoding order
+
+1. Read a bounded packet, reject a short header and dispatch the exact magic.
+2. Follow the frozen code for K8RB.
+3. For K8RC check a valid profile and the length range before allocating.
+4. Require at least 30 bytes and a nonempty body.
+5. Require stable tag boundaries and `packet_len<n+25` for a legal seeded survivor.
+6. Parse the word, verify bit restrictions and initialize the public models.
+7. Decode exactly n source bytes using sections 8–10.
+8. Require each terminal tick, emitted pair and inverse to be valid.
+9. Check the domain-separated tag including the header, seed, body and reconstructed x.
+10. Re-encode using that **declared profile and that seed**. Compare the entire packet.
+11. Return bytes only after all checks. Create an output with exclusive creation.
+
+Canonicality here is within one profile and supplied seed.
+A different legal seed can encode the same source.
+Requiring a global shortest packet would force the decoder to rerun selection.
+The proposed decoder need not do so.
+Its exact re-encoding check prevents trailing garbage and alternate padding for the declared code.
+Reject a corrupted input without leaving an apparently valid decoded file.
+A fresh process must require neither the source nor an encoder-side model.
+
+## 12. Implementation sequence
+
+### Patch 0 · Protect the starting point
+
+The inspected project checkout was on `main` at `f1be9d9` with an edited `NOTES3.MD`.
+The separate vision branch was at `91a4d69`, an ancestor separated by later files and notes.
+Some recent M8 examples are present only on the newer line of history.
+Do not switch, reset, stash, merge, commit, rewrite notes or create project files in that dirty checkout as a setup step.
+The saved scratch codec already contains the complete general-data path for this investigation.
+Use a fresh standalone research directory for the scratch experiment under the carryover workflow.
+For any authorized integration into the project, use an isolated checkout of `vision/fixed-frustum-v1` and review missing files explicitly.
+Never use the current main checkout as an implicit substitute for that branch.
+A read-only source inspection is sufficient to begin.
+
+```bash
+set -euo pipefail
+e="$HOME/K8DNZ-evidence/k8aff01.z5Pv2F7O"
+test -r "$e/codec_rb.rs"
+(cd "$e" && shasum -a 256 -c source.sha256 && shasum -a 256 -c input.sha256)
+d="$(mktemp -d "${TMPDIR:-/tmp}/k8-aff02.XXXXXX")"
+mkdir -p "$d/frozen" "$d/probe" "$d/decode"
+cp "$e/codec_rb.rs" "$e/Cargo.toml" "$e/Cargo.lock" "$d/frozen/"
+cp "$e/codec_rb.rs" "$e/Cargo.toml" "$e/Cargo.lock" "$d/probe/"
+printf '%s\n' "$d"
+```
+
+The `frozen` copy is a reference.
+Use the `probe` copy for changes.
+The existing Cargo manifest names the binary `codec_rb` and points directly at `codec_rb.rs`.
+If renaming the prototype binary, update that copy of the manifest and the command examples together.
+Do not patch the actual evidence source.
+No fresh dependency should be needed.
+
+### Patch 1 · Split prediction and observation
+
+In the scratch copy extract small helpers. Keep the shared code in one crate.
+
+| Relative file | Responsibility | Old code to reuse |
+|---|---|---|
+| `codec_rb.rs` | Original dispatch and separate K8RC entry | `Stream`, `digest`, file I/O |
+| `predict.rs` | Prefix state, carried status, original rank and slot masses, observe | `mix_bytes_mode`, `AffModel::code` |
+| `seed.rs` | Word packing, constant ratios and conservative fit | Companion `fit.rs` scoring core |
+| `surface.rs` | Fixed motion certificate, controlled endpoint targets, field sampling, inverse | `field_base_hue`, `field_rgb`, `signed_turn` |
+| `events.rs` | Eligible groups, weighted splits, final likelihood-ordered selection | `Stream::symbol` |
+| `packet.rs` | Length checks, tag, canonical re-encoding, fallback selection | Original envelope logic |
+| `trial.sh` | Small development table, clean decoding and digest comparison | New Bash only |
+
+A smaller single-file patch is acceptable for an initial probe if these responsibilities stay distinct.
+Keep the immutable original as the regression comparator.
+Avoid a second independently edited copy of the adaptive predictor.
+A new method must not change modes 35–38 by accident.
+
+```text
+Prepared
+    order[rank] -> byte
+    ranked[slot] -> rank
+    rank_of[byte] -> rank
+    slot_of[rank] -> slot
+    base_mass[byte] -> positive integer
+    candidate and gate key, carried flag, normal key
+    original a, b, sorted normalized p and calibration q as needed
+
+prepare(prefix)
+    query and insert six-byte history location once
+    validate carry before clearing it
+    build original experts, ordering and mass vectors
+    construct both inverse permutations
+    return the same event description to either coding direction
+
+observe(prepared, x)
+    recover original rank and likelihood slot
+    update the inner calibration model in a calibrated profile
+    update the original rank mixture and gate
+    restore carry only for an eligible hit
+    update trees, previous rank and prefix lists once
+```
+
+Do not compute the selected slot from the highest adjusted mass.
+The correct slot is the inverse of the original sort at this step.
+Use `rank_of[x]` and `slot_of[rank]` even if the new coding path never emitted an explicit slot.
+Comparing the base mass arrays on the first disagreement is more useful than printing every tick.
+
+### Patch 2 · Implement seed selection
+
+Run the prefix model in source order.
+Call the fitter with the true observed slot only after constructing the distribution.
+Record the candidate kind before state mutation.
+Update the prefix model exactly as it would update during decoding.
+Finish the six head tables, then maximize the conditional pole and optional D scores.
+Tie on multiplier score chooses the smaller index.
+Tie on total score chooses the smaller unsigned word.
+The supplied fitter iterates in that order and replaces only on a strict improvement.
+Reset every fit table between files and base profiles.
+Make `fit(input, base)` independent of paths and any previously saved tables.
+Check the four mode 37 HAP words first.
+Then check the mode 35 words while retaining the original bridge path.
+If the words differ, compare exact Q28 components before altering the public ratios.
+
+### Patch 3 · Encode one packet
+
+Start with calibrated HAP profile 40 on Genesis.
+Then exercise Kennedy to include many nontrivial slot-versus-rank cases.
+The actual full panel is only four files, so do not run a large exploratory grid.
+One field state and one predictor state are sufficient per profile.
+Use a real packet file and an independent decoder process.
+
+```text
+encode_given_word(profile, word, input)
+    reset prefix predictor, field, clock and entropy stream
+    for each x in input order
+        P0 = prepare(already consumed prefix)
+        pick = walk_event_tree(stream, P0, profile, word, Some(x))
+        require pick == x
+        recovered = controlled_landing_and_inverse(pick, word, state)
+        require recovered == x
+        observe(P0, recovered)
+        append recovered to internal prefix
+    finish and pad the entropy stream exactly once
+    assemble the versioned packet and compute its tag
+    return forced size and eligible packet if any
+
+decode_given_word(header, body)
+    initialize the same states from public constants and header
+    repeat for the declared length
+        P0 = prepare(already reconstructed prefix)
+        pick = walk_event_tree(stream, P0, profile, word, None)
+        recovered = controlled_landing_and_inverse(pick, word, state)
+        require recovered == pick
+        observe(P0, recovered)
+        append recovered to output prefix
+    verify the entire envelope before publishing output
+```
+
+### Patch 4 · Add controls, then D
+
+Use a numerical twin that inverts coordinates directly.
+Use the physical sampler on the main path.
+Require identical body and source with the same word.
+Compare the original K8RB profile with a neutral HAP tree to measure order and rounding effects.
+Then enable the fitted gains.
+Finally add D and the flat comparator, sharing the same seed search and fallback restrictions.
+The initial HAP result can stand on its own if the wave variant fails.
+
+### Patch 5 · Decide
+
+Record per-file results once.
+Freeze the code digest and the confirmation manifest before inspecting any held-out outcome.
+Use the gates in sections 14–15.
+If there is no practical benefit, preserve the negative result and retire that hypothesis.
+If the joint map helps and the wave does not, retain the map as a statistical result.
+Do not enlarge the field family simply because a physical effect was hoped for.
+
+## 13. Proof obligations and focused verification
+
+### Lossless reconstruction by induction
+
+At the beginning of a file both parties know the profile, n, P, gain indices and all public constants.
+The predictor states, corrections, clocks, empty histories and initial mixture weights are identical.
+Assume that before byte i the prefixes and all committed states are equal.
+The same history keys and exact match checks lead to identical candidate origin and byte order.
+Both construct the same rank distributions and sorted likelihood slots.
+Scattering through two permutations yields the same positive m array.
+The seed identifies identical rational multipliers.
+The two sides can therefore compute every current subset without the unknown source byte.
+The arithmetic event selects the same branch at each partition.
+The final subset has exactly one byte.
+The target equations map that byte to the unique ordered endpoint pair.
+The physical inverse maps the pair to the same byte.
+Both observe its original rank and slot.
+The state updates are deterministic and use only that reconstructed value and the prior state.
+The induction hypothesis now holds for i+1.
+After n iterations the reconstructed output equals the source.
+A valid tag and canonical re-encoding are additional consistency checks.
+The proof depends on correct implementation of the frozen binary arithmetic primitive.
+The next session should test it through actual packet I/O.
+
+The probability calculation may look at every possible candidate z before choosing a branch.
+It may not inspect the actual x to choose a partition in the decoder.
+The encoder's observations of x during the fit are accounted for by the word.
+The encoder's observations of x during coding determine only which legal branch to write.
+The D transport uses only an already decoded past landing.
+If a future design evaluates many trajectories, the decoder must additionally recover any state choice not fixed by the current coded outcome.
+
+### Minimal verification plan
+
+Use four focused groups. Reuse one fixture for multiple checks.
+Avoid whole-workspace regressions, debug traces of the whole stream and per-seed subprocesses during this research phase.
+
+| Group | Minimal exercise | A failure means |
+|---|---|---|
+| Frozen bridge | One short original packet and Kennedy's stored 37 body with the refactored observer | State evolution or mass order drifted |
+| Geometry and inverse | One loop over 256 controls at a nonzero pole, folded boundary and one deliberate miss | The assumed alphabet or timing is wrong |
+| Fitting and coding | Reproduce four 37 words, one neutral tree and one nonzero D vector against numeric twin | A split, seed bit, exclusion or rounding rule disagrees |
+| Files and rejection | Four real source roundtrips, one incompressible raw case and targeted malformed cases | The envelope is not ready for comparison |
+
+For the geometry loop, compare every target with the actual RGB sampler.
+Use one nonzero word whose high and low nibbles are both nonzero to exercise both offsets.
+Compare at least one boundary on the interior surface as well as the two endpoints.
+Use the source's legal tick and one tick early at the same state.
+A failed early call must leave the field unchanged.
+Instrument an independent prefix of one cycle against `VisionMachine` where the reference crate is available.
+Compare stages and phases. The steered field has different RGB values from the default recipe.
+Do not replay 256 ticks per byte across the benchmark merely to prove the same fixed-motion certificate.
+
+A fresh process is the decisive reconstruction demonstration.
+Separate the comparison process from the decoder process.
+Stage the copied executable and one renamed packet in a fresh directory.
+Start the decoder with a clean home and no input paths.
+Write the output under a neutral name.
+Outside that process compare bytes and hashes against the original.
+A clean working directory alone is not filesystem isolation. Inspect the decoder for absolute reads and hidden lookup paths.
+Use an existing filesystem isolation mechanism if available.
+The reference decoder should open only its explicit packet and output, apart from runtime libraries.
+A temporary diagnostic table must be deletable before any actual seeded decode.
+
+### Targeted malformed and boundary cases
+
+| Case | Required outcome |
+|---|---|
+| Empty input | Explicit unsupported size under this prototype |
+| One byte | Raw envelope chosen without losing data |
+| 65,536 bytes | General-data path allowed |
+| 65,537 bytes with K8RC profile | Reject before allocating the byte model |
+| Unrecognized ID | Reject deterministically |
+| HAP with nonzero D index | Reject |
+| Truncated or extended body | Reject length, tag or canonicality |
+| Flipped seed bit | Reject unmodified tag |
+| Equal seeded and old total | Old packet survives according to tie policy |
+| Hit on the reference byte | H terminates, no second charge for P |
+| P equals b after a miss | P outside survivor set, no pole symbol |
+| First eight emissions | D unavailable |
+| All or none qualify for D | No invalid zero-count subdivision |
+
+Most rows can be checked within one small table-driven test.
+Run a single second encoding of a nontrivial file to verify exact packet determinism.
+The four-file measurement itself supplies the remaining roundtrip coverage.
+For a mismatch log the first index, model, seed, group, numerator, denominator, rank and slot.
+Print at most one failing interval and one field state.
+Fix the first divergence before interpreting any compression figures.
+
+## 14. Controls that answer different questions
+
+### Primary comparisons
+
+| Question | Paired controls | Keep constant |
+|---|---|---|
+| What did the refactor change? | Frozen 35/37 versus refactored 35/37 | Old grammar, bit order, estimates |
+| Is a hue shift alone useful? | Neutral probabilities with two pole translations and a fixed tree | Coding partitions and branch probabilities |
+| What does reordering cost? | Original likelihood code versus neutral tree with equal-metadata accounting | Final original m(z) |
+| Does fitting the source pay? | Fixed word versus fitted HAP, plus old baseline | Tree, predictor, cap, finish |
+| Is it just rank-zero calibration? | H only versus H+A versus H+A+P | Same four transmitted bytes in the matched arm |
+| Does the proposed representation matter? | High-nibble groups versus low-nibble groups | Same model and number of fitted coefficients |
+| Does physical rendering agree? | Physical and exact numeric twin | Same word, groups, tie rule and arithmetic body |
+| Does wave transport help? | D versus flat, no D and simple persistence | Same lag, seed budget and likelihood prior |
+| Is this file-specific? | Paid fit versus prefix-only adaptation | Same forecast family and source order |
+| Does anything transfer? | Frozen selector versus old selector on new files | Same input bytes and accounting |
+
+For a pure hue-shift control, rotate all candidate coordinates and all reference coordinates together.
+Keep the identity of the special byte and every subset unchanged.
+Only rotation is allowed in that ablation.
+Changing P in the actual model can change which byte is singled out.
+That is not a pure rotation test.
+
+For the main equal-budget numerical rival, exchange high and low nibble roles in the map.
+Fit the same eight indices and same 256 reference choices.
+A row now means equal low nibble.
+Use the same order, clock and body terminator.
+The representation is equally expressive but imposes a different sharing rule.
+A stronger optional rival uses the upper nibble of likelihood slot as the grouping coordinate.
+Its cells can be mapped back to bytes through the original permutation.
+Fit its own word. Reusing a word optimized for the physical arm would bias the comparison.
+Stop after one independent rival and the flat test unless one would change the decision.
+
+### Crossed design
+
+For a diagnostic matrix choose row definitions R0=low nibble and R1=high nibble.
+Choose weighting F0=identity and F1=fitted HAP.
+Evaluate all four combinations with a common seeded envelope.
+Use neutral P=0 and identity gains in the fixed arm.
+Let Cij be the total bytes for representation i and weighting j.
+The interaction in savings units is `C10+C01−C00−C11`.
+A positive value means fitting helped the proposed representation more than the rival under this comparison.
+With neutral odds the ideal cost is invariant, so a small nonzero fixed-arm difference reflects ordering and rounding.
+Also publish a deployment comparison where a fixed model need not transmit a zero seed.
+That second comparison tests economic value under real framing.
+Keep the diagnostic and deployment totals explicitly labeled.
+
+### Attribution rules
+
+A lower error rate for predicting the first symbol does not establish lower coding cost.
+A better ideal score does not establish fewer physical bytes.
+A smaller packet with a new tree does not prove that the moving color wave is essential.
+If the physical and numeric twins differ, treat it as a correctness failure.
+If HAP wins while D ties or loses, the supported innovation is conditional source-cell calibration.
+The same formula can be written entirely in numerical form.
+If D beats flat and HAP on fresh inputs, the additional evidence supports the specific folded transport prior.
+It still does not imply a physical execution advantage over the identical arithmetic.
+If the low-nibble or alternative representation equals the main one, re-evaluate the chosen geometric interpretation.
+If a no-seed causal model wins, preserve the search result as evidence that a learnable residual exists.
+
+## 15. Measurement and decision rules
+
+### Freeze before coding the panel
+
+For the first implementation choose the old minimum over 35 and 37 as the operational baseline B.
+Choose a primary candidate selector over those same choices, raw, 39 and 40.
+Publish individual forced profiles 39 and 40 even if the selector falls back.
+Apply this proposed decision rule only to AFF-02.
+Use `100·sum(C) ≤ 98·sum(B)` with widened integers.
+Require at least three strict per-file wins on the four development files.
+A raw fallback cannot count as a field win.
+The selected architecture must also show at least one actual nonraw seeded roundtrip.
+
+| Comparator | Bytes | Maximum for a 2% gain | Minimum saving |
+|---|---:|---:|---:|
+| Earlier 34 or 35 | 33,538 | 32,867 | 671 |
+| Earlier 37 | 33,440 | 32,771 | 669 |
+| Stronger per-file reference | 33,434 | **32,765** | **669** |
+| Existing full raster mode 5 | 44,339 | 43,452 | 887 |
+
+The 669-byte primary target is 5,352 packet bits.
+The mode 37 HAP lower score has numerical room above that scale.
+Its denominator differs by six bytes from the stronger reference.
+No packet pass follows until the actual selector and arithmetic termination are measured.
+If only a single profile is ready, report its packet result against both its own baseline and the stronger minimum.
+Do not promote an unrun combination.
+
+### Compact ledger
+
+```text
+file  n  b35  b37  f39  f40  picked  bytes  saved  seed  exact
+```
+
+Use `f39` and `f40` for forced complete cost and `picked` for the actual stored profile.
+A second row set for transport needs only file, HAP, flat, wave, selected D index and equality check.
+One summary can include input bytes, selected bytes, strict wins, raw count, time and peak memory.
+Keep an evidence file with source SHA-256, input SHA-256, packet SHA-256, version and compiler version.
+Store the release command and whether timing includes canonical re-encoding.
+A small TSV is preferable to a screen full of traces.
+Do not save the 256 probabilities for every source position.
+Use the sidecar evidence only after decoding for verification.
+
+### Stop and advance
+
+- Any decode, causality, timing, bound or twin failure invalidates that candidate's size claims.
+- A selector that never writes a seed fails the usefulness test even if it ties the baseline.
+- Positive net savings below the gate are exploratory evidence. Record them without changing the gate.
+- Require the 2% and three-win rule for a development pass.
+- Show the aggregate excluding Kennedy and the proportion contributed by the largest file.
+- Report the worst forced regression even if selection prevents deployment loss.
+- If D provides no repeatable net benefit versus HAP and flat, omit it from the deployed family.
+- If D helps only Kennedy, limit any claim to that source class until new evidence supports it.
+- Record a single optimized timing and memory comparison before expanding the candidate set.
+- A provisional cost warning is more than three times the fitted profile's standalone encode time for the full selection pipeline, or more than twice baseline peak memory.
+- A resource warning triggers investigation and transparent reporting. It does not change the mathematical result.
+- Avoid a speed claim from a single noisy observation.
+
+### Fresh confirmation
+
+The original four files and the words/services/ls/Menlo panel have all been observed.
+A later segment of the same book or spreadsheet is a within-source test.
+It cannot stand in for genuinely independent source families.
+Freeze the HAP-only selector before obtaining any confirmation results.
+Save the source digest, profile set, allowed size range, tie policy, inclusion rule and manifest digest.
+One economical confirmation set is eight previously unseen inputs from distinct origins.
+Choose two prose, two code or markup, two structured numeric or tabular, and two mixed binary inputs.
+Predeclare the original file identities and take the first min(length,65,536) bytes from each.
+Freeze a minimum size, for example 4,096 bytes, before viewing the results.
+Do not cherry-pick favorable offsets or use a previously compressed file as the only binary representative.
+Predeclare one separately reported compressed input and one deterministic high-entropy control.
+Use the same sample identities for every competitor.
+On the eight ordinary files require exact recovery, at least 2% aggregate improvement and at least six strict wins against the same old selector.
+Require zero selected regressions versus that selector and packet length no greater than n+25.
+Use separate checks for the two high-entropy controls and report raw fallback explicitly.
+The controls need not compress.
+This is a proposed confirmation design. No new files were scored here.
+If the model is changed after inspection, label that panel observed and obtain fresh confirmation for the revised method.
+
+### Separate test for the wave claim
+
+Hold the underlying profile fixed at calibrated mode 37 for the first comparison.
+Use exactly the same profile budget and reference search in HAP, wave and flat.
+Report forced wave cost against both forced alternatives, including all four seed bytes.
+A profile with a zero D index contributes zero evidence for a motion effect.
+As a provisional threshold for continuing this specific wave, require at least 0.25% smaller aggregate packets than each rival and a strict win over both on a majority of the independent files.
+I propose this threshold for the wave comparison alone.
+Do not spend an independent panel on a variant that fails to improve even on development.
+When the threshold fails, leave the mathematical transport derivation in the record.
+A well-tested negative result answers an important part of the original question.
+
+## 16. Compare the alternative architectures
+
+All families below inherit the exact clock, fixed geometry and source accounting unless a different assumption is stated.
+A family is distinct when its probability law, accessible control paths or serialized description differs.
+A new name for the same distribution and inverse adds no new candidate.
+The ordering reflects research priorities. Expected percentage gains remain uncertain.
+
+| Research priority | Family | Distinct function | Main risk |
+|---:|---|---|---|
+| 1 | D + H | Jointly fit cell grouping and regional odds, using the existing entropy coder | Gain could be ordinary source calibration |
+| 2 | C | Derive the same regional learning from past bytes with no seed | Slow start or tracking noise |
+| 3 | H with history | Use a folded differential prediction from previous emissions | Small or meaningless residual |
+| 4 | F | Hierarchical continuation and structured exception tokens | Duplicate savings already captured by carry |
+| 5 | B | Select an entire map from a small public codebook | Granularity or development overfit |
+| 6 | E | Constrained multi-cycle paths with distinguishable states | Growing trellis and path overhead |
+| 7 | G | Native finite-state or interval realization | Coding equivalence without a better model |
+| Control | A | Fixed physical reference plus current rank probabilities | No path to new ideal savings |
+
+### Decision matrix
+
+| Family | Physical fit | Reversibility | Benefit evidence | Generalization | Encoder | Decoder | Extra memory | Falsification | Equivalence risk |
+|---|---|---|---|---|---|---|---|---|---|
+| A | High for fixed observation | Exact for paid control | Known baseline | Observed only | Low extra | Low extra | Constant | Direct | Certain under relabeling |
+| B | High if a complete law is defined | Exact with a paid index | No new packet | Depends on library cover | K evaluations | One model | O(K) scores | Direct | High |
+| C | High for smooth feedback | Induction over prefix | Prior adaptation was useful | Plausible with drift | One pass | Updates per event | Fixed tables | Direct | High |
+| D + H | Controlled field assumption | Explicit inverse and conditional tree | New ideal score on four files | Unknown | Two passes | One law plus canonical check | Sub-MiB fit tables | Direct | High for HAP |
+| H wave | Transport tied to the actual field | Exact phase twin | Small score increment | Unknown | Same order | Eight-pair ring | Constant at decoder | Direct | Test against flat |
+| F | Requires token semantics | Needs length proof | Existing carry helped | Source dependent | Moderate | Moderate | Prefix and candidate table | Direct | High |
+| E | High for validated controls | Needs state observability | No ordinary-file evidence | Uncertain | Potentially high | State dependent | Trellis | Harder | Medium |
+| G | Requires an explicit bit interface | Needs invariant and flush proof | Mathematical possibility | Depends on source law | Moderate to high | Moderate | Finite coder tables | Exact small-state checks | Very high |
+
+The ranking gives priority to evidence, cost to disprove and a clear inverse.
+A high physical fit alone cannot outrank a candidate with a plausible reduction in code length.
+The measured gain from real raster contexts is more informative than the apparent complexity of their rendered field.
+The following alternatives specify what would actually have to be built.
+
+### A · Autonomous field with an ordinary predictor
+
+Use the reference hue law or Triangle2 with public seed and known n.
+The emitted pair at a given n is determined.
+A separate rank symbol drives the arithmetic code.
+The decoder reads the rank and may sample the field as an independent witness.
+Time and extra space per symbol are O(1) beyond the old model.
+The known physical stream has conditional entropy zero given its state.
+It cannot distinguish two different source bytes at that same state.
+A target-dependent index, skip or timing gap is another encoded symbol.
+Reject any purported gain that disappears when those choices are included.
+
+### B · Selectable map codebook
+
+Publish K complete field recipes with immutable integer parameters.
+For a source choose j that minimizes `cost(j)+cost(body|j)`.
+Encode j in a specified fixed or prefix code and condition all subsequent states on it.
+The decoder loads exactly one recipe, verifies its ID and executes its deterministic inverse.
+A fixed codebook of 16 recipes costs four bits if packed, one byte in a byte-only header.
+If candidates are related only by hue translation and transport probabilities exactly, they are equivalent.
+Collapse aliases analytically before trying more recipes.
+A precomputed table learned from these four sources is target-specific until it is frozen and evaluated elsewhere.
+An out-of-class example can be uniformly bad for the entire library.
+Keep a codebook only if a smaller index and lower runtime outperform the paid continuous-family approximation.
+The proposed 32-bit design is a factored codebook with shared sufficient statistics.
+
+### C · Prefix-derived calibration
+
+Use the identical source grid and branch tests with a fixed initial pole or an explicitly defined prefix-derived pole.
+For every head branch and odds candidate maintain a positive integer expert weight.
+Predict the yes probability by the normalized weighted sum of the eight adjusted yes probabilities.
+Observe the branch, update expert weights by their probabilities of the actual outcome, and renormalize by a specified cumulative rule.
+A bounded fixed-share floor permits regime changes.
+One simple alternative selects the best conservative score from completed prefix blocks.
+Use fixed blocks of 1,024 decoded bytes for a first comparison and identity gains in the first block.
+Set the next gains using only completed blocks.
+Update a changing physical pole with a deterministic next-cycle interpolation and decode using that cycle's coordinate origin.
+Do not change the initial surface retrospectively.
+The decoder pays for the same learning tables as the encoder.
+Memory is constant in file length beyond the predictor, with a larger constant for full pole search.
+The exact probabilistic mixture has a simple prior regret expression. Rounding, forgetting and model switching alter it.
+Compare bootstrap loss, decoder cost and complete bytes against HAP.
+An alternating source with blocks out of phase can make delayed estimates harmful.
+Keep a prefix design only if it wins after the initial region and its decoder cost is acceptable.
+
+### D + H · Why the proposed design comes first
+
+The original rank model supplies probabilities in an order adapted to source context.
+The field representation groups candidates by a separately testable physical coordinate.
+The fit measures how costly each group is under that prior.
+The group influences the next interval before the symbol is known.
+The selected pair supplies the observation that determines the next byte and future state.
+The retained ordering within each group prevents broad sharing from discarding rank information.
+The representation and the assignment affect one cost objective.
+The exact numeric HAP counterpart is ordinary conditional categorical calibration.
+It is a legitimate compression mechanism even if its physical realization adds no incremental gain.
+The D branch is a distinct hypothesis because changing the transport changes the actual partitions.
+
+### E · Multi-cycle trajectory coding
+
+Let a finite state s include the phase class, allowed correction state and any remaining run length.
+Use an edge for each distinguishable legal control, and attach an ordered emission or a specified no-emission observation.
+Let `N_s(0)=1` and `N_s(k)=sum_e N_dest(e)(k−1)` when outgoing edges yield distinguishable next observations.
+Enumerate valid sequences by assigning each edge an interval of suffix counts.
+The decoder un-ranks the path by subtracting cumulative edge counts and updating state.
+Use arbitrary-width checked counts or a bounded length with an overflow proof.
+If two different edges emit the same label the recursion counts paths, possibly more than observable strings.
+Determinize the labeled automaton or charge the missing branch before evaluating capacity.
+With a finite distinguishable adjacency matrix M the growth rate of sufficiently long paths is governed by its reachable maximal spectral radius.
+Per-event capacity is at most the log of that rate under the corresponding state assumptions.
+Uncontrolled fixed timing has only one outgoing choice, giving zero input capacity.
+The controlled 256-outcome grid can already support eight bits at a fixed event.
+A path restriction can help only when it models a useful source law or reduces control overhead.
+A K-step optimization over |E| edges needs O(K·|E|) evaluations for a fixed Markov objective.
+Keeping all backpointers costs O(K·|S|) memory.
+If source model state differs by representation, that state also belongs in the search.
+Two equally cheap paths that lead to different unseen states are a direct counterexample to naive greedy inversion.
+Park until a short explicit graph beats simple run or residual coding after framing.
+
+### F · Sequence tokens and hierarchical fields
+
+Keep the verified six-byte pointer and successful carry.
+Introduce a prefix-decodable decision among literal and continuation.
+For continuation choose a bounded length and an identified earlier source interval.
+The pointer can be free only if a deterministic prefix rule selects it.
+Encode any alternative index, termination and length with their actual probabilities.
+The decoder reconstructs each covered byte and updates the original model in source order.
+It must enforce `j<i` and copy overlapping sequences one byte at a time.
+A token that covers L bytes needs a public clock interpretation.
+Either replay L legal cycles with deterministic controls or declare a different token-per-cycle experiment.
+One emission carrying an entire repeat still needs the repeat's address and length to be identifiable.
+Score the entire repeat against the sum of literal costs, including the lost opportunity to start a better repeat inside it.
+For fixed future predictor state, a shortest path over positions can compare optional tokens.
+A greedy longest match can lose when an inexpensive local repeat blocks a much larger one.
+Bound candidate count or maximum length to keep the first prototype linear in n for a fixed limit.
+Use a plain numeric continuation coder with identical candidate discovery as the control.
+Reject when the current carry already discounts the same events more cheaply.
+
+### G · Native Cadence coding
+
+An exact native coder needs an invertible state update and a defined byte output interface.
+For example let f(z)>0 be discrete cell widths summing to M and F(z) their cumulative start.
+In an unbounded state construction use `C(z,x)=M·floor(x/f(z))+F(z)+(x mod f(z))`.
+For a coded state y find z from `y mod M` in its unique cell.
+Then `x=f(z)·floor(y/M)+(y mod M)−F(z)`.
+This proves the symbolic inverse for a table with disjoint contiguous widths.
+It is an asymmetric numeral system expressed in field coordinates.
+A practical finite-state version must define renormalization thresholds, byte order, initial state, terminal state and short-input handling.
+The decoder needs distributions in forward prefix order.
+An encoder that pushes symbols in reverse may need to save or recompute the forward probability states.
+Storing 256 masses per symbol would overwhelm the current memory objective.
+A streaming alternative maps branch intervals directly to field sectors and keeps the current renormalization.
+With the same cuts this is an arithmetic code with a physical parameterization.
+Neither construction earns a new compression claim without a better model or a measured finite-format improvement.
+Keep a native coder only if it preserves exact reconstruction and improves either whole bytes or a separately stated physical implementation objective.
+
+### Assignment, harmonics and feedback
+
+For fixed costs c(u), minimizing `sum_z p(z)c(M(z))` over bijections pairs larger probabilities with smaller costs.
+If p1≥p2 and c1≤c2, swapping an inverted pairing saves `(p1−p2)(c2−c1)`.
+This exchange proves the sorted rule under this restrictive cost model.
+It explains why likelihood order is reasonable when a fixed control cost increases with distance.
+AFF-01 instead transports masses along with symbols.
+Then those costs are not fixed by distance, and the exchange argument cannot produce new entropy savings.
+If a control changes a future state, include the expected next-state cost in the objective.
+Use a small dynamic program only when the next state is observable and a real joint benefit has been located.
+A costly assignment solver at each byte is unjustified for a separable grouping test.
+
+A finite harmonic analysis can identify repeating predictive errors.
+Compute integer residuals `yM−p_fixed` by phase bucket and compare their signs on later inputs.
+Prioritize a period implied by the mechanism or file structure.
+An observed periodicity after many frequency trials is an exploratory lead.
+Selecting its period or origin using the current file costs bits.
+Even and odd components need not be independent.
+Test independence by comparing a joint conditional code with the sum of its component codes.
+The excess ideal cost of independent marginals under the true law is their conditional mutual information.
+Coupled oscillators add predictive power only if coupling changes the forecast for the next unknown event.
+Unobservable interior oscillation with an invariant terminal projection is an alias.
+An unstable recurrence that uses platform rounding or requires untransmitted phase resets is unsuitable.
+The present design has one bounded sign-sensitive transport and a controlled, exactly invertible observation.
+That gives it a clear stopping condition.
+
+## 17. What the monochrome pages teach us
+
+### Independently counted structure
+
+I matched the three packed payload hashes to the earlier page manifest.
+I also checked the three archived mode 5 packet hashes.
+Each page consists of 1,728 by 2,376 bits, exactly 513,216 bytes without a PBM header.
+I counted positions using the same 12-pixel causal stencil as the reference with out-of-image positions taken as zero.
+Two preceding rows contribute five neighbors each, offsets −2 through +2.
+The current row supplies only x−2 and x−1.
+A blank image row has every bit zero.
+A repeated row equals its immediately preceding row, including blank repeats.
+The first row is excluded from the repeat count.
+
+| Page | Total bits | One bits | Empty stencil | Ones after empty stencil | Blank rows | Repeated rows |
+|---|---:|---:|---:|---:|---:|---:|
+| PTT5 | 4,105,728 | 317,707 | 3,568,642 | 2,756 | 407 | 435 |
+| CCITT1 | 4,105,728 | 155,591 | 3,828,118 | 1,698 | 1,411 | 1,389 |
+| CCITT2 | 4,105,728 | 184,240 | 3,848,946 | 726 | 428 | 491 |
+| Total | 12,317,184 | 657,538 | 11,245,706 | 5,180 | 2,246 | 2,315 |
+
+About 91.30% of all pixel decisions have an empty stencil.
+The empirical one rate on those decisions is about 0.0461%.
+The empty-context sample contains enough rare transitions that forgetting too quickly can be expensive.
+This is a concrete property of the input, independent of the particular compressor.
+A general byte stream does not acquire this distribution merely by reshaping it.
+
+### What actually improved
+
+| Full-page packets | PTT5 | CCITT1 | CCITT2 | Total | Saved from previous row |
+|---|---:|---:|---:|---:|---:|
+| KB12 | 28,267 | 18,068 | 11,617 | 57,952 | — |
+| K8R2 mode 2 | 25,979 | 15,136 | 8,325 | 49,440 | 8,512 |
+| Mode 3 | 25,593 | 14,812 | 8,210 | 48,615 | 825 |
+| Mode 4 | 24,562 | 14,284 | 7,856 | 46,702 | 1,913 |
+| Mode 5 | 23,171 | 13,640 | 7,528 | 44,339 | 2,363 |
+
+The total 1,539,648→44,339 is a 97.1202% reduction of the packed payload.
+The long-memory first step supplied 8,512 of 13,613 saved bytes against KB12, about 62.53%.
+The archived comparison totals are gzip −9 at 106,971, zstd −19 at 86,590, zstd −22 at 86,425, LZMA2 at 79,964, JBIG1 at 49,269 and JBIG2 at 48,778.
+Those figures belong to their stored configurations.
+They are not general claims about all parameter settings or containers.
+A 98% size reduction on these exact inputs requires at most 30,792 total bytes.
+The gap is 13,547 bytes, roughly 30.55% of the current packets.
+Nothing in the ordinary-file seed analysis closes that gap.
+
+### How mode 5 works
+
+The zero stencil routes to 12 blank contexts.
+Run length is split below 8, below 32 and otherwise.
+One indicator tests preceding-row columns +3 through +16.
+A second looks upward in the same column three through eight rows away.
+The routine resets the row-start run to 32.
+These are past pixels even when a horizontal offset is positive on an earlier row.
+The blank counter cap is 16,384, allowing rare exceptions to stay visible longer.
+Nonzero contexts begin with 12 bits and add four neighbors.
+A 16-bit child estimate is refined from its parent.
+Eight further nearby pixels yield a 24-bit neighborhood ID.
+A multiplicative hash selects one of 65,536 entries.
+An ID mismatch resets the local slot instead of mixing unrelated neighborhoods.
+Child and extended counts have shorter memory, with the inherited eight-observation prior.
+The resulting bit event is directly arithmetic coded.
+No frustum emission stream appears in this specialized model.
+
+The old row-copy flag added 30 aggregate bytes in the long-memory combination.
+Repeated blank rows had already become inexpensive.
+The complementary pixel contexts showed different direction-dependent behavior.
+The two observations caution against adding redundant mechanisms or enforcing statistical symmetry just because the physical geometry is symmetric.
+
+### Later spatial field experiment
+
+Keep mode 5 as the intact predictor.
+Define events before each pixel as blank interior, blank near a prior edge, nonblank with matching left and above, or disagreement.
+Use only decoded neighbors and existing run state.
+Define the high-probability outcome by the existing bit mass, with a public tie rule.
+Fit a small binary odds adjustment in each regime using the same bound as section 10.
+One possible four-group model consumes 12 bits, rounded to two bytes per page under fixed byte framing.
+Compare it against the same four groups learned online without a seed.
+This would be a statistical calibration experiment.
+For a genuine wave test, transport the observed edge indicator from the preceding row along an orientation determined by already decoded pixels.
+Define the sign of motion from the causal left versus right support in previous rows.
+Compare it against the same model without transport and a mirrored sign control.
+A deterministic border policy must remove any read from the current row's future.
+A one-pixel-per-emission experiment requires a public binary control law and a separately timed physical path.
+A byte-per-emission version must combine all eight conditional pixel decisions in order.
+It cannot predict all eight at once using unknown future within-byte pixels.
+Reject the exercise if the spatial baseline wins or the extra physical law adds no independent value.
+Keep the existing packed raster profile unchanged during ordinary-file AFF-02.
+
+### Outstanding independent raster confirmation
+
+The historical frozen comparison is K8R2 mode 5 versus KB12, both complete.
+It calls for CCITT3 and CCITT4 in numeric order from the same specified collection.
+Use P4, width 1,728, height 2,376 and the exact 513,216-byte MSB-first payloads.
+Preserve the separate header if a future task requires whole-PBM file identity.
+The original goal requires both individual wins and at least 2% aggregate gain over KB12.
+No alternate images, favorable crop or replacement panel can satisfy that frozen objective.
+The previous acquisition failed during name resolution.
+No new acquisition or confirmation was attempted in this analysis.
+That pending comparison does not block the ordinary-byte study.
+A different future adaptive page model needs its own fresh evaluation against mode 5.
+
+## 18. Design review and failure recovery
+
+### Separate evidence levels
+
+| Claim class | Result | What would change it |
+|---|---|---|
+| Mathematical fact | A known one-to-one relabeling preserves conditional entropy | A many-to-one map would need a residual or a restricted domain |
+| Mathematical fact | A finite paid selector can correct a systematic modeling error repeatedly | No universal compression ratio follows |
+| Source fact | The saved physical AFF-01 call occurs after arithmetic slot selection | A future path with field-dependent probabilities would be different |
+| Verified saved evidence | 16 packet hashes, eight matched bodies and eight exact stored outputs | A manifest or input revision requires a new check |
+| Derived evidence | High-nibble conditional discrepancy on all four inputs | A new predictor or input changes the discrepancy |
+| Derived mathematical result | Conservative net log-loss bounds for the specified words | A different probability path invalidates the factorization |
+| Engineering choice | 16 cells per axis, eight odds indices and 16 fit bins | A new frozen trial may replace them |
+| Engineering choice | Four bytes per file and proposed K8RC IDs | A different format needs explicit accounting |
+| Research hypothesis | These mapped probabilities shrink actual complete packets | The first joint packet experiment |
+| Research hypothesis | Eight-cycle transport adds predictive value | Fresh matched wave, flat and no-D comparisons |
+| Speculation | A native physical coder could provide another useful implementation | Explicit state, finite renormalization and packet evidence |
+
+### First divergence guide
+
+| Symptom | Most informative check |
+|---|---|
+| All seeds differ | Verify the frozen source and input hashes, then mass totals |
+| Only carried contexts differ | Check carry before it is cleared and require exact prefix identity |
+| Only Kennedy differs | Verify likelihood slot versus original rank, gate origin and inner update |
+| Pole changes but first six gains match | Exclude b and condition on the observed A group before computing P |
+| Only D differs near turns | Use one-based n, folded f and Euclidean floor on signed values |
+| Physical endpoint is one cell off | Check half-up anchor rounding and the order of modulo reduction |
+| Body differs though ideal score agrees | Check likelihood survivor order, yes-bit convention, forced splits and midpoint |
+| Exact bytes but different body on re-encode | Check tie order and canonical re-encoding under the supplied word |
+| Compression improves even on random files by a large amount | Check source leakage, tag exclusion, packet length, output length and fallback |
+| Results look identical after every seed change | Check whether adjusted counts actually feed `Stream::symbol` |
+| Short file expands | Verify four-byte charge before raw choice, then startup and padding |
+| Long file has a seam in the field | Check whether lifts were wrapped independently or time reset |
+| Fast mode appears slower on every input | Separate fitting, candidate writing, decoding and canonical re-encoding times |
+
+If the analytic score is positive but the actual result is unexpectedly negative, compute just four counters.
+Record total neutral ideal loss, model gain, actual arithmetic bytes and total framing.
+If branch-level sums differ from the analytical estimate beyond rounding, compare the per-branch realized probability ratios.
+A shortfall of the true ideal gain below a rigorously computed lower bound indicates a bug or a changed model.
+A shortfall in emitted bytes versus ideal log loss is a finite-coder question.
+Inspect the last partial byte and interval cuts before changing the model.
+
+### Source-dependent map selection pitfalls
+
+A hash of a file makes a reproducible seed for the encoder. The decoder still needs that hash or a paid equivalent.
+A hash is unlikely to preserve the relevant prediction-error geometry.
+Nearest-color error is a visual objective. Its minimizer can be an expensive code.
+An identity code with a shorter trajectory can be just as expensive as a distant trajectory.
+A fixed random permutation can turn a structured rank distribution into difficult contexts.
+Searching a billion random rotations cannot repair a probability graph that ignores the field.
+Training only on the four files and embedding their map choices in the executable launders side information into the decoder.
+A full-content fit is legitimate here precisely because the chosen word is transmitted every time.
+A decoder can evaluate an alternate prefix under that word without access to the original fitting process.
+This is the distinction that protects the standalone reconstruction requirement.
+
+### Parameter identifiability
+
+Observe only phase-equivalence classes after projection onto the legal endpoints and quantizer.
+Count two recipes as equivalent for coding only if their conditional distributions and future observable transitions agree on all reachable histories.
+Identical colors for a short prefix are insufficient.
+A parameter with no visited conditional observations selects its lowest index by the tie rule.
+A pole absent from all relevant survivor sets cannot earn a P gain.
+It may still affect the initial visible field and, if removed later, the D eligibility.
+Changing both spatial origins equally can cancel in the difference predicate.
+The fitted gain parameters are more observable through probability changes than through rendered RGB.
+The nominal 32-bit field does not imply 2³² distinguishable probability laws on a short file.
+If later evidence demonstrates widespread unused parameters, compare an honest shorter recipe, including its length marker.
+
+## 19. Recommended sequence beyond the next session
+
+| Stage | Work | Exit condition |
+|---|---|---|
+| AFF-01 | Preserve reversible bridge and numeric controls | Already demonstrated on development files |
+| AFF-02a | Reproduce raw forecasts and conservative word fit | Exact frozen word and component agreement |
+| AFF-02b | Build complete HAP packets and independent decoder | Exact I/O, full ledger, no hidden state |
+| AFF-02c | Crossed controls and fitted selector | Classify actual HAP advantage against stronger baseline |
+| AFF-03 | One folded eight-cycle term and flat control | Measurable incremental value or explicit retirement |
+| AFF-04 | Compare a causal no-word learner | Evidence that the paid fit remains useful or can be replaced |
+| AFF-05 | Repeat-token or bounded trajectory study | Limited graph or prefix code with complete path cost |
+| AFF-06 | Spatial experiment after frozen raster confirmation work | Additional value against actual mode 5 |
+| AFF-07 | Native coding only with a concrete inverse | Finite-state proof, complete packet and fair comparison |
+| AFF-08 | Independent replication of the strongest frozen design | Predeclared panel, full ledger and recorded exceptions |
+
+The sequence is conditional.
+Do not start every stage in the same session.
+Independent validation is also required before promoting any earlier claim beyond development.
+A useful first stopping point is a single complete mode 40 packet recovered in a separate process, followed immediately by the four-file selector when correct.
+If time permits only one experiment, implement HAP before changing the wave.
+A heat map or animation can follow a verified physical trajectory.
+Nothing about visual appearance is an acceptance gate for compressed size.
+
+## 20. Final recommendation for the project
+
+Keep the ordinary prefix model as the source of local information.
+Expose that information as a changing distribution over candidate ordered pairs.
+Use the seed to correct repeated, measurable biases in those probabilities.
+Keep all unknown outcomes in the arithmetic body.
+Let the field evolve through a bounded interpolation between reachable color targets.
+Preserve the geometry and legal times independently of the statistical choices.
+
+There are two distinct scientific questions.
+Can a source-selected map and a short description help the existing predictor compress?
+The frozen probability traces give a positive mathematical reason to try.
+Can the original motion law supply a predictive advantage beyond equally funded numerical alternatives?
+The current evidence remains weak.
+The fitted wave increment is small and the relevant comparisons have yet to be serialized.
+The project can answer both questions without another broad parameter sweep.
+
+The immediate deliverable for the next session is an inspectable pair of files, a complete seeded packet and its exact independent reconstruction.
+The next decision rests on complete bytes, per-file outcomes, a numerical twin and a matched alternative.
+Preserve the formulas and the negative controls even if the first packet misses the goal.
+
+---
+
+## Appendix A · Reproduce the mathematical review
+
+The companion kit includes two Rust diagnostic tails and their Bash assembly scripts.
+The unmodified historical codec, manifests, protocol, results and Cargo files are in `reference/`.
+The kit does not include the user's source inputs, packet corpus, compiler cache or executable binaries.
+The saved local AFF evidence path in section 3 supplies packet and input bytes for an optional full replay.
+The recorded tables and scripts permit review without that directory.
+The new Rust code is an analysis harness. Keep the original CLI for production checks.
+Use it only with the trusted, integrity-checked evidence.
+It omits the full parser, canonical re-encoding and ordinary production error handling.
+
+### Running the two diagnostics
+
+From the extracted `AFF02` directory use Bash on the original machine.
+The scripts create distinct temporary Cargo directories and print one digest each.
+The folder's name is shown in that digest line.
+The offline builds require the cached crates corresponding to the preserved lockfile.
+If reusing the same machine, the two expected outputs have already been generated.
+The second script alone is sufficient to verify the fitted words.
+
+```bash
+set -euo pipefail
+shasum -a 256 -c SHA256SUMS >/dev/null
+e="$HOME/K8DNZ-evidence/k8aff01.z5Pv2F7O"
+(cd "$e" && shasum -a 256 -c source.sha256 && shasum -a 256 -c input.sha256)
+bash run-audit.sh
+bash run-fit.sh
+```
+
+The audit script makes a scratch copy of the relevant stored reader functions and adds observations immediately after slot decoding.
+The fit script observes the same data at the same boundary.
+The exact source hash guard is important because the small assembly steps use line addresses.
+These scripts have been run against the evidence version named above.
+They never modify that version.
+The comparison with the source file in each diagnostic occurs after the complete output is reconstructed and checked against the stored tag.
+The future production decoder must have no source comparison path.
+Keep comparisons external to the production program.
+
+### Audit table contract
+
+The raw `moments.tsv` file has no header and contains 640 rows.
+The table retains the integer sums to avoid rounding disagreements.
+The columns are packet filename, scope, event, eligible count, observed yes count, summed upper forecasts in Q24 and a variance diagnostic in Q24.
+For a conditional probability p the stored u is `ceil(p·2^24)`.
+The last column sums `floor(u(2^24−u)/2^24)`.
+It measures forecast dispersion on a conventional Bernoulli scale and does not correct for correlated observations.
+Dividing the upper sum by 2²⁴ is within N/2²⁴ of the actual total.
+The sections above round these expectations to one decimal.
+Scope 0 covers all eligible positions.
+Scopes 1, 2 and 3 mean absent, fresh and carried respectively.
+They correspond to gain indices k=0, 1 and 2.
+Scope zero should equal the sum of the other scopes for every count and fixed-point sum.
+
+| Event label | Population | Positive condition |
+|---|---|---|
+| hit | All | Actual byte equals promoted b |
+| sameA | Miss | Upper nibble equals b's |
+| sameC | Miss | Lower nibble equals b's |
+| slot0 | All | The original likelihood slot is zero |
+| space | All | Literal 32 |
+| zero | All | Literal zero |
+| prev | History present | Previous byte repeated |
+| spaceAfterA | Miss, observed A group contains 32 | Literal 32 |
+| zeroAfterA | Miss, observed A group contains zero | Literal zero |
+| lag8D | Eligible miss after A, at least eight prior | Same difference as the old byte |
+| wave8D | Same stage with a nontrivial folded test | Transported difference agrees |
+| lag8A | Eligible miss after A and lag available | Previous eighth high nibble |
+| wave8A | Same stage | Transported high nibble |
+| lag8C | Eligible miss after A and lag available | Previous eighth low nibble |
+| wave8C | Same stage | Transported low nibble |
+| common | Eligible miss after A | Both offsets from b agree |
+| opposite | Eligible miss after A | Both offsets from b sum to zero modulo 16 |
+| prevA | Miss and history present | Same upper nibble as preceding byte |
+| prevC | Miss and history present | Same lower nibble as preceding byte |
+| topA | All | Same upper nibble as b, including exact hits |
+
+Forced and impossible events are omitted from these diagnostic populations.
+The audit's lag and wave moments are measured before a fitted P exclusion.
+They are screening diagnostics. The fitter recomputes D **after** removing each candidate P.
+Do not sum overlapping diagnostic rows or use the standalone wave moment as a claim of incremental gain.
+
+### Fitted score table contract
+
+The raw `bounds.tsv` file is headerless with 24 rows.
+Its columns are packet name, family, hexadecimal seed, head score, pole score, D score, sum and floor of net bits.
+The four score columns are signed Q28 values.
+For each row the head, pole and D columns must sum exactly to the total.
+Subtract 32 bits once per file, including a seeded profile with inactive D.
+Aggregate Q28 scores first if reporting fractional totals.
+Summing the four individual floors may differ by up to three bits from flooring their sum.
+No integrity, length or header difference beyond the new four bytes is assumed in that calculation.
+The actual K8RC measurement remains mandatory.
+The two diagnostics are independent of any proposed K8RC packet code.
+
+### Working kit contents
+
+| Path inside AFF02 | Purpose |
+|---|---|
+| `K8DNZ_AFF02_Seed_Handoff.md` | Complete instructions and derivations |
+| `START.md` | Short handoff for the next implementation session |
+| `reference/codec_rb.rs` | Frozen K8RB program, unchanged |
+| `reference/Cargo.toml` and `reference/Cargo.lock` | Original offline dependency contract |
+| `reference/source.sha256` and `reference/input.sha256` | Evidence identity |
+| `reference/packets.tsv` and `reference/results.tsv` | Old proof and sizes |
+| `reference/protocol.txt` | Original gate and control definitions |
+| `audit.rs` and `run-audit.sh` | Recreate the descriptive probability table |
+| `fit.rs` and `run-fit.sh` | Recreate the conservative scores |
+| `moments.tsv` and `bounds.tsv` | Exact observed outputs |
+| `SHA256SUMS` | Integrity record for the extracted files |
+
+Appendix B includes the full diagnostic source as an alternative to unpacking those particular files.
+The assembly scripts read the frozen program directly.
+Appendix C gives a compact numerical cross-check.
+
+## Appendix B · Complete analysis sources
+
+### B1 · Integer fit and exact parameter search for the lower score
+
+Save as `fit.rs` in the same directory as the other analysis files.
+
+```rust
+const BINS:usize=16;
+const U:u64=1<<24;
+const S:i64=1<<28;
+const RAT:[(u64,u64);8]=[(1,1),(9,8),(5,4),(3,2),(2,1),(3,1),(4,5),(1,2)];
+fn lower(n:u64,d:u64)->i64 {
+    assert!(n>0 && d>0);
+    let mut a=u128::from(n);
+    let mut b=u128::from(d);
+    let mut e=0i64;
+    while a<b {a*=2;e-=1}
+    while a>=2*b {b*=2;e+=1}
+    let mut z=(a<<60)/b;
+    let mut v=e*S;
+    for k in (0..28).rev(){
+        z=z*z>>60;
+        if z>=2u128<<60 {
+            z>>=1;
+            v+=1i64<<k;
+        }
+    }
+    v
+}
+
+#[derive(Default,Clone,Copy)]
+struct Bin {
+    n:u64,
+    y:u64,
+    upper:u64,
+}
+#[derive(Default,Clone,Copy)]
+struct Score([Bin;BINS]);
+impl Score {
+    fn add(&mut self,numer:u64,total:u64,yes:bool) {
+        if numer==0 || numer==total {assert_eq!(yes,numer==total);return}
+        assert!(numer<total && total<=U);
+        let j=(numer*BINS as u64/total) as usize;
+        let b=&mut self.0[j];
+        b.n+=1;
+        b.y+=u64::from(yes);
+        b.upper+=(numer*U+total-1)/total;
+    }
+    fn best(&self)->(u32,i64) {
+        let mut best=(0,0);
+        for j in 1..8 {
+            let (a,b)=RAT[j];
+            let mut g=0i64;
+            for &Bin{n,y,upper} in &self.0 {
+                if n==0 {continue}
+                let v=if a>b {upper} else {upper.saturating_sub(n)};
+                let denom=b*n*U;
+                let numer=a*v+b*(n*U-v);
+                g+=y as i64*lower(a,b)-n as i64*(lower(numer,denom)+2);
+            }
+            if g>best.1 {best=(j as u32,g)}
+        }
+        best
+    }
+}
+
+struct Fit {
+    head:[Score;6],
+    pole:Vec<Score>,
+    wave:Vec<Score>,
+    flat:Vec<Score>,
+}
+impl Fit {
+    fn new()->Self {
+        Self {
+            head:[Score::default();6],
+            pole:vec![Score::default();256],
+            wave:vec![Score::default();256],
+            flat:vec![Score::default();256],
+        }
+    }
+    fn read(&mut self,history:&[u8],order:&[u8;256],slot:u8,
+            ranked:&[u8;256],mass:&[u32;256],found:bool,carried:bool) {
+        let i=history.len();
+        let b=order[0] as usize;
+        let x=order[ranked[slot as usize] as usize] as usize;
+        let mut m=[0u64;256];
+        for j in 0..256 {
+            m[order[ranked[j] as usize] as usize]=u64::from(mass[j]);
+        }
+        let t=m.iter().sum::<u64>();
+        let k=if carried {2} else if found {1} else {0};
+        self.head[k].add(m[b],t,x==b);
+        if x==b {return}
+        let a=x/16==b/16;
+        let same=m[b/16*16..b/16*16+16].iter().sum::<u64>()-m[b];
+        self.head[3+k].add(same,t-m[b],a);
+        let in_group=|p:usize|p!=b && (p/16==b/16)==a;
+        let group=if a {same} else {t-m[b]-same};
+        let diff=|p:usize|(16+p/16-p%16)%16;
+        let tri=|n:usize|(n%256).min(256-n%256) as i32;
+        let mut targets=[0usize;2];
+        let mut mass_d=[0u64;2];
+        if i>=8 {
+            let delta=tri(i+1)-tri(i-7);
+            let shift=(4+delta).div_euclid(8)-(4-delta).div_euclid(8);
+            let old=diff(history[i-8] as usize);
+            targets=[(old as i32+shift).rem_euclid(16) as usize,old];
+            for p in 0..256 {
+                if in_group(p) {
+                    for j in 0..2 {
+                        if diff(p)==targets[j] {mass_d[j]+=m[p]}
+                    }
+                }
+            }
+        }
+        for p in 0..256 {
+            let v=if in_group(p) {m[p]} else {0};
+            if v!=0 {self.pole[p].add(v,group,p==x)}
+            if i<8 || p==x {continue}
+            for j in 0..2 {
+                let d=mass_d[j]-if diff(p)==targets[j] {v} else {0};
+                let row=if j==0 {&mut self.wave[p]} else {&mut self.flat[p]};
+                row.add(d,group-v,diff(x)==targets[j]);
+            }
+        }
+    }
+    fn report(&self,tag:&str) {
+        let mut head=0;
+        let mut g=0;
+        for (k,h) in self.head.iter().enumerate() {
+            let (j,v)=h.best();
+            head|=j<<(21-3*k);
+            g+=v;
+        }
+        for (label,aux) in [("HAP",None),("wave",Some(&self.wave)),("flat",Some(&self.flat))] {
+            let mut best=(0u32,-1i64,0i64,0i64);
+            for p in 0..256 {
+                let (j,v)=self.pole[p].best();
+                let (l,w)=aux.map_or((0,0),|q|q[p].best());
+                let seed=((p as u32)<<24)|head|(j<<3)|l;
+                if g+v+w>best.1 {best=(seed,g+v+w,v,w)}
+            }
+            let (seed,bound,pole,extra)=best;
+            println!("{tag}\t{label}\t{seed:08X}\t{g}\t{pole}\t{extra}\t{bound}\t{}",
+                     bound/S-32);
+        }
+    }
+}
+fn main(){
+    let mut args=std::env::args().skip(1);
+    while let Some(path)=args.next(){
+        let packet=std::fs::read(&path).unwrap();
+        let mode=packet[4];
+        assert!(matches!(mode,35|37));
+        assert_eq!(&packet[..4],MAGIC);
+        let n=u32::from_be_bytes(packet[5..9].try_into().unwrap()) as usize;
+        assert!((1..=SMALL).contains(&n));
+        let end=packet.len()-TAG;
+        let body=&packet[HEADER..end];
+        let mut s=Stream::new(Some(body)).unwrap();
+        let mut x=vec![0;n];
+        let mut rows=Fit::new();
+        mix_bytes_mode(&mut s,&mut x,mode,&mut rows).unwrap();
+        assert_eq!(digest(&packet[..end],&x),&packet[end..]);
+        assert_eq!(std::fs::read(args.next().unwrap()).unwrap(),x);
+        let label=path.split('/').last().unwrap();
+        rows.report(label);
+    }
+}
+```
+
+### B2 · Assemble the fitting reader against frozen K8RB
+
+Save as `run-fit.sh` in the same directory as the other analysis files.
+
+```bash
+set -euo pipefail
+e="$HOME/K8DNZ-evidence/k8aff01.z5Pv2F7O"
+src="$(cd "$e" && pwd)/codec_rb.rs"
+test "$(shasum -a 256 "$src" | cut -d' ' -f1)" = 72ae2d9f47d8bcceb9c15e93b03cb02885442fe28c909a8e09fefba333966f21
+d="$(mktemp -d "${TMPDIR:-/tmp}/aff-read.XXXXXX")"
+cp "$e/Cargo.toml" "$e/Cargo.lock" "$d/"
+sed -e '247,272d;282,348d;783,786d;847,875d;1048,$d' -e '787s/mode: u8/mode: u8, stats: \&mut Fit/' -e '814i\
+        let carried = candidate.is_some() \&\& candidate == carry;
+' -e '825s/target, i/target, i, \&x[..i], \&order, candidate.is_some(), carried, stats/' -e '1022s/i: usize/i: usize, prefix:\&[u8], order:\&[u8;256], cand:bool,carried:bool,stats:\&mut Fit/' -e '1035i\
+            stats.read(prefix,order,slot,\&ranked,\&mass,cand,carried);
+' -e '1039c\
+            let slot=aff_code_mass(s, \&p, want)?; stats.read(prefix,order,slot,\&ranked,\&p,cand,carried);slot
+' "$src" > "$d/codec_rb.rs"
+cat fit.rs >> "$d/codec_rb.rs"
+args=()
+for file in Genesis1.txt alice29.txt fields.c kennedy.xls; do
+    for mode in 35 37; do
+        args+=("$e/packets/$file.$mode" "$e/input/$file")
+    done
+done
+(cd "$d" && RUSTFLAGS="-A dead_code -A unused_imports -A unused_variables" cargo build --quiet --locked --offline --release)
+"$d/target/release/codec_rb" "${args[@]}" > "$d/bounds.tsv"
+shasum -a 256 "$d/bounds.tsv"
+```
+
+### B3 · Conditional event measurements
+
+Save as `audit.rs` in the same directory as the other analysis files.
+
+```rust
+#[derive(Clone,Copy,Default)]
+struct Moment {
+    n:u64,
+    yes:u64,
+    upper:u64,
+    variance:u64,
+}
+
+const UNIT:u64 = 1 << 24;
+
+impl Moment {
+    fn see(&mut self, y:bool, v:u64, t:u64) {
+        assert!(v<=t && t>0);
+        let p=(UNIT*v+t-1)/t;
+        self.n+=1;
+        self.yes+=u64::from(y);
+        self.upper+=p;
+        self.variance+=p*(UNIT-p)/UNIT;
+    }
+}
+
+const EVENTS:[&str;20]=[
+    "hit","sameA","sameC","slot0","space","zero","prev",
+    "spaceAfterA","zeroAfterA","lag8D","wave8D",
+    "lag8A","wave8A","lag8C","wave8C","common","opposite",
+    "prevA","prevC","topA",
+];
+
+fn tri(i:usize)->i32 {
+    let r=(i%256) as i32;
+    r.min(256-r)
+}
+
+fn audit(
+    i:usize, history:&[u8], order:&[u8;256], slot:u8,
+    ranked:&[u8;256], mass:&[u32;256], found:bool, carried:bool,
+    stats:&mut [[Moment;20];4],
+) {
+    let b=order[0];
+    let y=order[ranked[slot as usize] as usize];
+    let prev=history.last().copied().unwrap_or(0);
+    let lag=if i>=8 {history[i-8]} else {0};
+    let turn=if i>=8 {tri(i+1)-tri(i-7)} else {0};
+    let shift_a=(turn+4).div_euclid(8);
+    let shift_c=(4-turn).div_euclid(8);
+    let diff=|x:u8| (i32::from(x/16)-i32::from(x%16)).rem_euclid(16);
+    let tests=|x:u8| {
+        let a=(i32::from(x/16)-i32::from(lag/16)).rem_euclid(16);
+        let c=(i32::from(x%16)-i32::from(lag%16)).rem_euclid(16);
+        let da=(16+x/16-b/16)%16;
+        let dc=(16+x%16-b%16)%16;
+        [
+            x==b, da==0, dc==0, x==order[ranked[0] as usize],
+            x==32, x==0, x==prev, x==32, x==0,
+            diff(x)==diff(lag),
+            diff(x)==(diff(lag)+shift_a-shift_c).rem_euclid(16),
+            a==0, a==shift_a.rem_euclid(16),
+            c==0, c==shift_c.rem_euclid(16),
+            da==dc, da+dc==16,
+            x/16==prev/16, x%16==prev%16, da==0,
+        ]
+    };
+    let seen=tests(y);
+    let mut v=[0u64;20];
+    let mut t=[0u64;20];
+    for (j,&r) in ranked.iter().enumerate() {
+        let x=order[r as usize];
+        let take=tests(x);
+        let m=u64::from(mass[j]);
+        for k in 0..20 {
+            let eligible=match k {
+                1|2|17|18=>x!=b,
+                7..=16=>x!=b && take[1]==seen[1],
+                _=>true,
+            };
+            if eligible {
+                t[k]+=m;
+                if take[k] {v[k]+=m;}
+            }
+        }
+    }
+    for k in 0..20 {
+        if y==b && matches!(k,1|2|7..=18) {continue}
+        if i==0 && matches!(k,6|17|18) {continue}
+        if i<8 && matches!(k,9..=14) {continue}
+        if v[k]==0 || v[k]==t[k] {continue}
+        for scope in [0,if carried {3} else if found {2} else {1}] {
+            stats[scope][k].see(seen[k],v[k],t[k]);
+        }
+    }
+}
+
+fn main(){
+    let mut args=std::env::args().skip(1);
+    while let Some(path)=args.next(){
+        let packet=std::fs::read(&path).unwrap();
+        let mode=packet[4];
+        assert!(matches!(mode,35|37));
+        assert_eq!(&packet[..4],MAGIC);
+        let n=u32::from_be_bytes(packet[5..9].try_into().unwrap()) as usize;
+        assert!((1..=SMALL).contains(&n));
+        let end=packet.len()-TAG;
+        let body=&packet[HEADER..end];
+        let mut s=Stream::new(Some(body)).unwrap();
+        let mut x=vec![0;n];
+        let mut rows=[[Moment::default();20];4];
+        mix_bytes_mode(&mut s,&mut x,mode,&mut rows).unwrap();
+        assert_eq!(digest(&packet[..end],&x),&packet[end..]);
+        assert_eq!(std::fs::read(args.next().unwrap()).unwrap(),x);
+        let label=path.split('/').last().unwrap();
+        for (k,row) in rows.iter().enumerate(){
+            for (j,d) in row.iter().enumerate(){
+                println!("{}\t{}\t{}\t{}\t{}\t{}\t{}",
+                    label,k,EVENTS[j],d.n,d.yes,d.upper,d.variance);
+            }
+        }
+    }
+}
+```
+
+### B4 · Assemble the descriptive reader
+
+Save as `run-audit.sh` in the same directory as the other analysis files.
+
+```bash
+set -euo pipefail
+e="$HOME/K8DNZ-evidence/k8aff01.z5Pv2F7O"
+src="$(cd "$e" && pwd)/codec_rb.rs"
+test "$(shasum -a 256 "$src" | cut -d' ' -f1)" = 72ae2d9f47d8bcceb9c15e93b03cb02885442fe28c909a8e09fefba333966f21
+d="$(mktemp -d "${TMPDIR:-/tmp}/aff-read.XXXXXX")"
+cp "$e/Cargo.toml" "$e/Cargo.lock" "$d/"
+sed -e '247,272d;282,348d;783,786d;847,875d;1048,$d' -e '787s/mode: u8/mode: u8, stats: \&mut [[Moment;20];4]/' -e '814i\
+        let carried = candidate.is_some() \&\& candidate == carry;
+' -e '825s/target, i/target, i, \&x[..i], \&order, candidate.is_some(), carried, stats/' -e '1022s/i: usize/i: usize, prefix:\&[u8], order:\&[u8;256], cand:bool,carried:bool,stats:\&mut [[Moment;20];4]/' -e '1035i\
+            audit(i,prefix,order,slot,\&ranked,\&mass,cand,carried,stats);
+' -e '1039c\
+            let slot=aff_code_mass(s, \&p, want)?; audit(i,prefix,order,slot,\&ranked,\&p,cand,carried,stats);slot
+' "$src" > "$d/codec_rb.rs"
+cat audit.rs >> "$d/codec_rb.rs"
+args=()
+for file in Genesis1.txt alice29.txt fields.c kennedy.xls; do
+    for mode in 35 37; do
+        args+=("$e/packets/$file.$mode" "$e/input/$file")
+    done
+done
+(cd "$d" && RUSTFLAGS="-A dead_code -A unused_imports" cargo build --quiet --locked --offline --release)
+"$d/target/release/codec_rb" "${args[@]}" > "$d/moments.tsv"
+shasum -a 256 "$d/moments.tsv"
+```
+
+## Appendix C · Numerical cross-checks
+
+### C1 · Exact Q28 score ledger
+
+These are integer score units. Divide by 268,435,456 for bits. Net floor subtracts 32 bits per file.
+
+| Packet | Profile | Seed | H and A | Pole | D | Gross | Net floor in bits |
+|---|---|---|---:|---:|---:|---:|---:|
+| Genesis1.txt.35 | HAP | `2005B8E8` | 21038642519 | 18961408996 | 0 | 40000051515 | 117 |
+| Genesis1.txt.35 | wave | `2005B8EE` | 21038642519 | 18961408996 | 306653367 | 40306704882 | 118 |
+| Genesis1.txt.35 | flat | `2005B8E8` | 21038642519 | 18961408996 | 0 | 40000051515 | 117 |
+| Genesis1.txt.37 | HAP | `2005B8E8` | 21832054903 | 19061382886 | 0 | 40893437789 | 120 |
+| Genesis1.txt.37 | wave | `2005B8EE` | 21832054903 | 19061382886 | 323834105 | 41217271894 | 121 |
+| Genesis1.txt.37 | flat | `2005B8E8` | 21832054903 | 19061382886 | 0 | 40893437789 | 120 |
+| alice29.txt.35 | HAP | `200936E0` | 202596992928 | 213910085518 | 0 | 416507078446 | 1519 |
+| alice29.txt.35 | wave | `200936E0` | 202596992928 | 213910085518 | 0 | 416507078446 | 1519 |
+| alice29.txt.35 | flat | `200936E0` | 202596992928 | 213910085518 | 0 | 416507078446 | 1519 |
+| alice29.txt.37 | HAP | `200936E0` | 215439296550 | 216144621663 | 0 | 431583918213 | 1575 |
+| alice29.txt.37 | wave | `200936E0` | 215439296550 | 216144621663 | 0 | 431583918213 | 1575 |
+| alice29.txt.37 | flat | `200936E1` | 215439296550 | 216144621663 | 47705802 | 431631624015 | 1575 |
+| fields.c.35 | HAP | `2029B728` | 54115089327 | 44983973606 | 0 | 99099062933 | 337 |
+| fields.c.35 | wave | `2029B728` | 54115089327 | 44983973606 | 0 | 99099062933 | 337 |
+| fields.c.35 | flat | `2029B728` | 54115089327 | 44983973606 | 0 | 99099062933 | 337 |
+| fields.c.37 | HAP | `2029B728` | 55069823013 | 46106406501 | 0 | 101176229514 | 344 |
+| fields.c.37 | wave | `2029B728` | 55069823013 | 46106406501 | 0 | 101176229514 | 344 |
+| fields.c.37 | flat | `2029B728` | 55069823013 | 46106406501 | 0 | 101176229514 | 344 |
+| kennedy.xls.35 | HAP | `01ACCB78` | 1274453562737 | 76219673147 | 0 | 1350673235884 | 4999 |
+| kennedy.xls.35 | wave | `01ACCB7B` | 1274453562737 | 76219673147 | 7272556018 | 1357945791902 | 5026 |
+| kennedy.xls.35 | flat | `01ACCB78` | 1274453562737 | 76219673147 | 0 | 1350673235884 | 4999 |
+| kennedy.xls.37 | HAP | `01A54B78` | 1058950280263 | 68653439095 | 0 | 1127603719358 | 4168 |
+| kennedy.xls.37 | wave | `01A54B7B` | 1058950280263 | 68653439095 | 7523674057 | 1135127393415 | 4196 |
+| kennedy.xls.37 | flat | `01A54B78` | 1058950280263 | 68653439095 | 0 | 1127603719358 | 4168 |
+
+### C2 · Which evidence changes between the two priors?
+
+The two priors reconstruct the same source and history, so each observed count below is shared.
+Forecast totals are sums of conditional probabilities, rounded only here to two decimals.
+The final column is the signed observed count minus the calibrated forecast total.
+Scopes distinguish a fresh verified match from an accepted continuation.
+All rows below use source-coordinate events, which makes them comparable even when slot ordering changes.
+Interpret any conditional pole events at this stage as hypothetical singleton decisions.
+The pole candidates in the diagnostic table do not limit the 256 choices in the fit.
+
+#### Genesis1.txt
+
+| Scope | Event | Eligible | Observed | Expected 35 | Expected 37 | Observed − 37 |
+|---|---|---:|---:|---:|---:|---:|
+| All | hit | 4201 | 2866 | 2715.52 | 2717.69 | 148.31 |
+| All | sameA | 1335 | 560 | 454.40 | 452.67 | 107.33 |
+| All | sameC | 1335 | 42 | 50.59 | 50.60 | -8.60 |
+| All | space | 4201 | 797 | 613.14 | 612.89 | 184.11 |
+| All | zero | 4201 | 0 | 0.75 | 0.79 | -0.79 |
+| All | prev | 4200 | 80 | 109.09 | 108.63 | -28.63 |
+| All | spaceAfterA | 683 | 140 | 66.94 | 66.73 | 73.27 |
+| All | zeroAfterA | 766 | 0 | 0.54 | 0.57 | -0.57 |
+| All | lag8D | 1282 | 127 | 115.02 | 114.66 | 12.34 |
+| All | wave8D | 1298 | 75 | 86.35 | 86.56 | -11.56 |
+| All | lag8A | 530 | 250 | 218.95 | 218.18 | 31.82 |
+| All | wave8A | 646 | 96 | 111.94 | 111.61 | -15.61 |
+| All | lag8C | 1282 | 100 | 90.88 | 90.93 | 9.07 |
+| All | wave8C | 1296 | 79 | 89.12 | 89.04 | -10.04 |
+| All | common | 775 | 60 | 57.43 | 57.49 | 2.51 |
+| All | opposite | 775 | 48 | 56.56 | 56.41 | -8.41 |
+| All | prevA | 1334 | 364 | 347.46 | 346.70 | 17.30 |
+| All | prevC | 1334 | 34 | 71.76 | 71.75 | -37.75 |
+| All | topA | 4201 | 3426 | 3201.37 | 3200.68 | 225.32 |
+| Absent | hit | 1894 | 976 | 961.74 | 968.22 | 7.78 |
+| Absent | sameA | 918 | 370 | 303.74 | 302.57 | 67.43 |
+| Absent | sameC | 918 | 30 | 34.79 | 34.81 | -4.81 |
+| Absent | spaceAfterA | 455 | 109 | 42.76 | 42.57 | 66.43 |
+| Absent | zeroAfterA | 541 | 0 | 0.45 | 0.46 | -0.46 |
+| Fresh | hit | 418 | 293 | 286.97 | 286.20 | 6.80 |
+| Fresh | sameA | 125 | 62 | 45.27 | 45.14 | 16.86 |
+| Fresh | sameC | 125 | 2 | 3.52 | 3.56 | -1.56 |
+| Fresh | spaceAfterA | 58 | 5 | 4.67 | 4.72 | 0.28 |
+| Fresh | zeroAfterA | 61 | 0 | 0.03 | 0.03 | -0.03 |
+| Carried | hit | 1889 | 1597 | 1466.81 | 1463.27 | 133.73 |
+| Carried | sameA | 292 | 128 | 105.39 | 104.96 | 23.04 |
+| Carried | sameC | 292 | 10 | 12.27 | 12.23 | -2.23 |
+| Carried | spaceAfterA | 170 | 26 | 19.51 | 19.44 | 6.56 |
+| Carried | zeroAfterA | 164 | 0 | 0.07 | 0.08 | -0.08 |
+
+#### alice29.txt
+
+| Scope | Event | Eligible | Observed | Expected 35 | Expected 37 | Observed − 37 |
+|---|---|---:|---:|---:|---:|---:|
+| All | hit | 65536 | 34192 | 32809.75 | 32883.96 | 1308.04 |
+| All | sameA | 31344 | 13709 | 11605.38 | 11589.90 | 2119.10 |
+| All | sameC | 31344 | 999 | 1133.54 | 1135.03 | -136.03 |
+| All | space | 65536 | 13064 | 8852.85 | 8850.62 | 4213.38 |
+| All | zero | 65536 | 0 | 1.30 | 1.45 | -1.45 |
+| All | prev | 65535 | 3627 | 3236.82 | 3229.14 | 397.86 |
+| All | spaceAfterA | 15658 | 3310 | 2034.62 | 2026.01 | 1283.99 |
+| All | zeroAfterA | 16569 | 0 | 0.88 | 0.98 | -0.98 |
+| All | lag8D | 30127 | 3115 | 2763.85 | 2760.48 | 354.52 |
+| All | wave8D | 30469 | 2193 | 2183.82 | 2183.33 | 9.67 |
+| All | lag8A | 12559 | 5284 | 5090.04 | 5085.89 | 198.11 |
+| All | wave8A | 15312 | 2417 | 2349.11 | 2348.24 | 68.76 |
+| All | lag8C | 30297 | 2590 | 2406.44 | 2403.32 | 186.68 |
+| All | wave8C | 30466 | 2118 | 2084.23 | 2083.95 | 34.05 |
+| All | common | 17635 | 991 | 1130.43 | 1130.33 | -139.33 |
+| All | opposite | 17635 | 1064 | 1069.98 | 1070.54 | -6.54 |
+| All | prevA | 31343 | 8831 | 8519.78 | 8514.98 | 316.02 |
+| All | prevC | 31343 | 1211 | 1513.61 | 1515.22 | -304.22 |
+| All | topA | 65536 | 47901 | 44765.60 | 44800.40 | 3100.60 |
+| Absent | hit | 33848 | 14497 | 14593.70 | 14794.87 | -297.87 |
+| Absent | sameA | 19351 | 8363 | 7108.11 | 7104.29 | 1258.71 |
+| Absent | sameC | 19351 | 656 | 707.57 | 707.95 | -51.95 |
+| Absent | spaceAfterA | 9419 | 1906 | 1207.36 | 1208.26 | 697.74 |
+| Absent | zeroAfterA | 10400 | 0 | 0.77 | 0.87 | -0.87 |
+| Fresh | hit | 11994 | 6684 | 6061.81 | 6002.54 | 681.46 |
+| Fresh | sameA | 5310 | 2503 | 2177.11 | 2170.03 | 332.97 |
+| Fresh | sameC | 5310 | 140 | 178.77 | 179.52 | -39.52 |
+| Fresh | spaceAfterA | 2619 | 514 | 308.84 | 305.20 | 208.80 |
+| Fresh | zeroAfterA | 2646 | 0 | 0.03 | 0.04 | -0.04 |
+| Carried | hit | 19694 | 13011 | 12154.25 | 12086.56 | 924.44 |
+| Carried | sameA | 6683 | 2843 | 2320.17 | 2315.58 | 527.42 |
+| Carried | sameC | 6683 | 203 | 247.20 | 247.56 | -44.56 |
+| Carried | spaceAfterA | 3620 | 890 | 518.42 | 512.54 | 377.46 |
+| Carried | zeroAfterA | 3523 | 0 | 0.08 | 0.08 | -0.08 |
+
+#### fields.c
+
+| Scope | Event | Eligible | Observed | Expected 35 | Expected 37 | Observed − 37 |
+|---|---|---:|---:|---:|---:|---:|
+| All | hit | 11150 | 7850 | 7449.48 | 7459.10 | 390.90 |
+| All | sameA | 3300 | 1094 | 799.98 | 796.50 | 297.50 |
+| All | sameC | 3300 | 94 | 124.44 | 125.10 | -31.10 |
+| All | space | 11150 | 2213 | 1740.57 | 1740.08 | 472.92 |
+| All | zero | 11150 | 0 | 1.84 | 2.12 | -2.12 |
+| All | prev | 11149 | 1231 | 1015.81 | 1015.45 | 215.55 |
+| All | spaceAfterA | 1776 | 478 | 262.12 | 259.67 | 218.33 |
+| All | zeroAfterA | 2052 | 0 | 1.36 | 1.58 | -1.58 |
+| All | lag8D | 3198 | 307 | 291.61 | 291.02 | 15.98 |
+| All | wave8D | 3227 | 202 | 209.25 | 209.56 | -7.56 |
+| All | lag8A | 1686 | 510 | 483.17 | 481.30 | 28.70 |
+| All | wave8A | 1963 | 231 | 242.44 | 242.65 | -11.65 |
+| All | lag8C | 3203 | 282 | 268.29 | 268.14 | 13.86 |
+| All | wave8C | 3215 | 198 | 195.58 | 195.78 | 2.22 |
+| All | common | 2206 | 111 | 126.17 | 126.44 | -15.44 |
+| All | opposite | 2206 | 165 | 159.01 | 159.06 | 5.94 |
+| All | prevA | 3299 | 1118 | 910.60 | 904.70 | 213.30 |
+| All | prevC | 3299 | 324 | 344.11 | 342.03 | -18.03 |
+| All | topA | 11150 | 8944 | 8412.24 | 8414.29 | 529.71 |
+| Absent | hit | 4550 | 2380 | 2272.96 | 2293.10 | 86.90 |
+| Absent | sameA | 2170 | 699 | 529.24 | 526.87 | 172.13 |
+| Absent | sameC | 2170 | 63 | 86.64 | 86.87 | -23.87 |
+| Absent | spaceAfterA | 1161 | 340 | 140.27 | 139.48 | 200.52 |
+| Absent | zeroAfterA | 1369 | 0 | 1.18 | 1.33 | -1.33 |
+| Fresh | hit | 1131 | 828 | 778.92 | 776.42 | 51.58 |
+| Fresh | sameA | 303 | 90 | 72.64 | 72.13 | 17.87 |
+| Fresh | sameC | 303 | 5 | 9.64 | 9.77 | -4.77 |
+| Fresh | spaceAfterA | 163 | 42 | 27.09 | 26.56 | 15.44 |
+| Fresh | zeroAfterA | 203 | 0 | 0.06 | 0.08 | -0.08 |
+| Carried | hit | 5469 | 4642 | 4397.59 | 4389.58 | 252.42 |
+| Carried | sameA | 827 | 305 | 198.10 | 197.50 | 107.50 |
+| Carried | sameC | 827 | 26 | 28.16 | 28.45 | -2.45 |
+| Carried | spaceAfterA | 452 | 96 | 94.76 | 93.63 | 2.37 |
+| Carried | zeroAfterA | 480 | 0 | 0.13 | 0.18 | -0.18 |
+
+#### kennedy.xls
+
+| Scope | Event | Eligible | Observed | Expected 35 | Expected 37 | Observed − 37 |
+|---|---|---:|---:|---:|---:|---:|
+| All | hit | 65536 | 52187 | 48508.39 | 48956.36 | 3230.64 |
+| All | sameA | 13349 | 10161 | 8075.64 | 8246.03 | 1914.97 |
+| All | sameC | 13349 | 171 | 345.50 | 335.43 | -164.43 |
+| All | space | 65536 | 28 | 42.53 | 41.55 | -13.55 |
+| All | zero | 65536 | 29817 | 28005.63 | 28283.18 | 1533.82 |
+| All | prev | 65535 | 10767 | 9625.35 | 10007.58 | 759.42 |
+| All | spaceAfterA | 3303 | 27 | 40.63 | 41.12 | -14.12 |
+| All | zeroAfterA | 7173 | 1502 | 1302.30 | 1287.26 | 214.74 |
+| All | lag8D | 11958 | 1609 | 1617.68 | 1614.29 | -5.29 |
+| All | wave8D | 12554 | 994 | 1007.75 | 990.69 | 3.31 |
+| All | lag8A | 2543 | 1334 | 1176.78 | 1176.59 | 157.41 |
+| All | wave8A | 2983 | 306 | 280.22 | 281.44 | 24.56 |
+| All | lag8C | 11792 | 1649 | 1799.10 | 1809.48 | -160.48 |
+| All | wave8C | 12661 | 1166 | 1116.08 | 1109.33 | 56.67 |
+| All | common | 3188 | 557 | 484.73 | 491.76 | 65.24 |
+| All | opposite | 3188 | 173 | 186.70 | 186.00 | -13.00 |
+| All | prevA | 13348 | 6265 | 5387.35 | 5481.72 | 783.28 |
+| All | prevC | 13348 | 1462 | 1317.09 | 1311.75 | 150.25 |
+| All | topA | 65536 | 62348 | 58408.93 | 58938.57 | 3409.43 |
+| Absent | hit | 24530 | 21660 | 18552.28 | 19092.77 | 2567.23 |
+| Absent | sameA | 2870 | 1147 | 893.80 | 891.46 | 255.54 |
+| Absent | sameC | 2870 | 110 | 142.40 | 143.18 | -33.18 |
+| Absent | spaceAfterA | 1612 | 0 | 1.51 | 1.49 | -1.49 |
+| Absent | zeroAfterA | 2183 | 1206 | 822.14 | 819.85 | 386.15 |
+| Fresh | hit | 10479 | 8787 | 8392.94 | 8612.40 | 174.60 |
+| Fresh | sameA | 1692 | 1422 | 861.85 | 874.72 | 547.28 |
+| Fresh | sameC | 1692 | 37 | 58.82 | 60.47 | -23.47 |
+| Fresh | spaceAfterA | 280 | 6 | 2.88 | 2.72 | 3.28 |
+| Fresh | zeroAfterA | 1010 | 283 | 364.15 | 361.79 | -78.79 |
+| Carried | hit | 30527 | 21740 | 21563.18 | 21251.20 | 488.80 |
+| Carried | sameA | 8787 | 7592 | 6319.99 | 6479.85 | 1112.15 |
+| Carried | sameC | 8787 | 24 | 144.28 | 131.78 | -107.78 |
+| Carried | spaceAfterA | 1411 | 21 | 36.24 | 36.90 | -15.90 |
+| Carried | zeroAfterA | 3980 | 13 | 116.01 | 105.62 | -92.62 |
+
+### C3 · Reading the next result
+
+If the packet is smaller, first locate the gain in the H, A, P and D comparisons.
+If the map wins without D, keep the useful calibration and report the wave result separately.
+If the code misses the gate, preserve the exact byte totals and the first failed hypothesis.
+The decisive evidence is a self-contained packet decoded without its original source.
+
+### END NOTES - DECEMBER 14 2026 - 19:05 CST
+
+
+### BEGIN NOTES - DECEMBER 14 2026 - 21:35 CST
+
+# K8DNZ — Mathematical Seed Research: comprehensive carryover
+
+**Session close: December 14, 2026 (Central time; archive timestamps may be December 15 UTC)**  
+**Audience: Astra 6.3 Work and Stevan White**  
+**Status: research-only, exact replay established; new mathematical seed architecture remains unsolved**  
+**Current development record: MSD-03A, 31,972 bytes from 146,423 source bytes (78.164633% reduction)**
+
+## 0. How to use this handoff
+
+This document is the current continuation authority for the seed research session.
+It is not a request to immediately rewrite the codec, integrate experimental code, or run a large sweep.
+The next session should perform an independent deep mathematical analysis and produce a more powerful, efficient research plan.
+The user specifically wants to return from the applied compression check to discovering the fundamental seed-generation formula.
+The elementary experiments must be treated as evidence, including their failed hypotheses, rather than as a finished seed law.
+The most important outcome is an explanatory, predictive mathematical relationship that can guide representation transforms and the frustum field together.
+Do not conflate a good fitted seed in the existing HAP family with a globally optimal lossless representation.
+Do not assume that larger seeds, stronger search, or more recursive passes are automatically beneficial.
+Do not repeat the existing development panel just to confirm results already established.
+Prefer one reusable predictor traversal, compact sufficient statistics, analytical objectives, provable bounds and a very small number of actual coding finalists.
+Keep research in isolated directories; leave the repository, existing source and frozen evidence untouched.
+The attached historical AFF-02 handoff is preserved at the end for mathematical context, not as a replacement for these current instructions.
+Its original next-action instructions and old status are historical; the experiments reported in the main body supersede them.
+The latest research package source is also excerpted in appendices for direct review.
+
+### 0.1 Paste-ready request for the next Astra Work session
+
+> Resume the K8DNZ / Cadence Algorithm seed research using this handoff, the current fixed-frustum plan, the latest code bundle and the MSD-01A / MSD-03A / AFF-03B research archives. Perform a profoundly deep, independent mathematical review of the actual source, formulas, assumptions, exact run results and failed hypotheses. The immediate goal is to discover a more expressive, tractable seed-generation law that is jointly complementary to the encoded image-like representation and the deterministic frustum field. Do not merely sweep the existing 32-bit HAP space again; its ideal optimum has already been audited on our development panel. Derive candidate equations from prediction-event sufficient statistics, temporal structure, conditional coordinate relationships and reversible transforms. Determine whether the field and transformation seed can be derived jointly, and whether recursive representation transformations have a sound compositional mathematical law. Begin with small controlled inputs, predict outcomes before fitting, deliberately falsify candidate laws, and generalize only when warranted. Use mathematically estimated net bit gains to shortlist work, then prescribe a bounded actual-packet verification on the frozen benchmarks and a genuinely fresh holdout. Preserve the original vision, integer determinism, honest full-packet accounting, and exact standalone decoding. Use Rust, Bash without comments, no Python, no unnecessary logs or exhaustive regression runs. Do not modify the repository or integrate experiments unless explicitly authorized. Deliver an exhaustive but prioritized set of enhanced instructions, with concrete equations, test cases, source boundaries, candidate algorithms, proof obligations, decision gates and explicit blockers. No unsupported claims of universal compression or guaranteed gains.
+
+### 0.2 Reading map
+
+| Part | Purpose |
+|---|---|
+| 1–3 | Mission, geometry, experimental architecture and terminology |
+| 4–7 | Frozen evidence, AFF-01/02, confirmation, recursive experiments |
+| 8–13 | MSD audit, all elementary experiments, falsifications, actual decision mathematics |
+| 14–16 | Adaptive field implementation, exact compression results, limits |
+| 17–24 | Mathematical framework for the next research phase |
+| 25–30 | Concrete experimental designs, implementation interfaces, acceptance gates |
+| 31–34 | Reproduction, evidence paths, source hashes, corrections and handoff priorities |
+| Appendix A | Exact current implementation excerpts, useful for source-grounded reasoning |
+| Appendix B | Original AFF-02 mathematical handoff, retained as historical reference |
+
+### 0.3 Evidence categories
+
+- VERIFIED RUN: numerical results printed by the user's terminal in this conversation.
+- SOURCE: behavior inspected in an archived Rust file or Bash runner.
+- DERIVED: arithmetic or a mathematical implication derived from stated assumptions.
+- HYPOTHESIS: a candidate relationship that needs falsification or confirmation.
+- PROPOSAL: a future design, gate, or measurement, not an implemented capability.
+- HISTORICAL: older project evidence or instructions with a different experimental scope.
+- UNKNOWN: information not available in the current evidence; obtain it instead of guessing.
+
+A result can be SOURCE plus VERIFIED RUN, but source inspection is not a substitute for execution.
+A mathematical upper bound is not a measured byte saving.
+An ideal log-loss score is not the exact length of an arithmetic-coded packet.
+An observed optimum in a constrained family is not a universal compression optimum.
+A development-panel improvement is not held-out validation.
+A forced candidate that loses to the previous winner is not a selected win.
+A zero-entropy synthetic sequence is not evidence of comparable compression on natural data.
+
+## 1. Mission and user direction
+
+### 1.1 The long-term goal
+
+K8DNZ is a deterministic Rust codec research project based on the user's original geometric vision.
+The user wants the emitted ordered color pairs to represent the encoded information.
+The long-term ambition is a small recipe and mathematically derived seed that induce a useful deterministic color field and highly compressible representation.
+The first-stage encoder maps source data into an image-like object.
+The initial image-like object need not be a PNG, a literal raster file, or an external image codec.
+It is currently a sequence of ordered pairs, often interpretable as a 16 by 16 grid of byte values.
+The original concern was that the frustum starts with the same color map regardless of the object being encoded.
+The user recognized that this might waste a mathematical relationship between source structure, representation and the color field.
+A short seed, initially up to 32 bits, should ideally configure a field more complementary to the current object.
+The user also proposed encoding that representation again with the derived seed before running the final cadence coding stage.
+This is a recursive representation idea, not simply repeatedly compressing an already entropy-coded packet.
+The general goal is better lossless compression with exact reconstruction and no hidden data.
+
+### 1.2 The current priority
+
+Discover the formula, not merely a search schedule.
+The immediate objective is mathematical seed derivation and seed expressiveness.
+We know how to find nearly optimal existing HAP seeds on the four development inputs.
+We do not yet know how to derive a more expressive seed that captures additional useful structure.
+The user asked to study simple constant and periodic sequences first, expand in controlled increments, and learn elementary relationships.
+We did so and found useful invariants, then found counterexamples that required moving from static geometry to prediction events.
+We briefly pivoted back to real inputs to test whether those findings had practical value.
+The resulting adaptive model saved 27 complete bytes across the frozen panel.
+The user now explicitly wants to return to seed research and receive a thorough analysis handoff for Astra 6.3 Work.
+The next phase should therefore not be an indiscriminate compression run or another full transform search.
+
+### 1.3 Engineering values
+
+- Exact deterministic replay precedes compression claims.
+- Preserve the geometric vision and distinguish its details from provisional engineering choices.
+- Keep fixed-point integer turns and deterministic discrete ticks.
+- No floating-point math or pi in the Rust codec core.
+- Logarithms in written mathematics are permitted; implement scores using reproducible integer arithmetic or certified approximations.
+- Pi/tau may be configurable in visualization only.
+- Avoid hidden corpus data, memorized sample outputs, file identity dispatch, or fitted tables omitted from packet accounting.
+- Avoid excessive test counts, verbose traces, repeated full runs, and needless storage or CPU expenditure.
+- Use Rust for implementation; use Bash for scripting; no Python in this project.
+- Bash snippets intended for Terminal must contain no comments.
+- User runs macOS with Zsh as the interactive shell; wrap Bash scripts explicitly.
+- Keep the existing codebase, prior branches, and artifacts intact.
+- Any authorized integration must be isolated on `vision/fixed-frustum-v1`; do not perform Git operations without authorization.
+- Leave ARK, ApexTrace and timemap experiments parked during this seed research.
+
+### 1.4 What success would mean
+
+A successful next mathematical model should explain known outcomes and predict at least some previously unseen ones.
+It should identify the variables that determine the seed, not merely assign labels to samples.
+It should provide a quantitative objective with the cost of describing the seed and transform included.
+It should avoid exponential search when separability, convexity, rank, modular algebra or sufficient statistics can be exploited.
+It should be possible to execute the decoder with only the packet and general algorithm.
+It should preserve legal frustum timing and exact ordered color-pair recovery.
+It should establish what information the field actually changes in the coding model.
+It should improve complete packet sizes on relevant development inputs and then be checked on fresh data.
+The highest-value finding might be a mathematical impossibility or bound that rules out an entire unproductive search direction.
+The user values compression improvement, but a correctly reported negative experiment is useful when it sharpens the research question.
+
+## 2. Original vision and mathematical geometry
+
+### 2.1 Source-of-truth vision
+
+A, B and C are circles of identical circumference.
+A is left of B and C is right of B in the conceptual arrangement.
+B is the lower, narrow rim of a fixed stationary truncated cone.
+The cone does not change its dimensions while the dots move upward.
+A and C each have a dot; the dots orbit in opposite directions and at different steady speeds during FREE_ORBIT.
+They make several revolutions before arriving together at the required inferred horizontal centerline contacts.
+They then transfer onto the lower rim without a positional jump under the chosen tangent geometry.
+During LOCKSTEP, both dots spiral upward at the same angular velocity, on opposite sides, at the same height.
+Their separation is exactly half a turn.
+The surface has orderly, changing colors; it is the field that changes, not the cone dimensions.
+At a legal upper-centerline landing they each assume their local color and produce an ordered pair.
+A mistimed attempt may produce different colors or no emission; do not silently snap an illegal endpoint into a legal one.
+The black setting and high-pitched hum are part of the original description; no demonstrated numerical coupling exists.
+The exact velocities, dimensions, pitch, color equations, reset rule and temporal sampling are engineering choices, not established physical facts of the vision.
+
+### 2.2 Reference fixed-v1 cycle
+
+Let Q = 2^32 raw units per turn, H = Q/2, U = Q/256.
+Free initial phases: A0=H, C0=0.
+Free rates: A adds 5U per tick, C subtracts 7U per tick.
+Lower exact contacts: A=0, C=H simultaneously.
+In free state the equations are 5t = 128 (mod 256) and 7t = 128 (mod 256).
+The first common solution is t=128.
+Equal local phases at ticks 32 and 96 do not satisfy the separate inward contacts.
+At transfer, the local B angles are A=H and C=0; the world positions remain unchanged.
+Climb rate = 3U per tick.
+Climb length = 128 ticks.
+At completion the shared rotation is 384U, or 1.5 turns.
+A ends at 0, C ends at H.
+The legal event occurs at global tick 256.
+The reference restart repeats the free initial phases while preserving the global clock.
+For this fixture, event n lands at t=256n.
+Independent condition for legal upper diameter: N_climb*v_lock = 0 (mod H).
+A bad final angle fails rather than producing a pair.
+
+| Tick | A (units U) | C (units U) | State/event |
+|---:|---:|---:|---|
+| 0 | 128 | 0 | Free, outward |
+| 32 | 32 | 32 | False equality |
+| 96 | 96 | 96 | False equality |
+| 127 | 251 | 135 | Free |
+| 128 | 0 to 128 | 128 to 0 | Transfer |
+| 129 | 131 | 3 | Climb |
+| 160 | 224 | 96 | Climb |
+| 192 | 64 | 192 | Climb |
+| 224 | 160 | 32 | Climb |
+| 255 | 253 | 125 | Not yet legal |
+| 256 | 0 | 128 | Ordered pair emitted |
+
+Reference geometry: base radius 128, upper radius 256, height 640.
+At climb step j, radius = 128+j and height = 5j.
+These are illustrative geometry values, not user-verified physical dimensions.
+The reference first pair for the original seed-zero simple field is `00A0FF FF5F00`.
+The first 16 pairs are 96 bytes with SHA-256 `e912e64067b89d53f0bd11e9c32eede2f426aae692a0d4e096401544dcec5aa6` for that earlier reference recipe.
+The later AFF fields are different model versions; do not expect this simple-field hash from them.
+
+### 2.3 Why geometry alone cannot establish compression
+
+A deterministic generator with B stored seed bits and fixed length can select at most 2^B output sequences.
+It cannot losslessly represent arbitrary longer strings using only that seed.
+A legal landing, a visually attractive field or an invertible mapping is not evidence that a coding probability improved.
+A bijective coordinate relabeling preserves the information content of the object.
+A seed is useful when the model can exploit the structure more economically than the seed costs.
+A successful field must alter the model's predictive distribution, or provide a more useful reversible representation, or both.
+All decoder-essential choices must be stored, fixed by the version, or reproducible causally from already decoded information.
+This is consistent with the vision: preserve physical behavior while researching the mathematical representation and cost of ordered pairs.
+
+## 3. Terminology and current experimental architecture
+
+### 3.1 Key terms
+
+| Term | Meaning in this handoff |
+|---|---|
+| Input X | Original byte sequence, length N |
+| I0 | Initial image-like ordered-pair representation of X |
+| Ij | Representation after j reversible transform stages |
+| A/C coordinate | High/low nibble or their shifted physical color-grid coordinate; specify which |
+| Color pair | Ordered pair, identity A first, C second |
+| Pole | Reference byte for the HAP field, or initialization byte for a transform; distinct roles |
+| HAP | H hit, A same-row conditional after miss, P pole event |
+| D | Optional differential transport event, reserved zero in HAP |
+| H0/H1/H2 | HAP hit adjustments for three predictor regimes; not Shannon H0/H1 |
+| A0/A1/A2 | Same-row odds adjustments in those regimes |
+| H_0 empirical | Zero-order Shannon entropy, distinguish from H0 seed field |
+| H_1 empirical | First-order conditional empirical entropy, distinguish from H1 seed field |
+| Fitted field word | 32-bit HAP pole and coefficient selection |
+| Transform word | 32-bit AFF-03B reversible representation descriptor |
+| Joint seed | Transform word(s) plus final field word, if present |
+| RSRO | Recursive seed-guided representation optimization |
+| MIX | Twelve-expert adaptive probability mixture |
+| SHARE | MIX plus deterministic uniform weight redistribution |
+| Ideal gain | Log-loss reduction under a stated mathematical model |
+| Net gain | Complete artifact size reduction against specified baseline |
+| Forced candidate | Encoded option evaluated even if not selected |
+| Selected candidate | Strict smallest legal packet among allowed choices |
+| Numerical twin | Same mathematical event partition without physical RGB realization |
+| Flat control | Comparable event budget with a different/simple temporal transport law |
+| Holdout | Data not used to choose model or parameters; prior confirmation is now observed |
+
+### 3.2 Current codec stack
+
+1. Input bytes and optionally reversible seed-guided transforms.
+2. Predictor state based on decoded prefix, history, ranked symbol candidates and context.
+3. Mixture of base and gated predictions.
+4. Optional calibration of likelihood slots.
+5. Convert rank/slot masses into a byte-indexed mass distribution.
+6. Partition by predictor hit, same-row event, pole event and optional differential event.
+7. Arithmetic code chosen event branches with the fixed or adaptive field adjustments.
+8. Resolve remaining candidate through the original mass distribution.
+9. Map the chosen byte to a legal pair of colors and invert it.
+10. Update predictor with the recovered original/transformed byte or rank as specified.
+11. Store complete packet header, optional seed/chain, arithmetic body and integrity tag.
+12. Decode with the declared mode and seed; inverse transform chain in reverse order.
+
+The field is in the coding loop, but physical color reproduction and probability modeling are separate mathematical mechanisms.
+When the physical partition is algebraically equivalent to a numerical partition, the coding body is identical.
+A physically implemented branch may preserve vision fidelity without proving an incremental coding advantage.
+Future research must establish an actual causal influence of field-derived observables on useful coding probabilities.
+
+### 3.3 Source locations in the research archives
+
+| File | Purpose |
+|---|---|
+| `frozen/codec_rb.rs` | Original AFF-01 baseline, immutable |
+| `probe/codec_rb.rs` | Base predictor, arithmetic stream, field functions, CLI |
+| `probe/aff02.rs` | HAP tree, legal landing bridge, packet, profile dispatch |
+| `probe/seed.rs` | Original 16-bin integer seed fitting |
+| `probe/transport.rs` | Wave and flat differential forecast |
+| `probe/rsro.rs` | First recursive representation experiment |
+| `probe/joint.rs` | AFF-03B transform words, search, K8RJ, adaptive recode |
+| `probe/msd.rs` | MSD-01A fine-resolution audit |
+| `probe/adaptive.rs` | MSD-03A rational odds experts |
+| `run-msd.sh` | Audit frozen data with prior profile and known seed checks |
+| `run-adaptive.sh` | Recode old packets with MIX and SHARE, exact replay |
+| `run-joint.sh` | Development or observed confirmation joint experiment |
+
+These are research archive paths, not necessarily the live repository paths.
+The codebundle is an earlier repository snapshot; the latest MSD source is in its ZIP and in local evidence.
+Do not assume the experimental files have been integrated into `crates/k8dnz-core/src/vision`.
+The archives were inspected in preparing this handoff; the user's terminal is the source of actual execution results.
+
+## 4. Frozen evidence and byte accounting
+
+### 4.1 Canonical development inputs
+
+| Name | Bytes | Description |
+|---|---:|---|
+| Genesis1.txt | 4201 | Frozen source fixture |
+| alice29.txt | 65536 | Frozen prefix, text |
+| fields.c | 11150 | Frozen C source |
+| kennedy.xls | 65536 | Frozen prefix, spreadsheet binary |
+| Total | 146423 | Four-file development panel |
+
+The exact bytes matter more than the filenames.
+Never fetch a replacement public file and assume it matches a frozen sample.
+The original evidence also includes `ptt5`, used in raster-related work; it is not in the four-file aggregate.
+Use recorded SHA-256 and source hashes before comparing totals.
+
+### 4.2 Authoritative input checksums
+
+```text
+252523533a04e42e77e71d8d384fbcfffa8720f5d9cbd337b8722d3cc569af2a  input/Genesis1.txt
+a3898ddf3d9850b97935a5a6808957f1199ebc5f4031b885e9506ac29df2fa42  input/alice29.txt
+85d73e354cc50cec76cb5a50537cf8dc035f8cbb8480f9e1cbe2f7d6c23393c7  input/fields.c
+6b5c767e53b6a418d631a1f9690c4d615109e4ea240919ad3bcde0f800bd7deb  input/kennedy.xls
+6f92cf1058301e2587b341498626e14f0cb5d5c9f8f9fd5cc5debc6e8846d506  input/ptt5
+```
+
+Frozen AFF-01 source SHA-256:
+
+```text
+72ae2d9f47d8bcceb9c15e93b03cb02885442fe28c909a8e09fefba333966f21  codec_rb.rs
+```
+
+### 4.3 Full packet sizes
+
+| Stage | Genesis | Alice | Fields | Kennedy | Total |
+|---|---:|---:|---:|---:|---:|
+| Original | 4201 | 65536 | 11150 | 65536 | 146423 |
+| AFF-01 best 35/37 | 1147 | 22564 | 2893 | 6830 | 33434 |
+| AFF-02 HAP | 1132 | 22370 | 2850 | 6308 | 32660 |
+| AFF-02 wave selector | not restated | not restated | not restated | not restated | 32657 |
+| AFF-03A recursive selector | 1132 | 22370 | 2850 | 6308 | 32660 |
+| AFF-03B joint | 1132 | 22370 | 2845 | 5652 | 31999 |
+| MSD-03A | 1132 | 22369 | 2843 | 5628 | 31972 |
+
+AFF-03B was compared with the HAP baseline, not an all-history oracle that also includes every wave candidate.
+MSD-03A was compared with the actual selected AFF-03B packets.
+Do not present these as a perfectly nested succession of global candidate sets.
+The wave selector gained only 3 bytes; it remains a separate recorded experiment, not a current integrated baseline.
+The 31,972 total is the best measured aggregate among the reported development selectors in this line of work.
+It is not a proof that no combination of prior unselected controls could do better.
+
+### 4.4 Correct rates and differences
+
+| Stage | Compression reduction (%) | Additional bytes vs stated predecessor |
+|---|---:|---:|
+| AFF-01 | 77.1661555903 | baseline |
+| AFF-02 HAP | 77.6947610690 | 774 vs AFF-01 |
+| AFF-03B | 78.1461928795 | 661 vs HAP |
+| MSD-03A | 78.1646326055 | 27 vs AFF-03B |
+
+Total improvement AFF-01 to MSD-03A = 1462 bytes.
+Relative reduction in compressed size = 1462/33434 = 4.3727941616%.
+Absolute improvement in compression reduction = 0.9984770152 percentage points.
+MSD-03A alone = 27/31999 = 0.0843776368% relative compressed-size reduction.
+MSD-03A alone = 27/146423*100 = 0.0184397260 percentage points of source compression.
+Do not interchange percentage points and percent relative reduction.
+To achieve another 1% reduction from the current 31,972-byte development baseline, need at least 320 bytes saved (at most 31,652 bytes).
+To achieve another 5%, need at least 1,599 bytes saved (at most 30,373 bytes).
+These are engineering targets, not forecasts.
+
+### 4.5 Packet contracts
+
+`K8RB` has 4-byte magic, 1-byte mode, 4-byte original length (big endian), body, 16-byte BLAKE3 tag.
+Its fixed overhead is 25 bytes.
+Raw mode 0 carries original bytes and has size N+25.
+`K8RC` adds the 4-byte seed after length; fixed overhead is 29 bytes.
+`K8RJ` contains one magic/header and one tag, depth byte and transform words plus optional field seed.
+See section 7 for the exact joint layout.
+Lossless comparison must include magic, mode, length, seed, transform metadata, body and tag.
+Packet size and body size must be reported separately when investigating tiny files.
+No omitted external dictionary, image object, seed file, per-file recipe, calibration table or sidecar may be required for decode.
+A tag is integrity evidence, not secret-key authentication or encryption.
+
+## 5. AFF-01 and AFF-02: Why a seed was needed
+
+### 5.1 Original AFF-01 observations
+
+The base predictor is already quite effective at modeling bytes.
+Mode 34 is the mixed numerical baseline.
+Mode 35 is the physical rank/slot bridge; mode 36 its numerical counterpart.
+Mode 37 adds calibration to the physical bridge; mode 38 its numerical counterpart.
+For the frozen data, modes 35/36 and 37/38 have identical arithmetic bodies within each pair.
+The physical bridge chooses/reconstructs a color pair after the arithmetic choice of a likelihood slot.
+If the bridge is bijective, adjusting its initial hue does not change the prior arithmetic coding decision.
+This was established by dependency order in `AffModel::code`, not by assuming that visible colors change information content.
+The result motivated inserting a field-dependent grouping into the probability tree before the coded choice.
+The historical AFF-02 handoff in Appendix B gives the original extensive analysis.
+
+### 5.2 Initial source-space discrepancy
+
+The prior mathematical review read saved mode-37 probability traces.
+It measured same-high-nibble agreement after excluding correct predictions.
+The baseline underpredicted this conditional event on all four development inputs.
+
+| Input | Misses | Same high nibble observed | Expected | Observed minus expected |
+|---|---:|---:|---:|---:|
+| Genesis | 1335 | 560 | 452.7 | 107.3 |
+| Alice | 31344 | 13709 | 11589.9 | 2119.1 |
+| Fields | 3300 | 1094 | 796.5 | 297.5 |
+| Kennedy | 13349 | 10161 | 8246.0 | 1915.0 |
+
+Lower-nibble discrepancies on the same misses were approximately -8.6, -136.0, -31.1, -164.4.
+These are descriptive dependent-event diagnostics, not independent sample significance tests.
+The asymmetry shows why the two physical coordinates may need statistically different treatment despite symmetric geometry.
+An aggregate residual count can reveal undercalibration, but it is not enough to recover the exact nonlinear best odds multiplier.
+The distribution of baseline probabilities matters as well.
+
+### 5.3 Seed layout and profile mapping
+
+HAP has a 32-bit word:
+
+```text
+31            24 23  21 20  18 17  15 14  12 11   9 8    6 5    3 2    0
++---------------+------+------+------+------+------+------+------+------+
+| pole (8 bits) | H0   | H1   | H2   | A0   | A1   | A2   | P    | D    |
++---------------+------+------+------+------+------+------+------+------+
+```
+
+Use bit shifts 21,18,15,12,9,6,3,0 for the 3-bit fields.
+D is zero for HAP and the MSD adaptive modes.
+There are 29 active bits in HAP, although the packet stores a 32-bit word.
+The original HAP odds codes are not monotone in their numerical code.
+
+| Code | Rational | Multiplier |
+|---:|---|---:|
+| 0 | 1/1 | 1 |
+| 1 | 9/8 | 1.125 |
+| 2 | 5/4 | 1.25 |
+| 3 | 3/2 | 1.5 |
+| 4 | 2/1 | 2 |
+| 5 | 3/1 | 3 |
+| 6 | 4/5 | 0.8 |
+| 7 | 1/2 | 0.5 |
+
+| Mode | Meaning | Internal numerical predictor mode |
+|---:|---|---:|
+| 39 | HAP on uncalibrated bridge | 36 |
+| 40 | HAP on calibrated bridge | 38 |
+| 41 | HAP plus wave differential | 36 |
+| 42 | HAP plus wave differential | 38 |
+| 43 | HAP plus flat differential | 36 |
+| 44 | HAP plus flat differential | 38 |
+| 45 | HAP swapped axis | 36 |
+| 46 | HAP swapped axis | 38 |
+| 47 | MIX HAP | 36 |
+| 48 | MIX HAP | 38 |
+| 49 | SHARE HAP | 36 |
+| 50 | SHARE HAP | 38 |
+
+When we say 39 is on 35 and 40 on 37, that describes the comparison family.
+The actual `base()` returns 36/38 because the AFF-02 `Surface` owns physical recovery independently.
+Do not add the old AFF-01 physical bridge again and double-transform the slots.
+The numeric twin is an alternate execution path for a declared mode, not necessarily a distinct packet identifier.
+
+### 5.4 Actual source-to-color mapping
+
+Let x=16h+l, pole=16hp+lp, and event n start at one.
+The `cells` mapping is:
+
+```text
+q = 5*(n mod 16)
+a = (4+q+h-hp) mod 16
+c = (12+q+l-lp) mod 16
+```
+
+The inverse is:
+
+```text
+h = (a-4-q+hp) mod 16
+l = (c-12-q+lp) mod 16
+x = 16*h+l
+```
+
+The source nibble coordinates and physical sampled grid coordinates are therefore related by a time- and pole-dependent translation.
+An image coordinate diagram using A=(4,1) for byte 0x41 denotes the source-space coordinate, not literally the landing-grid index at every n.
+This distinction was blurred in some earlier conversational diagrams.
+Equality of high-nibble rows is preserved by the shared translation, which is why the numerical twin of HAP is exact.
+`Surface::emit` finds a shortest modular correction to the desired two grid colors.
+It interpolates the corrections across the cycle and phase, evaluates the RGB field at the legal landing, finds the two palette indexes and verifies the inverse.
+It verifies consecutive tick count and the legal-cycle algebra.
+It retains an eight-entry ring of prior physical grid pairs for D transport.
+The code uses a closed-form legal-cycle check rather than iterating every motion tick in the packet loop.
+No seed search is allowed to modify the fixed geometry or authorize illegal landing.
+
+### 5.5 The actual HAP decision tree
+
+The base predictor maintains a candidate order over all 256 bytes.
+A six-byte context candidate may be promoted to the first history position.
+`b=order[0]` is the reference byte after any promotion, not necessarily the byte with largest final mixed mass.
+The likelihood rank permutation maps the coder's slot masses back to bytes.
+H tests whether x=b.
+If H is true, stop the byte tree.
+If H is false, A tests whether x belongs to the same selected nibble row as b, conditional on the miss.
+After that branch, P tests whether x equals the seed pole, if that pole is eligible.
+When P succeeds, stop the byte tree.
+If D is enabled and has a nonzero code, test predicted differential in the remaining eligible set.
+Finally bisect the remaining eligible mass distribution until one byte remains.
+Masses are positive and eligible sets never lose the actual target.
+A branch with mass 0 or equal to total is deterministic and not coded.
+H and A are separately calibrated for three regimes.
+The original base predictor update depends on the recovered rank, not on the HAP probability multiplier.
+This is the central reason fitting can be performed on a fixed trace.
+
+Regime definition from `kind(found,carried)`:
+
+| k | Condition |
+|---:|---|
+| 0 | No verified six-byte continuation candidate |
+| 1 | Candidate exists, not carried from prior continuation |
+| 2 | Candidate carried from the previous successful continuation |
+
+The A0 event is not a count of globally distinct low-nibble coordinates.
+It is conditional on a reference-byte miss and regime 0.
+In the standard orientation it tests high-nibble agreement with b.
+In swapped modes the row is the low nibble.
+The same geometry can therefore lead to different seed coefficients based on temporal prediction history.
+
+### 5.6 AFF-02 development results
+
+| File | B35 | B37 | Forced39 | Forced40 | Swapped35 family | Swapped37 family | Neutral40 | Neutral46 | Picked mode | Selected | Saved | Seed |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| Genesis1.txt | 1147 | 1148 | 1132 | 1133 | 1137 | 1137 | 1152 | 1152 | 39 | 1132 | 15 | 2005B8E8 |
+| alice29.txt | 22564 | 22568 | 22373 | 22370 | 22425 | 22423 | 22572 | 22572 | 40 | 22370 | 194 | 200936E0 |
+| fields.c | 2893 | 2894 | 2850 | 2850 | 2869 | 2870 | 2898 | 2898 | 39 | 2850 | 43 | 2029B728 |
+| kennedy.xls | 6934 | 6830 | 6309 | 6308 | 6556 | 6534 | 6834 | 6834 | 40 | 6308 | 522 | 01A54B78 |
+
+All selected roundtrips exact.
+AFF-01 best total = 33434.
+HAP selector = 32660.
+Additional savings = 774 bytes.
+Four strict wins and four seeded selections.
+Excluding Kennedy = 26352 vs 26604, 252 bytes saved.
+The initial development gate required total at most 32765, at least three wins, and seeded wins; passed.
+HAP improved all four ordinary development samples.
+The mathematical bound and actual gain are distinct.
+
+### 5.7 AFF-02 transport result
+
+The differential experiment used the eight-cycle history and a folded wave:
+
+```text
+f(n)=min(n mod 256, 256-(n mod 256))
+delta=f(n)-f(n-8)
+u=floor((4+delta)/8)
+v=floor((4-delta)/8)
+d(x)=(high(x)-low(x)) mod 16
+d_hat(n)=(d(x[n-8])+u-v) mod 16
+```
+
+For implementation use consistent zero/one-based indexing; `numeric_forecast` uses current event n=history.len()+1 and reads history[len-8].
+The `div_euclid` operations implement floor for the possibly negative quantities.
+Flat mode has zero differential shift, with the same common carrier canceled in the pair difference.
+D is conditioned on not selecting the pole; seed P and D fitting are nested under the pole choice.
+The wave is not a direct predictor of arbitrary bytes.
+The previous ideal incremental result was around 29.23 bits for the cited frozen analysis, with the flat lag control around 0.18 bits under its stated comparison.
+The actual development wave selector totaled 32657 vs HAP 32660, a mere 3 bytes saved.
+It made two strict improvements and missed the declared gate.
+Do not make that transport law a mandatory path or claim that it produced a major gain.
+The experiment suggests that the existing time-wave observable is weak under this particular model, not that all physical field research is useless.
+
+## 6. Independent HAP confirmation and transfer limits
+
+The separate AFF-02 confirmation panel tested eight ordinary files plus compressed and high-entropy controls.
+This panel was previously unseen in HAP development, but is now observed research data.
+It cannot be called a fresh holdout for new MSD work.
+The runner used prefix length min(N,65536), required at least 4096 bytes, and rejected duplicate/frozen identities.
+The compressed control used gzip prose; the entropy control was deterministic AES-CTR material.
+The ordinary families included two public-domain prose sources, two Git C sources, two Seaborn CSV files, and two local executable binaries.
+Exact file provenance and checksums should be read from the evidence manifest, not reconstructed from the description.
+
+| File | N | 35 | 37 | 39 | 40 | Mode | Selected | Saved | Seed |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| prose1 | 65536 | 22549 | 22554 | 22362 | 22362 | 39 | 22362 | 187 | 200536E0 |
+| prose2 | 65536 | 24744 | 24748 | 24579 | 24578 | 40 | 24578 | 166 | 200926A0 |
+| code1 | 65536 | 14864 | 14870 | 14761 | 14763 | 39 | 14761 | 103 | 200136E0 |
+| code2 | 65536 | 16081 | 16087 | 15988 | 15989 | 39 | 15988 | 93 | 200536E0 |
+| numeric1 | 65536 | 12347 | 12353 | 11960 | 11959 | 40 | 11959 | 388 | 2C0C1B68 |
+| numeric2 | 36263 | 8347 | 8351 | 8283 | 8287 | 39 | 8283 | 64 | 0A256778 |
+| binary1 | 65536 | 24974 | 24973 | 24575 | 24566 | 40 | 24566 | 407 | 0019DB28 |
+| binary2 | 65536 | 27972 | 27976 | 27535 | 27539 | 39 | 27535 | 437 | 0020CB68 |
+| compressed | 65536 | 65561 | 65561 | 65953 | 65865 | 0 | 65561 | 0 | 00000000 |
+| entropy | 65536 | 65561 | 65561 | 65964 | 65866 | 0 | 65561 | 0 | 00000000 |
+
+Ordinary aggregate baseline = 151877.
+Ordinary selected total = 150032.
+Savings = 1845 bytes, approximately 1.215% relative to ordinary baseline.
+Eight of eight ordinary samples improved.
+Two of two controls fell back to raw.
+All selected replay checks exact.
+Declared independent confirmation gate of 2% was missed despite broad positive results.
+Combined ordinary development plus confirmation: original 641438 bytes, baseline 185311, HAP 182692, savings 2619.
+Do not describe this as a 2% independent confirmation success.
+
+### 6.1 Observed seed decomposition across twelve ordinary files
+
+| File | Seed | Pole | H0,H1,H2 | A0,A1,A2 | P | D |
+|---|---|---:|---|---|---:|---:|
+| Genesis1 | 2005B8E8 | 32 | 0,1,3 | 3,4,3 | 5 | 0 |
+| Alice29 | 200936E0 | 32 | 0,2,2 | 3,3,3 | 4 | 0 |
+| Fields.c | 2029B728 | 32 | 1,2,3 | 3,3,4 | 5 | 0 |
+| Kennedy | 01A54B78 | 1 | 5,1,2 | 4,5,5 | 7 | 0 |
+| prose1 | 200536E0 | 32 | 0,1,2 | 3,3,3 | 4 | 0 |
+| prose2 | 200926A0 | 32 | 0,2,2 | 2,3,2 | 4 | 0 |
+| code1 | 200136E0 | 32 | 0,0,2 | 3,3,3 | 4 | 0 |
+| code2 | 200536E0 | 32 | 0,1,2 | 3,3,3 | 4 | 0 |
+| numeric1 | 2C0C1B68 | 44 | 0,3,0 | 1,5,5 | 5 | 0 |
+| numeric2 | 0A256778 | 10 | 1,1,2 | 6,3,5 | 7 | 0 |
+| binary1 | 0019DB28 | 0 | 0,6,3 | 5,5,4 | 5 | 0 |
+| binary2 | 0020CB68 | 0 | 1,0,1 | 4,5,5 | 5 | 0 |
+
+The pole 32 appeared seven times, pole zero twice, and three other poles once.
+This is descriptive of a small, selected corpus; do not hardcode text poles or treat the frequencies as independent proof.
+The pole is selected by a conditional log-loss objective, not merely raw byte frequency.
+Some code values repeat across text inputs, motivating compact or hierarchical seed coding as a separate possibility.
+A shared codebook learned from development inputs must be versioned, accounted for if data-dependent, and tested on genuinely unseen input.
+
+## 7. Recursive representation research: AFF-03A and AFF-03B
+
+### 7.1 User's recursive idea
+
+The user said that after a source is encoded into an image-like object and a seed is found, we might encode that same representation again using the seed before running the rest of the algorithm.
+They hypothesized this might recursively improve the match between representation and field.
+The proposed mathematical notation is:
+
+```text
+I_0 = first_representation(X)
+s_j = fit(I_j)
+I_(j+1) = T_(s_j)(I_j)
+```
+
+Final field coding uses a seed suited to the final object I_d.
+Decoder recovers I_d and applies inverse transforms in reverse order.
+If the seed that configured a transform is not known to the decoder before inversion, it must be transmitted or derived from decoder-available state.
+Do not assume it can be recomputed from the unknown original I_j.
+The transformation must be reversible and metadata must be accounted for.
+This is a structural decomposition hypothesis, not infinite repeated compression.
+
+### 7.2 AFF-03A first experiment
+
+Three initial transform families: pole centering, lag differences, and triangular lifting.
+The first HAP seed was used as a guide to transformation parameters.
+Compare refitting at each stage with repeating the same root seed.
+Final field coding was separate.
+The original recursive envelope cost was an extra 21+5d bytes over the inner packet.
+Nine focused tests passed in the user's run.
+
+| File | N | HAP | Depth1 | Best depth2+ | Root best | Picked depth | Selected | Saved | Exact |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| Genesis | 4201 | 1132 | 1155 | 1160 | 1155 | 0 | 1132 | 0 | true |
+| Alice | 65536 | 22370 | 22390 | 22395 | 22390 | 0 | 22370 | 0 | true |
+| Fields | 11150 | 2850 | 2863 | 2868 | 2863 | 0 | 2850 | 0 | true |
+| Kennedy | 65536 | 6308 | 6339 | 6344 | 6339 | 0 | 6308 | 0 | true |
+
+Aggregate selected stayed 32660.
+Depth-one complete sum 32747, inner sum 32643.
+The inner improvement was only 17 bytes and overhead consumed it.
+No strict transformed or recursive win selected.
+The provisional gate missed.
+The result suggested improving both the seed search and the envelope rather than immediately increasing recursion depth.
+
+### 7.3 AFF-03B joint transform word
+
+A separate 32-bit transform seed was introduced.
+It is not the HAP field word.
+
+```text
+31    28 27             20 19             12 11              4 3      0
++--------+-----------------+-----------------+-----------------+--------+
+| mode 4 | A lag minus 1 8 | C lag minus 1 8 | init pole 8     | shear 4|
++--------+-----------------+-----------------+-----------------+--------+
+```
+
+Both lags represent 1..256.
+Unused fields are canonical zero encodings, e.g. lag=1 is stored as zero.
+The initialization pole is the most frequent byte, with lower byte breaking ties, for modes that use it.
+This is different from HAP's conditional pole optimum.
+Mode 9 and 10 require zero pole and zero shear.
+Validation constrains legal combinations rather than accepting arbitrary words.
+
+### 7.4 Transform families in actual source
+
+| Mode | Forward transformation | Inverse relationship |
+|---:|---|---|
+| 1 | Center high nibble at pole, subtract pole low plus k*centered high from low nibble | Restore high, add predicted low modulo 16 |
+| 2 | Subtract high lag A and low lag C separately modulo 16 | Restore each from prior reconstructed source coordinate |
+| 3 | High lag difference, low nibble against most recent low for actual high row | Recover high first, then low, update row state |
+| 4 | Byte XOR with prior lag A byte | Same XOR with reconstructed prior |
+| 5 | Byte subtraction modulo 256 from lag A | Add prior byte modulo 256 |
+| 6 | Nibble difference from last successor of previous byte | Restore using causal context table and update it |
+| 7 | Low nibble lag difference only | Restore low, keep high |
+| 8 | High nibble lag difference only | Restore high, keep low |
+| 9 | Read column-major over row-major data with stride A | Scatter back to original indices, including ragged end |
+| 10 | Concatenate high/low nibble planes and repack into bytes | Unpack planes, combine corresponding coordinates |
+
+All operations preserve length.
+For early lag positions, use the stored pole as initialization.
+Mode 3 row history initializes every low value to pole low.
+Mode 6 table initializes all 256 contexts to the pole; first previous byte is pole.
+Mode 1 uses centered high for shear, not uncentered high.
+No floating point or external dictionary is needed.
+The source uses the previous original coordinate for forward lag prediction and the already reconstructed original coordinate for inverse.
+For reordering modes, the known N determines the ragged layout and odd nibble split.
+
+### 7.5 Candidate generation and selection
+
+For each lag from 1 to min(256,N-1), compute normalized agreement separately for high nibble, low nibble and full byte.
+The integer score is matches*65536/(N-lag).
+For each axis retain three best lags plus valid fixed dyadic lags 1,2,4,8,16,32,64.
+Include all 16 shear coefficients for mode 1.
+Include candidate combinations for separate high/low lags.
+Include fixed strides 2,3,4,6,8,12,16,24,32,48,64,96,128,192,256 plus selected byte lags when valid.
+Deduplicate words in deterministic sorted order.
+Skip nonuseful identity transforms in ordinary shortlist generation.
+A legal identity diagnostic remains possible if no candidate changes the object.
+Group candidates into six classes.
+
+| Group | Modes | Shortlist proxy |
+|---:|---|---|
+| 0 | 1 | Sum of empirical marginal axis entropies |
+| 1 | 2,7,8 | Empirical H0 + 3H1 |
+| 2 | 3,6 | Empirical H0 + 3H1 |
+| 3 | 4,5 | Empirical H0 + 3H1 |
+| 4 | 9 | Empirical H0 + 3H1 |
+| 5 | 10 | Empirical H0 + 3H1 |
+
+The proxy uses Q28 integer logs.
+The empirical first-order term includes an eight-bit first-symbol charge.
+The H0/H1 weight is a heuristic, not a theorem, not a packet bound, and not necessarily complementary to the actual predictor.
+For each group select one best proxy candidate, with deterministic word tie-break.
+Then use the full frozen inner selector (35,37,raw,39,40) on each shortlisted object.
+Cache identical transformed images among finalist candidates.
+Compare actual full packet size, not only proxy entropy.
+At depth two refit on the selected depth-one image, compare same-depth repeated-root transform.
+This is greedy, not globally optimal over all chains.
+The old compact control uses three earlier guided transformations under the new compact envelope.
+The old compact and fixed-root controls do not enter the primary AFF-03B selector.
+This is a specific experimental decision; an all-mode production selector may legitimately include controls later, but must report new evidence.
+
+### 7.6 K8RJ joint packet
+
+```text
+K8RJ (4 bytes)
+inner profile (1 byte)
+original length (4 bytes big endian)
+depth (1 byte)
+transform words (4*d bytes big endian)
+optional field word (4 bytes, only seeded profiles)
+arithmetic body (nonempty)
+BLAKE3 tag (16 bytes)
+```
+
+Domain: `K8DNZ-REVIEW-K8RJ-v1`.
+The digest includes domain, all preceding packet bytes, and the restored original X.
+Compared with the equivalent inner K8RB or K8RC artifact, overhead is 1+4d bytes.
+Depth one costs 5 bytes extra, depth two costs 9 extra.
+No full nested inner packet is stored.
+Only depths 1 and 2 are accepted in this version.
+Input length 1..65536.
+Seeded inner modes in AFF-03B were 39/40; MSD-03A extends them with 47..50.
+Unseeded inner modes 35 and 37 are allowed.
+Raw inner mode does not enter the joint envelope.
+Decode validates length, mode, depth, canonical transform fields, nonempty body and non-expansion relative to N+25.
+Decode reverses transforms after recovering the final image.
+It checks tag and canonical re-encoding with the declared seeds, not by fitting again.
+Strict selector retains the previous baseline on ties or losses.
+
+### 7.7 AFF-03B measured results
+
+Eleven focused tests passed in the user's run.
+
+| File | N | HAP | Old compact | One | Adaptive two | Root two | Depth | Selected | Saved | Inner profile | Exact |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| Genesis | 4201 | 1132 | 1134 | 1136 | 1138 | 1138 | 0 | 1132 | 0 | 39 | true |
+| Alice | 65536 | 22370 | 22369 | 22373 | 22371 | 22370 | 0 | 22370 | 0 | 40 | true |
+| Fields | 11150 | 2850 | 2842 | 2845 | 2847 | 2859 | 1 | 2845 | 5 | 39 | true |
+| Kennedy | 65536 | 6308 | 6318 | 5652 | 5654 | 10622 | 1 | 5652 | 656 | 39 | true |
+
+HAP baseline = 32660.
+Old compact forced total = 32663.
+Old compact selector with HAP = 32651.
+One-pass forced total = 32006.
+Adaptive two-pass forced total = 32010.
+Repeated-root two-pass total = 36989.
+Primary selected total = 31999.
+Savings = 661 bytes, or approximately 2.024% relative to HAP.
+Two of four strict wins, both transformed and seeded.
+No selected recursive depth-two win.
+No raw controls on this development panel.
+Joint gate missed because at least three of four strict wins were required.
+Recursive gate missed.
+The aggregate size improved substantially, especially Kennedy, but do not mark the complete gate as passed.
+
+### 7.8 Detailed accounting and caveats
+
+One-pass inner sizes inferred from five-byte extra overhead: 1131,22368,2840,5647.
+Sum = 31986.
+Two-pass inner sizes inferred from nine-byte extra overhead: 1129,22362,2838,5645.
+Sum = 31974.
+The second stage therefore reduced total inner size by 12 bytes across four files.
+It added 16 total descriptor bytes relative to depth one.
+Net forced total got four bytes worse.
+This is evidence that the additional transform can improve the inner code but fail the net criterion.
+Alice's two-pass forced 22371 is better than its one-pass 22373 but worse than HAP 22370.
+Kennedy's repeated-root 10622 shows that repeating an unchanged transform can be actively harmful.
+Kennedy accounts for 656/661 = 99.24% of the AFF-03B net gain.
+The actual winning transform words were not printed in the summarized terminal rows retained here.
+Recover them from `depth` records or packet bytes in local evidence; do not invent them.
+The old compact diagnostic was excluded from the primary selector.
+A post hoc per-file minimum across the old compact and joint selected rows would be 31995, or 665 saved vs HAP, and three wins.
+That is an arithmetic observation only, not an executed selector or fresh validation.
+Do not replace 31999 by 31995 in frozen MSD-03A comparisons.
+
+## 8. MSD-01A: Analytical inverse seed audit
+
+### 8.1 Research question
+
+Can we obtain a better seed by optimizing the existing HAP model more precisely?
+The existing fitter grouped baseline probabilities into 16 bins and used conservative lower log-gain scores.
+The proposed audit measures near-optimality of those seeds over the fixed HAP family without generating packets.
+The new statistics preserve one predictor traversal per file and evaluate the ideal gain with much higher resolution.
+This directly responds to the user's request for mathematical analysis rather than expensive full runs.
+
+### 8.2 Exact ideal gain for a binary decision
+
+Let f be yes mass, t total mass, and p=f/t in (0,1).
+Let y be the observed event indicator in {0,1}.
+Let m=a/b be positive rational odds multiplier.
+Then the altered probability is:
+
+```text
+q = a*f / (a*f+b*(t-f))
+  = m*p / (1-p+m*p)
+```
+
+The ratio of adjusted likelihood to baseline likelihood is m/(1+(m-1)p) on a yes event.
+It is 1/(1+(m-1)p) on a no event.
+Thus ideal gain in bits is:
+
+```text
+G_i(m) = y_i*log2(m) - log2(1+(m-1)*p_i)
+G(m)   = Y*log2(m) - sum_i log2(1+(m-1)*p_i)
+Y      = sum_i y_i
+```
+
+Forced p=0 or p=1 decisions do not carry uncertainty, and are skipped in the fitting statistics.
+For each fixed decision regime, the optimum among the eight ratios is the argmax of G.
+The count Y alone is insufficient because the second term depends on the entire baseline probability distribution.
+For a fixed trace, an ordered list of baseline probabilities plus total hits is sufficient for the static multiplier objective; their ordering is not needed for this objective.
+For sequential adaptation, ordered (p,y) events are necessary.
+
+### 8.3 Why 536,870,912 candidate words collapse to 2,096 evaluations
+
+With D disabled, the pole has 256 choices and seven coefficients have eight choices each.
+Number of valid words = 256*8^7 = 536870912.
+The six H/A adjustments are independent because actual event branches and future predictor updates are determined by the observed source history, not the selected odds adjustment.
+For every pole candidate, its P statistic is conditioned on the eligible branch after H and A.
+The H/A decision sets do not depend on which pole is selected.
+Hence the score decomposes into six independent maximizations and one joint pole/multiplier maximization.
+Component configurations = 6*8 + 256*8 = 2096.
+This is a factor of about 256140 fewer configurations than enumerating full words.
+It is not an assertion of the same factor in wall-clock time because each evaluation has data-dependent statistics and overhead.
+The original seed fitter already used this separability; the new audit improves precision rather than discovering an entirely new search cardinality.
+If a future seed changes the predictor state, transforms the data or modifies decision eligibility, separability may fail and must be rederived.
+
+### 8.4 Original conservative fit
+
+`seed.rs` defines U=2^24, S=2^28, BINS=16, and the eight rational multipliers.
+Each nonforced event is placed in floor(16*f/t).
+The bin accumulates count n, hit count y, and the sum of ceil(f*U/t).
+For a> b, upper probability is used; for a<b, lower probability is obtained by subtracting n from that sum with saturation.
+The fit evaluates a lower gain based on the binned mean probability and integer logarithm.
+The log term is concave in probability, so the log of the mean can bound the mean log in the needed direction.
+The `lower(n,d)` routine normalizes a positive rational into a Q60 mantissa and produces a Q28 fixed-point log with repeated squaring.
+The implementation uses widened u128 intermediates.
+The fitter selects the best positive lower score, retains code 0 for nonpositive gains, and resolves ties by scan order.
+It fits H/A plus the best P pole; D can be fitted conditionally when transport is enabled.
+
+### 8.5 Fine score audit
+
+`msd.rs` defines 4096 uniform probability bins, step U/4096=4096 raw Q24 units.
+For each bin it stores count and the sum of fractional within-bin raw positions.
+Total event count and total hit count are stored per component.
+The log table stores endpoint Q28 values of log2(1+(m-1)p).
+Linear interpolation permits exact aggregation of the interpolated approximation from the bin statistics.
+No need to evaluate a real logarithm for every event and every candidate.
+The neutral ratio is exact and has zero error.
+The documented bound for the other ratios uses:
+
+- Absolute first derivative less than 3 on [0,1] for the eight ratios.
+- Absolute second derivative less than 6 on [0,1].
+- Q24 flooring error less than 3/2^24 bits per event.
+- Interpolation error less than 1/4096^2 bits per event.
+- Four Q28 units allowed for the two integer log evaluations.
+- One extra Q28 unit for aggregate division.
+
+The implementation allowance is 68 Q28 units per nonforced event plus one per nonneutral component.
+The exact expression in code is `4 + 3*S/U + ceil(S/FINE^2)` = 4+48+16 = 68.
+The interval is symmetric around the computed center.
+The earlier independent numerical validation covered 131072 cases with no allowance violation; maximum observed error 55.9231 Q28 units.
+That numerical check supports but does not replace the stated analytic reasoning; future proof review can audit the fixed-point log error in more detail.
+For candidate k let interval [L_k,U_k].
+For a chosen candidate c, the maximum possible advantage of another candidate is bounded by max_k U_k - L_c.
+Sum the six head and one pole-component bounds for the total ideal gap.
+`compatible_codes` counts candidates whose upper score is at least the selected lower score.
+Zero-event components have all eight choices compatible; that is not a failure.
+`ambiguous_components` is a count of banks with overlapping candidate intervals, not number of ambiguous bits.
+
+### 8.6 Actual MSD-01A output
+
+User ran the `run-msd.sh` script in `K8DNZ_MSD01A`.
+All four input checks and both codec source checks passed.
+One focused unit test passed; eleven others filtered out; reported 0.03s.
+
+```text
+file            profile bytes   old_seed new_seed old_gain_bits new_gain_bits extra_bits extra_low_bits extra_high_bits new_gap_upper_bits old_gap_upper_bits ambiguous_components
+Genesis1.txt    39      4201    2005B8E8 2005B8E8 149.595913    149.595913    0.000000  -0.002191  0.002191  0.002191  0.002191  0
+alice29.txt     40      65536   200936E0 200936E0 1612.281323   1612.281323   0.000000  -0.039868  0.039868  0.039868  0.039868  0
+fields.c        39      11150   2029B728 2029B728 370.652974    370.652974    0.000000  -0.008221  0.008221  0.008221  0.008221  0
+kennedy.xls     40      65536   01A54B78 01A54B78 4207.132149   4207.132149   0.000000  -0.043747  0.043747  0.043747  0.043747  0
+files=4 changed_seeds=0 old_ideal_gain_bits=6339.662359 new_ideal_gain_bits=6339.662359 extra_ideal_bits=0.000000 extra_interval_bits=[-0.094027,0.094027] new_gap_upper_bits=0.094027 old_gap_upper_bits=0.094027
+```
+
+Evidence `$HOME/K8DNZ-evidence/k8-msd01a.kuC5RE`.
+The audited 6339.662359 ideal bits correspond to 792.4578 ideal bytes before seed and packet effects.
+The remaining total audited ideal gap is at most 0.094027 bits, approximately 0.0117534 bytes.
+The old and new selected words are exactly equal; their actual score difference is identically zero, while the generic interval arithmetic reports a conservative +/- range.
+There are no unresolved component selections according to this interval check on these four inputs.
+This is strong evidence for saturation within the frozen HAP family and chosen profile on these traces.
+It does not prove optimality across both profiles for each sample, all data, alternative transforms, adaptive models, new physical partitions, or finite arithmetic rounding.
+It does not justify a full scan of hundreds of millions of existing words.
+The correct next problem is expressiveness and structural complementarity, not higher precision for this same objective.
+
+## 9. MSD-02A: Constant-byte elementary experiment
+
+### 9.1 Design
+
+The user proposed a bottom-up strategy: small predictable files, then slightly larger files of the same structure, then controlled complexity increases.
+The primary family repeats the byte A at lengths 16,32,64,128,256,512,1024,2048,4096.
+Control B repeats at 16,256,4096.
+Control Q repeats at 16,256,4096.
+All use profile 39 to hold the predictor family fixed.
+No newline or trailing spaces are stored.
+The bytes are A=0x41, B=0x42, Q=0x51.
+In raw coordinate space, A=(4,1), B=(4,2), Q=(5,1).
+A to B changes low coordinate only; A to Q changes high coordinate only.
+Actual landing colors are translated according to the `cells` mapping.
+The experiment audits 15 traces, then checks representative complete packets for A at 16,256,4096.
+It is not a test of a new compression algorithm.
+
+### 9.2 Results (all old/new seeds agree)
+
+| Sample | Bytes | Seed | Ideal gain bits | Upper gap bits | Ambiguous |
+|---|---:|---|---:|---:|---:|
+| A_16 | 16 | 41B6F028 | 11.418453 | 0.000009 | 2 |
+| A_32 | 32 | 41B6F028 | 12.080927 | 0.000017 | 2 |
+| A_64 | 64 | 41B6F028 | 12.460316 | 0.000033 | 2 |
+| A_128 | 128 | 41B6F028 | 12.613209 | 0.000066 | 2 |
+| A_256 | 256 | 41B6F028 | 12.678112 | 0.000131 | 2 |
+| A_512 | 512 | 41B6F028 | 12.717822 | 0.000260 | 2 |
+| A_1024 | 1024 | 41B6F028 | 12.743748 | 0.000520 | 2 |
+| A_2048 | 2048 | 41B6F028 | 12.777704 | 0.001039 | 2 |
+| A_4096 | 4096 | 41B6F028 | 12.824695 | 0.002076 | 2 |
+| B_16 | 16 | 42B6F028 | 11.418453 | 0.000009 | 2 |
+| B_256 | 256 | 42B6F028 | 12.678111 | 0.000131 | 2 |
+| B_4096 | 4096 | 42B6F028 | 12.824691 | 0.002076 | 2 |
+| Q_16 | 16 | 51B6F028 | 11.418453 | 0.000009 | 2 |
+| Q_256 | 256 | 51B6F028 | 12.678111 | 0.000131 | 2 |
+| Q_4096 | 4096 | 51B6F028 | 12.824722 | 0.002076 | 2 |
+
+Evidence `$HOME/K8DNZ-evidence/k8-msd02a.MKf0tO`.
+
+| A sample | Original | Baseline mode 35 | Seeded mode 39 | Exact |
+|---|---:|---:|---:|---|
+| A_16 | 16 | 30 | 32 | true |
+| A_256 | 256 | 30 | 33 | true |
+| A_4096 | 4096 | 30 | 33 | true |
+
+Six roundtrips exact (two per sample).
+The forced baseline packet is 30 bytes at all three lengths.
+The forced HAP packet is worse in all three cases because the ideal gain does not pay for its four-byte word.
+At 4096 bytes, 30 bytes is 99.267578125% reduction.
+This is not a gain over a conventional run-length generator; constant data is inherently trivial to describe once byte and length are given.
+At 16 bytes, the forced 30-byte packet expands; raw source is 16 bytes, raw container would be 41 bytes.
+Compare explicitly against the right denominator and packet constraint.
+
+### 9.3 Observed elementary law S1a
+
+For the tested constant cases:
+
+```text
+S(x,N)=(x<<24)|0xB6F028
+```
+
+The 24-bit suffix is decimal 11989032.
+H0,H1,H2=5,5,5.
+A0,A1,A2=7,0,0.
+P=5, D=0.
+The first byte matches the pole for these samples.
+Length did not change the selected word from 16 to 4096 for A, and the three tested lengths for B/Q.
+No proof for every possible byte or length, nor for profile 40.
+The word may have multiple equally scoring values because two banks had no eligible events.
+The law predicts one canonical tie-broken optimum, not a unique physical generator.
+The total ideal gain grows from 11.418453 to 12.824695 as N increases 256-fold, a change of about 1.406242 bits.
+This suggests the base predictor learns the dominant repetitive structure; seed benefit is mainly initial uncertainty on these cases.
+It does not establish asymptotic boundedness; continuing log-loss contributions can grow slowly.
+If generalization holds, a family-specific representation could store the variable pole in eight bits and derive a fixed suffix, but must pay for identifying the family and any necessary decoder logic.
+The trivial direct constant representation is an important competing control.
+
+## 10. MSD-02B: Two-symbol periodic experiment
+
+### 10.1 Design
+
+Five patterns: AB, BA, AQ, AABB, ABBA.
+AB tested at the nine doubling lengths; remaining patterns at 16,256,4096.
+Same profile 39 and identical input generator rule: repeat and truncate to exactly N bytes.
+AB and BA differ only in initial phase.
+AB and AQ vary distinct nibble axes.
+AB and AABB share equal symbol counts but have different transition structures.
+AB has cyclic first-order entropy zero, AABB has cyclic first-order entropy one bit.
+Finite noncyclic empirical estimates differ slightly at endpoints; do not confuse them.
+
+### 10.2 Results (old and new agree on all 21)
+
+| Pattern | N | Seed | Ideal gain bits | Gap bits | Ambiguous |
+|---|---:|---|---:|---:|---:|
+| AB | 16 | 41B6D028 | 13.802350 | 0.000011 | 2 |
+| AB | 32 | 41B6D028 | 14.494606 | 0.000019 | 2 |
+| AB | 64 | 41B6D028 | 14.881784 | 0.000035 | 2 |
+| AB | 128 | 41B6D028 | 15.039237 | 0.000067 | 2 |
+| AB | 256 | 41B6D028 | 15.107358 | 0.000132 | 2 |
+| AB | 512 | 41B6D028 | 15.151399 | 0.000262 | 2 |
+| AB | 1024 | 41B6D028 | 15.181889 | 0.000521 | 2 |
+| AB | 2048 | 41B6D028 | 15.222280 | 0.001040 | 2 |
+| AB | 4096 | 41B6D028 | 15.275739 | 0.002078 | 2 |
+| BA | 16 | 42B6D028 | 13.712302 | 0.000011 | 2 |
+| BA | 256 | 42B6D028 | 15.017310 | 0.000132 | 2 |
+| BA | 4096 | 42B6D028 | 15.185695 | 0.002078 | 2 |
+| AQ | 16 | 41B6F028 | 12.129996 | 0.000011 | 2 |
+| AQ | 256 | 41B6F028 | 13.435006 | 0.000132 | 2 |
+| AQ | 4096 | 41B6F028 | 13.603542 | 0.002078 | 2 |
+| AABB | 16 | 41B6D028 | 15.772083 | 0.000012 | 2 |
+| AABB | 256 | 41B6D028 | 17.373049 | 0.000133 | 2 |
+| AABB | 4096 | 41B6D028 | 17.553062 | 0.002079 | 2 |
+| ABBA | 16 | 41B6D028 | 15.977074 | 0.000012 | 2 |
+| ABBA | 256 | 41B6D028 | 17.544192 | 0.000134 | 2 |
+| ABBA | 4096 | 41B6D028 | 17.735152 | 0.002079 | 2 |
+
+Evidence `$HOME/K8DNZ-evidence/k8-msd02b.MoYrHN`.
+Across A/B experiments, all 36 observations were consistent with one of two suffixes.
+Suffix B6F028 differs from B6D028 by hexadecimal 0x002000 (8192).
+The A0 code changes from 7 to 5, i.e. actual multiplier changes from 0.5 to 3.
+Do not confuse the ordinal code with the magnitude of odds adjustment.
+A0 is the only changed field among these suffixes.
+The differing gains for sequences sharing a seed indicate that a seed does not uniquely identify the original sequence; the residual arithmetic body remains necessary.
+
+### 10.3 First generalized hypothesis S1
+
+Let V_C be the number of distinct low-nibble values in the source representation.
+The first proposal was:
+
+```text
+A0=7-2*indicator(V_C>1)
+S1(I)=(first_byte<<24)+0xB6F028-8192*indicator(V_C>1)
+```
+
+This fit all 36 existing observations.
+It was a retrospective fit, not proof.
+The next experiment deliberately predicted new patterns before asking the fitter.
+The tested lengths did not reveal length dependence, but phase, startup history and different predictor regimes could still matter.
+No new net compression gain was measured in MSD-02B.
+
+## 11. MSD-02C: Coordinate symmetry and falsification
+
+### 11.1 Design
+
+Introduce R=0x52, the fourth point in the 2x2 source-coordinate square.
+A=(4,1), B=(4,2), Q=(5,1), R=(5,2).
+Control translations, reversals, diagonal changes, larger distances, unequal frequencies and longer run structure.
+All samples exactly 256 bytes; mode 39.
+Use S1 to predict the seed before running the audit.
+18 cases, 4608 input bytes, no full packet coding.
+
+### 11.2 Results
+
+| Pattern | Actual seed | S1 predicted | Match | Gain bits | Gap bits | Ambiguous |
+|---|---|---|---|---:|---:|---:|
+| A | 41B6F028 | 41B6F028 | PASS | 12.678112 | 0.000131 | 2 |
+| AB | 41B6D028 | 41B6D028 | PASS | 15.107358 | 0.000132 | 2 |
+| AQ | 41B6F028 | 41B6F028 | PASS | 13.435006 | 0.000132 | 2 |
+| AR | 41B6F028 | 41B6D028 | MISS | 13.439110 | 0.000132 | 2 |
+| BQ | 42B6F028 | 42B6D028 | MISS | 13.438889 | 0.000132 | 2 |
+| QR | 51B6D028 | 51B6D028 | PASS | 15.107358 | 0.000132 | 2 |
+| BR | 42B6F028 | 42B6F028 | PASS | 13.442992 | 0.000132 | 2 |
+| QA | 51B6F028 | 51B6F028 | PASS | 13.443225 | 0.000132 | 2 |
+| RA | 52B6F028 | 52B6D028 | MISS | 13.442993 | 0.000132 | 2 |
+| AC | 41B6D028 | 41B6D028 | PASS | 15.107357 | 0.000132 | 2 |
+| AI | 41B6D028 | 41B6D028 | PASS | 15.073543 | 0.000132 | 2 |
+| AO | 41B6D028 | 41B6D028 | PASS | 15.073542 | 0.000132 | 2 |
+| Aa | 41B6F028 | 41B6F028 | PASS | 13.418478 | 0.000132 | 2 |
+| Aq | 41B6F028 | 41B6F028 | PASS | 13.418478 | 0.000132 | 2 |
+| AAAB | 41B6D028 | 41B6D028 | PASS | 17.670872 | 0.000134 | 2 |
+| ABBB | 41B6D028 | 41B6D028 | PASS | 16.714380 | 0.000132 | 2 |
+| BBAA | 42B6D028 | 42B6D028 | PASS | 17.325081 | 0.000133 | 2 |
+| AAAABBBB | 41B6D028 | 41B6D028 | PASS | 18.969693 | 0.000136 | 2 |
+
+15/18 = 83.3333% agreement; three counterexamples AR,BQ,RA.
+Evidence `$HOME/K8DNZ-evidence/k8-msd02c.bnW3kO`.
+Some 18 patterns overlap earlier inputs, so do not call all 18 unseen or independent.
+The three failures are valuable: simultaneous change of both coordinates was not equivalent to changing low alone.
+
+### 11.3 Revised hypothesis S2
+
+For all then-observed cases, the following relation appeared to fit:
+
+```text
+H(C|A)=H(A,C)-H(A)
+A0=7-2*indicator(H(C|A)>0)
+S2(I)=(first_byte<<24)+0xB6F028-8192*indicator(H(C|A)>0)
+```
+
+A row of the raw joint histogram has multiple occupied columns iff the conditional entropy is positive.
+Thus the indicator can be evaluated using integer occupancy counts without logs.
+For AB, the high coordinate does not determine the low coordinate; H(C|A)=1 on complete cycles.
+For AR and BQ, the high coordinate determines the low coordinate; H(C|A)=0.
+For AQ, the low coordinate is constant; H(C|A)=0.
+This explained the three S1 failures and fit all 54 observed rows retrospectively.
+It was a hypothesis, not an identified internal variable of the HAP fitter.
+The next experiment was designed to disprove it.
+
+## 12. MSD-02D: Conditional dependencies fail as a general seed law
+
+### 12.1 Competing laws
+
+L1: set A0=5 only if a single high coordinate exists and multiple low coordinates exist; otherwise 7.
+L2: set A0=5 if any high row has multiple low coordinates; otherwise 7.
+L3: set A0=5 if the first byte's high row has multiple low coordinates; otherwise 7.
+Also test whether pole equals the first byte.
+All three A0 laws were consistent with the prior two-symbol evidence.
+Introduce three/four-symbol cases and strong unequal-frequency cases.
+Repeat and truncate at 256 bytes, so 3-symbol cycles are not exactly uniformly represented (one extra first symbol).
+This endpoint detail matters if calculating exact histogram entropies, not the occupancy indicator.
+
+### 12.2 Full results
+
+| Pattern | Actual seed | Actual A0 | L1 | L2 | L3 | First pole | Gain bits |
+|---|---|---:|---:|---:|---:|---|---:|
+| AB | 41B6D028 | 5 | 5 | 5 | 5 | PASS | 15.107358 |
+| AR | 41B6F028 | 7 | 7 | 7 | 7 | PASS | 13.439110 |
+| ABQ | 41B6B028 | 3 | 7 | 5 | 5 | PASS | 13.376499 |
+| QAB | 51B6B028 | 3 | 7 | 5 | 7 | PASS | 13.380016 |
+| AQR | 41B6B028 | 3 | 7 | 5 | 7 | PASS | 13.382166 |
+| QRA | 51B6B028 | 3 | 7 | 5 | 5 | PASS | 13.346910 |
+| ABR | 41B6B028 | 3 | 7 | 5 | 5 | PASS | 13.371399 |
+| RAB | 52B6B028 | 3 | 7 | 5 | 7 | PASS | 13.383393 |
+| ABQR | 41B6D028 | 5 | 7 | 5 | 5 | PASS | 14.205604 |
+| AQBR | 41B6F028 | 7 | 7 | 5 | 5 | PASS | 14.044507 |
+| ABCQ | 41B6D028 | 5 | 7 | 5 | 5 | PASS | 14.214761 |
+| AQAR | 41B6D028 | 5 | 7 | 5 | 7 | PASS | 13.821702 |
+| ABAR | 41B6D028 | 5 | 7 | 5 | 5 | PASS | 13.815738 |
+| BAAA | 42B6D028 | 5 | 5 | 5 | 5 | PASS | 16.676796 |
+| ABBB | 41B6D028 | 5 | 5 | 5 | 5 | PASS | 16.714380 |
+| BAAAAAAA | 42AEDA28 | 5 | 5 | 5 | 5 | PASS | 19.929756 |
+| ABBBBBBB | 42AEDA28 | 5 | 5 | 5 | 5 | MISS | 20.208277 |
+
+L1 correct 7/17 (41.1765%).
+L2 correct 10/17 (58.8235%).
+L3 correct 9/17 (52.9412%).
+First pole correct 16/17 (94.1176%).
+Evidence `$HOME/K8DNZ-evidence/k8-msd02d.sDQ4pl`.
+There are 71 accumulated structural observations across 02A–02D, including repeated controls, not 71 independent datasets.
+None of L1/L2/L3 is an adequate general law.
+A0=3 is a newly observed coefficient that all three binary-valued hypotheses cannot express.
+
+### 12.3 The decisive counterexample
+
+ABQR and AQBR both repeat the same four bytes, same first byte and same length 256.
+Each byte appears 64 times.
+The raw joint histogram and both marginals are identical.
+The conditional entropies H(C|A) and H(A|C) both equal one bit.
+Joint entropy equals two bits.
+The periodic transition ordering differs.
+ABQR selects A0=5; AQBR selects A0=7.
+Consequently a function of only N, first byte and static joint histogram cannot predict both canonical seeds.
+This is a direct falsification, not a vague suggestion that time might matter.
+It does not show that static coordinate features are useless for other transforms or field parameters.
+It shows that a static histogram alone is not sufficient for this seed objective.
+
+### 12.4 New suffixes and exact bit decomposition
+
+| Suffix | H0 | H1 | H2 | A0 | A1 | A2 | P | D |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| B6F028 | 5 | 5 | 5 | 7 | 0 | 0 | 5 | 0 |
+| B6D028 | 5 | 5 | 5 | 5 | 0 | 0 | 5 | 0 |
+| B6B028 | 5 | 5 | 5 | 3 | 0 | 0 | 5 | 0 |
+| AEDA28 | 5 | 3 | 5 | 5 | 5 | 0 | 5 | 0 |
+
+H1 and A1 change for the strongly imbalanced period-eight samples.
+A0 values correspond to multipliers 0.5,3,1.5.
+Code 0 on A1/A2 in the simple cases can be neutral because no events occur, not because a true probability adjustment is known to equal one.
+The pole first-byte rule is falsified by ABBBBBBB, where the selected pole is B.
+The raw most-frequent rule is also falsified by BAAAAAAA, where the selected pole remains B despite A being more frequent.
+The mathematical explanation needs conditional prediction-event likelihoods.
+
+## 13. MSD-02E: Recover the actual prediction-event mathematics
+
+### 13.1 Diagnostic only, no new fitting
+
+The detailed MSD audit files were already present under 02D evidence.
+We extracted A0 event counts, hits, multiplier, ideal gain, compatible codes, selected secondary-bank rows and top pole candidates.
+No new samples, full compression runs, source changes or Rust recompilation were needed.
+This is the pattern to follow: use existing statistics before expensive new work.
+
+### 13.2 All A0 event observations
+
+| Pattern | Events | Hits | Hit rate % | Code | m | Ideal gain bits | Compatible codes |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| AB | 3 | 2 | 66.6667 | 5 | 3 | 2.020748 | 1 |
+| AR | 3 | 0 | 0 | 7 | 0.5 | 0.326764 | 1 |
+| ABQ | 4 | 1 | 25 | 3 | 1.5 | 0.102926 | 1 |
+| QAB | 4 | 1 | 25 | 3 | 1.5 | 0.106725 | 1 |
+| AQR | 4 | 1 | 25 | 3 | 1.5 | 0.108963 | 1 |
+| QRA | 4 | 1 | 25 | 3 | 1.5 | 0.073877 | 1 |
+| ABR | 4 | 1 | 25 | 3 | 1.5 | 0.097915 | 1 |
+| RAB | 4 | 1 | 25 | 3 | 1.5 | 0.110044 | 1 |
+| ABQR | 5 | 2 | 40 | 5 | 3 | 0.849609 | 1 |
+| AQBR | 5 | 0 | 0 | 7 | 0.5 | 0.698691 | 1 |
+| ABCQ | 5 | 2 | 40 | 5 | 3 | 0.894518 | 1 |
+| AQAR | 6 | 2 | 33.3333 | 5 | 3 | 0.662534 | 1 |
+| ABAR | 6 | 2 | 33.3333 | 5 | 3 | 0.725648 | 1 |
+| BAAA | 3 | 2 | 66.6667 | 5 | 3 | 1.984515 | 1 |
+| ABBB | 3 | 2 | 66.6667 | 5 | 3 | 2.065595 | 1 |
+| BAAAAAAA | 3 | 2 | 66.6667 | 5 | 3 | 1.975026 | 1 |
+| ABBBBBBB | 3 | 2 | 66.6667 | 5 | 3 | 2.039111 | 1 |
+
+Only 3–6 eligible A0 decisions occur per 256-byte sample.
+This is 1.171875–2.34375% of source positions.
+Other H/A/P regimes still contribute; do not infer total prediction miss count from A0 alone.
+The predictor rapidly learns these simple patterns through continuation and adaptive history.
+A0 has a unique compatible code in all these particular reported cases.
+The same (N_events,Y) pair can yield different gains because baseline probabilities differ.
+In this dataset those counts happen to explain the selected A0 code groups, but this is not a proof that counts alone determine code.
+
+### 13.3 Secondary regime observations
+
+| Pattern | Component | Events | Hits | Code | Gain bits | Compatible codes |
+|---|---|---:|---:|---:|---:|---:|
+| AB | H1 | 1 | 1 | 5 | 0.683236 | 1 |
+| AB | A1 | 0 | 0 | 0 | 0 | 8 |
+| AB | A2 | 0 | 0 | 0 | 0 | 8 |
+| AR | H1 | 1 | 1 | 5 | 0.683236 | 1 |
+| AR | A1 | 0 | 0 | 0 | 0 | 8 |
+| AR | A2 | 0 | 0 | 0 | 0 | 8 |
+| ABQ | H1 | 1 | 1 | 5 | 0.702135 | 1 |
+| ABQ | A1 | 0 | 0 | 0 | 0 | 8 |
+| ABQ | A2 | 0 | 0 | 0 | 0 | 8 |
+| ABQR | H1 | 1 | 1 | 5 | 0.714798 | 1 |
+| ABQR | A1 | 0 | 0 | 0 | 0 | 8 |
+| ABQR | A2 | 0 | 0 | 0 | 0 | 8 |
+| AQBR | H1 | 1 | 1 | 5 | 0.714798 | 1 |
+| AQBR | A1 | 0 | 0 | 0 | 0 | 8 |
+| AQBR | A2 | 0 | 0 | 0 | 0 | 8 |
+| BAAA | H1 | 1 | 1 | 5 | 0.621289 | 1 |
+| BAAA | A1 | 0 | 0 | 0 | 0 | 8 |
+| BAAA | A2 | 0 | 0 | 0 | 0 | 8 |
+| ABBB | H1 | 1 | 1 | 5 | 0.621289 | 1 |
+| ABBB | A1 | 0 | 0 | 0 | 0 | 8 |
+| ABBB | A2 | 0 | 0 | 0 | 0 | 8 |
+| BAAAAAAA | H1 | 2 | 1 | 3 | 0.060071 | 1 |
+| BAAAAAAA | A1 | 1 | 1 | 5 | 0.772101 | 1 |
+| BAAAAAAA | A2 | 0 | 0 | 0 | 0 | 8 |
+| ABBBBBBB | H1 | 2 | 1 | 3 | 0.060071 | 1 |
+| ABBBBBBB | A1 | 1 | 1 | 5 | 0.808709 | 1 |
+| ABBBBBBB | A2 | 0 | 0 | 0 | 0 | 8 |
+
+The unused A1/A2 banks imply six seed bits can be irrelevant to these particular traces.
+Do not simply delete six bits from an existing packet without defining a mode/format that lets the decoder know the omitted values.
+No-event status is determined by the full trace; the decoder does not know the future when starting.
+One possible valid fixed format is a restricted family with those banks fixed to neutral from the start, allowed on any input, selected only if net beneficial.
+A variable-length mask must be transmitted and its cost counted, or inferred causally by a different design.
+A0, H1 and A1 activation reveal predictor regime structure rather than a direct closed-form image histogram property.
+
+### 13.4 Top pole candidates from the audit
+
+The table retains the top three scored `(pole,code)` combinations for nine patterns, not necessarily three distinct poles.
+All error intervals were tiny and the entries below are in ideal bits.
+
+| Pattern | Pole, code, gain, error (first) | Second | Third |
+|---|---|---|---|
+| AB | 65,5,3.121713,0.000000510 | 65,4,1.975768,0.000000510 | 66,5,1.353423,0.000000510 |
+| AR | 65,5,3.147447,0.000000510 | 65,4,1.988739,0.000000510 | 82,5,1.551392,0.000000510 |
+| ABQ | 65,5,3.149365,0.000000510 | 65,4,1.989701,0.000000510 | 81,5,1.548394,0.000000510 |
+| ABQR | 65,5,3.150841,0.000000510 | 65,4,1.990441,0.000000510 | 81,5,1.548394,0.000000510 |
+| AQBR | 65,5,3.140662,0.000000764 | 65,4,1.985343,0.000000764 | 81,5,1.542628,0.000000510 |
+| BAAA | 66,5,2.872700,0.000000510 | 66,4,1.844336,0.000000510 | 66,3,1.090150,0.000000510 |
+| ABBB | 65,5,2.829203,0.000000510 | 65,4,1.820283,0.000000510 | 66,5,1.353423,0.000000510 |
+| BAAAAAAA | 66,5,1.963192,0.000000510 | 65,5,1.916880,0.000000764 | 65,4,1.305320,0.000000764 |
+| ABBBBBBB | 66,5,2.141021,0.000000764 | 65,5,1.913868,0.000000510 | 66,4,1.426963,0.000000764 |
+
+The best pole margin for BAAAAAAA versus pole A is only about 0.046312 ideal bits, but well above these numerical intervals.
+For ABBBBBBB, B versus A differs by about 0.227153 ideal bits.
+These differences are conditional-event scoring differences, not raw histogram differences.
+The exact pole formula is section 8.2 restricted to the eligible event path for each candidate byte.
+A common byte may already be accurately predicted; its additional gain can be low.
+A rare or surprising byte can benefit more from a pole boost when it survives into the P branch.
+
+### 13.5 What we learned and what we did not
+
+The current seed is a compact description of residual predictor miscalibration, not a direct formula describing the whole image.
+Its values can be stable under length scaling when the predictor learns the pattern rapidly.
+The image's static coordinate support and conditional entropy are insufficient in general.
+Temporal history and the base distribution determine the relevant decision statistics.
+In the simple cases the static seed gain is below the 32-bit storage cost.
+The latest diagnostic alone did not improve any compressed file.
+No complete baseline probability trace was printed in these summaries; the ordered per-event probabilities must be instrumented if required for new adaptive research.
+A recurrence-based prediction law might explain the very small number of A0 events analytically, but no proof yet exists for arbitrary patterns.
+Do not spend many more runs rediscovering the behavior of the already-audited discrete HAP family.
+Use the simple examples as calibration and counterexamples for new candidate models.
+
+## 14. MSD-03A: Adaptive mathematical seed field
+
+### 14.1 Why we briefly pivoted to the benchmark panel
+
+The user asked whether the elementary findings could be applied to our previous real-data runs before returning to seed research.
+The observed regime dependence suggested that one fixed multiplier per bank might be insufficient when structure changes over time.
+The existing HAP code uses a static coefficient for the whole trace in each regime.
+We introduced a decoder-synchronized adaptive odds law with the same stored 32-bit seed.
+The prior winning transforms and HAP seed were reused exactly.
+No new transform search, additional seed storage, field-geometry change or seed refit was performed.
+The new mode byte selects the probability-update law.
+Two variants were added: stationary MIX and fixed SHARE.
+This is the latest completed experiment, not a proposed implementation.
+
+### 14.2 Mathematical mixture
+
+For each nonforced binary event and each expert j, use:
+
+```text
+p_j = a_j*f / (a_j*f+b_j*(t-f))
+q = sum_j(w_j*p_j) / sum_j(w_j)
+```
+
+Code actual y under q.
+After observing y, define likelihood l_j=p_j if y=1, else 1-p_j.
+In ideal real arithmetic:
+
+```text
+posterior_j = w_j*l_j / sum_k(w_k*l_k)
+MIX:   w_next_j = posterior_j
+SHARE: w_next_j = (1-lambda)*posterior_j + lambda/K
+```
+
+K=12, lambda=1/1024.
+The event's pre-outcome probability is used before the update.
+All weights depend only on previous eligible outcomes and the current reconstructed distribution.
+Thus encoder and decoder can synchronize without a stored weight trace.
+The chosen initial HAP coefficient receives about 75% initial mass.
+The remaining 25% is distributed uniformly among the other eleven experts, using integer rounding.
+There are seven independent banks: H0,H1,H2,A0,A1,A2,P.
+The pole byte stays fixed; only its odds experts evolve.
+No D adaptation in these modes.
+No update on forced branch events.
+
+### 14.3 Exact rational expert bank
+
+| Expert index | Rational | Multiplier |
+|---:|---|---:|
+| 0 | 1/1 | 1 |
+| 1 | 9/8 | 1.125 |
+| 2 | 5/4 | 1.25 |
+| 3 | 3/2 | 1.5 |
+| 4 | 2/1 | 2 |
+| 5 | 3/1 | 3 |
+| 6 | 4/5 | 0.8 |
+| 7 | 1/2 | 0.5 |
+| 8 | 1/4 | 0.25 |
+| 9 | 1/8 | 0.125 |
+| 10 | 4/1 | 4 |
+| 11 | 8/1 | 8 |
+
+Q24 probabilities, Q30 weights.
+`PROB_Q=1<<24`, `WEIGHT_Q=1<<30`.
+Expert probabilities round nearest, clamp to 1..PROB_Q-1.
+Weight total is the sum of current weights; do not assume it equals exactly WEIGHT_Q after rounding.
+The mixture numerator uses `sum(w*q_j)` and division by total with nearest rounding.
+Arithmetic stream codes `(PROB_Q-q,q)`.
+Posterior uses unrounded expert likelihood masses and u128 intermediate products.
+The fixed-share update uses `post*1023/1024 + WEIGHT_Q/(1024*12)`, then max(1).
+MIX also floors weights to at least one.
+Hence MIX is not an exact real-valued Bayesian mixture and SHARE is not an exact normalized hidden Markov calculation; numerical approximation must be considered in any theoretical bound.
+The odds grid, 75% prior, and 1/1024 share rate are provisional design choices, not optimized or user-specified constants.
+
+### 14.4 Packet compatibility and mode behavior
+
+Modes 47/48 use MIX on original HAP predictor families 39/40.
+Modes 49/50 use SHARE on those families.
+D reserved bits remain zero.
+K8RC length and seed layout remain unchanged.
+K8RJ seeded/allowed checks are extended to the four new modes.
+The transform envelope overhead remains 1+4d.
+`adaptive-recode` first decodes an existing HAP or joint packet, recovers the original, reconstructs the transformed image using its declared words, then reads the stored field word.
+It uses that same word with new profile mode+8 or mode+10.
+No fitting is repeated.
+It reports forced candidate size even if ineligible.
+Eligible candidates must be shorter than N+25.
+The runner compares strict complete size versus the original AFF-03B selected packet.
+It uses old HAP packet for both variants on all four inputs.
+If the old selected packet equals old HAP, no joint variants are needed (`NA`).
+If a prior joint packet differs, test its same transform/field seed with MIX and SHARE.
+The standalone decoder requires only the new packet and implementation.
+
+### 14.5 Actual execution command
+
+```bash
+bash <<'BASH'
+set -euo pipefail
+work="$(mktemp -d "${TMPDIR:-/tmp}/k8-msd03a.XXXXXX")"
+unzip -q "$HOME/Downloads/K8DNZ_MSD03A_Adaptive_Field.zip" -d "$work"
+cd "$work/K8DNZ_MSD03A"
+bash run-adaptive.sh "$HOME/K8DNZ-evidence/k8-aff03b-joint.uGwYSX"
+BASH
+```
+
+First attempt failed only because the ZIP was not yet present in Downloads; second succeeded.
+The runner checked frozen source, four input hashes, current source manifest and prior packet hashes.
+Two focused adaptive tests passed; 12 filtered; reported test time 19.46s.
+It performed offline locked Cargo build successfully on the user's Mac.
+The actual evidence directory is `$HOME/K8DNZ-evidence/k8-msd03a.YiTRsh`.
+No repository integration was reported.
+
+## 15. MSD-03A results: exact ledger and interpretation
+
+### 15.1 Terminal result
+
+```text
+file            n       hap     previous hap_mix hap_share joint_mix joint_share selected saved winner       exact
+Genesis1.txt    4201    1132    1132     1133    1133      NA        NA          1132     0     previous     true
+alice29.txt     65536   22370   22370    22370   22369     NA        NA          22369    1     hap_share    true
+fields.c        11150   2850    2845     2851    2848      2845      2843        2843     2     joint_share  true
+kennedy.xls     65536   6308    5652     6109    5961      5648      5628        5628     24    joint_share  true
+original=146423 hap=32660 previous=31999 selected=31972 savings=27 wins=3 reduction_vs_previous=0.084378% compression=78.164633%
+```
+
+All four selected reconstructions exact.
+The runner also independently replayed each stored eligible candidate before comparing it.
+The clean directory contained decoder and packet, not original data; comparison was performed outside decode.
+The previous winner is retained on a tie or loss.
+The 27-byte saving is a measured complete-packet difference, not ideal scoring.
+It includes the same stored seed and transform words as the compared representation.
+The mode byte changes but does not increase header length.
+
+### 15.2 Compare MIX and SHARE on matched representations
+
+| Representation | MIX | SHARE | Difference |
+|---|---:|---:|---:|
+| Genesis HAP | 1133 | 1133 | 0 |
+| Alice HAP | 22370 | 22369 | 1 |
+| Fields HAP | 2851 | 2848 | 3 |
+| Fields joint | 2845 | 2843 | 2 |
+| Kennedy HAP | 6109 | 5961 | 148 |
+| Kennedy joint | 5648 | 5628 | 20 |
+
+SHARE beats MIX in five matched comparisons and ties in one.
+These are six comparisons on four related development files, not six independent trials.
+The HAP-only SHARE total is 32311 (1133+22369+2848+5961).
+If strict fallback against HAP is applied per file, the HAP-only selector is 32310 (1132+22369+2848+5961).
+That would save 350 bytes from HAP 32660, but this is arithmetic from the reported candidates, not a separately executed general selector.
+The actual MSD-03A result compares with the stronger joint baseline and saves only 27.
+Kennedy untransformed SHARE improves 347 bytes vs HAP 6308, but remains 333 bytes worse than joint SHARE 5628.
+Kennedy joint SHARE saves 24 bytes vs AFF-03B.
+The transformed representation reduces the marginal value of adaptive field recalibration substantially, suggesting partial overlap in the structure exploited.
+The original and transformed images may have quite different event traces; measure those traces to determine why.
+
+### 15.3 Practical significance
+
+The result is an incremental positive finding.
+It does not meet the illustrative 1% further compressed-size improvement threshold that preceded the run.
+No independent MSD-03A confirmation was run.
+The 24-byte Kennedy contribution is 88.8889% of net savings.
+The model is not proven robust on different data, larger files or all modes.
+It does provide actual evidence that a deterministic evolving odds model can complement an existing seed-guided transform without extra seed bytes.
+It also suggests that stationary mixture convergence alone may be insufficient when regimes change.
+SHARE redistributes weight continuously, but a better schedule or feature context remains unknown.
+Do not claim that the adaptive model has discovered the physical frustum color formula.
+It changes the probability law attached to the legal field partitions, not the physical color formula in `field_rgb`.
+Do not claim that greater compression is guaranteed by making the law adaptive.
+
+### 15.4 Cumulative Kennedy example
+
+| Stage | Bytes | Reduction from 65536 |
+|---|---:|---:|
+| AFF-01 | 6830 | 89.5782470703% |
+| HAP | 6308 | 90.3747558594% |
+| AFF-03B | 5652 | 91.3757324219% |
+| MSD-03A | 5628 | 91.4123535156% |
+
+The cumulative compressed-size reduction from 6830 to 5628 is 1202 bytes, 17.5988287% relative to AFF-01.
+This is the strongest individual case in the panel, not a general 91% rate for arbitrary data.
+The long-term user ambition remains higher compression on general structured inputs, but no universal target rate is scientifically justified.
+
+## 16. Current research state and important limitations
+
+| Question | Status |
+|---|---|
+| Is the original reference geometry deterministic? | Established in earlier fixed-frustum work |
+| Does the HAP field partition preserve exact byte recovery? | Source and tested replay support it |
+| Does a pure color relabeling change coding cost? | No for the audited equivalent AFF-01 bridge |
+| Can 32-bit HAP improve the old predictor? | Yes, measured development and confirmation gains |
+| Is the old HAP fitting near ideal optimum? | Yes, on four chosen audited profiles |
+| Is a static image histogram sufficient for HAP seed prediction? | Falsified |
+| Is conditional entropy sufficient? | Falsified |
+| Is pole equal first byte? | Falsified generally |
+| Are early simple patterns length-invariant? | Observed on selected tested lengths |
+| Are some seed banks unused in those patterns? | Yes, exact zero-event diagnostic |
+| Does one reversible transform improve real data? | Yes, two of four in AFF-03B |
+| Does selected depth-two recursion improve real data? | Not demonstrated |
+| Does adaptation with same stored seed improve real data? | Yes, 27 bytes development net |
+| Is the adaptation rate optimized? | No |
+| Is the actual winning Kennedy transform descriptor known here? | Retrieve from local evidence; not in summary |
+| Do we have full ordered event traces for new model fitting? | Not yet exported by the summaries |
+| Is a genuinely field-specific advantage beyond a numerical twin demonstrated? | Not robustly for current field models |
+| Is the general joint inverse seed formula solved? | No |
+| Is a recursive seed composition law solved? | No |
+| Is independent MSD-03A validation completed? | No |
+
+The user's next session should attack the unknowns in a mathematically prioritized order.
+The next sections are research proposals, not claims of additional implementation or measured gains.
+
+## 17. Mathematical foundation for a more powerful seed law
+
+### 17.1 Define the optimization target before proposing a formula
+
+Let X be an original byte sequence of known length N.
+Let R be the initial deterministic representation map.
+Let T_w be a reversible transformation described by word w.
+Let I_w=T_w(R(X)).
+Let F_s be the coding law configured by seed s, including any deterministic causal adaptation.
+Let P_s(i,z|I_w[0:i]) be the normalized probability of symbol z at step i under that model.
+Let B(w,s) be the exact cost of describing the chosen mode, transformation, seed and necessary framing relative to the relevant baseline.
+The ideal joint objective is:
+
+```text
+J(w,s;X) = B(w,s) - sum_(i=0..N-1) log2 P_s(i,I_w[i]|I_w[0:i])
+(w*,s*)  = argmin J(w,s;X)
+```
+
+For a variable-depth chain C=(w1,...,wd), substitute I_C=T_wd(...T_w1(R(X))).
+B includes the depth and every retained word, plus any necessary field seed and mode choice.
+In complete packet comparisons use actual integer lengths, not ideal J.
+The aim is to find analytical surrogates, exact decompositions, sufficient statistics or useful certified bounds for J.
+A formula need not be a single elementary scalar expression to count as mathematically principled.
+An exact finite-dimensional optimization with a proven tractable inverse is a legitimate mathematical result.
+The user wants a generalizable method, not an arbitrary lookup table of seed answers.
+Do not select a transform on empirical entropy alone when the actual predictor is very different from the empirical model.
+Do not minimize a quantity that is invariant under every candidate in the proposed class.
+Do not count the same gain twice when a field adjustment and a transform exploit the same structure.
+
+### 17.2 The entropy and coding-mismatch identity
+
+For a fixed invertible transform T and a true source distribution P:
+
+```text
+H(T(X)) = H(X)
+E_P[-log2 Q(T(X))] = H(X) + D_KL(P_T || Q)
+```
+
+The transform does not create information reduction in the underlying source entropy.
+It can reduce mismatch between the source distribution and the restricted available model Q.
+If Q is exactly the push-forward of an existing model under T, coding cost is unchanged.
+For a causal bijection, this includes the case where both conditional distributions are transformed consistently given the available original prefix.
+This is why a static pole translation or color permutation alone may not help.
+An empirical marginal entropy can change under a bijection even while joint information remains unchanged.
+A limited predictor may benefit because it models axes, contexts or temporal regularities imperfectly.
+The key is not to claim that the reversible transform destroys entropy; the key is to identify and reduce model mismatch.
+For input-dependent T, the transform selection itself carries information and must be represented by the packet or a valid decoder-derived rule.
+This identity should inform every proposed joint seed architecture.
+
+### 17.3 Exact score equation for continuous odds fitting
+
+Let theta=ln m, where m is a positive odds multiplier.
+Then
+
+```text
+q_i(theta)=p_i*exp(theta)/(1-p_i+p_i*exp(theta))
+G(theta)=[sum_i y_i*theta - sum_i ln(1-p_i+p_i*exp(theta))]/ln(2)
+```
+
+The first derivative is
+
+```text
+dG/dtheta=(sum_i y_i - sum_i q_i(theta))/ln(2)
+```
+
+The second derivative is
+
+```text
+d2G/dtheta2=-sum_i q_i(theta)*(1-q_i(theta))/ln(2)
+```
+
+Therefore G is concave for all theta and strictly concave when at least one nonforced event exists.
+The interior optimum satisfies the moment equation
+
+```text
+sum_i q_i(theta*) = Y
+```
+
+The fitted adjusted expected hit count equals the observed count.
+With Y=0, the ideal unconstrained maximum occurs as m approaches zero.
+With Y equal to the number of events, it occurs as m approaches infinity.
+A bounded ratio family clips these cases to a valid endpoint.
+When there are no eligible events, every multiplier scores zero and the canonical neutral choice is sensible.
+The root equation is monotone and can be solved by integer bisection on a rational multiplier grid.
+No floating-point exponentiation is required to compare rational m candidates.
+The exact log-gain score can still be evaluated with Q28 interval arithmetic.
+The unrestricted continuous optimum is a useful upper bound for what any single constant multiplier can buy on that fixed trace.
+It is not an upper bound for every adaptive model, alternate feature partition or transform.
+
+### 17.4 Why hit rate alone is insufficient
+
+Consider a group in which every baseline probability p_i is equal to p.
+If the observed fraction r=Y/n lies in (0,1), the exact continuous solution is
+
+```text
+m* = r*(1-p)/(p*(1-r))
+```
+
+For r=1/4 and p=1/8, this yields m*=7/3.
+For r=1/4 and p=1/2, this yields m*=1/3.
+The same observed hit rate therefore can require an increase or decrease in odds depending on the original probability.
+For varying p_i, the full sum of adjusted probabilities is needed; the mean p alone is generally insufficient.
+The MSD-02E counts are a useful descriptive explanation of simple patterns but cannot replace the actual score equation.
+A new seed derivation law should use the predictor's forecast residual and probability curvature, rather than raw geometric occupancy alone.
+
+### 17.5 Exact boundary between two discrete codes
+
+For two ratios m1 and m2 with m2>m1, the difference is
+
+```text
+G(m2)-G(m1)
+ = Y*log2(m2/m1)
+   - sum_i log2((1+(m2-1)p_i)/(1+(m1-1)p_i))
+```
+
+Thus m2 is better iff the observed Y exceeds a threshold determined by the baseline probability distribution.
+For a homogeneous p, the threshold per event is
+
+```text
+r_threshold = log((1+(m2-1)p)/(1+(m1-1)p)) / log(m2/m1)
+```
+
+This is an exact decision boundary, not a fitted correlation.
+When probabilities vary, use the summed terms, not the same formula evaluated at an unqualified mean.
+Because G is concave in log odds, candidate scores are unimodal when ratios are sorted by multiplier.
+The stored code order is not sorted, so keep an explicit canonical sort/tie map.
+For the existing eight ratios, brute evaluation of all eight is already cheap.
+For a denser 64- or 128-level multiplier grid, monotonicity and bisection can be more useful.
+Quantizing a continuous optimum should compare the nearest valid ratios by actual score, not merely numerical distance in raw code space.
+This mathematical approach can expand a seed's coefficient precision without making fitting exponential.
+
+### 17.6 Quantization loss and useful bit allocation
+
+At an interior optimum theta*, Taylor's theorem gives a local score loss approximately
+
+```text
+G(theta*)-G(theta*+delta) ~= h*delta^2/(2 ln 2)
+h=sum_i q_i(theta*)*(1-q_i(theta*))
+```
+
+A global bound using q(1-q)<=1/4 is n*delta^2/(8 ln 2) for a displacement from the interior stationary optimum.
+This bound may be loose, but it establishes how extra precision can be evaluated.
+A large event count or large curvature can justify more coefficient bits.
+A zero-event component cannot justify extra precision.
+The encoder may choose a variable-width coefficient family if the decoder can identify it and the additional score exceeds metadata cost.
+For each component j define C_j(b) as the best ideal cost using b coefficient bits in a predeclared family.
+Then choose a budget allocation that minimizes
+
+```text
+sum_j [b_j + C_j(b_j)] + L_layout(b_1,...,b_k)
+```
+
+The layout cost cannot be ignored.
+If the layout is selected from a small fixed versioned menu, charge the menu identifier.
+If allocations are independent under a fixed total budget, dynamic programming can solve the finite problem without enumerating whole words.
+If probabilities or eligibility depend jointly on the chosen coefficients, this decomposition is not valid without further proof.
+This is a strong candidate route for larger seed families that remain mathematically tractable.
+
+### 17.7 Generalized categorical probability tilt
+
+A richer field law can modify a full normalized symbol distribution rather than only one event.
+For positive rational/real factors W_s(z), define
+
+```text
+Q_s(z|i) = P(z|i)*W_s(i,z) / Z_i(s)
+Z_i(s) = sum_z P(z|i)*W_s(i,z)
+```
+
+The ideal gain on the trace is
+
+```text
+G(s)=sum_i log2 W_s(i,x_i) - sum_i log2 Z_i(s)
+```
+
+The normalization term is essential: merely rewarding matches without renormalizing is not a valid probability model.
+When W_s=exp(theta dot f_i(z)), this is a finite-dimensional log-linear model.
+The gradient is observed feature sum minus predicted feature sum, divided by ln 2.
+The Hessian is the negative sum of feature covariance matrices under Q_s, divided by ln 2.
+Thus the gain is concave in theta for a frozen trace and feature set.
+A deterministic rational tilt family can use integer factors and fixed-point normalized masses.
+A field-derived feature might be a same-row event, circular distance bucket, pair differential, phase class, or a prefix-predictable coordinate forecast.
+Before adding it, verify that it is not a redundant copy of an existing feature or constant on every eligible candidate set.
+This provides a principled path to a more expressive field law.
+
+## 18. Prediction-event residual mathematics
+
+### 18.1 The correct residual variable
+
+For an eligible binary event, the observed y and forecast p define the residual r=y-p.
+It is signed: positive means the observed event occurred more than expected at that point; negative means the opposite.
+The raw byte error x-b is a different object, useful for transforms but not equivalent to a probability calibration residual.
+The difference y-p is known only after coding or decoding y.
+A predictor for the current event may use previous residuals, not the current residual itself.
+The encoder may fit a noncausal seed from all residuals, but then the seed's cost must be charged.
+The decoder cannot know a feature computed from a future byte unless encoded or deterministically implied by the packet.
+This is a critical causality boundary for every proposal.
+
+### 18.2 Score and curvature for a prospective binary feature
+
+Let f_i be a feature known before event i.
+For a small odds tilt theta*f_i about baseline p_i:
+
+```text
+q_i(theta)=p_i*exp(theta*f_i)/(1-p_i+p_i*exp(theta*f_i))
+g=sum_i f_i*(y_i-p_i)
+h=sum_i f_i^2*p_i*(1-p_i)
+```
+
+The local gain is approximately
+
+```text
+G(theta) ~= (g*theta - h*theta^2/2)/ln 2
+```
+
+When h>0, Newton's local candidate is theta=g/h.
+Estimated ideal gain is g^2/(2h ln 2).
+Subtract the cost of a seed-controlled feature or coefficient before deciding whether to evaluate it more precisely.
+This is a local quadratic approximation, not a guaranteed upper or lower bound.
+For sparse events or very large theta, evaluate the exact discrete likelihood score.
+For h=0, check whether all events are forced or feature is zero; do not divide by zero.
+If a feature is chosen from many candidates using the same trace, account for its identifier and selection optimism.
+Use fixed-point integer accumulators for g and h; signed/widened arithmetic must be specified carefully.
+
+### 18.3 Joint features and redundancy
+
+For f_i a vector, define
+
+```text
+g=sum_i f_i*(y_i-p_i)
+H=sum_i p_i*(1-p_i)*f_i*f_i^T
+```
+
+Then the local multivariate gain is `(g^T theta - theta^T H theta/2)/ln 2`.
+The Hessian H is positive semidefinite.
+If H is singular, the candidate feature set contains a null direction on the weighted trace.
+Use an explicit rank test or regularized objective; do not invert an ill-conditioned matrix blindly.
+For already chosen feature set S and new candidate j, the local conditional quantities are
+
+```text
+g_cond = g_j - H_jS * inv(H_SS) * g_S
+h_cond = H_jj - H_jS * inv(H_SS) * H_Sj
+```
+
+When h_cond>0, estimated incremental gain is g_cond^2/(2 h_cond ln 2).
+If h_cond is tiny or zero, the new feature is nearly redundant under the existing model.
+This provides a mathematical way to prioritize seed features rather than add all correlations independently.
+For a new model that changes the actual predictor trace, these statistics must be recomputed or treated only as a screening approximation.
+Candidate feature costs and model size should enter the selection criterion.
+A compact deterministic rank basis is preferable to a huge seed with correlated parameters.
+
+### 18.4 Useful feature families to consider
+
+| Candidate feature | Decoder availability | Intended question |
+|---|---|---|
+| Predictor regime k | Existing state | Is calibration different by continuation status? |
+| Current base probability bin | Existing mass | Does one constant odds multiplier underfit different confidence regions? |
+| Prior signed calibration residual | After previous event | Does underprediction persist locally? |
+| Recent residual moving sum | Causal integer state | Is there a drifting calibration offset? |
+| Recent absolute surprise | Previous outcomes | Can changing predictability be detected? |
+| Prior byte's high/low nibble | Decoded prefix | Is error behavior coordinate-context dependent? |
+| Previous pair differential | Prior legal emissions | Can field-derived coordinates explain errors? |
+| n mod 16 | Known cadence event | Does the landing carrier phase correlate with residual? |
+| n mod 256 fold phase | Known cadence event | Does the wave's differential phase matter? |
+| Candidate pair distance from anchor | Candidate set + known field | Does actual physical geometry explain residual mass? |
+| Prior continuation length bucket | Existing prefix | Does continuation maturity affect calibration? |
+| Lagged coordinate difference | Causal reconstructed prefix | Can temporal structure improve forecast? |
+
+Do not automatically make every feature a separate bank.
+Sparse banks can suffer high learning cost and context fragmentation.
+Feature interactions need to earn their added statistical and storage complexity.
+The next Work session should rank these by a common exact ideal likelihood score or a justified approximation.
+
+### 18.5 Pole selection should remain conditional
+
+For fixed pole candidate z and its eligible P events, define p_i(z)=mass(z)/eligible_mass, y_i(z)=indicator(x_i=z).
+Then
+
+```text
+G_z(m)=N_z*log2(m)-sum_(i eligible for z) log2(1+(m-1)*p_i(z))
+```
+
+N_z is the number of hits in those eligible events, not global symbol count.
+At m=1, derivative with respect to natural log odds is `N_z - sum p_i(z)` divided by ln 2.
+This identifies unexpected frequency relative to the model, not raw popularity.
+For two poles with equal raw frequency, the one with larger residual likelihood benefit may win.
+For a common well-predicted symbol, the optimum could be neutral or even a downweight.
+The existing fit searches both pole and multiplier exactly enough for the audited family.
+Future models might replace a fixed pole by a causal pole forecast, a small group of poles, or a geometric category, but must normalize probabilities and preserve decoding.
+The old pole value also affects physical color translation; changing it dynamically would change the field path and requires a specific lawful surface rule, not just a probability change.
+
+### 18.6 A worked synthetic moment example retained from prior reasoning
+
+This example is synthetic, not a K8DNZ benchmark measurement.
+Consider four groups of 2048 binary decisions each.
+Baseline probabilities are 1/4,1/2,3/4,1/2.
+Observed yes counts are 768,768,1792,768.
+Let feature signs be +1,-1,+1,-1.
+Global observed and expected yes counts are both 4096; a single global adjustment sees zero first-order residual.
+The signed score is g=1024; curvature h=1792.
+For a signed odds tilt m, positive groups use m and negative groups use 1/m.
+The exact continuous optimum is about m=1.7902958375.
+Baseline ideal cost is about 7418.9951978 bits.
+Continuous gain is about 426.0858111 bits.
+A candidate illustrative ratio grid containing m=2 obtains about 411.2219783 bits of ideal gain.
+The local Newton gain estimate is about 422.0913491 bits.
+This example demonstrates why global calibration can conceal opposing residual structures.
+It does not predict the size of such a gain on our development files.
+Use analogous controlled experiments with known feature signs to test a new solver before fitting real data.
+
+## 19. Adaptive seed evolution: mathematical analysis beyond MSD-03A
+
+### 19.1 What the stationary mixture guarantees in ideal arithmetic
+
+For expert j with full sequence likelihood L_j and fixed prior mass pi_j>0, an exact Bayesian mixture gives
+
+```text
+L_mix = sum_j pi_j*L_j
+C_mix = -log2(L_mix)
+C_mix <= min_j [C_j - log2(pi_j)]
+```
+
+For the selected initial HAP expert with prior 0.75, the ideal regret bound relative to that expert is -log2(0.75), about 0.4150375 bits per independently updated bank.
+Across seven banks, the nominal ideal upper bound is about 2.9053 bits, assuming their sequence likelihoods factor and all other branches are unchanged.
+This is a useful reason to use a strong seed-centered prior.
+It also means a stationary mixture can perform almost as well as the initially selected expert when exact assumptions hold.
+The existing integer implementation floors weights and rounds probabilities/posteriors, so the exact real-valued theorem is not automatically an exact packet guarantee.
+The actual body termination, arithmetic discretization and field behavior must be checked separately.
+If another ratio receives roughly 0.25/11 prior, its ideal startup penalty is about 5.4594 bits in that bank.
+Larger initial diversity helps adaptation but increases regret against the initially selected expert.
+This gives a mathematical trade-off for the prior allocation.
+
+### 19.2 Fixed share as a tracking model
+
+Let K be the number of experts and lambda in [0,1].
+The ideal SHARE update corresponds to a transition distribution that keeps the current expert with probability 1-lambda and otherwise redraws uniformly.
+Transition probability from j to a different k is lambda/K.
+Transition probability staying at j is 1-lambda+lambda/K.
+For a particular expert path j_1,...,j_T with S actual changes, the sequence mixture has an ideal code length at most the path's expert coding cost plus its negative log prior probability.
+The path complexity penalty is
+
+```text
+-log2(pi[j_1])
+-S*log2(lambda/K)
+-(T-1-S)*log2(1-lambda+lambda/K)
+```
+
+For a constant lambda, the switching trade-off can be estimated from the observed useful regime changes.
+With K=12 and lambda=1/1024, a specific expert change has an ideal penalty of log2(12288), about 13.585 bits.
+The stay penalty per transition is small but not zero; over many events it can accumulate.
+A fresh analysis should compute this trade-off for each bank's actual event count, not for every source byte indiscriminately.
+The theoretical optimum lambda for a known path can be derived from differentiating the penalty, subject to valid boundaries; it is not necessary to store a path in the actual mixture implementation.
+Do not confuse the best Viterbi-like expert path with the observed probability mixture.
+The exact implementation's rounded weights and floor require a numerical error review before claiming certified regret.
+
+### 19.3 Efficient adaptation-rate research
+
+Do not rerun the full encoder for every rate.
+Export one ordered event trace per relevant representation and replay the probability banks mathematically.
+A single event contributes the rational base mass f/t, actual y and bank id.
+Given these values, all candidate adaptive banks can be evaluated without physical RGB computation, history search or arithmetic coding.
+Use an exact integer emulation of the actual `Expert::decision` probability and update, excluding the arithmetic stream side effect.
+Compare ideal gain or accumulated coding cost using the same Q28 log convention.
+When necessary, produce an actual arithmetic body only for one or two finalists.
+The input-dependent choice of lambda cannot be omitted from packet metadata unless a causal universal rule or mixture derives it.
+A fixed global lambda is free only if the mode version fixes it in the general decoder.
+A file-selected lambda needs a mode identifier or explicit seed bits; compare full cost.
+A model averaging multiple rates can avoid a stored selector but pays its own log-loss and runtime overhead.
+
+### 19.4 Candidate rate families (proposal, not measured)
+
+| Family | Mechanism | Why useful |
+|---|---|---|
+| Stationary | lambda=0, exact old MIX approximation | Control |
+| Old fixed share | lambda=1/1024 | Existing winner and control |
+| Slower | lambda=1/4096 | Longer stable regimes |
+| Moderate | lambda=1/256 | More responsive to changes |
+| Faster | lambda=1/64 | Short-lived structures |
+| Meta mixture | Mix several rate models causally | Avoid per-file lambda storage |
+| Residual-driven | lambda follows causal residual statistic | Adapt when calibration shifts |
+| Event-count decay | lambda depends on bank age | Improve startup versus long-run trade-off |
+
+These values are provisional rational candidates to analyze, not a demand to run a broad parameter sweep.
+It may be possible to derive a smaller analytically motivated menu after reading actual traces.
+Start with the existing 1/1024 control and a small number of alternatives.
+The model should be chosen independently of test filenames.
+If only Kennedy benefits, investigate its event composition rather than declare general superiority.
+
+### 19.5 A principled meta-mixture alternative
+
+Run two or a few distinct bank update laws on the same event stream.
+Each submodel produces a pre-event probability q_r.
+Combine these with causal outer weights alpha_r.
+After observing y, update alpha by the submodel likelihood, exactly as in the inner mixture.
+In ideal real arithmetic a stationary outer mixture satisfies the same `min cost + prior penalty` bound.
+This can select an effective adaptation timescale without transmitting which rate won.
+The inner bank state for each rate must evolve even when its outer weight is low.
+The outer weights and all inner probabilities must be quantized with deterministic bounded arithmetic.
+A small meta-mixture can multiply runtime and memory; evaluate cost before adding many rates.
+The appropriate comparison is old SHARE, old MIX, and meta-mixture on identical traces.
+Use an equal-law numerical twin to distinguish any field-specific contribution.
+Do not nest arbitrarily many mixtures just because the method is recursive.
+This is probability-model composition, distinct from recursive image transformation.
+
+### 19.6 A causal residual-driven alternative
+
+Maintain a signed exponentially weighted residual accumulator per eligible bank.
+Let r_i = y_i-q_i using the actual pre-event model forecast.
+Let integer state R_i approximate a recent residual mean.
+A generic update is
+
+```text
+R_(i+1) = R_i + floor_or_round((r_i-R_i)/2^k)
+```
+
+Define lambda_(i+1) as a bounded function of already known state, e.g. low when absolute persistent residual is small, higher when it grows.
+This is causal because the current outcome changes only the next rate.
+A variance or curvature-normalized score could distinguish repeated small errors from intrinsically uncertain events.
+Do not use absolute surprise alone as proof of a change: a stationary poorly predicted event stream can also be surprising.
+Candidate state can include separate fast and slow residual moments; their difference is a crude change detector.
+All thresholds, rounding and saturation must be versioned.
+An adaptive rule should have a neutral stable limit and bounded response, not runaway feedback.
+Evaluate its actual likelihood on known stationary and changing synthetic patterns before real data.
+Do not tune thresholds against all four development results and then call the same results validation.
+
+### 19.7 Additional analysis of the current prior
+
+The old seed was selected to optimize a static eight-ratio model.
+The same coefficient may not be the best initial prior for a 12-expert adaptive model.
+The latest recode deliberately reused it to isolate adaptation; this is not a claim of optimal adaptive seed fitting.
+For a stationary ideal mixture, the dependence on a prior concentrated on one chosen code can sometimes be computed from expert cumulative likelihoods without sequential re-evaluation.
+For a fixed-share model, initialization and sequence ordering interact; an ordered trace or forward recurrence is required.
+Fit the initial prior code and adaptive law jointly if there is enough ideal benefit, but account for the fixed seed bit budget.
+Consider whether a neutral prior or a causally learned prior can match the fitted seed on large inputs and save the four-byte word.
+Do not assume the answer; the initial seed carries real useful information on some inputs.
+A no-seed adaptive control is important to determine how much of the gain truly comes from the input-derived word.
+If a new model uses all 12 experts, a 3-bit initial code still only selects the original eight for high prior mass; new experts remain in background.
+Expanding that selector changes the seed layout or prior family and must be accounted for.
+
+## 20. Field identifiability and vision-specific research
+
+### 20.1 The landing lattice is a severe constraint
+
+The fixed reference mechanism emits at legal upper-centerline times t_n=256n.
+The A and C landing phases are 0 and H (for the chosen reference orientation).
+The climb ends at j=128.
+Consequently the emitted field is sampled only on a restricted phase-height-time lattice.
+Any two field laws that agree at all decoder-relevant observations have identical emission behavior, even if their intermediate surfaces look very different.
+A term that is zero at every legal landing cannot affect an emission-only code unless the model deliberately uses some independently available intermediate feature.
+A phase harmonic that aliases to the same values on the sampling lattice cannot be separately identified from emissions.
+This should be analyzed before creating larger field seeds.
+The number of distinct seed words may greatly exceed the number of distinguishable field trajectories.
+The existing field carrier has event period 16 in its `cells` translation.
+The folded differential component has event period 256 in the existing wave transport.
+These are actual properties of the proposed field law, not assertions about the user's original vision.
+
+### 20.2 Common and differential coordinates
+
+For a scalar field sample F at opposite phases, define formally
+
+```text
+F_plus(phi,t)  = [F(phi,t)+F(phi+half,t)]/2
+F_minus(phi,t) = [F(phi,t)-F(phi+half,t)]/2
+```
+
+Under a half-turn, F_plus is invariant and F_minus changes sign.
+The decomposition is useful for understanding which basis terms affect both dots equally and which affect their relative color.
+For modular color indexes, avoid naive division by two because 2 is not invertible mod 16.
+Use lifted signed integers, or retain a reversible triangular transform such as one coordinate plus the difference.
+With the existing map:
+
+```text
+a = 4+5n+h-hp mod 16
+c = 12+5n+l-lp mod 16
+a-c = -8+h-l-hp+lp mod 16
+```
+
+The shared 5n carrier cancels from the difference.
+The differential is therefore a source-space contrast plus a fixed pole-dependent offset.
+A candidate field feature based only on that difference must be compared against the equivalent numerical contrast.
+A genuinely new temporal observable must provide predictive information beyond that equivalence, or exploit different conditioning already available in the codec.
+
+### 20.3 Integer basis and rank analysis
+
+Represent a proposed field perturbation as a linear combination of integer basis functions evaluated on legal sample points.
+Let A_{n,j} be each basis value on the legal landing lattice (or on explicitly used causal field observations).
+If two columns are identical or proportional in the relevant arithmetic, separate coefficients are redundant.
+If the basis operates modulo 16, use algebra appropriate to the ring Z/16Z; field-rank calculations over a prime field do not automatically apply.
+If lifted integer observations are used, analyze ordinary integer/rational rank before quantization.
+If quantization is part of the observable, different real or lifted values may collapse to the same color bin.
+A Smith-normal-form style analysis may identify degeneracy over composite modular rings, if warranted by the actual basis.
+For simple 16/32-bin phase partitions, integer Walsh characters offer a cheap structured set without pi or floating-point trigonometry.
+For phase index r and mask k, define W_k(r)=(-1)^{popcount(k&r)}.
+The weighted residual score can be computed from phase-bin residual sums.
+Orthogonality holds under uniform unweighted phase counts; weighted predictor curvatures may destroy exact orthogonality.
+Use the weighted Gram matrix to evaluate independent gains rather than assume a Fourier/Walsh basis is always statistically independent.
+No need for a full visual render in this mathematical experiment.
+
+### 20.4 Candidate field families, with equal-budget controls
+
+| Family | Hypothesis | Necessary control |
+|---|---|---|
+| Existing HAP | Static source-row grouping helps | Numerical same partition |
+| Existing D | Eight-cycle wave differential helps | Flat eight-cycle differential |
+| Phase-conditioned odds | Calibration varies with legal landing phase | Same number of nonphysical time/context banks |
+| Common/differential law | Pair contrast predicts residual outcomes | Numeric pair contrast, same mass |
+| Quantized field distance | Candidate physical colors near anchor are more likely | Equivalent modular distance in source space |
+| Causal moving anchor | Prior legal pair predicts next group | Prefix numeric anchor with same parameter count |
+| New independent field basis | Seed changes a useful emitted observable | Flat/permuted or phase-shifted matched model |
+
+The numerical twin should be exact when testing the equivalence of a physical realization.
+An independent numerical competitor can be genuinely different, but must have comparable budget and model flexibility.
+A control with fewer parameters or a weaker predictor is not sufficient to attribute gain to the geometry.
+Do not interpret a physical twin's identical coding body as failure of geometric fidelity; it answers a different question.
+Do not interpret different RGB output as compression improvement without likelihood or complete packet evidence.
+
+### 20.5 Boundary between prediction and rendering
+
+The original vision requires two dots and a deterministic changing field.
+The current experimental codec chooses a probability branch and then realizes its selected byte at a legal pair.
+The corrections can be data-dependent through the selected symbol; their exact inverse is checked.
+That is not equivalent to regenerating arbitrary data solely from a field seed without residual information.
+The arithmetic body still supplies choices that are not predicted.
+For a future genuinely generative field, distinguish seed-generated prediction, residual branch information, and physical sampling clearly.
+If intermediate traversal colors are proposed as useful features, explain why the decoder has the same information before choosing the current symbol.
+An intermediate path correction determined by the yet-unknown current target cannot be used as a free predictor of that target.
+Keep geometry static and preserve timing even if the field family changes.
+The existing surface interpolation and hue choices are provisional engineering implementations, not mandated by the original vision.
+
+## 21. Reversible coordinate and temporal transformation mathematics
+
+### 21.1 Static modular shear
+
+For raw coordinates a,c in Z/16Z, let
+
+```text
+u = a
+v = (c-k*a-b) mod 16
+```
+
+Then inverse is `a=u`, `c=(v+k*u+b) mod 16`.
+This is invertible for every k,b in 0..15.
+A pole-centered version also subtracts an offset from a before predicting c.
+AFF-03B mode 1 already implements a specific centered shear.
+A mathematical fit can choose k based on how concentrated residual v becomes.
+If c is exactly affine in a modulo 16, the correct k,b makes residual constant.
+That exposes a deterministic coordinate dependency to a restricted predictor.
+It does not remove the information about a or the description of k,b.
+Do not claim new transform novelty when the same operation already exists in mode 1.
+The research opportunity is a stronger objective and derivation, or extension to causal/contextual coefficients with decoder-compatible costs.
+
+### 21.2 Exact histogram computation for all shear slopes
+
+Let M[a,c] count raw coordinate pairs.
+For candidate slope k, define residual histogram
+
+```text
+R_k[r] = sum_a M[a,(r+k*a) mod 16]
+```
+
+Then changing intercept b rotates this residual histogram.
+A pure entropy objective H(R_k) is invariant under that rotation.
+Therefore b cannot be identified from residual entropy alone.
+If the goal is minimum residual entropy, evaluate sixteen slopes and choose a canonical intercept or a separate anchor criterion.
+All 16*16*16=4096 cell contributions are cheap compared with repeated whole-file coder runs.
+If the objective is a fixed anchored probability distribution q(r), then intercept matters via cyclic correlation:
+
+```text
+C(k,b) = -sum_r R_k[r]*log2 q((r-b) mod 16)
+```
+
+This can evaluate all 16 intercepts from each residual histogram without rereading the source.
+If the real predictor is adaptive and position-dependent, this static cost is only a proxy.
+The next solver should compare such a proxy to actual conditional log-loss, not automatically assume it is a bound.
+
+### 21.3 Why common-plus-difference must be chosen carefully
+
+The linear map `(a,c)->(a+c,a-c) mod 16` has determinant -2.
+An integer matrix over Z/16Z is invertible iff its determinant is a unit modulo 16, i.e. odd.
+Therefore the raw sum-and-difference map is not bijective on all 256 pairs.
+Example: pairs (0,0) and (8,8) map to the same (0,0).
+A valid alternative is `(a,c)->(a,c-a) mod 16`, determinant 1.
+Or retain `(a+c mod16,c)` and invert by subtraction.
+If both sum and difference are desired, additional ambiguity information or a lifted representation must be stored.
+Do not accidentally introduce a two-to-one map while seeking more symmetrical field coordinates.
+For arbitrary modular affine transformations, prove inverse for all 256 input pairs and valid coefficients.
+A small algebraic proof and targeted exhaustive 256-pair test are enough; no huge regression suite is needed.
+
+### 21.4 Temporal lag residuals
+
+For a sequence x_i over Z/mZ, a causal first difference is
+
+```text
+r_i = x_i - k*x_(i-L) mod m
+```
+
+At indices i<L, use a declared deterministic initial state.
+Inverse is `x_i=r_i+k*x_(i-L) mod m`, using already restored values.
+Any k is allowed for invertibility because the current coefficient of x_i is one.
+For m=16 this applies separately to coordinates, and m=256 to whole-byte modular subtraction.
+The existing mode 2 uses separate coordinate lags with k=1, mode 5 byte subtraction, mode 4 XOR.
+An extended candidate coefficient k can capture affine progression or coupled temporal structure.
+The transform word must encode k, lag and initial state or make them deterministic.
+Fitting using agreement counts is cheap, but the best match frequency may not minimize full residual distribution cost.
+Construct lag histograms of differences and evaluate multiple coefficients on reusable counts.
+For varying context, conditional residual histograms may be more informative than global counts.
+
+### 21.5 A period-aware controlled example
+
+For a pure periodic sequence of period L, k=1 and lag L give zero residual after the initial prefix.
+A constant input is the special period-one case.
+A periodic sequence with occasional disturbance yields nonzero residual at both the changed position and its lagged successor, unless disturbances align.
+Consequently differencing can amplify sparse errors as well as expose repetition.
+A lagged XOR may behave differently from modular subtraction when values vary by bit pattern or carries.
+An adaptive context predictor may already exploit the same periodicity, so the transform's incremental gain can be tiny.
+The right experimental comparison is the existing predictor on the original, the same predictor on transformed data, plus metadata.
+A simple generative period recipe `period bytes + N` is a useful external mathematical control on synthetic inputs.
+Do not claim a new seed formula beats repetition coding merely because the original file compresses by 99%.
+
+### 21.6 Structured first-stage representation
+
+A first-stage image-like representation could separate axes, local blocks, repeating column structures or coordinate residuals.
+AFF-03B mode 9 and 10 already test simple reorderings and nibble-plane separation.
+Do not reimplement them under new names without accounting for prior evidence.
+A more powerful mathematical proposal is a reversible triangular coordinate transform that depends on decoded prefix and a compact seed.
+For example, predict c from current a and prior a/c, subtract that value modulo 16.
+This may expose conditional structure that the predictor can learn more cheaply.
+To invert, recover a first, compute the same predictor from causal state and a, then restore c.
+If the prediction table depends on future observations, its construction must be encoded or replaced by a causal update.
+A whole per-file table of 16 rows may cost more than its gain; compare fixed affine coefficients, adaptive row history and table modes.
+Mode 3 already uses causal row history for low nibble after high lag differencing.
+Mode 6 already uses last successor context.
+The next analysis should determine when these are complementary and when they duplicate the base predictor.
+
+## 22. Recursive seed laws and composition
+
+### 22.1 Correct recursive objective
+
+A depth d chain should be selected only when complete description length improves.
+Let C_j be the best achievable inner coding cost for representation I_j under the allowed final field model.
+Let B_j be the incremental metadata cost for adding transform j, accounting for any changes in seed/layout.
+Define net gain of extension as `C_j - C_(j+1) - B_(j+1)` in bits, with header rounding included for actual packets.
+If a stage does not pay for itself alone, a later stage might still make the combined chain worthwhile, but an unrestricted search is expensive.
+A bounded beam or algebraically composed candidate can test that possibility.
+The current AFF-03B greedy depth-two strategy did not establish a recursive win.
+The known inner gain of 12 bytes across four files did not pay for the 16 added descriptor bytes.
+This points toward descriptor compaction, better candidate alignment, or genuinely complementary transforms.
+Repeatedly applying the same root transform can be detrimental; Kennedy's repeated-root two-pass result was 10,622 bytes.
+Do not simply increase maximum depth to 8 or 16 and repeat the same candidate search without an analytical reason.
+
+### 22.2 Composition of static triangular affine maps
+
+Write a general invertible triangular map over Z/16Z as
+
+```text
+T_(alpha,k,b)(a,c) = (a-alpha, c-k*(a-alpha)-b)
+```
+
+Composing T1 then T2 remains in the same triangular affine family.
+The new first-coordinate offset is alpha1+alpha2 mod 16.
+The new slope is k1+k2 mod 16.
+Expanding the low-coordinate expression gives a combined intercept that depends on the original offsets and slopes.
+Under the stated centered-high convention, if the final centered high is a-alpha1-alpha2, then the first stage centered high is final_high+alpha2.
+Thus combined low offset is b1+b2+k1*alpha2 mod 16.
+This allows two static transforms to be represented by one descriptor of the same family.
+A second static transform may therefore be redundant if all combined parameters are already in the one-stage candidate set.
+Prove the exact formula against the actual `Word` convention before using it in code.
+The most useful recursive chains are ones that expand expressiveness without unnecessary descriptor duplication.
+A simplifier should preserve exact inverse and canonical representation.
+
+### 22.3 Composition of linear lag differences
+
+Let L be the backward shift operator on a lifted causal sequence with declared initial state.
+A transform `T_a=1-aL` followed by `T_b=1-bL` composes to
+
+```text
+T_b*T_a = 1-(a+b)L+ab L^2
+```
+
+More generally different lag operators multiply into a sparse polynomial in L.
+For equal lag, two first differences become a second-order recurrence.
+For different lags, the cross term is at the sum of lags.
+The inverse remains causal because the coefficient of the current symbol is one.
+Boundary initial conditions must be handled explicitly; naive polynomial equality for finite arrays may fail at startup if the two stages initialize differently.
+A composed descriptor could store recurrence coefficients instead of two whole transform words if it is smaller and can represent the same mapping.
+The potential benefit is less metadata and a more direct mathematical seed law.
+The recurrence coefficients may not uniquely determine the original factorization, but the factorization is unnecessary if the composed transform/inverse is well defined.
+Do not require factor recovery unless the decoder needs it.
+For XOR-based maps, use the appropriate additive group/linear operator algebra rather than the same modular-subtraction formula without proof.
+Context-adaptive and nonlinear transformations generally do not commute and require separate composition reasoning.
+
+### 22.4 Recursive error-space decomposition
+
+Think of each stage as explaining a subset of the remaining predictor mismatch.
+After stage one exposes a lag relation, stage two should target a residual dependence not already removed by stage one.
+Quantify residual features on I_j before choosing T_(j+1).
+A local gradient/curvature score can rank candidate probability features, but transforms require recalculating their effect on representation and predictor.
+A static marginal entropy proxy may prefer a transform that breaks useful context and worsens actual coding.
+The desired seed is not merely the best transform in isolation, but one that leaves a representation complementary to the final field law.
+Candidate composition should be tested against a one-stage composed descriptor when algebra allows it.
+Stop when remaining ideal advantage is below descriptor cost or when the budgeted search fails to find a valid improvement.
+A repeated root control with the same descriptor budget remains important.
+A chain should never be selected just because its inner body is smaller.
+
+### 22.5 Seed derivation without circularity
+
+Suppose s=F(I) is computed from original representation I, and J=T_s(I).
+The decoder sees J and must restore I.
+It generally cannot recompute F(I) before recovering I.
+One can omit s only if there is a decoder-computable function G(J,known metadata) that determines an inverse compatible with the encoder's mapping, or if the mapping I->J is injective and its inverse can be computed without s.
+A data-dependent bijection for each fixed s does not imply the combined data-dependent transform is injective.
+For example, subtracting the first byte from every byte can map many different constant sequences to all zeros; the omitted first byte is necessary.
+A canonicalization scheme may choose a representative of a transform orbit, but the orbit position must be encoded unless otherwise recoverable.
+A prefix-derived transform can avoid stored seed when encoder and decoder share the exact causal state.
+A seed computed from a previously transmitted/decoded seed or representation prefix may be free conditional on that information.
+A fixed law version can specify public coefficients, but those coefficients cannot secretly memorize the benchmark corpus.
+The next Astra session should explicitly prove decoder availability for every proposed seed omission.
+
+## 23. Seed complexity, information bounds and honest gains
+
+### 23.1 Description length principle
+
+For a family of models Q_s, the natural two-part code is
+
+```text
+L(X,s) = L(s) + L(X|s)
+```
+
+A seed is valuable only when its conditional coding advantage exceeds its own description cost and any extra framing.
+A fixed four-byte seed requires more than about 32 ideal bits of gain to justify its storage, before arithmetic termination and mode costs.
+In MSD-02A/B/D the simple samples gained at most about 20.21 ideal bits under the reported fits.
+This is why forced seeded constant packets lost to the baseline.
+A variable-format seed can improve small cases if the total new format cost is less than the removed bytes.
+For the real development panel, a four-byte field word can at most save four bytes per file by elimination, if the body remains unchanged; the direct gain alone is small.
+The more interesting value of a seed law is exposing new coding behavior, not shaving one or two inactive coefficients.
+A new law may use no transmitted seed if it learns causally, but that can sacrifice early prediction or incur learning regret.
+Compare full coded sizes.
+
+### 23.2 Fixed-size seed limits
+
+For fixed N and deterministic decoder, B seed bits alone can identify at most 2^B distinct outputs.
+There are 2^(8N) possible N-byte strings.
+If B<8N, not all strings can be represented by those seeds without further information.
+Even if the decoder's dynamics are arbitrarily complicated, the counting argument remains.
+An additional residual, schedule, model choice or metadata contributes additional describable states and must be counted.
+For selected highly structured files, a short program can still be dramatically smaller than the input.
+The research problem is to find a useful low-description-length family that covers real data without embedding it in the decoder.
+Do not equate the size of the physical color state space with information capacity of a stored seed.
+Do not infer universal high compression from a short seed that happens to generate one repeated pattern.
+
+### 23.3 Mixture and model selection
+
+Instead of explicitly transmitting a model index, a decoder-synchronized mixture can assign a prior probability to each model.
+The resulting code length `-log2 sum_s pi_s Q_s(X)` is no larger in ideal arithmetic than the best individual `-log2 Q_s(X)-log2 pi_s`.
+This sometimes converts metadata cost into a smooth likelihood penalty.
+It does not make the model choice free: the prior penalty and computational cost remain.
+If every candidate model is deterministic given prefix, a causal mixture can be evaluated online.
+If candidate transforms change the representation itself, mixing them is more difficult because their decoding states may differ; do not assume a trivial shared probability update.
+For a finite fixed family, a normalized maximum-likelihood construction would require a normalizer over all possible strings and may be impractical.
+The existence of such a bound is useful conceptually, not a demand to implement an expensive universal coder.
+A small well-defined model family is more appropriate for the current project.
+
+### 23.4 Identifiability and ambiguity
+
+A seed coefficient with zero eligible events is not identifiable from that trace.
+Two coefficients that create exactly the same adjusted distributions are also not distinguishable by coding cost.
+An audit interval overlap may mean true equality or insufficient numerical resolution; distinguish the two.
+For a physical field, distinct seeds can produce identical legal sampled RGB/indices due to quantization and aliasing.
+For a transform family, different words can yield the same transformed image on a particular input.
+Canonical tie-breaks and deduplication prevent unnecessary work but do not establish a universal equivalence between those words.
+A decoder can reject noncanonical wire representations if the version specifies a canonical rule that does not require refitting.
+Current packet canonical re-encoding checks the declared seed and mode, not whether the globally best word was selected.
+A future compact seed format should distinguish invalid reserved bits, neutral default values and optional absent parameters.
+
+## 24. Larger seed architectures: expand expressive dimensions, not brute search
+
+### 24.1 Why simply doubling seed size is not sufficient
+
+A 64-bit unconstrained word has 2^64 possible values.
+A 128-bit word has 2^128 possible values.
+A 256-bit word has 2^256 possible values.
+Blind enumeration is not a plausible fitting algorithm.
+The HAP success came from explicit component structure and separability, not random search.
+Any larger seed family should define independent or low-coupled parameters, an analytical inverse, or a bounded optimization problem.
+The cost of each extra 32 bits is another four bytes plus any format changes.
+That is cheap for many 64 KiB objects if it captures hundreds of bits, but not if it merely describes redundant degrees of freedom.
+Do not decide on a larger seed before finding candidate features whose residual likelihood gain justifies it.
+
+### 24.2 Candidate 32-bit family redesign
+
+One proposal is retain a single 32-bit word but redistribute currently unproductive dimensions.
+For example, reuse reserved D bits only in a new mode with clear semantics.
+Another proposal is a versioned layout with one fewer low-use bank and extra phase/context adjustment bits.
+A third is a seed prior plus causal learning, as MSD-03A already demonstrates.
+All old mode words must retain their exact meanings.
+Do not repurpose reserved bits silently in existing modes 39/40/47..50.
+A new mode can select a different word layout, but must have canonical validation.
+Compare the original HAP field, the new same-budget field, and a no-seed causal control.
+The best layout should be chosen from measured feature gain, not from a preconceived number of coefficient fields.
+
+### 24.3 Candidate 64-bit family
+
+A 64-bit joint descriptor already exists in AFF-03B when one 32-bit transform word and one 32-bit final HAP seed are present.
+That is a distinct transform-plus-field budget, not a single larger HAP coefficient word.
+A new 64-bit field-only design could reserve a portion for common/differential field features or additional probability regimes.
+It must compete with spending the same 32 additional bits on representation transformation.
+A principled analysis should compare the marginal ideal gain of each use of the extra budget.
+For a jointly optimized transform+field seed, derive the transform from residual structure and the field from conditional probabilities of the transformed object.
+Avoid choosing one via unrelated entropy proxy and the other via exact log loss if a cheaper joint objective can be calculated.
+Use separable finite candidate fitting where justified.
+Only evaluate full packets for a small shortlist whose ideal margin exceeds total metadata.
+
+### 24.4 Candidate 128-/256-bit directions
+
+These are exploratory future budgets, not immediate implementation requirements.
+A larger structured seed could encode a sparse set of independent basis coefficients, a compact recurrence, a few region/context parameters, or a composite transform law.
+The important question is whether additional bits reduce predictive mismatch at a rate greater than one saved bit per metadata bit.
+For a given B, estimate `G_best(B)` under a predeclared model family.
+The useful objective is `G_best(B)-B-extra_layout_cost`.
+A curve that flattens before the additional seed cost is a reason to stop increasing B.
+A model with many weak, overlapping features may have less net gain than a smaller model with a few independent strong features.
+Do not use the development data to arbitrarily choose a dictionary of useful patterns that the decoder treats as free.
+If a general fixed basis is public/versioned, no per-file basis storage is needed; fitted coefficients still cost bits.
+
+## 25. Proposed next phase: MSD-04 analytical seed research (name provisional)
+
+### 25.1 Objectives in priority order
+
+P0: Preserve and review the latest source and evidence; no regressions or overwrites.
+P1: Obtain minimal ordered prediction-event traces on existing elementary samples and relevant real representations.
+P2: Derive continuous and discrete optimum equations, component gains, and residual feature covariance from those traces.
+P3: Explain the existing elementary cases from actual predictor-event statistics rather than further histogram-only guesses.
+P4: Identify new field features or probability regimes that have a defensible net ideal gain.
+P5: Derive better transformation fitting laws that target actual predictor mismatch.
+P6: Investigate compact composition of reversible transforms to reduce recursive descriptor cost.
+P7: Build only the strongest bounded finalist(s) after the mathematical screen.
+P8: Verify exact complete packets against the 31,972-byte baseline and a fresh holdout when appropriate.
+The next Astra session is primarily asked to analyze and improve these instructions, not necessarily execute every phase in one turn.
+
+### 25.2 Work package A — Recover actual trace contract
+
+Inputs: existing MSD-01A/AFF-03B/MSD-03A archives and saved evidence.
+Read `Fit::read`, `Session::event`, `tree`, `split`, `mix_bytes_with`, `AffModel::code`, `Expert::decision`.
+Identify the exact source rank, mass distribution, predictor reference byte and regime for each relevant event.
+Do not re-derive the predictor from an abbreviated conversational description.
+Map actual code path to event types and identify which decisions are forced or skipped.
+Separate per-source-byte facts from per-binary-event facts.
+Recover old winning transform words from evidence before computing transformed traces.
+Confirm `found` and `carried` semantics from source.
+Check the phase/index convention (n starts at one; history length starts at zero).
+Output: a short trace schema, model invariants and proof that the trace can reproduce static/adaptive ideal scores.
+Stop if baseline score cannot be reproduced; fix the trace contract before experimenting.
+
+### 25.3 Work package B — Ordered event export
+
+Proposal: add a research-only diagnostic output path, not a production packet feature.
+For each eligible nonforced H/A/P decision, capture:
+
+| Field | Type suggestion | Why needed |
+|---|---|---|
+| source_index | u32 | Preserve order and phase |
+| event_kind | u8 enum | H, A, P |
+| regime | u8 | 0/1/2 for H/A, pole bank marker for P |
+| yes_mass | u32 | Exact numerator of p |
+| total_mass | u32 | Exact denominator of p |
+| actual | bool | Observed event outcome |
+| reference | u8 | b, for coordinate diagnostics |
+| pole | u8 or absent | Declared P candidate for selected trace |
+| selected byte | optional diagnostic u8 | Used only offline, never a causal feature before decode |
+| phase class | derived from source_index | Avoid redundant stored column if derivable |
+
+For pole refitting across all 256 candidates, a single selected-pole event trace is insufficient.
+Use existing grouped pole sufficient stats, or a separate sparse eligible-candidate mass export, or recompute candidate scores from one byte-mass traversal.
+Do not store 256 masses per byte for every large sample without checking storage/runtime need.
+For joint categorical feature research, capture only the mass aggregations needed for chosen candidate features where possible.
+The trace is research evidence and need not be part of the compressed artifact.
+The decoder must never depend on this trace.
+The trace's version, source hash, input hash, selected profile, transform chain and field word must be recorded.
+Use binary fixed-width records or compact TSV for tiny samples; prefer compact binary for real full traces if needed.
+Keep logs concise: summary rows and selected representative events, not all events printed to terminal.
+
+### 25.4 Work package C — Reproduce existing likelihoods from trace
+
+Before new fitting, reproduce each static eight-ratio gain for each bank.
+Compare the selected seed to MSD-01A and archived elementary outputs.
+For the no-event banks verify all candidates have exactly zero ideal gain.
+Check the fine interval allowance and neutral exactness.
+Replay the twelve-expert MIX and SHARE banks using the actual rational arithmetic.
+Compute per-bank and total ideal log cost relative to old HAP.
+For every comparison use the same event path and baseline masses.
+Confirm that actual adaptive predictor state does not alter the base trace through a different decoded byte or rank.
+If a new adaptive law alters branch eligibility or predictor updates, it requires a different trace; do not reuse the old one blindly.
+Output: table of old static, MIX, SHARE ideal costs plus difference and event counts per bank.
+Actual packet lengths are already known for the frozen MSD-03A candidates; compare ideal and actual discrepancies to quantify the proxy's accuracy.
+This is an essential calibration step before using the trace to predict new gains.
+
+### 25.5 Work package D — Continuous/discrete inverse solver
+
+For each bank solve `sum q_i(m)=Y` over a rational grid or bracket.
+Report unrestricted/clipped continuous optimum and current discrete optimum.
+Calculate exact or bounded ideal gain difference.
+Where continuous optimum lies at a boundary, report it explicitly.
+Calculate candidate bit precision benefit using curvature and exact code ratios.
+Assess whether an expanded odds grid would help enough to justify extra bits or adaptive state.
+Do not add larger seed fields when the ideal residual benefit is negligible.
+For multi-feature tilts, first estimate g and H from a frozen trace, then evaluate exact normalized likelihood for the strongest features.
+Avoid redundant features using rank and conditional curvature tests.
+Output: a ranked list of mathematical opportunities, estimated gain, metadata cost, uncertainty, and proposed integer implementation.
+
+### 25.6 Work package E — Controlled elementary laws, now trace-grounded
+
+Use the archived 02A–02D cases as calibration, not fresh independent test data.
+Choose a small subset: A, AB, AR, ABQ, ABQR, AQBR, BAAAAAAA, ABBBBBBB.
+Explain their A0 outcomes using actual reference bytes, event masses and observed hits.
+Check why the A1 bank is unused in the simpler cases and activates in the period-eight examples.
+Compute predicted coefficient from the exact score equation before comparing with archived seed.
+Try deriving startup-event counts from a known periodic prefix and six-byte continuation behavior.
+A startup-event proof is preferable to another empirical rule that merely fits the observed byte patterns.
+Then predict a few previously unseen patterns and verify the predicted trace/statistics and seed.
+If an explanation requires the full predictor traversal, be honest that it is a trace-based inverse, not a closed-form law from raw pattern descriptors.
+The goal is to identify sufficient structural descriptors that save work or enable a new model, not necessarily replace the already efficient HAP fitter.
+
+### 25.7 Work package F — Controlled disturbance
+
+Introduce a known base period and a separately controlled disturbance process.
+Keep the base string and length fixed for comparison; change only the chosen disturbance variable.
+Use 256 and 4096 bytes initially; add one intermediate length only if needed.
+Select a small panel of exact periodic, sparse deterministic disturbance, burst disturbance and nonperiodic disturbance cases.
+Record the positions and values of changes in the research generator manifest, not in the decoder.
+Use identical counts but different ordering to isolate temporal behavior.
+Distinguish repeated disturbances from genuinely irregular ones; repeating a disturbed short motif creates a larger perfect period, not persistent random noise.
+For a fixed disturbance rate, increase sample length and check how eligible-event counts scale.
+Assess residual autocorrelation, conditional forecast error, phase effects and adaptivity gain.
+A successful new seed law should predict a measurable difference between stationary and changing disturbance regimes before running the final encoder.
+Keep the experiment small; no all-256-byte exhaustive panel unless an algebraic question specifically demands it.
+
+### 25.8 Work package G — Phase and geometric feature screen
+
+Use known landing index n to compute phase class and actual pair coordinate mapping.
+Start from a fixed base trace.
+Aggregate signed residual and curvature by n mod 16 and possibly the folded 256-cycle phase.
+Use a small integer Walsh/phase basis or direct grouping to estimate useful contrasts.
+Check statistical redundancy with existing H/A/P regimes and confidence bins.
+For each feature, measure exact normalized log-loss gain after controlling for existing coefficients.
+Do not count purely decorative intermediate field values.
+Compare a physical-law feature against its exact numerical twin and a genuinely different matched-budget control.
+If there is no residual gain, park the feature instead of increasing seed width.
+If a useful phase feature exists, define the smallest field basis and seed representation that expresses it.
+Preserve the fixed timing and legal landing check.
+
+### 25.9 Work package H — Reversible transform inverse fitting
+
+Inspect existing AFF-03B winners and their candidate logs.
+Determine whether Kennedy's win is lag differencing, context prediction, reordering, shear or another existing family from the actual word.
+Do not guess from the source file's extension.
+For each candidate transform family, calculate a tractable structural statistic that predicts improvement in the actual coding model.
+Start with modular shear histogram fits, lag residual distributions and causal low-coordinate predictors.
+Estimate the gain after transform metadata cost.
+Compare proxy rank to actual previous candidate packet rank where archived data permit.
+If proxy fails, derive a better score based on the frozen predictor or a cheaper approximate conditional model.
+Avoid expensive full fitting for every transform candidate.
+Retain a narrow shortlist with deterministic tie-break and deduplicate equal images.
+Analyze whether field recalibration and transform gain are overlapping or complementary by comparing event-bank statistics before and after transform.
+
+### 25.10 Work package I — Recursive composition
+
+Classify which transform modes admit algebraic composition or canonical simplification.
+Prove inverse and startup boundary conditions for any proposed composed recurrence.
+Estimate descriptor savings relative to two four-byte words plus depth metadata.
+Screen depth-two complementarity using actual residual structure after first-stage transform.
+Compare same-root repeated transform and composed one-stage equivalent when meaningful.
+Only pursue depth beyond two if mathematical evidence predicts sufficient net savings.
+Preserve the previous nonrecursive fallback.
+Measure depth chosen, exact original reconstruction, inner cost, metadata and complete packet size.
+Do not conflate probability mixture recursion with representation recursion.
+A valid composition result can be important even if the current benchmarks do not yet show a large byte gain.
+
+## 26. Small synthetic panels for the next mathematical session
+
+These are candidate panel designs, not executed tests or a requirement to run them all.
+Choose the smallest set capable of distinguishing the competing mathematical explanations.
+The next session should predeclare predictions and the reason for each sample.
+Do not add large natural files to an elementary experiment simply to make the result look more impressive.
+
+### 26.1 Elementary trace calibration
+
+| ID | Pattern | Length | Question |
+|---|---|---:|---|
+| E01 | A | 256 | Constant startup and inactive banks |
+| E02 | AB | 256 | Same high-coordinate variation |
+| E03 | AR | 256 | Diagonal variation with deterministic low given high |
+| E04 | ABQ | 256 | Three-symbol case with intermediate multiplier |
+| E05 | ABQR | 256 | Four-symbol ordering A |
+| E06 | AQBR | 256 | Same histogram and first byte as E05, different order |
+| E07 | BAAAAAAA | 256 | Rare initial symbol, extra regime activation |
+| E08 | ABBBBBBB | 256 | First-byte pole rule counterexample |
+
+These are already observed and are useful for instrumentation validation.
+The first new test is not whether the old solver returns its old seed again.
+It is whether the new mathematical reconstruction predicts the actual score and explains the decision eligibility.
+
+### 26.2 Fresh elementary prediction candidates
+
+| ID | Pattern | Length | Purpose |
+|---|---|---:|---|
+| V01 | RQBA | 256 | Rotated/reversed square order |
+| V02 | QARB | 256 | Same square, alternate ordering |
+| V03 | ABCD | 256 | One high row, four low values |
+| V04 | AEIM | 256 | Larger low-coordinate spacing |
+| V05 | AQUa | 256 | More complex high/low coupling |
+| V06 | AABQ | 256 | Unequal joint support |
+| V07 | AAAAAABQ | 256 | Imbalanced two/three-symbol mixture |
+| V08 | ABABABAQ | 256 | Mostly period-two with a periodic change |
+
+These are suggestions; check actual archive input identities before calling them fresh.
+Eight new cases may be unnecessary if two or three discriminating examples suffice.
+A case with more than one changed variable is less informative unless the candidate mathematical law predicts the joint change.
+Do not tune to every candidate and then claim held-out predictive success on the same set.
+
+### 26.3 Disturbance panel design
+
+Choose base `AB` repeated to N, with substitutions at a known set of positions.
+Use C or Q as a substituted byte to distinguish same-axis and other-axis changes.
+For an exact disturbance count d, ensure positions are distinct and chosen substitutions differ from the base value.
+The base period, N and d are research metadata, not decoder-known information unless stored or inferred causally.
+
+| ID | Disturbance | Example | Controlled property |
+|---|---|---|---|
+| D00 | None | Repeat AB | Base |
+| D01 | Single early | Replace index 7 | Startup vs established context |
+| D02 | Single late | Replace index N-9 | Same count, later position |
+| D03 | Periodic | Replace every 32nd byte | Disturbance itself predictable |
+| D04 | Irregular | Same count as D03, fixed pseudorandom positions | Same histogram, different time structure |
+| D05 | Burst | Same count in one contiguous region | Local change point |
+| D06 | Two bursts | Split count into two regions | Repeated change points |
+| D07 | Switch motif | First half AB, second half AQ | Changed coordinate dependency |
+| D08 | Phase shift | First half AB, second half BA | Same alphabet and similar histogram |
+
+Use a deterministic publicly specified generator for irregular positions, with a frozen test seed chosen before evaluation.
+Do not give the decoder the synthetic generator seed for free if it is part of a candidate compression law.
+An independent test seed should differ from the seed used for choosing the new model.
+Record exact SHA-256 of generated fixtures.
+Report number of true substituted bytes, not only nominal rate.
+If comparing burst and irregular disturbance, equalize d and replacement byte counts where possible.
+
+### 26.4 Scale and startup tests
+
+Use N=256 and N=4096 initially.
+Compare total and per-byte eligible-event counts.
+For a truly periodic motif, startup-related A0 counts may stabilize; the exact amount remains to be derived.
+For nonperiodic disturbances, some event counts may grow with N, but the base predictor could learn the disturbance process as well.
+Calculate the difference rather than assume linear growth.
+Separate first few periods from later regions when examining model adaptation.
+Use the same source lengths and declared model in comparisons.
+Do not force a fitted asymptote from only two or three observed lengths.
+
+### 26.5 Synthetic expected-result example for transforms
+
+Let a_i=i mod16 and c_i=(3*a_i+2) mod16.
+The affine shear with k=3,b=2 gives all-zero low residual.
+The high sequence still contains its progression and initial state.
+Under all possible a values, the transformed joint pair remains a one-to-one representation of the original support.
+A wrong slope may still yield concentrated residual due to composite modulus 16.
+For example k differing by 8 maps the residual into two possible values, not necessarily a full uniform distribution.
+This provides an elementary test of the modular histogram solver and tie handling.
+Add sparse deviations to c_i to test how residual support changes.
+Do not use this artificial example as a claim of actual packet improvement.
+The mathematical solver should predict the exact residual histogram, then verify the actual transform and inverse.
+
+## 27. Trace-based candidate evaluation and efficient implementation policy
+
+### 27.1 Separate three kinds of cost
+
+1. Data pass cost: building predictor state and exact byte masses.
+2. Candidate score cost: evaluating mathematical functions on reusable statistics or ordered traces.
+3. Packet cost: arithmetic coding, physical inverse, envelope, tag and clean-directory decode.
+The expensive operation is often a full predictor traversal or repeated candidate encoding, not evaluating eight numbers from an already accumulated statistic.
+Measure these costs independently before optimizing speed.
+The user wants mathematical research to proceed efficiently on an older Intel MacBook Pro.
+Avoid the mistake of replacing one full sweep with a huge high-dimensional trace dump or a matrix whose construction is more expensive than the original run.
+
+### 27.2 Candidate filtering sequence
+
+| Step | Action | Required output |
+|---|---|---|
+| 1 | Check mathematical identifiability | Remove duplicate/null feature directions |
+| 2 | Compute cheap residual moments | Candidate sign, curvature, rough gain |
+| 3 | Apply metadata threshold | Eliminate gains smaller than their cost |
+| 4 | Evaluate exact/interval ideal likelihood | Rank strongest candidates |
+| 5 | Check causal decoder availability | Reject future leakage |
+| 6 | Verify inverse algebra | Reject noninvertible transforms |
+| 7 | Encode small finalist set | Complete actual packet sizes |
+| 8 | Verify exact standalone decode | Integrity and equality |
+| 9 | Freeze selected candidate and compare | Strict no-regression selection |
+| 10 | Confirm on unseen data | Generalization, raw controls |
+
+For a non-certified screening heuristic, allow a small safety shortlist rather than treating the estimate as a rigorous bound.
+A certified upper bound smaller than metadata cost can safely prune an ideal candidate within its scope.
+Do not call the empirical H0+3H1 proxy a bound.
+Do not call the Newton gain estimate a bound without a separate derivation.
+Do not declare a packet winner solely by ideal cost if candidates differ by a few bits near arithmetic rounding.
+
+### 27.3 Numerical representation rules
+
+Use integer modular arithmetic for turns and nibble/byte coordinates.
+Use exact numerator/denominator masses where available.
+Use Q24 probability rounding consistent with actual coder if reproducing it.
+Use Q28 or a separately specified interval log score for diagnostics.
+Use u128 for products that may exceed u64.
+Use signed widened arithmetic for residual sums and covariance-like statistics.
+Check accumulator bounds before selecting fixed widths.
+Avoid divisions by zero for forced branches or empty banks.
+Specify round-to-nearest vs floor vs Euclidean division explicitly.
+For adaptive weights, do not assume normalization equals WEIGHT_Q after integer updates.
+If a new method approximates a continuous calculation, report numerical error or a justified tolerance.
+Do not introduce floats to the Rust core to make a theoretical equation easier to implement.
+Reference analysis may use exact rational reasoning or external numerical checks, clearly separated from core logic; project scripting remains Bash, not Python.
+
+### 27.4 Runtime and storage guidance
+
+Prefer one traversal per representation and predictor profile required by a mathematical question.
+Keep the 65536-byte experimental input cap unless a new protocol explicitly changes it.
+Reuse frozen packet descriptors to avoid running AFF-03B candidate search again.
+Read prior evidence instead of reproducing results unnecessarily.
+Print one compact table and final evidence path.
+Store detailed diagnostics in files, not verbose terminal output.
+Use a fresh evidence directory every run.
+Include manifests so a future session does not need to regenerate traces to trust their identity.
+Run only targeted tests for the changed mathematical component and one integration replay.
+Do not run thousands of redundant regressions simply because the research problem is important.
+Do not remove necessary exact decode checks to reduce runtime.
+
+## 28. Packet-level verification and acceptance criteria
+
+### 28.1 Non-negotiable correctness gates
+
+- Exact source bytes after standalone decode.
+- Same seed and recipe produce the same ordered trajectory and output.
+- Fixed geometry; exact lower/upper timing; no unauthorized emission.
+- No source file, filename-based lookup, saved trace or external fitted table needed to decode.
+- Valid declared mode, seed fields, depth and length.
+- Arithmetic mass positive and normalized as required by the chosen coder.
+- Canonical encoding, deterministic tie-breaking and bounded parsing.
+- Full packet size counted, including new mode/layout/seed/chain/tag.
+- Old mode decode behavior preserved.
+- Strict fallback on loss or invalid candidate.
+
+One focused mathematical unit test can cover known boundaries and representative fixed-point arithmetic.
+One focused roundtrip test can cover a small changing synthetic example and malformed input.
+For an added transform, prove inverse and test representative short/odd/ragged cases.
+If a new field law changes physical sampling, include a legal-cycle and illegal-landing check.
+If a probability-only change leaves geometry untouched, do not rerun every unrelated geometric suite unless source changes justify it.
+
+### 28.2 Metrics for mathematical research
+
+| Metric | Interpretation |
+|---|---|
+| events, hits | Eligibility and observed outcomes by bank |
+| expected_hits | Sum of baseline probabilities |
+| signed residual | Observed minus expected |
+| curvature | Sum of p(1-p), or feature-weighted variant |
+| ideal static gain | Best ratio within stated family |
+| continuous optimum gap | Possible benefit from coefficient precision |
+| adaptive ideal gain | Sequential model likelihood difference |
+| score error interval | Quantization/interpolation uncertainty |
+| metadata bits | Extra stored descriptor cost |
+| net ideal gain | Ideal benefit minus metadata estimate |
+| actual full packet bytes | Final engineering metric |
+| exact replay | Required correctness boolean |
+| forced regression | Difference even when candidate not selected |
+| selected depth | Number of retained transforms |
+| model/runtime cost | Feasibility for user machine |
+
+The field seed itself may remain constant while adaptive internal weights evolve.
+Do not report the weights as extra transmitted seed bits unless the format actually stores them.
+Do not treat an unused field as absent from a fixed-size packet; only a format change can reduce bytes.
+
+### 28.3 Suggested practical gates for new work
+
+The next Work session should select and justify its own gates before running a candidate.
+These provisional targets can help compare results:
+
+| Gate | Proposed criterion |
+|---|---|
+| Mathematical viability | Positive exact/credible net ideal gain after descriptor cost |
+| Synthetic explanation | Reproduce known event-based results and correctly predict discriminating new cases |
+| Development screen | Exact decode and actual selected aggregate below 31972 |
+| Promising development | At least 1% further complete-size reduction (>=320 bytes) and broad per-file improvement |
+| Strong development | At least 5% further complete-size reduction (>=1599 bytes), with exactness and no hidden overhead |
+| Recursive viability | At least two selected depth-two or composed-stage results beating depth one and appropriate same-budget control |
+| Independent transfer | Predeclared fresh ordinary panel, no raw-control regressions under fallback |
+
+The 1%/5% targets are research goals, not forecasts.
+A mathematically rigorous smaller improvement can be preserved as a candidate without declaring a substantial compression breakthrough.
+The existing AFF-03B gate and AFF-02 confirmation gate remain historically missed, despite useful partial results.
+The latest MSD-03A 27-byte improvement is below 1%.
+If a new model gains mainly on one sample, report concentration and inspect why.
+Do not alter acceptance thresholds after seeing the data merely to mark an experiment as passing.
+
+### 28.4 Fresh holdout protocol
+
+Use a genuinely new panel after model and candidate selection rules are fixed.
+Do not reuse the old eight HAP confirmation files as independent validation of a model tuned after seeing them.
+They can be used as an observed transfer/secondary panel with that label.
+Choose different prose, source code, numeric/tabular and binary objects with verified identity and lengths.
+Add at least one already-compressed and one high-entropy control.
+Avoid multiple near-duplicate prefixes from the same source appearing as independent wins.
+Record selection method, exact source hashes and size limits.
+Fit per-file seeds by the general algorithm, not known expected answers.
+Report both forced and selected candidates, exact decode, and fallback behavior.
+Do not fetch or include private data unnecessarily.
+If a public sample is used, retain provenance separately from decoder data.
+The decoder must not retrieve any external material.
+
+## 29. Recommended interfaces for a narrow next Rust prototype
+
+The next Astra session should inspect actual source before naming exact files or promising compilation.
+This is a proposed module decomposition, not code already implemented.
+Avoid rewriting `codec_rb.rs` or changing old model semantics if a small research-only module suffices.
+
+| Component | Responsibility |
+|---|---|
+| event_trace | Capture frozen eligible events, provenance and trace version |
+| odds_score | Exact rational ratio, integer log score, interval evaluation |
+| inverse_fit | Moment equation, bounded ratio candidate selection |
+| feature_stats | Signed residual/curvature and limited covariance aggregates |
+| adaptive_eval | Replay causal bank updates without full arithmetic stream |
+| transform_stats | Lag and modular shear residual statistics |
+| compose | Algebraic simplification of selected transform laws |
+| research_cli | Short commands for trace/audit/score, no new production mode yet |
+| finalist_encode | Only after approved model definition and test plan |
+
+### 29.1 Proposed function contracts
+
+`trace(input, profile, field_word, transform_chain) -> ordered events + trace metadata`.
+The function must preserve the existing predictor updates.
+The input is original X; the trace must clearly state whether it was generated from transformed image I.
+`score_static(trace, ratios) -> per-bank scores and intervals`.
+`solve_continuous(trace, bounds) -> bracketed rational optimum + ideal bound`.
+`score_adaptive(trace, update_law) -> per-bank ideal code costs`.
+`feature_screen(trace, features) -> candidate residual moments and ranked estimates`.
+`transform_candidates(input, family) -> small set of words + structural statistics`.
+`compose_words(chain) -> equivalent descriptor or not-composable`.
+`verify_candidate(packet) -> restored original or explicit failure`.
+No API should infer the desired answer from a filename or manifest of previous winners.
+The research runner may assert prior expected results as integrity checks; those checks must remain outside encoder and decoder algorithms.
+
+### 29.2 Small command surface
+
+Use existing command names where possible (`msd-audit`, `adaptive-recode`, `decode`).
+If new diagnostic commands are needed, define exact syntax in README before instructing the user to run them.
+Example conceptual commands (not currently available): `msd-trace`, `msd-score`, `msd-moments`.
+Do not present conceptual commands as runnable before implementation.
+Separate extraction from scoring so many mathematical comparisons reuse one trace.
+Write output only to a fresh explicit evidence path.
+Require an explicit version for new trace formats.
+Keep command-line diagnostics brief and stable.
+No new external dependencies unless a compelling mathematical need and user approval exist.
+Use the existing locked offline Cargo setup whenever possible.
+
+## 30. Open questions ranked by expected research value
+
+### 30.1 Highest priority
+
+| Question | Why it matters | First action |
+|---|---|---|
+| Which remaining residual features have independent predictive value? | Determines expressive dimensions | Trace moments and exact gain |
+| Can adaptation-rate selection be derived without packet sweeps? | Directly follows latest evidence | Ordered trace replay |
+| How much benefit remains beyond the existing eight odds ratios? | Avoid wasted expansion | Continuous optimum bound |
+| Can transform fitting target actual conditional coding cost? | AFF-03B gain concentrated in Kennedy | Inspect winning word and traces |
+| Can the seed couple representation and field mathematically? | Central user objective | Joint objective and dependency analysis |
+
+### 30.2 Secondary priority
+
+| Question | Why it matters | First action |
+|---|---|---|
+| Can phase features express new useful information? | Vision-specific contribution | Landing basis and numerical twin |
+| Can no-seed causal models preserve most HAP gains? | Possible metadata reduction | Neutral prior/adaptive control |
+| Can a chain be simplified into one recurrence? | Existing depth-two overhead problem | Algebraic composition |
+| Can sparse seed layouts preserve useful banks only? | Small direct gain | Metadata-aware layout menu |
+| Can different file regions share or evolve parameters? | Nonstationary structure | Causal mixture/change detection |
+
+### 30.3 Parked until justified
+
+- Blind 32-bit seed enumeration.
+- Unconstrained 64/128/256-bit search.
+- Full raster conversion or external image compression as an unmeasured proxy.
+- Very deep recursive search.
+- Repeated compression of already entropy-coded packets.
+- Major geometry changes made only to chase compression.
+- Audio/hum coupling without evidence.
+- ARK, ApexTrace and timemap integration.
+- Production UI, broad refactor and unrelated repository cleanup.
+
+The next session may identify a better priority after independent analysis, but should explicitly explain its reasoning and preserve the current evidence.
+
+## 31. Exact evidence paths and operational recovery
+
+### 31.1 Local evidence directories reported in prior sessions
+
+All below are on the user's Mac, not guaranteed to exist in the assistant's sandbox.
+Use `$HOME` rather than hardcode a user-specific absolute path in new scripts.
+
+| Evidence | Local path under `$HOME/K8DNZ-evidence` |
+|---|---|
+| AFF-01 frozen | `k8aff01.z5Pv2F7O` |
+| AFF-02 transport and HAP | `k8-aff02-transport.tKYJe5` |
+| AFF-02 confirmation | `k8-aff02-confirm.ONBwul` |
+| AFF-03B joint | `k8-aff03b-joint.uGwYSX` |
+| MSD-01A audit | `k8-msd01a.kuC5RE` |
+| MSD-02A constant | `k8-msd02a.MKf0tO` |
+| MSD-02B periodic | `k8-msd02b.MoYrHN` |
+| MSD-02C symmetry | `k8-msd02c.bnW3kO` |
+| MSD-02D dependency | `k8-msd02d.sDQ4pl` |
+| MSD-02E extract | Same 02D audit directory, no new evidence dir |
+| MSD-03A adaptive | `k8-msd03a.YiTRsh` |
+
+The AFF-03A evidence directory name was not preserved in the available summary; locate it by actual manifest rather than guessing.
+The latest 03A evidence stores packet files, source copies, source hashes, compiler version, protocol, ledger and packet hashes.
+It reuses original inputs from AFF-03B evidence and does not copy a separate `input` tree.
+A next runner must combine the current selected packets with the verified original inputs from prior evidence.
+Do not expect `k8-msd03a.YiTRsh/input/` to exist.
+For each file the latest packet path is `packets/<file>/selected.bin` under MSD-03A evidence.
+The previous original HAP and AFF-03B selected packets remain under `packets/<file>/baseline.bin` and `selected.bin` in the AFF-03B directory.
+Current MSD-03A packet candidates include `hap/mix.bin`, `hap/share.bin`, and for transformed winners `joint/mix.bin`, `joint/share.bin`, if legal.
+Candidate TSV files preserve modes, original seed, depth and packet sizes.
+
+### 31.2 Research package filenames
+
+| Archive | Role |
+|---|---|
+| `K8DNZ_AFF02_Research_Kit(1).zip` | Prior mathematical diagnostics and reference |
+| `K8DNZ_AFF02_HAP_Implementation.zip` | HAP prototype |
+| `K8DNZ_AFF02_D_Implementation.zip` | Differential wave/flat experiment |
+| `K8DNZ_AFF03_RSRO_Implementation.zip` | First recursive transform prototype |
+| `K8DNZ_AFF03B_Joint_Implementation.zip` | Compact joint and recursive search |
+| `K8DNZ_MSD01A_Seed_Audit.zip` | Fine-resolution seed audit |
+| `K8DNZ_MSD03A_Adaptive_Field.zip` | Latest adaptive field prototype |
+
+These packages were present in the preparation environment when the handoff was written.
+They are also expected in the user's Downloads if previously downloaded; check names before extraction.
+The user may have macOS-added filename suffixes; do not assume the ZIP is present if unzip reports failure.
+The first MSD-03A attempt failed because the file was not found, not because of a codec bug.
+If transferring this handoff to another session, attach at least the latest MSD-03A and MSD-01A ZIPs and ideally AFF-03B ZIP plus the updated build plan/codebundle.
+Do not assume another session can access sandbox files or prior local temp directories without attachment.
+
+### 31.3 Read-only evidence recovery command
+
+This command only reads existing ledgers and verifies hashes, not a new compression run.
+
+```bash
+bash <<'BASH'
+set -euo pipefail
+base="$HOME/K8DNZ-evidence"
+old="$base/k8-aff03b-joint.uGwYSX"
+new="$base/k8-msd03a.YiTRsh"
+(cd "$new" && shasum -a 256 -c source.sha256 >/dev/null)
+(cd "$new" && shasum -a 256 -c packet.sha256 >/dev/null)
+(cd "$old" && shasum -a 256 -c packet.sha256 >/dev/null)
+cat "$new/ledger.tsv"
+for f in Genesis1.txt alice29.txt fields.c kennedy.xls; do
+    p="$new/packets/$f/selected.bin"
+    printf '%s\t' "$f"
+    wc -c < "$p"
+done
+printf 'evidence=%s\n' "$new"
+BASH
+```
+
+The script assumes the stated evidence paths remain intact.
+If a manifest is missing, investigate rather than silently substitute hashes.
+This command was written for handoff; it was not executed against the user's local files by the author.
+
+### 31.4 Recover selected transform words without rerunning the search
+
+The K8RJ packet header is enough to recover depth and transform words.
+For K8RC or K8RB packets there is no K8RJ transform chain.
+The following read-only script uses BSD-compatible `od` and Bash.
+It prints the magic/mode/size/depth/words for current selected packets.
+It does not independently validate decoder semantics; verify manifest first.
+
+```bash
+bash <<'BASH'
+set -euo pipefail
+export LC_ALL=C
+base="$HOME/K8DNZ-evidence/k8-msd03a.YiTRsh"
+(cd "$base" && shasum -a 256 -c packet.sha256 >/dev/null)
+for f in Genesis1.txt alice29.txt fields.c kennedy.xls; do
+    p="$base/packets/$f/selected.bin"
+    magic="$(head -c 4 "$p")"
+    mode="$(od -An -tu1 -j4 -N1 "$p" | tr -d '[:space:]')"
+    bytes="$(wc -c < "$p" | tr -d '[:space:]')"
+    depth=0
+    words=none
+    if [ "$magic" = K8RJ ]; then
+        depth="$(od -An -tu1 -j9 -N1 "$p" | tr -d '[:space:]')"
+        case "$depth" in 1|2) ;; *) exit 1 ;; esac
+        words="$(od -An -v -tx1 -j10 -N$((4*depth)) "$p" | tr -d '[:space:]' | tr '[:lower:]' '[:upper:]')"
+    fi
+    printf '%s\t%s\t%s\t%s\t%s\t%s\n' "$f" "$magic" "$mode" "$bytes" "$depth" "$words"
+done
+BASH
+```
+
+A depth-two chain is printed as concatenated eight-hex-digit words; split every eight characters.
+Recover original pre-MSD chain from AFF-03B evidence similarly if desired.
+The adaptive recode reused exactly the declared transform words, so those words should match when comparing the corresponding joint winners.
+Do not hardcode a retrieved winning word as an encoder shortcut; it is research evidence for analysis and recoding controls only.
+
+### 31.5 macOS Bash and awk lessons
+
+The user's interactive shell is Zsh.
+A previous bare script using variable `sizes` triggered `zsh: bad math expression` because of shell special-variable behavior.
+Use explicit `bash <<'BASH'` for multi-line paste commands.
+Rename shell variables to descriptive nonspecial names, e.g. `sample_lengths`.
+BSD awk rejected an ambiguous expression `print distinct>1 ? 1 : 0`.
+Use `if/else` or explicit parentheses rather than relying on GNU awk parsing.
+Avoid GNU-only flags unless confirmed available.
+Use `od -An -v -tu1` for byte streams and `LC_ALL=C` for byte-oriented operations.
+Use `wc -c` rather than character counts.
+Never append an unintentional newline to a synthetic fixture.
+Use unique temporary directories, and do not delete previous evidence to rerun a script.
+Keep Bash blocks comment-free as requested by the user.
+
+## 32. Source integrity and review instructions
+
+### 32.1 Latest package source hashes (from archived MSD-03A manifest)
+
+```text
+05958e12a2012f9168b170c5055920898fe7d1be3f21763d3c8a91c2717d186c  probe/adaptive.rs
+e1522609882cf4d1b35c95adbd61ce4cc57c58ff121e44f007dc9724432766ab  probe/aff02.rs
+a1dbbbeaa0d803b7d5677397332021042038a58e6737160884460e28cf5ae6d8  probe/codec_rb.rs
+5936596165190c21b1b3db57eba2e80353984b50befad42e86bb4091f92ef2fb  probe/joint.rs
+cbdb6669a01a098059eded83e22b81de539ec1fabb1fa584727019720a11923c  probe/msd.rs
+c967e6c1fa54a6967cf8b79c2a9bc7c0a6772ce2df403e2990d6568db765d106  probe/rsro.rs
+c7494f654a7fc8c4ad96c81770a88c550522e38464aa21ac7a78011b8ed80373  probe/seed.rs
+c7ce5fa46a28a864bfeb180f52c04b2dad24676531756ca1851be97fbcc212ac  probe/transport.rs
+9bfab0a544fed9ec854337fc436afcc355d8459c85730d8d6980812f53e177d2  probe/Cargo.toml
+046e005a8e3b79ebf019e32f5a1b0793398fa2dbb6c1f0b7904d1061c906e0f2  probe/Cargo.lock
+931e86e34331b333b057645aa6770de5191815c4bd8aa8e8b2351010f5a36574  run-adaptive.sh
+487e1f42f6289281ef458984bfb5c0d4e805e8b68155dbb1f58c0753a231a1b2  README.md
+```
+
+The source copies in local MSD-03A evidence are listed under `source/`, not `probe/`.
+Its `source.sha256` is generated over those copies during the user's run.
+Use the manifest appropriate to the directory layout.
+The frozen baseline source hash is different from modified probe `codec_rb.rs`; both are legitimate distinct artifacts.
+Do not edit the original manifest to make a modified source pass a frozen check.
+
+### 32.2 Source review order
+
+1. `README.md` and `run-adaptive.sh` to understand declared scope and exact comparison.
+2. `codec_rb.rs` predictor loop and `AffModel::code` to understand the base trace.
+3. `aff02.rs` eligibility tree and source/physical mapping.
+4. `seed.rs` original fitting objective and sufficient statistics.
+5. `msd.rs` audit intervals and output schema.
+6. `adaptive.rs` exact integer updates.
+7. `joint.rs` transform family, validation, fit heuristic and envelope.
+8. `transport.rs` existing temporal field law and flat control.
+9. `rsro.rs` original recursive comparison and wrapper cost.
+10. Frozen manifests, benchmark ledger and packet headers.
+
+Review actual source instead of relying on paraphrased descriptions when changing implementation.
+Appendix A includes exact excerpts to accelerate the next session's reasoning, not to replace the full archive.
+The historical original AFF-02 handoff in Appendix B includes more context and original diagnostic source.
+Its old proposals and predicted bounds are not current measured results.
+
+## 33. Corrections, caveats and explicit design decisions
+
+This handoff is designed to prevent earlier conversational overstatements from becoming assumptions.
+
+| Topic | Correct interpretation |
+|---|---|
+| 32-bit seed search | 536,870,912 legal HAP words with D=0; separability already exploited before MSD audit |
+| Near optimum | Only audited ideal family/selected profile/trace, not arbitrary model or exact packet optimum |
+| Elementary 71 observations | Includes repeated controls; not 71 independent inputs |
+| Constant law | Observed for A/B/Q and lengths; not proven for all byte values |
+| Conditional entropy law | Falsified by MSD-02D, not the final law |
+| A0 code ordering | 7 means 0.5x, 5 means 3x, 3 means 1.5x |
+| Source vs landing coordinates | Raw nibble grid differs by pole/time translation from physical color indices |
+| First-byte pole | Falsified by ABBBBBBB |
+| Most-frequent pole | Falsified by BAAAAAAA for HAP, but transform initialization uses frequency by design |
+| Zero-event banks | Inactive on that trace; omitted bits require valid new format or causal derivation |
+| Gain in simple samples | Below seed cost; not a new practical compression gain |
+| Recursive inner improvement | 12 bytes across four files at depth two; metadata cost 16, no selected recursion win |
+| AFF-03B gate | Miss despite 661-byte aggregate gain |
+| AFF-02 confirmation | 8/8 ordinary wins, 2/2 raw controls, but 2% gate miss |
+| Current baseline | 31972 bytes, not an all-history oracle |
+| Adaptive field | Probability adjustment law, not changed physical frustum color function |
+| Adaptive gain | 27 bytes net development, not fresh validation or breakthrough |
+| SHARE superiority | 5/6 matched comparisons, one tie; related representations of four inputs |
+| New mathematical research | Proposed, not implemented or measured |
+| 64/128/256 bits | Research options, not approved new packet layouts |
+| Physical causality | Current selected-byte color realization is not an independent free prediction of that byte |
+
+The author chose to preserve full historical AFF-02 notes because they contain detailed original mathematical rationale and diagnostic source that the next Work session may need.
+The primary new handoff supersedes the historical instructions where they conflict.
+The latest ZIP source was inspected, and measured results were copied from user terminal outputs or prior recorded session evidence.
+No new Rust compilation or benchmark was performed while writing this handoff.
+The original four input files and user's local evidence directories were not available for direct execution here.
+The actual winning transform descriptors and full ordered event traces remain open retrieval items.
+Older summaries of AFF-01/AFF-02/AFF-03 results are retained as reported evidence; use local manifests for independent verification.
+The next session should independently challenge any theoretical derivation before implementing it.
+In particular, exact real-valued mixture inequalities should not be treated as verified fixed-point packet bounds without proof.
+The proposed trace schema, feature list, rate candidates and gates are assistant-generated research suggestions, not finalized user instructions.
+The user asked for a comprehensive handoff to support the next Work analysis, not immediate experimental integration.
+
+## 34. Final next-session checklist
+
+- [ ] Read the original vision and current fixed-frustum plan.
+- [ ] Read this current handoff before historical Appendix B.
+- [ ] Attach and verify the latest research source archives.
+- [ ] Preserve frozen evidence and the user's working repository.
+- [ ] Confirm 31972-byte development baseline and 146423-byte input total.
+- [ ] Recover winning AFF-03B transform words from saved packet headers or depth records.
+- [ ] Do not rerun the existing 32-bit HAP grid search without a new mathematical question.
+- [ ] Derive actual event trace and probability scoring semantics from Rust source.
+- [ ] Reproduce the known ideal audit and adaptive probabilities using reusable trace statistics.
+- [ ] Explain simple patterns from prediction events and exact likelihood equations.
+- [ ] Distinguish raw byte/nibble statistics from conditional event statistics.
+- [ ] Analyze continuous ratio bounds and coefficient quantization.
+- [ ] Estimate independent residual features using score/curvature and redundancy analysis.
+- [ ] Investigate phase/field identifiability and matched numerical controls.
+- [ ] Derive efficient transform fitting and meaningful joint objective.
+- [ ] Investigate exact recursive composition and descriptor compaction.
+- [ ] Prove decoder availability of every parameter and feature.
+- [ ] Select a few mathematical finalists, not a broad sweep.
+- [ ] Predeclare controlled disturbance cases and expected effects.
+- [ ] Charge every extra bit and header byte.
+- [ ] Use exact full-packet reconstruction for final claims.
+- [ ] Preserve strict fallback and old mode meanings.
+- [ ] Test genuinely fresh holdout only after model selection is fixed.
+- [ ] Keep tests/logs proportionate and scripts macOS-compatible.
+- [ ] Return enhanced instructions and explicitly list unresolved mathematical questions.
+
+### 34.1 What should be delivered by Astra 6.3 Work
+
+A prioritized, mathematically grounded research plan that improves the above proposals rather than merely repeats them.
+Concrete derivations for the most promising seed dimensions.
+A clear separation between exact known formulas, tractable optimization, approximate proxies and unproven hypotheses.
+A precise minimal trace instrumentation design with actual source paths and event semantics.
+A candidate selection strategy that avoids repeated expensive predictor passes.
+A small controlled synthetic experiment with predeclared predictions.
+A design for testing residual-driven field evolution, preferably with analytically justified learning/tracking behavior.
+A design for a joint transformation/field seed law and recursive composition, if the analysis supports it.
+A bounded actual-packet verification plan with strict fallback and fresh holdout protocol.
+A short list of reasons to reject or park weak directions.
+Explicit constraints, metadata costs, mathematical assumptions, failure modes and stop conditions.
+The result should enable us to continue research efficiently while retaining the original vision and not sacrificing scientific integrity.
+
+### 34.2 Central unsolved equation
+
+The ambition is a general family of mathematical inverses for the encoded object, not simply a larger random seed.
+The current research question can be expressed as:
+
+```text
+Given I0=R(X), find a short lawful description (w1,...,wd,s)
+that minimizes the complete lossless description of X,
+where Ij=T_wj(I_(j-1)),
+and the final ordered color-pair field F_s models I_d causally.
+```
+
+The field must remain compatible with exact legal landings.
+The transforms must remain invertible.
+The optimization must count their description length.
+The decoder must be self-contained.
+The formula must be derived or bounded efficiently enough to use in practice.
+The ultimate mathematical answer may combine several complementary laws rather than one universal scalar equation.
+We do not yet know the answer; the next session is intended to advance that question substantially.
+
+---
+
+# Appendix A — Exact latest research-source excerpts
+
+These blocks are extracted from the archived `K8DNZ_MSD03A_Adaptive_Field.zip` for independent inspection.
+They are the actual implementation excerpts, not proposed patches.
+Do not paste them as changes into the main repository; the complete archive and its manifest govern exact reproduction.
+Some modules depend on surrounding `codec_rb.rs`/`aff02.rs` imports and are not standalone Rust files.
+The full source is preferable for implementation work.
+
+
+## A.seed.rs — `probe/seed.rs` (complete archived module)
+
+```rust
+const BINS:usize=16;
+const U:u64=1<<24;
+const S:i64=1<<28;
+const RAT:[(u64,u64);8]=[(1,1),(9,8),(5,4),(3,2),(2,1),(3,1),(4,5),(1,2)];
+fn lower(n:u64,d:u64)->i64 {
+    assert!(n>0 && d>0);
+    let mut a=u128::from(n);
+    let mut b=u128::from(d);
+    let mut e=0i64;
+    while a<b {a*=2;e-=1}
+    while a>=2*b {b*=2;e+=1}
+    let mut z=(a<<60)/b;
+    let mut v=e*S;
+    for k in (0..28).rev(){
+        z=z*z>>60;
+        if z>=2u128<<60 {
+            z>>=1;
+            v+=1i64<<k;
+        }
+    }
+    v
+}
+
+#[derive(Default,Clone,Copy)]
+struct Bin {
+    n:u64,
+    y:u64,
+    upper:u64,
+}
+#[derive(Default,Clone,Copy)]
+struct Score([Bin;BINS]);
+impl Score {
+    fn add(&mut self,numer:u64,total:u64,yes:bool) {
+        if numer==0 || numer==total {assert_eq!(yes,numer==total);return}
+        assert!(numer<total && total<=U);
+        let j=(numer*BINS as u64/total) as usize;
+        let b=&mut self.0[j];
+        b.n+=1;
+        b.y+=u64::from(yes);
+        b.upper+=(numer*U+total-1)/total;
+    }
+    fn best(&self)->(u32,i64) {
+        let mut best=(0,0);
+        for j in 1..8 {
+            let (a,b)=RAT[j];
+            let mut g=0i64;
+            for &Bin{n,y,upper} in &self.0 {
+                if n==0 {continue}
+                let v=if a>b {upper} else {upper.saturating_sub(n)};
+                let denom=b*n*U;
+                let numer=a*v+b*(n*U-v);
+                g+=y as i64*lower(a,b)-n as i64*(lower(numer,denom)+2);
+            }
+            if g>best.1 {best=(j as u32,g)}
+        }
+        best
+    }
+}
+
+
+pub(super) struct Fit {
+    head: [Score; 6],
+    pole: Vec<Score>,
+    swapped: bool,
+    transport: Transport,
+    d: Vec<Score>,
+    audit: Option<Audit>,
+}
+impl Fit {
+    fn new(swapped: bool, transport: Transport) -> Self {
+        Self { head: [Score::default(); 6], pole: vec![Score::default(); 256], swapped, transport, audit: None,
+               d: if transport == Transport::Off { Vec::new() } else { vec![Score::default(); 256] } }
+    }
+    fn read(&mut self, history: &[u8], order: &[u8; 256], slot: u8, ranked: &[u8; 256],
+            mass: &[u32; 256], found: bool, carried: bool) -> R<()> {
+        let m = byte_masses(order, ranked, mass)?;
+        let b = order[0];
+        let x = order[ranked[slot as usize] as usize];
+        let t = m.iter().sum::<u32>() as u64;
+        let k = kind(found, carried);
+        self.head[k].add(u64::from(m[b as usize]), t, x == b);
+        if let Some(ref mut q)=self.audit { q.head[k].add(u64::from(m[b as usize]),t,x==b); }
+        if x == b { return Ok(()); }
+        let row = row_of(b, self.swapped);
+        let same: u64 = (0u8..=255).filter(|&z| z != b && row_of(z, self.swapped) == row)
+            .map(|z| u64::from(m[z as usize])).sum();
+        let a = row_of(x, self.swapped) == row;
+        self.head[3+k].add(same, t-u64::from(m[b as usize]), a);
+        if let Some(ref mut q)=self.audit { q.head[3+k].add(same,t-u64::from(m[b as usize]),a); }
+        let group = if a { same } else { t-u64::from(m[b as usize])-same };
+        let in_group = |p| p != b && (row_of(p, self.swapped) == row) == a;
+        let d = numeric_forecast(history,self.transport);
+        let mass_d = d.map_or(0, |target| (0u8..=255)
+            .filter(|&z| in_group(z) && differential(z)==target)
+            .map(|z| u64::from(m[z as usize])).sum());
+        for p in 0u8..=255 {
+            let v = if in_group(p) { u64::from(m[p as usize]) } else { 0 };
+            if v != 0 { self.pole[p as usize].add(v,group,p==x); if let Some(ref mut q)=self.audit {q.pole[p as usize].add(v,group,p==x);} }
+            if let Some(target)=d {
+                if p==x { continue; }
+                let yes_mass = mass_d - if differential(p)==target { v } else { 0 };
+                self.d[p as usize].add(yes_mass,group-v,differential(x)==target);
+            }
+        }
+        Ok(())
+    }
+    fn best(&self) -> (u32, i64, i64, i64) {
+        let mut head = 0u32;
+        let mut gain = 0i64;
+        for (k,h) in self.head.iter().enumerate() {
+            let (j,v) = h.best();
+            head |= j << (21-3*k);
+            gain += v;
+        }
+        let mut best = (head, -1i64, 0i64);
+        for p in 0..256 {
+            let (j,v) = self.pole[p].best();
+            let (l,w) = if self.transport==Transport::Off { (0,0) } else { self.d[p].best() };
+            let word = ((p as u32)<<24) | head | (j<<3) | l;
+            if v+w > best.1+best.2 { best = (word, v, w); }
+        }
+        (best.0, gain, best.1, best.2)
+    }
+}
+
+```
+
+## A.msd.rs — `probe/msd.rs` (complete archived module)
+
+```rust
+const FINE: usize = 4096;
+const STEP: u64 = U / FINE as u64;
+
+#[derive(Clone, Copy, Default)]
+struct FineBin { n: u64, frac: u64 }
+struct FineScore { bins: Vec<FineBin>, n: u64, y: u64 }
+impl FineScore {
+    fn new() -> Self { Self { bins: vec![FineBin::default(); FINE], n: 0, y: 0 } }
+    fn add(&mut self, f: u64, t: u64, yes: bool) {
+        if f == 0 || f == t { assert_eq!(yes, f == t); return; }
+        assert!(f < t && t <= U);
+        let p = f * U / t;
+        let j = (p / STEP) as usize;
+        self.bins[j].n += 1;
+        self.bins[j].frac += p % STEP;
+        self.n += 1;
+        self.y += u64::from(yes);
+    }
+    fn scores(&self, table: &LogTable) -> [Interval; 8] {
+        let mut sums = [0i128; 8];
+        for (j, b) in self.bins.iter().enumerate() {
+            if b.n == 0 { continue; }
+            let right = i128::from(b.frac);
+            let left = i128::from(b.n * STEP - b.frac);
+            for k in 1..8 {
+                sums[k] += left * i128::from(table.endpoints[k][j]) + right * i128::from(table.endpoints[k][j+1]);
+            }
+        }
+        let mut out = [Interval::default(); 8];
+        let per = 4 + 3 * S / U as i64 + (S + (FINE * FINE) as i64 - 1) / (FINE * FINE) as i64;
+        let err = self.n as i64 * per + 1;
+        for k in 1..8 {
+            let center = self.y as i64 * table.mult[k] - sums[k].div_euclid(i128::from(STEP)) as i64;
+            out[k] = Interval { center, err };
+        }
+        out
+    }
+}
+struct LogTable { endpoints: Vec<Vec<i64>>, mult: [i64; 8] }
+impl LogTable {
+    fn new() -> Self {
+        let mut endpoints = Vec::new();
+        let mut mult = [0; 8];
+        for (k, &(a,b)) in RAT.iter().enumerate() {
+            mult[k] = lower(a,b);
+            endpoints.push((0..=FINE as u64).map(|j| lower(a*j+b*(FINE as u64-j),b*FINE as u64)).collect());
+        }
+        Self { endpoints, mult }
+    }
+}
+#[derive(Clone, Copy, Default)]
+struct Interval { center: i64, err: i64 }
+impl Interval {
+    fn lo(self) -> i64 { self.center - self.err }
+    fn hi(self) -> i64 { self.center + self.err }
+    fn plus(self, other: Self) -> Self { Self { center: self.center+other.center, err: self.err+other.err } }
+}
+struct Audit { head: [FineScore;6], pole: Vec<FineScore> }
+impl Audit {
+    fn new() -> Self { Self { head: std::array::from_fn(|_| FineScore::new()), pole: (0..256).map(|_| FineScore::new()).collect() } }
+    fn report(&self, n: usize, profile: u8, old: u32, old_lower: i64) {
+        let table = LogTable::new();
+        let mut word = 0u32;
+        let mut chosen = Interval::default();
+        let mut previous = Interval::default();
+        let mut ceiling = 0i64;
+        let mut ambiguous = 0usize;
+        println!("file\tbytes\t{n}\tprofile\t{profile}");
+        println!("component\tevents\thits\told_code\tnew_code\told_q28\tnew_q28\tupper_gap_q28\tcompatible_codes");
+        for (j, s) in self.head.iter().enumerate() {
+            let scores=s.scores(&table);
+            let k=pick(&scores);
+            let v=scores[k];
+            let old_k=gain(old,21-3*j);
+            let cap=scores.iter().map(|v|v.hi()).max().unwrap();
+            let ties=scores.iter().filter(|q| q.hi()>=v.lo()).count();
+            ambiguous+=usize::from(ties>1);
+            word|=(k as u32)<<(21-3*j);
+            chosen=chosen.plus(v);
+            previous=previous.plus(scores[old_k]);
+            ceiling+=cap;
+            println!("{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}",["H0","H1","H2","A0","A1","A2"][j],s.n,s.y,old_k,k,scores[old_k].center,v.center,cap-v.lo(),ties);
+        }
+        let mut poles=Vec::with_capacity(256*8);
+        for (p,s) in self.pole.iter().enumerate() {
+            for (k,v) in s.scores(&table).iter().enumerate() {
+                poles.push((p,k,*v));
+            }
+        }
+        let mut best=poles[0];
+        for &q in &poles { if q.2.center>best.2.center {best=q;} }
+        let old_p=(old>>24) as usize;
+        let old_k=gain(old,3);
+        let old_v=poles[old_p*8+old_k].2;
+        let cap=poles.iter().map(|q|q.2.hi()).max().unwrap();
+        let ties=poles.iter().filter(|q| q.2.hi()>=best.2.lo()).count();
+        ambiguous+=usize::from(ties>1);
+        chosen=chosen.plus(best.2);
+        previous=previous.plus(old_v);
+        ceiling+=cap;
+        word|=(best.0 as u32)<<24|(best.1 as u32)<<3;
+        println!("pole\t{}\t{}\t{}:{}\t{}:{}\t{}\t{}\t{}\t{}",self.pole[best.0].n,self.pole[best.0].y,old_p,old_k,best.0,best.1,old_v.center,best.2.center,cap-best.2.lo(),ties);
+        let extra=chosen.center-previous.center;
+        let extra_err=chosen.err+previous.err;
+        let gap=ceiling-chosen.lo();
+        println!("summary\t{profile}\t{n}\t{old:08X}\t{word:08X}\t{old_lower}\t{}\t{}\t{extra}\t{}\t{}\t{gap}\t{}\t{ambiguous}",previous.center,chosen.center,extra-extra_err,extra+extra_err,ceiling-previous.lo());
+        let mut top=poles; top.sort_by(|a,b| b.2.center.cmp(&a.2.center).then(a.0.cmp(&b.0)).then(a.1.cmp(&b.1)));
+        for &(p,k,v) in top.iter().take(3) { println!("pole_candidate\t{p}\t{k}\t{}\t{}",v.center,v.err); }
+    }
+}
+fn pick(scores: &[Interval;8]) -> usize {
+    let mut best=0;
+    for k in 1..8 {if scores[k].center>scores[best].center {best=k;}}
+    best
+}
+fn msd_audit(x: &[u8], profile:u8) -> R<()> {
+    check_len(x.len())?;
+    if !matches!(profile,39|40) {return Err("MSD supports HAP profiles 39 and 40 only".into());}
+    let (mode,swapped)=base(profile)?;
+    let mut f=Fit::new(swapped,Transport::Off);
+    f.audit=Some(Audit::new());
+    let mut state=Session::Fitting(f);
+    let mut s=Stream::new(None)?;
+    let mut copy=x.to_vec();
+    mix_bytes_with(&mut s,&mut copy,mode,Some(&mut state))?;
+    if copy!=x {return Err("fitting altered input".into());}
+    if let Session::Fitting(f)=state {
+        let (word,h,p,_)=f.best();
+        f.audit.as_ref().ok_or("audit missing")?.report(x.len(),profile,word,h+p);
+        Ok(())
+    } else {Err("bad audit session".into())}
+}
+#[cfg(test)]
+mod msd_tests {
+    use super::*;
+    #[test]
+    fn interpolation_encloses_direct_log_score() {
+        let table=LogTable::new();
+        let mut fine=FineScore::new();
+        let mut direct=[0i64;8];
+        for t in [17u64, 129, 1009, U-1, U] {
+            for j in 1..=97u64 {
+                let f=1+(j*715827)% (t-1);
+                let yes=j%3==0;
+                fine.add(f,t,yes);
+                for (k,&(a,b)) in RAT.iter().enumerate() {
+                    direct[k]+=i64::from(yes)*lower(a,b)-lower(a*f+b*(t-f),b*t);
+                }
+            }
+        }
+        for (k,q) in fine.scores(&table).iter().enumerate() {
+            assert!(direct[k]>=q.lo() && direct[k]<=q.hi(),"{k}: {} not in {}..{}",direct[k],q.lo(),q.hi());
+        }
+        assert_eq!(fine.scores(&table)[0].center,0);
+    }
+}
+
+```
+
+## A.adaptive.rs — `probe/adaptive.rs` (complete archived module)
+
+```rust
+const EXPERTS: usize = 12;
+const EXPERT_RAT: [(u64,u64);EXPERTS] = [
+    (1,1),(9,8),(5,4),(3,2),(2,1),(3,1),(4,5),(1,2),
+    (1,4),(1,8),(4,1),(8,1),
+];
+const PROB_Q: u64 = 1 << 24;
+const WEIGHT_Q: u64 = 1 << 30;
+
+struct Expert {
+    weight: [u64;EXPERTS],
+    share: bool,
+}
+impl Expert {
+    fn new(seed_code: usize, share: bool) -> Self {
+        assert!(seed_code < 8);
+        let other = WEIGHT_Q / (4 * (EXPERTS as u64 - 1));
+        let mut weight = [other;EXPERTS];
+        weight[seed_code] = WEIGHT_Q - other * (EXPERTS as u64 - 1);
+        Self { weight, share }
+    }
+    fn decision(&mut self, s: &mut Stream<'_>, v: u64, t: u64, wanted: bool) -> R<bool> {
+        assert!(v > 0 && v < t && t <= u64::from(MASS));
+        let p: [u64;EXPERTS] = std::array::from_fn(|j| {
+            let (a,b) = EXPERT_RAT[j];
+            let num = a*v;
+            let den = num+b*(t-v);
+            ((num*PROB_Q+den/2)/den).clamp(1,PROB_Q-1)
+        });
+        let total: u64 = self.weight.iter().sum();
+        let yes_mass: u64 = self.weight.iter().zip(p.iter()).map(|(&w,&q)|w*q).sum();
+        let q = ((yes_mass+total/2)/total).clamp(1,PROB_Q-1);
+        let chose = s.symbol((PROB_Q-q) as u32,q as u32,u8::from(wanted))? != 0;
+        let evidence = if chose {yes_mass} else {total*PROB_Q-yes_mass};
+        for j in 0..EXPERTS {
+            let like = if chose {p[j]} else {PROB_Q-p[j]};
+            let num = u128::from(self.weight[j])*u128::from(like)*u128::from(WEIGHT_Q);
+            let post = ((num+u128::from(evidence)/2)/u128::from(evidence)) as u64;
+            self.weight[j] = if self.share {
+                (post*1023/1024+WEIGHT_Q/(1024*EXPERTS as u64)).max(1)
+            } else { post.max(1) };
+        }
+        Ok(chose)
+    }
+}
+
+pub(super) struct Adaptive { experts: [Expert;7] }
+impl Adaptive {
+    fn new(word: u32, share: bool) -> Self {
+        Self { experts: std::array::from_fn(|j| {
+            let shift = if j==6 {3} else {21-3*j};
+            Expert::new(gain(word,shift),share)
+        }) }
+    }
+}
+
+#[cfg(test)]
+mod adaptive_tests {
+    use super::*;
+    #[test]
+    fn adaptive_packet_replay() {
+        let mut x=b"ABABABABABABABABABABABAB".repeat(48);
+        x.extend(b"ABQRABQRABQRABQRABQRABQR".repeat(48));
+        x.extend(b"AAAAAAABAAAAAAABAAAAAAAB".repeat(48));
+        for mode in [47,48,49,50] {
+            let base_mode=if mode%2==1 {39} else {40};
+            let (word,_,_)=fit(&x,base_mode).unwrap();
+            let p=forced(&x,mode,word,false).unwrap();
+            assert_eq!(p,forced(&x,mode,word,true).unwrap());
+            assert_eq!(rc_decode(&p).unwrap(),x);
+            let mut bad=p.clone(); bad[12]^=1;
+            assert!(rc_decode(&bad).is_err());
+        }
+    }
+}
+
+```
+
+## A.transport.rs — `probe/transport.rs` (complete archived module)
+
+```rust
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(super) enum Transport { Off, Wave, Flat }
+
+impl Transport {
+    fn for_profile(profile: u8) -> Self {
+        match profile { 41 | 42 => Self::Wave, 43 | 44 => Self::Flat, _ => Self::Off }
+    }
+}
+
+fn differential(x: u8) -> i64 {
+    (i64::from(x >> 4) - i64::from(x & 15)).rem_euclid(16)
+}
+fn pair_difference(pair: [usize; 2]) -> i64 {
+    (pair[0] as i64 - pair[1] as i64).rem_euclid(16)
+}
+fn fold(n: u64) -> i64 {
+    let r = (n % 256) as i64;
+    r.min(256 - r)
+}
+fn transport_shift(n: u64, mode: Transport) -> [i64; 2] {
+    if mode != Transport::Wave { return [0, 0]; }
+    let delta = fold(n) - fold(n - 8);
+    [(4 + delta).div_euclid(8), (4 - delta).div_euclid(8)]
+}
+fn numeric_forecast(history: &[u8], mode: Transport) -> Option<i64> {
+    if mode == Transport::Off || history.len() < 8 { return None; }
+    let [u, v] = transport_shift(history.len() as u64 + 1, mode);
+    Some((differential(history[history.len() - 8]) + u - v).rem_euclid(16))
+}
+
+// This path transports actual observed RGB grid indices, not decoded source bytes.
+// Modulo Q, the base hue change includes the common carrier and folded differential.
+fn physical_forecast(old: [usize; 2], n: u64, mode: Transport) -> [usize; 2] {
+    let tick = n * FCYCLE;
+    let past = (n - 8) * FCYCLE;
+    std::array::from_fn(|i| {
+        let phase = if i == 0 { 0 } else { FH };
+        let increment = if mode == Transport::Wave {
+            field_base_hue(phase, 128, tick) - field_base_hue(phase, 128, past)
+        } else { 40 * FG };
+        grid_index(old[i] as i64 * FG + increment)
+    })
+}
+
+#[derive(Clone, Copy)]
+enum Forecast { Physical(i64), Numeric(i64) }
+impl Forecast {
+    fn matches(self, z: u8, pole: u8, n: u64) -> bool {
+        match self {
+            Self::Physical(d) => pair_difference(cells(z, pole, n)) == d,
+            Self::Numeric(d) => differential(z) == d,
+        }
+    }
+}
+
+```
+
+## A.5 — `probe/aff02.rs`: event tree and session (archived lines 1–248)
+
+```rust
+use super::*;
+mod rsro { include!("rsro.rs"); }
+mod joint { include!("joint.rs"); }
+include!("transport.rs");
+include!("seed.rs");
+include!("msd.rs");
+include!("adaptive.rs");
+
+const RC: &[u8; 4] = b"K8RC";
+const RC_DOMAIN: &[u8] = b"K8DNZ-REVIEW-K8RC";
+const RC_HEADER: usize = 13;
+
+fn kind(found: bool, carried: bool) -> usize {
+    if carried { 2 } else if found { 1 } else { 0 }
+}
+fn row_of(x: u8, swapped: bool) -> u8 { if swapped { x & 15 } else { x >> 4 } }
+fn base(profile: u8) -> R<(u8, bool)> {
+    match profile {
+        39 | 41 | 43 | 47 | 49 => Ok((36, false)), 40 | 42 | 44 | 48 | 50 => Ok((38, false)),
+        45 => Ok((36, true)), 46 => Ok((38, true)),
+        _ => Err("unsupported AFF-02 profile".into()),
+    }
+}
+fn validate_word(profile: u8, word: u32) -> R<()> {
+    if Transport::for_profile(profile) == Transport::Off && word & 7 != 0 { Err("reserved D bits must be zero".into()) } else { Ok(()) }
+}
+fn check_len(n: usize) -> R<()> {
+    if n == 0 || n > SMALL { Err("AFF-02 size outside 1..=65536".into()) } else { Ok(()) }
+}
+fn gain(word: u32, shift: usize) -> usize { ((word >> shift) & 7) as usize }
+fn byte_masses(order: &[u8; 256], ranked: &[u8; 256], mass: &[u32; 256]) -> R<[u32; 256]> {
+    let mut m = [0u32; 256];
+    let mut total = 0u64;
+    for j in 0..256 {
+        let z = order[ranked[j] as usize] as usize;
+        if m[z] != 0 || mass[j] == 0 { return Err("invalid original likelihood map".into()); }
+        m[z] = mass[j];
+        total += u64::from(mass[j]);
+    }
+    if total > u64::from(MASS) { return Err("mass cap exceeded".into()); }
+    Ok(m)
+}
+
+fn cells(x: u8, pole: u8, n: u64) -> [usize; 2] {
+    let q = (5 * (n % 16)) as usize;
+    [(4+q+16+usize::from(x>>4)-usize::from(pole>>4))%16,
+     (12+q+16+usize::from(x&15)-usize::from(pole&15))%16]
+}
+fn from_cells(ac: [usize; 2], pole: u8, n: u64) -> u8 {
+    let q = (5 * (n % 16)) as i64;
+    let a = (ac[0] as i64-4-q+i64::from(pole>>4)).rem_euclid(16);
+    let c = (ac[1] as i64-12-q+i64::from(pole&15)).rem_euclid(16);
+    (16*a+c) as u8
+}
+
+pub(super) struct Surface {
+    old: [i64; 2],
+    tick: u64,
+    pole: u8,
+    colors: [[u8; 3]; 16],
+    recent: [[usize; 2]; 8],
+}
+impl Surface {
+    fn new(pole: u8) -> Self {
+        Self { old: [signed_turn(-i64::from(pole>>4)*FG), signed_turn(-i64::from(pole&15)*FG)],
+               tick: 0, pole, colors: std::array::from_fn(|i| wheel(8*i)), recent: [[0; 2]; 8] }
+    }
+    fn forecast(&self, n: u64, mode: Transport) -> R<Option<Forecast>> {
+        if mode == Transport::Off || n <= 8 { return Ok(None); }
+        if self.tick.checked_add(FCYCLE) != n.checked_mul(FCYCLE) { return Err("transport clock mismatch".into()); }
+        let past = self.recent[((n-1)%8) as usize];
+        Ok(Some(Forecast::Physical(pair_difference(physical_forecast(past,n,mode)))))
+    }
+    fn emit(&mut self, x: u8, n: u64) -> R<u8> {
+        let tick = n.checked_mul(FCYCLE).ok_or("tick overflow")?;
+        if self.tick.checked_add(FCYCLE) != Some(tick) || !legal_cycle() {
+            return Err("unauthorized landing".into());
+        }
+        let target = cells(x, self.pole, n);
+        let next = std::array::from_fn(|i| {
+            let phase = if i == 0 { 0 } else { FH };
+            self.old[i] + signed_turn(target[i] as i64*FG-field_base_hue(phase,128,tick)-self.old[i])
+        });
+        let a = field_rgb(0,128,tick,self.tick,self.old,next);
+        let c = field_rgb(FH,128,tick,self.tick,self.old,next);
+        let ac = [self.colors.iter().position(|&v| v==a).ok_or("unknown A color")?,
+                  self.colors.iter().position(|&v| v==c).ok_or("unknown C color")?];
+        let decoded = from_cells(ac,self.pole,n);
+        if ac != target || decoded != x { return Err("physical inverse disagreement".into()); }
+        self.recent[((n-1)%8) as usize]=ac;
+        self.old=next;
+        self.tick=tick;
+        Ok(decoded)
+    }
+}
+fn legal_cycle() -> bool {
+    const U: i64 = FQ/256;
+    (FH+128*5*U).rem_euclid(FQ)==0 && (-128*7*U).rem_euclid(FQ)==FH &&
+    (FH+128*3*U).rem_euclid(FQ)==0 && (128*3*U).rem_euclid(FQ)==FH && FCYCLE==256
+}
+
+fn split(s: &mut Stream<'_>, eligible: &mut Vec<u8>, m: &[u32;256],
+         target: u8, ratio: usize, expert: Option<&mut Expert>, yes: impl Fn(u8)->bool) -> R<bool> {
+    let mut v=0u64;
+    let mut t=0u64;
+    for &z in eligible.iter() {
+        let count=u64::from(m[z as usize]);
+        t+=count;
+        if yes(z) { v+=count; }
+    }
+    if t==0 || t>u64::from(MASS) { return Err("empty or invalid event mass".into()); }
+    let wanted=if s.read.is_some() { false } else { yes(target) };
+    let chose=if v==0 || v==t {
+        let forced=v==t;
+        if s.read.is_none() && wanted!=forced { return Err("contradictory forced event".into()); }
+        forced
+    } else if let Some(e)=expert {
+        e.decision(s,v,t,wanted)?
+    } else {
+        let (a,b)=RAT[ratio];
+        s.symbol((b*(t-v)) as u32,(a*v) as u32,u8::from(wanted))? != 0
+    };
+    eligible.retain(|&z| yes(z)==chose);
+    if eligible.is_empty() || (s.read.is_none() && !eligible.contains(&target)) {
+        return Err("event lost target".into());
+    }
+    Ok(chose)
+}
+fn tree(s: &mut Stream<'_>, order: &[u8;256], ranked: &[u8;256], m: &[u32;256],
+        target: u8, k: usize, word: u32, swapped: bool, n: u64, physical: bool, forecast: Option<Forecast>, mut adaptive: Option<&mut Adaptive>) -> R<u8> {
+    let mut eligible: Vec<u8> = ranked.iter().map(|&r| order[r as usize]).collect();
+    let b=order[0];
+    let pole=(word>>24) as u8;
+    if split(s,&mut eligible,m,target,gain(word,21-3*k),adaptive.as_deref_mut().map(|a|&mut a.experts[k]),|z|z==b)? { return Ok(b); }
+    let row=|z| if physical { cells(z,pole,n)[swapped as usize] as u8 } else { row_of(z,swapped) };
+    split(s,&mut eligible,m,target,gain(word,12-3*k),adaptive.as_deref_mut().map(|a|&mut a.experts[3+k]),|z|row(z)==row(b))?;
+    if eligible.contains(&pole) && split(s,&mut eligible,m,target,gain(word,3),adaptive.as_deref_mut().map(|a|&mut a.experts[6]),|z|z==pole)? { return Ok(pole); }
+    if let Some(d) = forecast {
+        if gain(word,0) != 0 {
+            split(s,&mut eligible,m,target,gain(word,0),None,|z| d.matches(z,pole,n))?;
+        }
+    }
+    let mut lo=0usize;
+    let mut hi=eligible.len();
+    let mut cum=vec![0u32;hi+1];
+    for (j,&z) in eligible.iter().enumerate() { cum[j+1]=cum[j]+m[z as usize]; }
+    let wanted=if s.read.is_some() { 0 } else { eligible.iter().position(|&z|z==target).ok_or("missing leaf target")? };
+    while hi-lo>1 {
+        let mid=lo+(hi-lo)/2;
+        let bit=s.symbol(cum[mid]-cum[lo],cum[hi]-cum[mid],u8::from(wanted>=mid))?;
+        if bit==0 { hi=mid; } else { lo=mid; }
+    }
+    Ok(eligible[lo])
+}
+
+pub(super) enum Session {
+    Fitting(Fit),
+    Coding { word: u32, swapped: bool, surface: Option<Surface>, transport: Transport, adaptive: Option<Box<Adaptive>> },
+}
+impl Session {
+    pub(super) fn event(&mut self, s: &mut Stream<'_>, history: &[u8], order: &[u8;256],
+                        want: u8, ranked: &[u8;256], mass: &[u32;256], found: bool, carried: bool) -> R<u8> {
+        match self {
+            Self::Fitting(fit) => {
+                if s.read.is_some() { return Err("cannot fit during decode".into()); }
+                fit.read(history,order,want,ranked,mass,found,carried)?;
+                Ok(want)
+            }
+            Self::Coding {word,swapped,surface,transport,adaptive} => {
+                let m=byte_masses(order,ranked,mass)?;
+                let target=order[ranked[want as usize] as usize];
+                let n=history.len() as u64+1;
+                let forecast = if gain(*word,0)==0 { None } else if let Some(f)=surface.as_ref() {
+                    f.forecast(n,*transport)?
+                } else { numeric_forecast(history,*transport).map(Forecast::Numeric) };
+                let selected=tree(s,order,ranked,&m,target,kind(found,carried),*word,*swapped,n,surface.is_some(),forecast,adaptive.as_deref_mut())?;
+                let recovered=if let Some(f)=surface {
+                    f.emit(selected,n)?
+                } else {
+                    let pole=(*word>>24) as u8;
+                    from_cells(cells(selected,pole,n),pole,n)
+                };
+                if recovered!=selected || (s.read.is_none() && selected!=target) {
+                    return Err("coding inverse disagreement".into());
+                }
+                let rank=order.iter().position(|&z|z==recovered).ok_or("missing rank")? as u8;
+                Ok(ranked.iter().position(|&r|r==rank).ok_or("missing slot")? as u8)
+            }
+        }
+    }
+}
+fn fit_full(x: &[u8], profile: u8) -> R<(u32,i64,i64,i64)> {
+    check_len(x.len())?;
+    let (mode,swapped)=base(profile)?;
+    let mut session=Session::Fitting(Fit::new(swapped,Transport::for_profile(profile)));
+    let mut s=Stream::new(None)?;
+    mix_bytes_with(&mut s,&mut x.to_vec(),mode,Some(&mut session))?;
+    match session { Session::Fitting(f)=>Ok(f.best()), _=>Err("fit state".into()) }
+}
+fn fit(x: &[u8], profile: u8) -> R<(u32,i64,i64)> {
+    let (word,h,p,_)=fit_full(x,profile)?;
+    Ok((word,h,p))
+}
+fn session(profile: u8, word: u32, numeric: bool) -> R<(u8,Session)> {
+    validate_word(profile,word)?;
+    let (mode,swapped)=base(profile)?;
+    let surface=if numeric { None } else { Some(Surface::new((word>>24) as u8)) };
+    let adaptive=if matches!(profile,47|48|49|50) {Some(Box::new(Adaptive::new(word, matches!(profile,49|50))))} else {None};
+    Ok((mode,Session::Coding {word,swapped,surface,transport:Transport::for_profile(profile),adaptive}))
+}
+fn rc_digest(p: &[u8], x: &[u8]) -> [u8;TAG] {
+    let mut h=blake3::Hasher::new();
+    h.update(RC_DOMAIN); h.update(p); h.update(x);
+    h.finalize().as_bytes()[..TAG].try_into().unwrap()
+}
+fn forced(x: &[u8], profile: u8, word: u32, numeric: bool) -> R<Vec<u8>> {
+    check_len(x.len())?;
+    let (mode,mut state)=session(profile,word,numeric)?;
+    let mut s=Stream::new(None)?;
+    mix_bytes_with(&mut s,&mut x.to_vec(),mode,Some(&mut state))?;
+    let body=s.finish();
+    let mut out=RC.to_vec();
+    out.push(profile);
+    out.extend((x.len() as u32).to_be_bytes());
+    out.extend(word.to_be_bytes());
+    out.extend(body);
+    out.extend(rc_digest(&out,x));
+    Ok(out)
+}
+fn rc_decode(p: &[u8]) -> R<Vec<u8>> {
+    if p.starts_with(MAGIC) { return decode(p); }
+    if p.len()<RC_HEADER+TAG+1 || p.len()>SMALL+HEADER+TAG || !p.starts_with(RC) {
+        return Err("bad AFF-02 packet".into());
+    }
+    let profile=p[4];
+    let n=u32::from_be_bytes(p[5..9].try_into().unwrap()) as usize;
+    check_len(n)?;
+    if p.len()>=n+HEADER+TAG { return Err("expanded seeded packet".into()); }
+    let word=u32::from_be_bytes(p[9..13].try_into().unwrap());
+    let (mode,mut state)=session(profile,word,false)?;
+    let end=p.len()-TAG;
+    let mut s=Stream::new(Some(&p[RC_HEADER..end]))?;
+    let mut x=vec![0;n];
+    mix_bytes_with(&mut s,&mut x,mode,Some(&mut state))?;
+    if p[end..]!=rc_digest(&p[..end],&x) { return Err("bad AFF-02 tag".into()); }
+    if forced(&x,profile,word,false)?!=p { return Err("noncanonical AFF-02 packet".into()); }
+    Ok(x)
+}
+
+```
+
+## A.6 — `probe/joint.rs`: transform and fitting definitions (archived lines 1–207)
+
+```rust
+use super::*;
+use std::collections::BTreeSet;
+
+const RJ: &[u8;4] = b"K8RJ";
+const RJ_DOMAIN: &[u8] = b"K8DNZ-REVIEW-K8RJ-v1";
+const DEPTH_CAP: usize = 2;
+const GROUPS: usize = 6;
+
+#[derive(Clone,Copy,Debug,PartialEq,Eq,PartialOrd,Ord)]
+struct Word(u32);
+impl Word {
+    fn new(mode:u8,a:usize,b:usize,pole:u8,k:u8)->Self {
+        assert!((1..=256).contains(&a) && (1..=256).contains(&b) && k<16);
+        Self((u32::from(mode)<<28)|(((a-1) as u32)<<20)|(((b-1) as u32)<<12)|(u32::from(pole)<<4)|u32::from(k))
+    }
+    fn mode(self)->u8 {(self.0>>28) as u8}
+    fn a(self)->usize {((self.0>>20)&255) as usize+1}
+    fn b(self)->usize {((self.0>>12)&255) as usize+1}
+    fn pole(self)->u8 {((self.0>>4)&255) as u8}
+    fn k(self)->u8 {(self.0&15) as u8}
+    fn validate(self)->R<()> {
+        let a=self.a(); let b=self.b(); let p=self.pole(); let k=self.k();
+        let valid=match self.mode() {
+            1=>a==1 && b==1,
+            2=>k==0,
+            3|4|5=>b==1 && k==0,
+            6=>a==1 && b==1 && k==0,
+            7=>a==1 && k==0,
+            8=>b==1 && k==0,
+            9=>a>=2 && b==1 && p==0 && k==0,
+            10=>a==1 && b==1 && p==0 && k==0,
+            _=>false,
+        };
+        if valid {Ok(())} else {Err("invalid joint transform word".into())}
+    }
+    fn group(self)->usize {
+        match self.mode() {1=>0,2|7|8=>1,3|6=>2,4|5=>3,9=>4,10=>5,_=>unreachable!()}
+    }
+}
+fn hi(x:u8)->u8{x>>4}
+fn lo(x:u8)->u8{x&15}
+fn sub(x:u8,y:u8)->u8{x.wrapping_sub(y)&15}
+fn add(x:u8,y:u8)->u8{x.wrapping_add(y)&15}
+fn pack(h:u8,l:u8)->u8{(h<<4)|l}
+fn diff(x:u8,p:u8,inv:bool)->u8 {
+    if inv {pack(add(hi(x),hi(p)),add(lo(x),lo(p)))}
+    else {pack(sub(hi(x),hi(p)),sub(lo(x),lo(p)))}
+}
+
+fn transform(x:&[u8],w:Word,inv:bool)->R<Vec<u8>> {
+    w.validate()?;
+    let n=x.len(); let p=w.pole();
+    if w.mode()==9 {
+        let mut out=vec![0;n]; let mut j=0;
+        for col in 0..w.a() { for i in (col..n).step_by(w.a()) {
+            if inv {out[i]=x[j]} else {out[j]=x[i]}; j+=1;
+        }}
+        return Ok(out)
+    }
+    if w.mode()==10 {
+        let nib=|i:usize| if i%2==0 {hi(x[i/2])} else {lo(x[i/2])};
+        if inv {return Ok((0..n).map(|i|pack(nib(i),nib(n+i))).collect())}
+        let plane=|i:usize| if i<n {hi(x[i])} else {lo(x[i-n])};
+        return Ok((0..n).map(|i|pack(plane(2*i),plane(2*i+1))).collect())
+    }
+    let mut out=Vec::with_capacity(n);
+    let mut row=[lo(p);16]; let mut ctx=[p;256];
+    for (i,&z) in x.iter().enumerate() {
+        let prev=|lag:usize| if i<lag {p} else if inv {out[i-lag]} else {x[i-lag]};
+        let y=match w.mode() {
+            1=>{
+                let h=if inv {add(hi(z),hi(p))} else {sub(hi(z),hi(p))};
+                let centered=if inv {hi(z)} else {h};
+                let pred=add(lo(p),w.k().wrapping_mul(centered)&15);
+                pack(h,if inv {add(lo(z),pred)} else {sub(lo(z),pred)})
+            },
+            2=>diff(z,pack(hi(prev(w.a())),lo(prev(w.b()))),inv),
+            3=>{
+                let ph=hi(prev(w.a()));
+                let original_h=if inv {add(hi(z),ph)} else {hi(z)};
+                let pred=row[original_h as usize];
+                let original_l=if inv {add(lo(z),pred)} else {lo(z)};
+                row[original_h as usize]=original_l;
+                if inv {pack(original_h,original_l)} else {pack(sub(original_h,ph),sub(original_l,pred))}
+            },
+            4=>z^prev(w.a()),
+            5=>if inv {z.wrapping_add(prev(w.a()))} else {z.wrapping_sub(prev(w.a()))},
+            6=>{
+                let key=prev(1) as usize; let pred=ctx[key];
+                let y=diff(z,pred,inv); ctx[key]=if inv {y} else {z}; y
+            },
+            7=>diff(z,lo(prev(w.b())),inv),
+            8=>diff(z,hi(prev(w.a()))<<4,inv),
+            _=>return Err("unknown joint transform".into()),
+        };
+        out.push(y);
+    }
+    Ok(out)
+}
+
+// Q28 empirical entropy proxy: H0 + 3 H1. It is a shortlist score, not a packet-size bound.
+// First byte is charged eight bits in H1. The table is public integer arithmetic.
+struct Proxy { cost:Vec<i64> }
+impl Proxy {
+    fn new(n:usize)->Self {
+        let mut cost=vec![0;n+1];
+        for i in 1..=n {cost[i]=i as i64*lower(i as u64,1);}
+        Self{cost}
+    }
+    fn axes(&self,x:&[u8])->i64 {
+        let mut h=[0usize;16]; let mut l=[0usize;16];
+        for &z in x {h[hi(z) as usize]+=1;l[lo(z) as usize]+=1;}
+        2*self.cost[x.len()]-h.iter().chain(l.iter()).map(|&v|self.cost[v]).sum::<i64>()
+    }
+    fn score(&self,x:&[u8])->i64 {
+        let mut hist=[0usize;256]; let mut rows=[0usize;256];
+        let mut trans=vec![0usize;65536];
+        for &v in x {hist[v as usize]+=1;}
+        for p in x.windows(2) {let a=p[0] as usize; let b=p[1] as usize; rows[a]+=1; trans[a*256+b]+=1;}
+        let sum=|v:&[usize]|v.iter().map(|&i|self.cost[i]).sum::<i64>();
+        let h0=self.cost[x.len()]-sum(&hist);
+        let h1=8*S+sum(&rows)-sum(&trans);
+        h0+3*h1
+    }
+}
+fn pole(x:&[u8])->u8 {
+    let mut h=[0usize;256]; for &z in x {h[z as usize]+=1;}
+    let mut p=0; for i in 1..256 {if h[i]>h[p] {p=i;}} p as u8
+}
+fn lags(x:&[u8])->[Vec<usize>;3] {
+    let n=x.len(); let mut scores:[Vec<(usize,usize)>;3]=std::array::from_fn(|_|Vec::new());
+    for lag in 1..=256.min(n.saturating_sub(1)) {
+        let mut c=[0usize;3];
+        for (&a,&b) in x[lag..].iter().zip(x.iter()) {
+            c[0]+=(hi(a)==hi(b)) as usize; c[1]+=(lo(a)==lo(b)) as usize; c[2]+=(a==b) as usize;
+        }
+        for i in 0..3 {scores[i].push((c[i]*65536/(n-lag),lag));}
+    }
+    std::array::from_fn(|i| {
+        scores[i].sort_unstable_by(|a,b|b.0.cmp(&a.0).then(a.1.cmp(&b.1)));
+        let mut v:BTreeSet<usize>=[1,2,4,8,16,32,64].into_iter().filter(|&l|l<n||l==1).collect();
+        v.extend(scores[i].iter().take(3).map(|s|s.1)); v.into_iter().collect()
+    })
+}
+fn candidates(x:&[u8])->Vec<Word> {
+    let p=pole(x); let [ha,la,ba]=lags(x);
+    let mut v=BTreeSet::new();
+    for k in 0..16 {v.insert(Word::new(1,1,1,p,k));}
+    for &a in &ha {
+        v.insert(Word::new(3,a,1,p,0)); v.insert(Word::new(8,a,1,p,0));
+        for &b in &la {v.insert(Word::new(2,a,b,p,0));}
+    }
+    for &b in &la {v.insert(Word::new(7,1,b,p,0));}
+    for &a in &ba {for mode in [4,5] {v.insert(Word::new(mode,a,1,p,0));}}
+    v.insert(Word::new(6,1,1,p,0));
+    for a in [2,3,4,6,8,12,16,24,32,48,64,96,128,192,256].into_iter().chain(ba.iter().copied()) {
+        if a>=2 && a<x.len() {v.insert(Word::new(9,a,1,0,0));}
+    }
+    v.insert(Word::new(10,1,1,0,0));
+    v.into_iter().collect()
+}
+
+fn tag(p:&[u8],x:&[u8])->[u8;TAG] {
+    let mut h=blake3::Hasher::new(); h.update(RJ_DOMAIN); h.update(p); h.update(x);
+    h.finalize().as_bytes()[..TAG].try_into().unwrap()
+}
+fn seeded(m:u8)->bool{matches!(m,39|40|47|48|49|50)}
+fn allowed(m:u8)->bool{matches!(m,35|37|39|40|47|48|49|50)}
+fn envelope(chain:&[Word],inner:&[u8],original:&[u8])->R<Vec<u8>> {
+    check_len(original.len())?;
+    if chain.is_empty()||chain.len()>DEPTH_CAP||inner.len()<HEADER+TAG+1 {return Err("invalid joint envelope inputs".into());}
+    let mode=inner[4];
+    if !allowed(mode)||!(if seeded(mode) {inner.starts_with(RC)} else {inner.starts_with(MAGIC)}) {
+        return Err("unsupported joint inner".into());
+    }
+    let mut p=RJ.to_vec(); p.push(mode); p.extend((original.len() as u32).to_be_bytes()); p.push(chain.len() as u8);
+    for &w in chain {w.validate()?; p.extend(w.0.to_be_bytes());}
+    p.extend_from_slice(&inner[HEADER..inner.len()-TAG]);
+    p.extend(tag(&p,original));
+    Ok(p)
+}
+pub(super) fn decode_any(p:&[u8])->R<Vec<u8>> {
+    if !p.starts_with(RJ) {return rsro::decode_any(p);}
+    if p.len()<10+4+1+TAG||p.len()>SMALL+HEADER+TAG {return Err("bad joint size".into());}
+    let mode=p[4]; let n=u32::from_be_bytes(p[5..9].try_into().unwrap()) as usize; check_len(n)?;
+    let depth=p[9] as usize;
+    if !allowed(mode)||!(1..=DEPTH_CAP).contains(&depth)||p.len()>=n+HEADER+TAG {return Err("bad joint profile, depth or expansion".into());}
+    let start=10+4*depth; let end=p.len()-TAG;
+    let body_start=start+if seeded(mode){4}else{0};
+    if body_start>=end {return Err("empty joint body".into());}
+    let mut chain=Vec::new();
+    for b in p[10..start].chunks_exact(4) {let w=Word(u32::from_be_bytes(b.try_into().unwrap())); w.validate()?; chain.push(w);}
+    let mut image=vec![0;n]; let mut stream=Stream::new(Some(&p[body_start..end]))?;
+    let word=if seeded(mode) {
+        let word=u32::from_be_bytes(p[start..body_start].try_into().unwrap());
+        let (base,mut state)=session(mode,word,false)?;
+        mix_bytes_with(&mut stream,&mut image,base,Some(&mut state))?; word
+    } else {process(&mut stream,&mut image,mode)?; 0};
+    let mut original=image.clone();
+    for &w in chain.iter().rev() {original=transform(&original,w,true)?;}
+    if p[end..]!=tag(&p[..end],&original) {return Err("bad joint tag".into());}
+    let inner=if seeded(mode){forced(&image,mode,word,false)?}else{encode(&image,mode)?};
+    if envelope(&chain,&inner,&original)?!=p {return Err("noncanonical joint packet".into());}
+    Ok(original)
+}
+
+#[derive(Clone)]
+
+```
+
+## A.7 — `run-adaptive.sh` (complete archived runner)
+
+```bash
+set -euo pipefail
+export LC_ALL=C
+root="$(cd "$(dirname "$0")" && pwd)"
+e="${1:-$HOME/K8DNZ-evidence/k8-aff03b-joint.uGwYSX}"
+e="$(cd "$e" && pwd)"
+files=(Genesis1.txt alice29.txt fields.c kennedy.xls)
+hap_sizes=(1132 22370 2850 6308)
+previous_sizes=(1132 22370 2845 5652)
+(cd "$root/frozen" && shasum -a 256 -c source.sha256)
+(cd "$e" && awk '$2 != "input/ptt5"' "$root/frozen/input.sha256" | shasum -a 256 -c -)
+(cd "$root" && shasum -a 256 -c source.sha256 >/dev/null)
+(cd "$e" && shasum -a 256 -c packet.sha256 >/dev/null)
+(cd "$root/probe" && cargo test --quiet --locked --offline adaptive_ && cargo build --quiet --locked --offline --release --bin codec_rb)
+bin="$root/probe/target/release/codec_rb"
+base="${K8DNZ_EVIDENCE_ROOT:-$HOME/K8DNZ-evidence}"
+mkdir -p "$base"
+d="$(mktemp -d "$base/k8-msd03a.XXXXXX")"
+mkdir "$d/packets" "$d/clean" "$d/source"
+cp "$root/probe/"*.rs "$root/probe/Cargo.toml" "$root/probe/Cargo.lock" "$root/run-adaptive.sh" "$d/source/"
+(cd "$d" && shasum -a 256 source/*) > "$d/source.sha256"
+cp "$bin" "$d/clean/decoder"
+rustc --version > "$d/compiler.txt"
+printf '%s\n' 'same fitted seed; 12 odds experts; 75% initial weight for fitted code; separate H0-H2 A0-A2 P; stationary or 1/1024 uniform share; only frozen HAP and AFF03B selected transform; strict full-packet selection; no new seed bytes' > "$d/protocol.txt"
+printf 'evidence=%s\n' "$d"
+printf 'file\tn\thap\tprevious\thap_mix\thap_share\tjoint_mix\tjoint_share\tselected\tsaved\twinner\texact\n' > "$d/ledger.tsv"
+size() { wc -c < "$1" | tr -d ' '; }
+replay() {
+    cp "$1" "$d/clean/packet.bin"
+    (cd "$d/clean" && ./decoder decode packet.bin replay.bin)
+    cmp -s "$input" "$d/clean/replay.bin"
+    rm "$d/clean/packet.bin" "$d/clean/replay.bin"
+}
+for ((i=0;i<${#files[@]};i++)); do
+    f="${files[$i]}"
+    input="$e/input/$f"
+    p="$d/packets/$f"
+    mkdir "$p"
+    hap="$e/packets/$f/baseline.bin"
+    old="$e/packets/$f/selected.bin"
+    n="$(size "$input")"
+    h="$(size "$hap")"
+    o="$(size "$old")"
+    test "$h" = "${hap_sizes[$i]}"
+    test "$o" = "${previous_sizes[$i]}"
+    replay "$hap"
+    if ! cmp -s "$hap" "$old"; then replay "$old"; fi
+    cp "$old" "$p/previous.bin"
+    "$bin" adaptive-recode "$hap" "$p/hap" > "$p/hap.tsv"
+    hm="$(awk -F '\t' '$1=="mix" {print $6}' "$p/hap.tsv")"
+    hs="$(awk -F '\t' '$1=="share" {print $6}' "$p/hap.tsv")"
+    jm=NA
+    js=NA
+    if ! cmp -s "$hap" "$old"; then
+        "$bin" adaptive-recode "$old" "$p/joint" > "$p/joint.tsv"
+        jm="$(awk -F '\t' '$1=="mix" {print $6}' "$p/joint.tsv")"
+        js="$(awk -F '\t' '$1=="share" {print $6}' "$p/joint.tsv")"
+    fi
+    best="$p/previous.bin"
+    best_size="$o"
+    winner=previous
+    for family in hap joint; do
+        for variant in mix share; do
+            candidate="$p/$family/$variant.bin"
+            if [ -f "$candidate" ]; then
+                replay "$candidate"
+                s="$(size "$candidate")"
+                if [ "$s" -lt "$best_size" ]; then
+                    best="$candidate"
+                    best_size="$s"
+                    winner="${family}_${variant}"
+                fi
+            fi
+        done
+    done
+    cp "$best" "$p/selected.bin"
+    printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\ttrue\n' "$f" "$n" "$h" "$o" "$hm" "$hs" "$jm" "$js" "$best_size" "$((o-best_size))" "$winner" >> "$d/ledger.tsv"
+    tail -n 1 "$d/ledger.tsv"
+done
+rm "$d/clean/decoder"
+(cd "$d" && find packets -type f -name '*.bin' -exec shasum -a 256 {} \; | sort) > "$d/packet.sha256"
+printf '\nRESULTS\n'
+cat "$d/ledger.tsv"
+awk -F '\t' 'NR>1 {n+=$2;h+=$3;b+=$4;s+=$9;if($10>0)wins++} END {if(b!=31999 || h!=32660 || n!=146423) exit 1; printf "original=%d hap=%d previous=%d selected=%d savings=%d wins=%d reduction_vs_previous=%.6f%% compression=%.6f%%\n",n,h,b,s,b-s,wins,100*(b-s)/b,100*(1-s/n)}' "$d/ledger.tsv"
+printf 'evidence=%s\n' "$d"
+
+```
+
+---
+
+# Appendix B — Historical AFF-02 mathematical handoff (verbatim)
+
+**Historical context only.** The following document predates AFF-02 execution and is retained for its mathematical rationale, prior source analysis, and numerical diagnostics. Its statements that AFF-02 was not yet implemented and its proposed next actions are historical. Sections 0–34 above supersede those status statements and instructions. Read this appendix selectively; do not restart the old development plan.
+
+# K8DNZ · Can four bytes choose a better frustum field?
+
+**AFF-02 research decision and implementation handoff · 14 December 2026 · Rust**
+
+**Decision.** Build a reversible 16 × 16 map of candidate bytes at every legal landing.
+Use one 32-bit word per file to choose a reference color pair and change the coding probabilities of groups of pairs.
+Keep the best existing predictors intact.
+First test whether the adaptive map earns its four bytes.
+Then test how much the moving wave contributes when the statistical model has exactly the same budget.
+
+**Current status.** I analyzed saved AFF-01 packets and fit a mathematical model to their probability traces.
+No AFF-02 packet has been encoded or timed.
+No project source, saved evidence, branch, build plan or running notes were changed.
+The proposed format and the research decisions below are provisional.
+
+## 1. Paste this request into the next implementation session
+
+> Work on K8DNZ AFF-02 using the December 14 seed handoff and its reference kit.
+> Start with the frozen K8RB source whose SHA-256 begins 72ae2d9f.
+> Implement the H, A and P decisions in sections 8–12 first, with the last three seed bits zero.
+> Preserve the original predictor updates even when the field changes the cost of coding an event.
+> Read the fitted seed from the packet during decoding. Fit it from the current input during encoding.
+> Never dispatch on a filename, expected seed, input hash, sample identity or saved probability trace.
+> Keep the old decoder and both frozen predictor profiles intact.
+> First reproduce the diagnostic seed words on the four development files without hardcoding them.
+> Build complete K8RC packets and decode them in a clean directory with no input, tables or sidecar available.
+> Use one exact numerical twin and one genuinely different, equally funded control.
+> Measure the full packet, including the seed and tag, and compare against the per-file minimum of 35 and 37.
+> Once H/A/P works, add the isolated eight-cycle differential test and the flat transport control.
+> Report the unselected candidates as well as fallback. Do not count the mathematical bound as measured savings.
+> Use Rust and comment-free Bash, fixed-point arithmetic and the existing offline BLAKE3 dependency.
+> Keep experiments in a fresh research directory. Isolate any authorized project integration on `vision/fixed-frustum-v1`.
+> Preserve the working checkout, old fixtures and evidence. Keep ARK, ApexTrace and timemaps parked.
+> Return complete files with relative paths, one short verification table and a decision against the frozen gates.
+
+### Read in this order
+
+| Need | Sections |
+|---|---|
+| What just changed | 2–3 |
+| Existing physical mechanism and source contracts | 4–6 |
+| Mathematical rationale | 7–10 |
+| Encoder, decoder, format and tests | 11–15 |
+| Architectural alternatives, raster work and stopping rules | 16–20 |
+| Reproducible source and quantitative checks | Appendices |
+
+## 2. The most important result
+
+A starting hue by itself has **zero influence on the arithmetic body** in the inspected AFF-01 physical path, provided the modified path still inverts every chosen slot.
+That is stronger than observing equal packet sizes.
+The dependency order in `AffModel::code` proves it.
+The arithmetic coder finishes choosing a likelihood slot before the physical field receives the slot.
+The field confirms that it can recover the chosen slot, and the predictor learns from that same recovered rank.
+There is no input from the field to a future probability calculation other than the already known slot.
+Consequently a different initial correction can move every visible color and still leave every coded bit unchanged.
+
+There is a measurable opportunity before that slot decision.
+An ordinary source byte carries information about **which values** the predictor has confused.
+The model knows a great deal about the frequency of rank zero, low ranks and matches.
+Its final calibration operates on likelihood slots.
+It can underprice several bytes that occupy very different ranks but share a feature in source space.
+A field can group those outcomes before coding.
+This is the specific reason to design the first representation and the map together.
+
+### The observed prediction errors
+
+Let `b` be the first byte in the history order **after** any verified promotion.
+A miss means the observed byte differs from `b`.
+At those positions, sum the model's conditional probabilities that the upper four bits still agree, excluding `b` from the denominator.
+Compare that expected count with the actual count.
+The following values come from reading the saved mode 37 streams.
+
+| Input | Misses | Same high nibble observed | Model expectation | Excess |
+|---|---:|---:|---:|---:|
+| Genesis1.txt | 1,335 | 560 | 452.7 | +107.3 |
+| alice29.txt prefix | 31,344 | 13,709 | 11,589.9 | +2,119.1 |
+| fields.c | 3,300 | 1,094 | 796.5 | +297.5 |
+| kennedy.xls prefix | 13,349 | 10,161 | 8,246.0 | +1,915.0 |
+
+This comparison already conditions on the miss.
+Counting correct predictions would make the apparent high-nibble agreement much less informative.
+For the lower nibble on those same misses the signed discrepancies are about −8.6, −136.0, −31.1 and −164.4.
+The two sides warrant different statistical treatment even though the dots have symmetric positions.
+The cumulative forecasts are diagnostics on dependent observations.
+No independent Bernoulli assumption or significance claim is required.
+
+On Alice, the observed byte was a space 13,064 times.
+The summed mode 37 probabilities assigned to that byte total roughly 8,851.
+After conditioning on a miss and on the high-nibble decision, the relevant space event occurs 3,310 times against about 2,026 expected.
+The second comparison is the one used by the proposed tree.
+A permanent space rule would overfit text.
+The proposed encoder considers all 256 possible reference bytes for every file.
+Its best reference on Kennedy is `01`, with a **downward** correction.
+This is a useful falsification of the idea that the most frequent byte should always determine the map.
+
+### What the new calculation establishes
+
+I replayed the probability decisions of the eight saved physical packets using a read-only derivative of the frozen decoder.
+The diagnostic reconstructed the bytes, checked their tags and compared them with the corresponding inputs.
+It accumulated integer summaries of forecast errors and evaluated a lower bound on changes in ideal log loss.
+All fitting used the four already studied files.
+The method is described and supplied so another session can check every figure.
+
+| Underlying distribution | H + A | P | Seed charge | Lower bound on net ideal gain | Byte equivalent |
+|---|---:|---:|---:|---:|---:|
+| Mode 35 | 5,782.41 bits | 1,319.03 | 128 | 6,973.44 bits | 871.68 |
+| Mode 37 | 5,033.95 bits | 1,303.72 | 128 | 6,209.68 bits | 776.21 |
+
+Values are displayed rounded. Conservative whole-bit floors are 6,973 and 6,209.
+The comparison for each row uses the same underlying mode for every file.
+These are lower bounds on **ideal** coding gains for the fitted words under the specified factorization.
+They do not bound the size of a completed packet without accounting for finite precision and termination.
+They also do not bound results on a new file.
+The stronger-looking change over mode 35 begins from a weaker baseline on Kennedy.
+Subtracting these byte equivalents from an old packet size would create an unverified result.
+
+The additional moving-wave branch raised the mode 37 score by about **29.23 bits across all four files**.
+The simple lag control raised its score by about 0.18 bits.
+The difference of lower bounds is not a lower bound on the difference of true gains.
+Two files selected a neutral wave factor.
+A gain of a few ideal bytes can disappear at packet boundaries.
+Treat the phase term as a small falsification experiment.
+The evidence favors spending most implementation effort on the joint map and its honest accounting.
+
+### Interpreting the four bytes
+
+The seed selects one member of a public family of maps.
+One byte locates the reference color cell.
+Three bytes encode eight small odds adjustments.
+The same probabilities and legal color pair can be regenerated from that word, the public equations and the already decoded prefix.
+The coded path through the map still conveys every unknown byte.
+This is a content-dependent recipe with an explicit cost.
+It needs no search through a pseudorandom sequence of four billion images.
+
+## 3. Evidence, provenance and frozen comparisons
+
+### The materials used
+
+| Material | Locator or revision | What it settles |
+|---|---|---|
+| `UPDATED_BUILDPLAN(20261215-001945).MD` | sections 04–08 and 15, 34,095 bytes | Motion, geometry, color and scope of the example |
+| `codebundle(20261215-002211).md` | 320 files, generated 00:13:23 UTC, 3,615,993 bytes | Current reference implementation and experiments |
+| `NOTES3(20261215-002152).MD` | 2,421,190 bytes, final directive begins at line 52,113 | Decisions, failure cases, frozen evidence |
+| `Pasted text(20261215-002023).txt` | 4,222 rendered lines | Same concluding research directive, one source of claims |
+| `K8DNZ_K8R2_Handoff.md` | Prior handoff, especially 9.5–9.8 | Distinct labels, seed aliases and rank inverse |
+| `$HOME/K8DNZ-evidence/k8aff01.z5Pv2F7O` | Source, manifests, packets, stored outputs, protocol | Actual AFF-01 behavior |
+| `$HOME/K8DNZ-evidence/k8r3h.Ynj0dymI` | Results and protocol | Previously observed transfer comparison |
+| `$HOME/K8DNZ-evidence/m8-sr4g.NKFWzY3x/reference` | KB12 source and results | Whole-raster comparator |
+
+The build plan's section 02 describes an older April snapshot.
+Use its geometry and contract with the December source.
+The current bundle lacks `codec_rb.rs`.
+The saved evidence supplied that missing program.
+Reading only the bundle would miss the probability mixture, steering order and actual tag rules.
+The pasted directive and the final notes tell the same story and contribute no independent replication.
+
+### Integrity and limits of this review
+
+I checked the saved AFF source and all five input hashes against their recorded manifests.
+I checked the sizes, headers, stored modes and SHA-256 entries of the 16 packets in `packets.tsv`.
+All eight physical versus numeric payload comparisons matched after removing the nine-byte header and sixteen-byte tag.
+All eight stored physical decoder outputs matched the corresponding source bytes.
+The diagnostic separately reconstructed those eight physical streams with the original model logic.
+Its reader bypasses production canonical re-encoding to expose statistics and has a restricted input contract.
+The official canonical decoder check is still required for any new packet.
+The mode 34 per-file values come from the ledger. Only one standalone `control.34` was present among the AFF packets.
+Historical raster and transfer claims below are attributed to their records.
+I did not re-run the old compressor benchmark suite.
+
+| Local reference | SHA-256 |
+|---|---|
+| `codebundle.md` | `b4aa2036ad0c1d78766e2736fce38655f2b95d48fd4ec4868a8436915b402127` |
+| `NOTES3.MD` | `cfee31e4fa2a1ab3d9a0e5ab3ba9b059df87e7b7b6acb858f00169db545dec6c` |
+| `UPDATED_BUILDPLAN.MD` | `273306fbb1f7019e75654cfd023e5634c86ff1459b566dcf5034a567e8cf813a` |
+| `codec_rb.rs` | `72ae2d9f47d8bcceb9c15e93b03cb02885442fe28c909a8e09fefba333966f21` |
+| KB12 `full12.rs` | `4e413fd31d5c5b50eaf80f19d4f1a1968c2a938101f1916599b3aa1216a1f71d` |
+| New `moments.tsv` | `5c34535441df9be015e1f4e647bb19fae2c4347f332c58d2b4b54a67a6f6d8b8` |
+| New `bounds.tsv` | `001ae0e1cd1ec9823924316f34e44d667c1073b2b540ac06451a9d8b5929bbd6` |
+
+Local reference hashes identify the local copies used for line-oriented inspection.
+The three corresponding attachments had matching byte counts and sampled content.
+I verified the AFF source directly against its saved SHA-256 manifest.
+
+### General-data packet ledger
+
+| Sample | Original B | 34 | 35 | 37 | Smaller of 35 and 37 |
+|---|---:|---:|---:|---:|---:|
+| Genesis1.txt | 4,201 | 1,147 | 1,147 | 1,148 | 1,147 |
+| alice29.txt | 65,536 | 22,564 | 22,564 | 22,568 | 22,564 |
+| fields.c | 11,150 | 2,893 | 2,893 | 2,894 | 2,893 |
+| kennedy.xls | 65,536 | 6,934 | 6,934 | 6,830 | 6,830 |
+| Total | 146,423 | 33,538 | 33,538 | 33,440 | 33,434 |
+
+The last column is a calculated minimum over actual packets.
+Implement the selector before reporting it as a timed method.
+The difference of 98 bytes for mode 37 includes 104 saved on Kennedy and six lost on text.
+The previous test required 2% and three wins against mode 34.
+AFF-01 passed the reversible interface check and missed that compression target.
+The specialized PTT5 prefix is excluded from this total.
+The separate 1,507-byte result applies only to that 65,536-byte prefix with the specialized profile.
+
+### Experiments that constrain the design
+
+| Experiment | Measured outcome | Consequence for AFF-02 |
+|---|---|---|
+| K8J1 generated RGB | 96→70, 1,032→153, 5,160→770 | Native generator redundancy is useful for testing inverses |
+| K8E1 schedule on Genesis prefix | 516→770 at best, rank bytes alone 595 | Changing schedule costs cannot repair that example alone |
+| K8E2 distinct-output rank | 516→633 | Removing duplicate witnesses matters even when packets still expand |
+| K8P1 static prior | 4-bit Genesis 363 plain, 364 with Cadence | Generated frequencies can misfit ordinary symbols |
+| K8T1 temporal | Three slices 1,081 plain, 1,082 temporal, 1,085 scrambled | A positive native calibration does not establish transfer |
+| M8-SR spatial | K8CP 104,312 to K8BP 60,962 on chunked pages | Code local events directly where the geometry is real |
+| K8R2 | 34,730 ordinary bytes | Preserve the specialized path and separate test panels |
+| K8R3-A | 19 saved 404 over K8R2 | Keep verified promotion and leave the extra confidence bank out |
+| K8R3-B | 34,330 versus 34,326 | The reliability switch rarely changed the decision |
+| K8R3-C | 36,886 physical versus 34,326 | Reducing context nodes from 255 to 66 lost predictive distinctions |
+| K8R3-C permuted | 53,397 | A permutation can be expensive under a mismatched model |
+| K8R3-D | 34,376 physical, 34,368 numeric, 34,375 scrambled | A previous-distance bucket did not isolate useful wave structure |
+| K8R3-E | 60,173 versus 35,567 on the matched mode 11 | Fixed four-lane reordering disrupted sequential evidence |
+| K8R3-F | 33,858, four wins versus 19 | Preserve sustained match continuation |
+| K8R3-G | 35,094 for carry without gate, 33,722 calculated pair minimum | Different cases favor different risk models |
+| K8R3-H | 85,935 versus 87,527, three wins, 85,493 zstd −19 | The 1.819% result missed its gate, and this panel is now observed |
+| K8R3-I | 33,538, four wins against 33,722 | Keep probability mixing even though the 2% target was missed |
+| AFF-01 | 33,538 bridge, 33,440 calibrated | Introduce the new field before the next probability decision |
+
+The order of comparisons matters.
+Mode 30 was built on mode 11. Its direct transform penalty was 24,606 bytes.
+Comparing to mode 19 instead rolls a second design change into the figure.
+The failed static coordinate experiment lost 2,505 of its 2,560 bytes on Kennedy.
+That result rules against excessive sharing under that mapping.
+It leaves open an exact hierarchy retaining all the prior conditional masses.
+The separate reliability experiment selected a winner instead of reallocating partial probability.
+A weak hard decision can coexist with profitable soft calibration.
+
+### The useful interaction in the historical ablation
+
+| Kennedy configuration | Gate absent | Gate present |
+|---|---:|---:|
+| No carry | 7,262 | 7,169 |
+| Carry | 8,408 | 7,036 |
+
+In savings units the interaction is `7169 + 8408 − 7262 − 7036 = 1279` bytes.
+It is an observed interaction on one development input.
+It argues for crossed controls when two operations can address the same error.
+The analogous comparison here crosses representation geometry with learned odds.
+Count the side information in every arm and retain all four values.
+A large interaction can justify a combined experiment even when a component appears poor alone.
+A large selected total can also conceal a single-file dependency.
+Always show the four per-file values.
+
+## 4. Preserve the physical mechanism
+
+### Original constraints and engineering choices
+
+Preserve equal circumferences for A, B and C.
+B is the lower rim of a single stationary frustum.
+A travels counterclockwise and C clockwise at different steady speeds.
+The lower event is simultaneous.
+In lockstep the two dots share the climb and stay half a turn apart.
+The geometry is fixed at every height.
+The local field changes while they move.
+Only the two valid terminal samples produce the ordered A then C pair.
+An incorrect landing produces no emission.
+The visible ascent after emission is separate from the next computational cycle.
+
+The tangencies, exact release phases, speed integers, height, reset, RGB ramp and one byte per cycle are model choices.
+The audio description supplies no clock data.
+The proposed ability to steer the field using decoded symbols is an additional assumption.
+Keep an autonomous reference run separate from controlled emission.
+A literal autonomous field with a fixed seed and fixed timing cannot be silently treated as a channel with 256 fresh choices per landing.
+
+### Reference equations that the codec may specialize
+
+Use full turn `Q=2^32`, half turn `H=2^31`, unit `U=2^24`.
+For the free stage, use phases `H+5Un` and `−7Un`, both reduced modulo Q.
+Release requires A at zero and C at H on the same updated tick.
+Since 5 and 7 are odd, multiplication by either is invertible modulo 256.
+Both congruences have the first positive solution 128.
+Equal phases at free ticks 32 and 96 do not authorize release.
+A zero-width window makes the handoff position exact.
+With centers at −256, 0 and +256 and radii 128 the transfer points are −128 and +128.
+Changing circle coordinates sets A to H and C to zero on B while preserving their world positions.
+No climb step occurs on the release tick.
+
+The climb begins with `j=0` and ends at `j=128`.
+At step j the common phase is `H+3Uj` and C adds H.
+The radius is `128+j` and the height `5j`.
+Increasing j visits a larger section of the same fixed surface.
+The general upper gate is `N vL = 0 mod H` given this starting phase.
+For this recipe the upper phases are zero and H at tick 256.
+Check the gate before sampling or updating any emission-driven state.
+An invalid phase or unfinished climb cannot be repaired by steering the field.
+The reset restores free phases and preserves the absolute clock.
+At one-based emission n, `t=256n`.
+This permits a checked closed-form implementation for fixed-v1.
+Never substitute the same closed form for the shifted recipe or a modified speed.
+
+### Reference field
+
+At phase p, height j/N and tick t the reference hue is the sum modulo Q of
+
+- p and a constant seed,
+- `floor(Qj/(4N))`,
+- `5(t mod 4096)Q/4096`.
+
+Brightness is `128+floor(127j/N)`.
+Use the exact six-sector ramp and full brightness at the upper rim.
+A half turn gives complementary colors under this field.
+The landing phase advances by 5/16 turn per emission.
+The coprime numerator and denominator give a 16-emission hue cycle.
+The default top samples distinguish all 16.
+Shifting the initial hue changes that sequence's origin and leaves the phase period fixed.
+
+| Emission | Tick | A | C |
+|---:|---:|---|---|
+| 1 | 256 | 00A0FF | FF5F00 |
+| 2 | 512 | FF00C0 | 00FF3F |
+| 3 | 768 | E0FF00 | 1F00FF |
+| 4 | 1,024 | 00FFFF | FF0000 |
+
+Keep the reference vectors under their own recipe ID.
+A controlled Triangle2 run has different endpoint hues.
+A successful reference vector establishes timing and color conversion.
+It says nothing about compression.
+
+### Where to inspect the code bundle
+
+| Bundle line | Source under `crates/k8dnz-core/` | Responsibility |
+|---:|---|---|
+| 70,519 | `examples/vision_m8_seed_overlap.rs` | Ordered prefix intersections |
+| 70,674 | `examples/vision_m8_seed_symmetry.rs` | Pulse boundary at emission 129 |
+| 71,030 | `examples/vision_m8_temporal_predictive.rs` | Earlier temporal comparator |
+| 78,964 | `src/vision/dynamics.rs` | Updated-tick release, climb, emission and miss |
+| 79,517 | `src/vision/emission.rs` | Ordered color capture |
+| 79,572 | `src/vision/field.rs` | Reference hue ramp |
+| 79,734 | `src/vision/math/alignment.rs` | Simultaneous congruences |
+| 80,106 | `src/vision/math/capacity.rs` | Reachability bounds |
+| 80,746 | `src/vision/math/closed_form.rs` | Emission indexing |
+| 84,388 | `src/vision/math/wave_b_inverse.rs` | Seed constraints |
+| 84,733 | `src/vision/math/wave_b_sequence.rs` | Sequence equivalence |
+| 85,984 | `src/vision/recipe.rs` | Fixed-v1 parameters |
+| 86,126 | `src/vision/wave_b_field.rs` | Triangle and modulated families |
+| 86,317 | `src/vision/wave_field.rs` | Common and differential seed components |
+| 95,046 | `tests/vision_wave_b_observation_schedules.rs` | Observation schedule checks |
+
+## 5. What is identifiable in the color field
+
+### Opposite samples and seed aliases
+
+For an integer-valued lifted deviation f define `Jf(p)=f(p+H)`.
+Since `J²=I`, the doubled symmetric and antisymmetric parts are `f+Jf` and `f−Jf`.
+Adding H preserves the first and negates the second.
+In a Fourier basis, an angular component of order k acquires the factor `(−1)^k`.
+Even modes agree at the two points. Odd modes reverse sign.
+This argument concerns the underlying phase deviation before RGB quantization.
+It does not authorize averaging modular angles by a right shift.
+Perform it on a specified lift, or retain the original coordinates.
+A fixed terminal diameter samples only two angular values.
+Distinct interior waves with identical terminal samples and state updates are indistinguishable to this codec.
+
+Wave A splits the seed into a common unsigned high half u and signed low half v.
+At the reference endpoints the seed shifts are `u+v` and `u−v` modulo 65,536.
+The determinant is −2.
+Adding 32,768 to both components produces the same endpoint pair modulo a full turn.
+The kernel has two elements because equality requires `2v=0` and `u=−v`.
+The image has at most 2³¹ endpoint combinations before RGB quantization.
+This argument alone does not give a 31-bit bound on arbitrary full-surface observations.
+The high-bit pulse in modulated Wave B can reveal a distinction later.
+The plain seed-zero and `80008000` alias persists in the unmodulated family at the fixed endpoints.
+On fixed-v1 the modulated term begins distinguishing the recorded probes at emission 129, tick 33,024.
+Its pulse was zero at 32,768 and 256 at 33,024.
+The analogous shifted probe had ticks 32,640 and 32,895 with pulse 127 at the latter.
+The nine-probe overlap study found one identical ordered pair of prefixes, three reorders, 24 partial overlaps and eight disjoint pairs of prefixes.
+Those 36 comparisons are observations about that finite sample.
+
+On a 16 × 16 grid, `(a+c,a−c)` also has a kernel of size two.
+For example `(0,0)` and `(8,8)` map to the same result.
+Use `(a,(c−a) mod 16)` when an invertible coordinate pair is needed.
+Its inverse is `c=(a+d) mod 16`.
+Testing a difference predicate is safe as long as the remaining information is still coded.
+No universal decoder may throw away the branch bit of a noninvertible transform.
+
+### Correct the Triangle2 formula before implementing anything
+
+The final carryover quotes a linear law as though it covers a full period.
+The slopes 41 and 39 are valid for the first half.
+Extending them to emission 129 would predict a duplicate of emission one and only 128 distinct pairs in a full period.
+That contradicts the recorded 224.
+Use the folded wave from `landing` and `field_base_hue`.
+
+```text
+r = n mod 256
+f(n) = min(r, 256−r)
+A128(n) = (32 + 40r + f(n)) mod 128
+C128(n) = (96 + 40r − f(n)) mod 128
+```
+
+At n=1 the grid indices are (73,7).
+At n=128 they are (32,96).
+At n=129 they are (71,9), whereas the incorrect extension predicts (73,7).
+At n=256 the sequence returns to (32,96).
+The second half reverses the two slopes modulo 128.
+Each half has 128 distinct pairs since the slopes are odd.
+An overlap solves `41i=39j` and `39i=41j` modulo 128.
+Elimination yields `160i=0 mod 128`, hence i is a multiple of four.
+There are 32 such residues, each fixing j uniquely.
+The union size is `128+128−32=224`.
+A deterministic progression through those labels provides no free choice at a known time.
+
+For the old first-half rank mapping, `n=1+(rank mod 128)`.
+The relative value `d=((A−C+64) mod 128)/2` equals `n mod 64`.
+Recover `a0=(32+41d) mod 128`.
+The most significant bit of `A xor a0` distinguishes n from n+64.
+Restore `m=d+64·branch`, then `index=(m+127) mod 128`.
+The extra bank bit recovers the other half of the byte.
+Six relative bits plus branch and bank give exactly eight.
+The new design uses controlled endpoints and does not assume that the old palette had 256 independent labels.
+
+### Why ordinary AFF-01 steering loses the small wave at the grid
+
+Let `G=Q/16`, and suppose the last endpoint hue lies exactly on a grid cell.
+Holding its correction fixed changes the unsteered endpoint hue by `(40±1)Q/128` at the next emission.
+The sign reverses at the triangular turning point.
+Rounding to the nearest sixteenth maps both 39/8 and 41/8 to 5.
+Modulo wrap does not change this result.
+Thus after an exact endpoint the next ordinary AFF-01 anchor is simply the previous cell plus five on both sides.
+With the same correction grid the initial zero-correction top reference is (4,12).
+Its first anchor is (9,1).
+For the old slot offset pair u, the endpoint recurrence is `g_n=g_(n−1)+(5,5)+u_n mod 16`.
+This concerns terminal coordinates and the one-cycle anchor only.
+The continuous phase residual and interior field still follow the folded law.
+An implementation can draw dramatically different interior colors without changing this anchor recurrence.
+
+This quantization is the reason to inspect a longer transport before rounding.
+Eight emissions on the same slope accumulate exactly one grid cell of differential motion per dot.
+The common component advances 40 grid cells over that span.
+The opposite components yield a two-cell change in their difference away from a turn.
+Use the exact folded increment near the turn.
+Rounding one step eight times would erase the very effect under test.
+Eight is the shortest all-one-slope span producing one **whole** grid cell on each side. It is not the earliest possible rounding change.
+
+## 6. How the saved K8RB program works
+
+All line numbers in this section refer to the verified 1,098-line `codec_rb.rs`.
+These are implementation observations, separate from the proposal below.
+
+### Data path
+
+1. `History::keys` and `order`, lines 352–403, read suffixes of length zero through three.
+   The longest matching follower list contributes first.
+   Follower lists have move-to-front order. Duplicates are suppressed.
+   Missing byte values enter in ascending numeric order.
+   Strength is twice the first matching suffix length plus a singleton flag, or zero if no match exists.
+2. `mix_bytes_mode`, lines 787–845, hashes the preceding six bytes to one of 65,536 entries.
+   A candidate requires an earlier valid index and exact equality of those six bytes.
+   A verified carried pointer takes priority over a fresh hash match.
+   The chosen earlier successor moves to the front.
+   Capture its origin before clearing `carry`.
+3. `match_bucket` uses history lengths 6, 7–11, 12–23, 24–47 and 48–64.
+   The gate key is `8·bucket+strength`.
+   The normal rank key is `8·group(19,previous_rank)+strength`.
+   The magnitude group is the bit length of the preceding rank, capped at seven.
+4. `RankModel` and `gated_mass`, lines 700–756, allocate total mass `M=2^24`.
+   Child counts refine a parent estimate with eight prior observations.
+   Each subtree reserves at least one unit per remaining legal leaf.
+   A present gate reserves explicit hit mass for rank zero and makes the failure model omit it.
+   The plain expert always models all ranks.
+5. `aff_masses` combines the experts at integer weight scale `W=65,536`.
+   The initial weight is 32,768.
+   Each rank receives `floor((w·a+(W−w)·b)/W)` with a minimum of one.
+   Because both inputs are positive and sum to M, the mixed total lies between M−255 and M.
+   Use the actual total at every split.
+6. `next_weight` computes `post=floor(W·wa/(wa+wb))` with `wa=w·a[r]` and `wb=(W−w)·b[r]`.
+   The next weight is `64+floor(post·(W−128)/W)`.
+   This permits recovery after a poor run.
+   It also prevents treating the whole method as a static equal-weight Bayesian mixture.
+7. Mode 34 encodes the rank distribution in rank order via eight binary subdivisions.
+   Modes 35–38 sort ranks by decreasing mixed mass, then by increasing rank.
+   The sorted position is the likelihood slot.
+   The first likelihood slot need not contain rank zero.
+   Kennedy mode 37 has 52,187 rank-zero events and 56,363 slot-zero events.
+8. In modes 37 and 38 the sorted mass vector is normalized by cumulative floors.
+   A third independent rank tree predicts likelihood slots using the same normal key.
+   Another fixed-share weight mixes the slot prediction with the normalized mass vector.
+   After the slot is known, the inner weight and calibration tree learn that slot.
+   Mode 35 bypasses this inner model.
+9. `aff_code_mass` uses eight binary calls to the same interval coder.
+   `AffModel::code` invokes `emit` only after those calls.
+   Modes 36 and 38 return the slot without a physical field.
+   Physical modes require that the field inverse return that identical slot.
+10. The slot maps back through `ranked` to a rank and through `order` to a byte.
+    Update the outer weight from the original rank experts.
+    When the gate is present a hit updates gate counts and carries j+1.
+    On a miss update the gated failure tree with rank zero excluded.
+    Without a candidate update the gated expert normally.
+    Always update the plain expert, previous rank and follower lists once.
+
+### What the calibration result means
+
+Reordering a distribution with its symbols preserves each ideal probability.
+Finite-precision interval cuts and final padding can still change bytes.
+The equality of the sizes of modes 34 and 35 on this panel is empirical.
+Do not require their bodies to match.
+The bodies of 35 versus 36 and 37 versus 38 should match exactly.
+The only difference inside each physical versus numeric pair is an identity check after coding.
+The Kennedy gain is consistent with better likelihood-slot calibration for that stream.
+The observed difference between the counts of slot zero and rank zero helps explain why separate models can behave differently.
+It does not by itself assign 104 bytes to one feature.
+
+### The old surface implementation
+
+At construction the two lifted corrections and tick are zero.
+A 16-color table is `wheel(8·k)` for k from 0 through 15.
+The 256 offsets are sorted by circular Manhattan distance from zero, then A then C.
+The anchor rounds old correction plus the uncorrected terminal hue independently on each side.
+The slot picks a translated offset.
+Each new lifted correction adds the shortest signed modular change to its selected target.
+The signed range is `[−H,H)`, including the negative half-turn tie.
+Interpolate both corrections over 256 ticks.
+Interpolate between them around the frustum by distance from phase zero.
+The upper samples recover the grid indices, subtract the anchor, and invert the layout.
+This verifies a selected control. It does not create that control.
+
+The saved test checks 256 base landings and all 256 controls from the first state.
+It follows one ordered 256-step control sequence.
+It checks correction bounds and the boundary at four phases at height zero.
+It rejects one mistimed field call.
+It also checks a normalization example and physical versus numeric synthetic bodies.
+It does not independently step both free-orbit trajectories for each coded byte.
+The mathematical endpoint proof below closes the all-state inversion question for the new map.
+A small joint check with the existing motion machine should guard the specialization.
+
+### Packet and arithmetic constraints
+
+The old format uses `K8RB`, one mode byte, a four-byte big-endian length and a 16-byte tag.
+The tag is the first 16 bytes of BLAKE3 of the old domain, packet prefix and original bytes in that order.
+The domain is `K8DNZ-REVIEW-K8RB`.
+Raw mode zero is used when the body is at least the input length.
+For nonraw packets the decoder checks the tag and re-encodes under the specified mode.
+A raw packet must contain exactly the declared bytes.
+The reader allows at most 32 zero extension bits.
+The general-data branch is limited to 65,536 bytes.
+The wider 524,288-byte limit serves the raster and general packet envelope.
+The CLI uses exclusive output creation.
+The tag is a consistency check. The decoder cannot rely on it to infer omitted data.
+
+## 7. What a seed can buy
+
+### A precise objective
+
+Let X be the source file and F a published format.
+Choose the smallest complete legal packet that the specified encoder actually constructs.
+Freeze the candidate set and order before confirmation.
+Evaluate the raw alternative in the same envelope.
+
+```text
+packet_bytes = magic + profile + length + seed + coded_body + tag
+coded_body   = all interval outputs, pending bits, finish bits and padding
+winner       = argmin (packet_bytes, public_tie_priority)
+```
+
+The proposed profiles have no separate image, dictionary, correction file, trajectory, probability table or final state.
+Adding one of those requires a format revision and an adjusted comparison.
+The representation selector is part of the profile byte.
+One four-byte seed per file costs 32 bits even when most bits are zero.
+With identical other framing a seeded body must save at least five whole bytes to win strictly.
+If it saves four, select the old packet.
+A four-byte seed per 4,201-byte file costs about 0.00762 bits per source byte.
+At 65,536 bytes it costs 0.00048828125 bits per source byte.
+If a future design restarts per block, multiply the seed count and add boundaries and lost state.
+
+### The useful entropy identity
+
+For any known prefix h and bijection T, every probability is attached to exactly one transformed outcome.
+Thus `H(T(X)|h)=H(X|h)`.
+Transporting the predictor through T preserves ideal log loss point by point.
+A seed chosen only to permute labels has no ideal payoff.
+For a true distribution p and coded distribution q, expected loss equals `H(p)+D_KL(p||q)`.
+The proposed map tries to reduce the second term by sharing evidence across outcomes whose numeric ranks are unrelated.
+It cannot reduce the true source entropy by moving colors.
+
+For a transmitted seed S chosen deterministically from X, `H(S|X)=0`.
+Then `H(S)+H(X|S)=H(X)` and `I(X;S)=H(S)≤32` bits.
+A modeled improvement larger than 32 bits is perfectly possible.
+The original predictor was imperfect, so a small instruction can fix repeated systematic mispricing.
+The gain above 32 bits comes from reducing modeling redundancy against that baseline.
+It is not an extra information channel.
+
+For a uniform distribution over all n-byte files at most `2^32` files can be recovered from a fixed-length seed alone for a given public decoder and n.
+For n greater than four there must be collisions.
+A decoder given a stored input hash instead of the missing choices has the same finite-message problem.
+Every body still has to account for which outcome occurred.
+A random seed sweep can appear profitable on development data through extreme-value selection.
+For K fixed normalized candidate laws the uniform mixture dominates each by a factor 1/K.
+Its ideal regret relative to the best single candidate is at most `log2 K`.
+That is also why an index is an honest cost for explicit model selection.
+The exact mixture guarantee does not carry over unchanged to quantized, switching, independently terminated streams.
+
+### What causality permits
+
+The encoder may inspect the entire file to choose a paid seed.
+Conditioned on that seed, every next distribution must be a deterministic function of the prefix and fixed public constants.
+It must be defined for every prefix, including prefixes the optimizer would rarely choose with that seed.
+The decoder has no need to fit the seed.
+It learns the source through the conditional body.
+Conditional on a fixed seed, the adaptive event tree gives a normalized sequential law.
+A uniform four-byte seed prefix supplies the 1/2³² charge for that family.
+A fixed profile byte carries the model choice in both old and new envelopes.
+The encoder may keep only the winning representation of a file.
+The requirement for deterministic tie breaking is stronger than unique source reconstruction.
+
+The public seed may also be derived from an already decoded prefix.
+Then encode the prefix under a known bootstrap model, use a fixed boundary and charge its actual bytes.
+Predictive feedback must start after that boundary.
+Do not derive a new seed from the unknown suffix and omit it from the packet.
+A causal alternative deserves comparison if it approaches the paid seed on fresh sources.
+
+## 8. The proposed joint representation
+
+### Two related maps
+
+**Physical map.** A deterministic hue at any point of the fixed frustum at any tick during a selected cycle.
+Its terminal samples represent the selected byte.
+The seed places a chosen reference byte at the center of a traveling color coordinate system.
+
+**Probability map.** A distribution over all 256 legal ordered endpoint pairs before the next byte is known.
+Its values set the interval widths for coding controls.
+The seed assigns the relative weights of regions in that map.
+The two maps use the same endpoint coordinates and can be evaluated without rendering pixels.
+An angular location and a probability are distinct mathematical quantities.
+A visualization can show probability as an overlay without changing the physical brightness equation.
+
+The first stage should expose a 256-cell table in memory.
+A cell has a source byte, original rank, likelihood slot and positive integer mass.
+The ranking is rebuilt after every decoded byte.
+The table is logically an image of alternatives at a single instant.
+It does not require writing a file or coding a second copy of the input.
+Scattering slot masses back to byte coordinates is what makes source identity accessible to the field.
+Keep a side-by-side diagnostic view of the original order and the cell map for one event only.
+
+### Variables
+
+| Symbol | Definition |
+|---|---|
+| i | Zero-based byte index |
+| n | One-based emission number i+1 |
+| b | Promoted first prediction `order[0]` |
+| x | The eventual source byte |
+| z | A candidate byte from 0 to 255 |
+| h(z), l(z) | Upper and lower four bits, respectively |
+| m(z) | Unmodified slot mass scattered back to z |
+| T | Sum of m over the current eligible set |
+| V | Sum over the yes subset of that set |
+| P | The eight-bit reference byte, also called the pole |
+| k | Match origin, 0 absent, 1 fresh, 2 carried |
+| a, c | A and C grid indices in the range 0 through 15 |
+| G | Q/16 raw turn units per grid step |
+| H decision | Exact promoted hit, separate from H as half-turn constant |
+| A decision | Upper-nibble agreement on a miss |
+| P decision | Reference-byte selection within the surviving group |
+| D decision | Optional transported differential agreement |
+
+Use `HALF_TURN` and `hit` in code to avoid the two meanings of H.
+Use `TURN_UNIT` and `MASS` even though both happen to equal 2²⁴ here.
+
+### Fixed 32-bit layout
+
+Store an unsigned word in big-endian order.
+The highest eight bits select the pole P.
+The remaining 24 bits hold small indices into one constant rational odds table.
+This is a structured generator recipe. There is no pseudorandom key expansion.
+
+| Inclusive bits | Shift | Values | Meaning |
+|---|---:|---:|---|
+| 31–24 | 24 | 256 | Reference byte P |
+| 23–21 | 21 | 8 | Hit gain, no candidate |
+| 20–18 | 18 | 8 | Hit gain, fresh candidate |
+| 17–15 | 15 | 8 | Hit gain, carried candidate |
+| 14–12 | 12 | 8 | Same A on miss, no candidate |
+| 11–9 | 9 | 8 | Same A on miss, fresh candidate |
+| 8–6 | 6 | 8 | Same A on miss, carried candidate |
+| 5–3 | 3 | 8 | Pole gain |
+| 2–0 | 0 | 8 | Transported difference gain, zero in the first experiment |
+
+| Index | Multiplier | Yes numerator scale | No numerator scale |
+|---:|---:|---:|---:|
+| 0 | 1 | 1 | 1 |
+| 1 | 9/8 | 9 | 8 |
+| 2 | 5/4 | 5 | 4 |
+| 3 | 3/2 | 3 | 2 |
+| 4 | 2 | 2 | 1 |
+| 5 | 3 | 3 | 1 |
+| 6 | 4/5 | 4 | 5 |
+| 7 | 1/2 | 1 | 2 |
+
+This small asymmetric table is an engineering choice informed by the observed underprediction.
+Its endpoints cap the effect of any one decision.
+Use it unchanged for this trial, including numerical controls.
+Index zero is the identity.
+No current word is an unknown external dictionary.
+In H/A/P only 29 bits vary, but four bytes are charged.
+Packing the remaining bits differently would require a new rule.
+In the no-D profile reject nonzero bottom bits.
+In a seeded profile with a neutral pole gain the pole may still affect D's eligible set.
+Do not universally canonicalize such poles to zero without checking that dependence.
+
+### Proposed coordinate equations
+
+Let `qA=4+5n` and `qC=12+5n` in sixteenth-turn units.
+Reduce every grid expression with Euclidean remainder modulo 16.
+At an authorized landing choose targets for each candidate z by
+
+```text
+a_n(z) = qA + h(z) − h(P)    mod 16
+c_n(z) = qC + l(z) − l(P)    mod 16
+h(z)   = a_n(z) − qA + h(P)  mod 16
+l(z)   = c_n(z) − qC + l(P)  mod 16
+z      = 16·h(z) + l(z)
+```
+
+The offsets 4 and 12 are the top reference shift and its opposite.
+The carrier advances by the observable five-cell step.
+The unsteered Triangle2 base still retains its smaller differential component.
+It enters the steering corrections and the later transport experiment.
+Each coordinate is a translation on the cyclic group of order 16.
+Their product is a bijection on all 256 bytes.
+Every x reaches exactly one pair. Each pair has a unique x in that state.
+The physical positions remain opposite even when the two colors are equal.
+
+The pole itself lands on `(qA,qC)`.
+The promoted prediction b marks another pair.
+A hit selects that exact pair.
+On a miss, preserving its A color groups the 15 alternative C colors in that same row.
+The other branch contains 240 cells.
+A pole decision singles out one of those cells only if it is still present.
+This hierarchical grouping preserves the original conditional distribution within every remaining group.
+It exposes a correlation the old rank-only labels hid.
+
+### Initial surface and controlled evolution
+
+Use the lifted initial endpoint correction
+
+```text
+old = [signed_turn(−h(P)G), signed_turn(−l(P)G)]
+signed_turn(v) = (v+H) rem_euclid Q − H
+```
+
+This fixes the actual initial surface even before the first control.
+For example, changing P from 0 to 32 shifts the initial A endpoint correction by −2G while leaving C unchanged.
+The other seed bits change control probabilities.
+Given a fixed P and a fixed source path, changing only the gains leaves that path's colors unchanged.
+The optimizer selects a probability field plus a hue reference.
+Describing all 32 bits as independent physical wave phases would be false.
+
+Use the source `field_base_hue` formula without its final modulo until sampling.
+Define `w(t)=min(t mod 65536,65536−(t mod 65536))`.
+Define `L(p)=H−2 min(p,Q−p)` for canonical p.
+For climb height j out of 128 use
+
+```text
+B(p,j,t) = p + floor(Qj/512) + 5(t mod 4096)(Q/4096)
+           + trunc0(2 w(t) 65536 L(p) / H)
+```
+
+At the next valid terminal tick t compute
+
+```text
+newA = oldA + signed_turn(G a_n(x) − B(0,128,t) − oldA)
+newC = oldC + signed_turn(G c_n(x) − B(H,128,t) − oldC)
+```
+
+These are absolute endpoint targets.
+Adapt `trajectory` to accept them directly or subtract the ordinary anchor and use the old inverse layout.
+Never interpret a byte as an AFF-01 distance-sorted slot.
+Do not add the old anchor twice.
+One explicit target helper is simpler and easier to verify.
+
+For elapsed e from 0 to 256 let `lerp(u,v,e,N)=u+trunc0((v−u)e/N)`.
+Use widened signed integer products and division toward zero.
+Set `CA(e)=lerp(oldA,newA,e,256)` and likewise for CC.
+Interpolate around the surface using
+
+```text
+C(p,e) = lerp(CA(e),CC(e),min(p,Q−p),H)
+hue = (B(p,j,start+e) + C(p,e)) rem_euclid Q
+```
+
+Apply the inherited RGB ramp at the actual height.
+Corrections operate during the entire cycle, including the free interval.
+The hypothetical field exists at every surface point while the dots are still orbiting outside.
+The selected control becomes available by decoding the current event, before replaying its cycle.
+No part of the current realized trajectory may be needed to compute the distribution from which that event is decoded.
+This is a controlled replay interpretation. The arithmetic body supplies the unknown decisions.
+
+### Continuity and exact recovery
+
+At e=0 the interpolant is exactly old and at e=256 it is exactly new.
+The next cycle begins with the preceding new values.
+At equal absolute tick the base field has the same value at every point.
+The angular interpolation therefore agrees everywhere across that boundary.
+The circular distance from phase zero is continuous through the modular seam in the lifted model.
+Do not reduce each endpoint independently modulo Q before spatial interpolation.
+A whole-turn change at one endpoint could change interior colors despite identical terminal colors.
+Keep lifts, or subtract a common integral multiple of Q from both together.
+Under the packet cap the absolute lift never exceeds 65,537 half turns per side.
+i64 is ample for the lifts. Use i128 for interpolation products.
+
+Each endpoint correction changes by at most H per cycle.
+An endpoint interpolation step changes by at most `ceil(H/256)=2^23` units.
+The spatial blend contributes at most two extra raw units to a difference of such bounds due to truncation.
+At a fixed point the common time component changes by `5·2^20` per tick on the circle.
+The triangle contributes at most `2·65536` plus rounding slack.
+A conservative circular bound for fixed p and j is `2^23+5·2^20+2·65536+4`.
+This bound covers a stationary point. A moving dot has additional phase and height changes.
+Discrete RGB channels can remain constant for several ticks or jump between adjacent quantized values.
+There is no promise of continuous velocity at a corner.
+Lift differences may produce steep spatial winding over long sequences.
+A separate spatial smoothness requirement would need a bound on that winding.
+Record the maximum lift difference with one counter if visual fidelity becomes a decision.
+
+At p=0 and p=H, the spatial interpolant gives the appropriate endpoint correction exactly.
+At e=256 its sum with B is congruent to the desired target multiplied by G.
+At brightness 255, the sixteen exact grid colors are `wheel(8k)`.
+They are distinct because successive hue positions are spaced by more than one ramp code and the six ramps traverse the perimeter without repeating a vertex.
+An inverse can check all sixteen entries per side.
+Reject a missing entry or a recovered byte different from the coded control.
+Commit the new field and predictor state only after a valid landing.
+A failed timing check emits nothing and fails this fixed-length packet.
+
+### Concrete hand check
+
+Use n=1, P=32, promoted b=97, actual x=101.
+The carrier is (9,1).
+P maps to (9,1), b maps to (13,2), x maps to (13,6).
+The hit is false, A agreement is true, and P is outside that row.
+The inverse computes `(13−9+2) mod 16=6` and `(6−1+0) mod 16=5`.
+The recovered byte is `16·6+5=101`.
+At the first Triangle2 landing the uncorrected grid is (73,7) in 128ths.
+The desired grid is (104,48) in 128ths.
+Old corrections in those units are (−16,0).
+The required increments are (47,41), both inside the signed half-turn range.
+New corrections are (31,41).
+Adding them to (73,7) gives (104,48) exactly.
+This is a local mapping example with an assumed prediction. A real empty-prefix order starts at zero.
+
+## 9. Give the map an actual coding cost
+
+### Binary decisions using the existing range coder
+
+Construct `m[order[ranked[j]]]=mass[j]` for j from 0 through 255.
+Store the inverse maps from byte to rank and from rank to slot.
+Let the initial eligible set contain every byte.
+For a nontrivial yes subset of base mass V and parent mass T, with odds ratio r=a/b, define
+
+```text
+q_yes = aV / (aV + b(T−V))
+q_no  = b(T−V) / (aV + b(T−V))
+```
+
+Use bit 1 for yes.
+Call `Stream::symbol(b·(T−V), a·V, want_yes)`.
+On decode, the third argument is a dummy zero.
+The split is determined completely by the current eligible set and seed.
+Choose the indicated subset, then return to its **original** masses for the next conditional split.
+Multiplying all child masses by the previous scale again would double count the adjustment.
+With a ratio of one the conditional probability equals V/T.
+A forced branch requires no arithmetic call.
+If a forced encoder decision contradicts the actual byte, stop with an invariant error.
+Ensure the same skip policy on both paths.
+
+### Decision order
+
+1. **H** selects z=b against all other bytes using gain `hit[k]`.
+   A yes finishes the byte.
+2. **A** selects `h(z)=h(b)` from the miss set using `same_a[k]`.
+   A yes leaves 15 cells. A no leaves 240.
+3. **P** selects z=P only when P belongs to that surviving group.
+   If P is absent, do nothing.
+   If selected, finish the byte.
+   If declined, remove P even when its multiplier is one.
+4. **D** is disabled in the first profile.
+   In an active D profile use section 10 with the group remaining after P.
+   If fewer than eight previous emissions exist, skip it.
+   Treat empty and complete subsets as forced.
+5. **Leaf** uses the unchanged conditional masses among the remaining cells.
+   Enumerate survivors in original likelihood-slot order.
+   Split the ordered list by count at `mid=lo+(hi−lo)/2` until one survivor remains.
+   Use bit zero for the left subset, bit one for the right.
+   Both masses must be positive.
+   The largest remaining list contains 240 cells. Eight splits suffice.
+6. **Observe** the recovered byte through its original slot and rank.
+   Run the physical inverse check and update the frozen models exactly once.
+
+A seeded H/A/P packet uses at most eleven binary decisions per byte.
+The D profile uses at most twelve.
+An immediate hit needs one decision.
+The existing code used eight subdivisions every time even when rank zero was nearly certain.
+That change in work does not imply the same factor of change in compressed bits.
+
+### Worked probability example
+
+Suppose the base total is 1,000, the promoted byte has mass 600 and the same-A miss group has 100.
+The other miss group has 300.
+A pole of mass 30 lies in the other group.
+Use H odds 3/2, A odds 2 and P odds 3.
+The adjusted hit probability is `1800/(1800+800)=9/13`.
+The miss probability is 4/13.
+The conditional A probability on a miss becomes `200/(200+300)=2/5`.
+The other group receives 3/5 of miss probability.
+The pole receives `90/(90+270)=1/4` of that group.
+Its final probability is `(4/13)(3/5)(1/4)=3/65`.
+Its former probability was 30/1000.
+The other nonpole cells of that group preserve their relative shares of the 270 remaining base units.
+The four outcome masses 9/13, 8/65, 3/65 and 9/65 sum to one.
+Increasing these odds cannot help every outcome.
+Wrong decisions become more expensive, and the denominator pays for the new mass.
+
+### Normalization and evidence preservation
+
+Every split partitions its incoming probability into two nonnegative values summing to it.
+Each nonempty child has strictly positive mass.
+The leaf subdivision is the same operation with ratio one.
+Induction over the finite tree gives a normalized distribution with all 256 outcomes reachable.
+If all ratios equal one, conditional base masses telescope to `m(x)/sum m`.
+That gives an exact ideal-cost control even when the finite-precision byte stream differs.
+Within a final leaf group the predictor's distinctions survive because each pair of probabilities retains its base mass ratio.
+This avoids the excessive sharing tested in K8R3-C.
+
+### Range bounds
+
+The mixed total is at most 2²⁴.
+The largest scaled total is at most `9·2^24=150,994,944`.
+This fits u32 and is below the renormalized interval width of the existing coder.
+With no pending renormalization the interval either straddles half with one side beyond a quarter or would have triggered the middle-half rule.
+Its inclusive width exceeds 2³⁰.
+Both nonempty children therefore receive positive integer width.
+The largest range times scaled count is below 2⁶⁰.
+Use u64 multiplication in the coder, and perform checked arithmetic for lengths.
+Keep `Stream::finish`, bit order and the exhausted-input limit unchanged.
+A source model that violates these mass bounds needs a new proof before using this coder.
+
+## 10. Fit the seed from the first representation
+
+### Derive the quantity to optimize
+
+For one binary event let p be the original conditional probability of yes.
+Let y be one for an observed yes and zero otherwise.
+Multiplying the odds by r changes the realized probability by the factor `r^y/(1+(r−1)p)`.
+The corresponding saving in ideal bits is
+
+```text
+g(y,p,r) = y log2(r) − log2(1+(r−1)p).
+```
+
+The sum of g over visited decisions equals the change in ideal log loss for the complete stream.
+This follows by multiplying conditional probabilities along the observed branches.
+Unchanged leaf probabilities cancel.
+No claim of statistical independence is needed.
+The factorization works because the original predictor is updated from the reconstructed source in the original order.
+It would fail if a chosen seed affected the rank experts, changed the input order or altered the future match decisions.
+It would also fail if later probabilities used the adjusted masses as their base without accounting for that change.
+
+Write θ=ln r for analysis only.
+The derivative with respect to θ of cumulative natural-log gain is `sum(y−q_θ)`.
+Its second derivative is `−sum q_θ(1−q_θ)`.
+For any nondegenerate observations the curve is strictly concave.
+The optimum in a continuous interior interval equates observed and adjusted expected counts.
+If the derivative is positive at the upper endpoint, the bounded optimum is that endpoint.
+A run with every outcome identical could otherwise demand an infinite log odds shift.
+The eight public ratios avoid that instability.
+They also make the fitted values completely reproducible.
+No logarithm or exponential from the platform math library is needed.
+
+### Why the encoder can fit all possible words efficiently
+
+For each file, each underlying model and each candidate transport family, define eight gains.
+Three hit gains and three same-A gains depend only on the match status and branch observations.
+A seventh gain depends on the chosen reference cell.
+An eighth depends on that same cell because P may already have removed it.
+Let `s_Hk(j)` and `s_Ak(j)` be the sums for odds index j.
+Let `s_P(p,j)` be the sum for pole p and `s_D(p,j)` the transport sum after that pole.
+Each of these can be either the exact ideal sum or the specified conservative score.
+The parameter-separation statement holds for both.
+
+```text
+best = sum_k max_j s_Hk(j)
+     + sum_k max_j s_Ak(j)
+     + max_p { max_j s_P(p,j) + max_l s_D(p,l) }.
+```
+
+Proof. Holding the pole fixed, each parameter occurs in exactly one summand.
+Setting that parameter to a maximizing index cannot reduce any other summand.
+Choose the maximizing index for each, then maximize the sum over all 256 poles.
+No coordinate descent or convergence assumption enters.
+This is global optimality for this **restricted separable score**.
+It does not establish optimality among other field laws, across all transforms or even over byte-rounded packets.
+The program maximizes the conservative score. The exact log sums could rank candidates differently.
+A candidate with a slightly lower score could serialize smaller.
+The proposed encoder does not claim an exhaustive search over arithmetic coder states.
+
+This reduces the full model from 2³² words to 6·8 + 256·(8+8) = 4,144 scalar choices after accumulation.
+The H/A/P-only version requires 2,096.
+The three variants share the six head tables and the per-pole table.
+They can share a single pass through the frozen distributions.
+The input pass still touches candidate cells.
+Calling the entire fit a 4,144-operation algorithm would omit the main cost.
+
+### Conservative integer scoring
+
+The supplied fitter uses 16 bins for each conditional forecast.
+Keep the bins fixed in this reproduction.
+For an eligible event with `0<V<T` make the following updates.
+
+```text
+M = 16777216
+bucket = floor(16 V/T)
+n[bucket] += 1
+y[bucket] += observed_yes
+upper[bucket] += ceil(M V/T)
+```
+
+Use exact quotient arithmetic for the bin.
+Rounding to the nearest sixteenth first would change the group.
+No row is required for a forced event because its gain is zero.
+For a bin with n observations, pbar is their unknown mean forecast.
+Let F be the sum of the upward-rounded fixed-point forecasts.
+Their actual sum is between `max(0,F−n)/M` and `F/M`.
+Since `−log2(1+(r−1)p)` is convex in p, Jensen gives the following lower bound.
+
+```text
+sum g >= y log2 r − n log2(1+(r−1)pbar).
+```
+
+For r>1 substitute the upper endpoint of the mean interval.
+For r<1 substitute its lower endpoint.
+Both substitutions can only lower the score.
+For r=1 return exactly zero.
+If r=a/b and Vstar is the selected sum endpoint in units of M, the second logarithm is of the rational number
+
+```text
+(a Vstar + b(n M − Vstar)) / (b n M).
+```
+
+Calculate the log of r from below and the log of the normalizer from above.
+Subtracting an upper estimate is essential.
+Avoid subtracting two signed rounded forecasts and calling the result a lower bound.
+Sum in signed Q28 units.
+Each score entry is reproducible across architectures using only integer shifts, products and divisions.
+
+### Why the supplied logarithm is conservative
+
+The `lower` helper first scales the positive rational into [1,2) by exact powers of two.
+It records the corresponding signed integer exponent.
+It floors the normalized value to 60 fractional bits.
+Successive squaring reveals the next binary logarithm digit by comparing the squared mantissa with two.
+When the squared value reaches two, divide it by two and record that bit.
+It performs 28 steps, always flooring, with u128 intermediates.
+The initial exponent accounts for ratios below one as well as those above one.
+
+For a normalized mantissa at least one, a floor error smaller than 2⁻⁶⁰ changes its binary log by less than 2·2⁻⁶⁰.
+After each normalization the error in the mantissa is still less than one final mantissa unit relative to the exact normalized square of the stored input.
+The log recurrence tracks the recorded bit plus the new log, divided by two.
+Thus errors contribute with geometric weights to the original log.
+Even when the stored value falls just below a digit threshold the identity with the recorded bit remains valid.
+The accumulated internal error is bounded by 4·2⁻⁶⁰.
+The omitted tail contributes less than 2⁻²⁸.
+Therefore `lower(n,d) ≤ 2^28 log2(n/d) ≤ lower(n,d)+2` on the stated domain.
+The conservative endpoint adjustment of two Q28 units in `Score::best` covers both effects.
+The first scaling never shifts a value near the u128 limit under the n and multiplier caps.
+Normalized mantissas lie below 2⁶¹ before squaring.
+Their squares lie below 2¹²².
+The largest nM is 2⁴⁰, and multiplying by the maximum ratio component is safe in u64.
+Signed score totals fit in i64 even across all decisions on one file.
+
+The optimizer uses this approximation only while selecting a model.
+The decoder never calculates logs.
+The body uses exact integer interval counts from section 9.
+Increased bin count may tighten the lower bound but is outside the frozen experiment.
+A neutral result from a conservative score does not prove zero possible gain.
+
+### Per-pole accumulation without a simulation per seed
+
+For a miss, form the observed A group B, excluding b.
+Let W be its base mass.
+For each reference byte p take v=m(p) if p belongs to B and zero otherwise.
+When v>0, accumulate the pole score using v/W and the observation x=p.
+If p=x there is no D event for that candidate.
+For all other p the D parent mass is W−v.
+Let Z be the mass in B matching the D predicate.
+For each p subtract v from Z only if p matches D.
+The D yes mass is therefore `Z−v·1_D(p)`.
+This accounts for every repeated evaluation through two sums and a constant-time exclusion.
+It does not read a future token in a decoder.
+The encoder knows x for accumulating realized decisions. The decoder discovers the group one split at a time.
+
+Use k=2 for a valid carried candidate even if a fresh lookup happens to point at the same source position.
+Use k=1 only when a verified candidate exists without accepted carry.
+Use k=0 for no verified candidate.
+The carried pointer must pass the same six-byte check as the existing code.
+If an instrumented reader checks `candidate==carry` before clearing carry, require `candidate.is_some()` as well.
+Two absent options do not indicate a carry.
+
+### Optional D branch explained physically
+
+At n≥9 take the actual terminal pair from emission n−8.
+Transport it to tick 256n as if its old correction had stayed fixed.
+Do not apply any of the seven intermediate controls to this hypothetical reference.
+Continue applying them normally to the real trajectory.
+The forecast depends on a past observation and the public folded wave.
+The calculation does not select from future outcomes.
+
+Let `δ=f(n)−f(n−8)` using the full formula in section 5.
+In grid cells the unquantized carrier increments are `40+δ/8` and `40−δ/8`.
+At an exact old grid endpoint, rounding to the nearest cell with half ties upward gives
+
+```text
+u = floor((4+δ)/8)
+v = floor((4−δ)/8)
+predA = oldA + 40 + u             mod 16
+predC = oldC + 40 + v             mod 16
+D(z) = [a_n(z) − c_n(z) = predA − predC mod 16]
+```
+
+The symbols oldA and oldC in this formula denote stored **grid indices**. Lifted corrections are separate state.
+When using signed Rust arithmetic write `.div_euclid(8)`.
+For δ=8, u=1 and v=−1.
+For δ=−8, u=−1 and v=1.
+For δ=4 the pair is (1,0).
+For δ=−4 the pair is (0,1).
+For δ=0 neither side receives a differential increment.
+The constant carrier and pole cancel from the difference.
+The exact numerical twin tests
+
+```text
+d(z) = (h(z)−l(z)) mod 16
+D(z) = [d(z) = d(x[i−8])+u−v mod 16].
+```
+
+The flat control uses u=v=0 with the same lag and the same number of gains.
+It still uses the original physical base for actual emission.
+Only the forecasting transport is flattened.
+The physical path should compute the forecast from past observed colors and the unrounded base difference.
+The numerical path should compute it from the earlier decoded byte and f.
+Equality proves both implement the same law.
+The flat control asks whether the differential change, as opposed to just a remembered class, helps.
+At a threshold, test the two endpoints individually before subtracting them.
+Rounding a difference directly can change the result.
+
+### Reproduction targets from the saved streams
+
+HAP denotes the hit, A and pole model.
+Wave adds the D branch. Flat uses the same branch with no differential drift.
+Each hexadecimal word includes all four bytes.
+The numeric columns show **net ideal lower scores in bits**, including the 32-bit charge per file.
+Displayed decimals are rounded to two places.
+
+| Base | Sample | HAP seed | Net | Wave seed | Net | Flat seed | Net |
+|---:|---|---|---:|---|---:|---|---:|
+| 35 | Genesis1 | `2005B8E8` | 117.01 | `2005B8EE` | 118.15 | `2005B8E8` | 117.01 |
+| 35 | Alice | `200936E0` | 1,519.61 | `200936E0` | 1,519.61 | `200936E0` | 1,519.61 |
+| 35 | Fields | `2029B728` | 337.17 | `2029B728` | 337.17 | `2029B728` | 337.17 |
+| 35 | Kennedy | `01ACCB78` | 4,999.65 | `01ACCB7B` | 5,026.74 | `01ACCB78` | 4,999.65 |
+| 37 | Genesis1 | `2005B8E8` | 120.34 | `2005B8EE` | 121.55 | `2005B8E8` | 120.34 |
+| 37 | Alice | `200936E0` | 1,575.78 | `200936E0` | 1,575.78 | `200936E1` | 1,575.95 |
+| 37 | Fields | `2029B728` | 344.91 | `2029B728` | 344.91 | `2029B728` | 344.91 |
+| 37 | Kennedy | `01A54B78` | 4,168.65 | `01A54B7B` | 4,196.68 | `01A54B78` | 4,168.65 |
+
+Treat the words as diagnostic outputs only.
+Never embed them in an encoder rule or pass a file index to the decoder.
+The first three HAP words agree across base models.
+The differing Kennedy word is a concrete reason to fit against the exact distribution that is coded.
+Across mode 37 the Kennedy row accounts for about two thirds of the score.
+Also report the three text files without Kennedy and the result with the largest contributor removed.
+A positive score built mainly on one spreadsheet prefix is weak generalization evidence.
+
+### Worked word
+
+For Alice, `20 09 36 E0` splits into P=32 followed by indices `0,2,2,3,3,3,4,0`.
+The no-candidate hit odds are unchanged.
+Fresh and carried hits use 5/4.
+All three A branches use 3/2 on misses.
+The surviving pole gets double odds.
+D is neutral.
+For Kennedy over 37, `01 A5 4B 78` gives P=1 and indices `5,1,2,4,5,5,7,0`.
+The absent-candidate hit odds triple.
+The fresh and carried hit factors differ.
+The pole's conditional odds are halved.
+The field can represent systematic overestimation as well as underestimation.
+
+### Resource cost
+
+The current 256-symbol sort and model update dominate much of the frozen path.
+Call their combined cost per byte C.
+The fit needs O(n(C+256)) time with a small fixed set of variant summaries.
+The final table search is O((6+256·families)·8·16).
+Do not allocate a 256-by-n probability trace or store RGB trajectories by default.
+One bin uses three u64 values.
+With 16 bins and 6+3·256 score rows, the joint diagnostic needs 297,216 bytes for bins.
+HAP alone uses 100,608 bytes for 262 rows.
+A production decoder needs none of those rows.
+D needs eight prior grid pairs, or the decoded byte ring in its numerical twin.
+The underlying dictionary and match buffers keep their existing bounds.
+A two-pass encoder can build baseline bodies while accumulating the fit, then encode seeded bodies in one shared second pass.
+A one-profile implementation can use separate passes for clarity until correctness is established.
+Report actual runtime including model selection and any canonical re-encoding.
+Use an optimized build and one measured development run. Avoid benchmarking debug builds.
+
+## 11. Proposed packet contract and decoder
+
+Use a separate prototype magic `K8RC` and tag domain `K8DNZ-REVIEW-K8RC`.
+These identifiers are proposed for the experiment.
+Check for a collision when starting work.
+Keep `K8RB` untouched and dispatch separately by magic.
+If an old packet wins, emit that existing envelope unchanged.
+This avoids changing its body, version or header charge.
+No outer container or selector byte is needed when each alternative is already self-identifying.
+
+| Offset | Length | Seeded K8RC |
+|---:|---:|---|
+| 0 | 4 | ASCII K8RC |
+| 4 | 1 | Profile ID |
+| 5 | 4 | Original length in big-endian order |
+| 9 | 4 | Seed in big-endian order |
+| 13 | variable | Arithmetic body including final padding |
+| Last 16 | 16 | First 16 BLAKE3 bytes over new domain, bytes before tag, original x |
+
+The seeded fixed cost is 29 bytes.
+Do not apply the old body offset of nine to a K8RC packet.
+A physical versus numeric comparison uses the same version-specific body offsets.
+The numerical twin is an implementation switch with no additional packet metadata.
+It must reproduce the same packet for the same profile and seed.
+The physical implementation remains the reference.
+
+| Proposed ID | Base | D behavior | Evaluation role |
+|---:|---:|---|---|
+| 39 | 35 | Off, low bits zero | HAP bridge baseline |
+| 40 | 37 | Off, low bits zero | Primary calibrated HAP |
+| 41 | 35 | Folded transport | Research comparison |
+| 42 | 37 | Folded transport | Primary wave comparison |
+| 43 | 35 | Flat transport | Matched control |
+| 44 | 37 | Flat transport | Matched control |
+
+An active transport profile with neutral D may still partition its remaining group.
+To isolate the wave cleanly, specify that **when the D gain index is zero, skip D entirely**.
+This gives the exact HAP body for that same seed and base.
+For nonzero D with fewer than eight previous emissions, skip D as well.
+A profile with D off rejects a nonzero D index.
+The scoring code treats a neutral branch as zero regardless of layout.
+These wire semantics remove an avoidable finite-coder confound.
+Profiles 41–44 are diagnostic until promoted by a separately frozen policy.
+Use isolated diagnostic IDs for additional controls if they are serialized. Do not redefine 39–44.
+
+### Raw and existing alternatives
+
+For n between 1 and 65,536 the raw fallback is the old legal K8RB mode zero, costing n+25.
+Seeded body length B qualifies only when `B+4<n`.
+Equality chooses raw over an expanded candidate.
+Compare old nonraw modes as well.
+The primary selector order for equal totals is old 35, old 37, raw, 39, 40.
+Deduplicate identical raw fallbacks.
+Keep the wave variants out of that primary selector.
+The shared decoder accepts whichever winning magic it reads.
+For comparing forced candidate costs, calculate the entire hypothetical length even if expansion prevents writing that packet.
+Retain expanded candidates only inside a bounded test harness.
+Never present a fallback roundtrip as coverage of a candidate path.
+Reject empty and oversized byte-profile requests consistently.
+The raster profile remains separate and retains its existing length limits.
+
+### Safe decoding order
+
+1. Read a bounded packet, reject a short header and dispatch the exact magic.
+2. Follow the frozen code for K8RB.
+3. For K8RC check a valid profile and the length range before allocating.
+4. Require at least 30 bytes and a nonempty body.
+5. Require stable tag boundaries and `packet_len<n+25` for a legal seeded survivor.
+6. Parse the word, verify bit restrictions and initialize the public models.
+7. Decode exactly n source bytes using sections 8–10.
+8. Require each terminal tick, emitted pair and inverse to be valid.
+9. Check the domain-separated tag including the header, seed, body and reconstructed x.
+10. Re-encode using that **declared profile and that seed**. Compare the entire packet.
+11. Return bytes only after all checks. Create an output with exclusive creation.
+
+Canonicality here is within one profile and supplied seed.
+A different legal seed can encode the same source.
+Requiring a global shortest packet would force the decoder to rerun selection.
+The proposed decoder need not do so.
+Its exact re-encoding check prevents trailing garbage and alternate padding for the declared code.
+Reject a corrupted input without leaving an apparently valid decoded file.
+A fresh process must require neither the source nor an encoder-side model.
+
+## 12. Implementation sequence
+
+### Patch 0 · Protect the starting point
+
+The inspected project checkout was on `main` at `f1be9d9` with an edited `NOTES3.MD`.
+The separate vision branch was at `91a4d69`, an ancestor separated by later files and notes.
+Some recent M8 examples are present only on the newer line of history.
+Do not switch, reset, stash, merge, commit, rewrite notes or create project files in that dirty checkout as a setup step.
+The saved scratch codec already contains the complete general-data path for this investigation.
+Use a fresh standalone research directory for the scratch experiment under the carryover workflow.
+For any authorized integration into the project, use an isolated checkout of `vision/fixed-frustum-v1` and review missing files explicitly.
+Never use the current main checkout as an implicit substitute for that branch.
+A read-only source inspection is sufficient to begin.
+
+```bash
+set -euo pipefail
+e="$HOME/K8DNZ-evidence/k8aff01.z5Pv2F7O"
+test -r "$e/codec_rb.rs"
+(cd "$e" && shasum -a 256 -c source.sha256 && shasum -a 256 -c input.sha256)
+d="$(mktemp -d "${TMPDIR:-/tmp}/k8-aff02.XXXXXX")"
+mkdir -p "$d/frozen" "$d/probe" "$d/decode"
+cp "$e/codec_rb.rs" "$e/Cargo.toml" "$e/Cargo.lock" "$d/frozen/"
+cp "$e/codec_rb.rs" "$e/Cargo.toml" "$e/Cargo.lock" "$d/probe/"
+printf '%s\n' "$d"
+```
+
+The `frozen` copy is a reference.
+Use the `probe` copy for changes.
+The existing Cargo manifest names the binary `codec_rb` and points directly at `codec_rb.rs`.
+If renaming the prototype binary, update that copy of the manifest and the command examples together.
+Do not patch the actual evidence source.
+No fresh dependency should be needed.
+
+### Patch 1 · Split prediction and observation
+
+In the scratch copy extract small helpers. Keep the shared code in one crate.
+
+| Relative file | Responsibility | Old code to reuse |
+|---|---|---|
+| `codec_rb.rs` | Original dispatch and separate K8RC entry | `Stream`, `digest`, file I/O |
+| `predict.rs` | Prefix state, carried status, original rank and slot masses, observe | `mix_bytes_mode`, `AffModel::code` |
+| `seed.rs` | Word packing, constant ratios and conservative fit | Companion `fit.rs` scoring core |
+| `surface.rs` | Fixed motion certificate, controlled endpoint targets, field sampling, inverse | `field_base_hue`, `field_rgb`, `signed_turn` |
+| `events.rs` | Eligible groups, weighted splits, final likelihood-ordered selection | `Stream::symbol` |
+| `packet.rs` | Length checks, tag, canonical re-encoding, fallback selection | Original envelope logic |
+| `trial.sh` | Small development table, clean decoding and digest comparison | New Bash only |
+
+A smaller single-file patch is acceptable for an initial probe if these responsibilities stay distinct.
+Keep the immutable original as the regression comparator.
+Avoid a second independently edited copy of the adaptive predictor.
+A new method must not change modes 35–38 by accident.
+
+```text
+Prepared
+    order[rank] -> byte
+    ranked[slot] -> rank
+    rank_of[byte] -> rank
+    slot_of[rank] -> slot
+    base_mass[byte] -> positive integer
+    candidate and gate key, carried flag, normal key
+    original a, b, sorted normalized p and calibration q as needed
+
+prepare(prefix)
+    query and insert six-byte history location once
+    validate carry before clearing it
+    build original experts, ordering and mass vectors
+    construct both inverse permutations
+    return the same event description to either coding direction
+
+observe(prepared, x)
+    recover original rank and likelihood slot
+    update the inner calibration model in a calibrated profile
+    update the original rank mixture and gate
+    restore carry only for an eligible hit
+    update trees, previous rank and prefix lists once
+```
+
+Do not compute the selected slot from the highest adjusted mass.
+The correct slot is the inverse of the original sort at this step.
+Use `rank_of[x]` and `slot_of[rank]` even if the new coding path never emitted an explicit slot.
+Comparing the base mass arrays on the first disagreement is more useful than printing every tick.
+
+### Patch 2 · Implement seed selection
+
+Run the prefix model in source order.
+Call the fitter with the true observed slot only after constructing the distribution.
+Record the candidate kind before state mutation.
+Update the prefix model exactly as it would update during decoding.
+Finish the six head tables, then maximize the conditional pole and optional D scores.
+Tie on multiplier score chooses the smaller index.
+Tie on total score chooses the smaller unsigned word.
+The supplied fitter iterates in that order and replaces only on a strict improvement.
+Reset every fit table between files and base profiles.
+Make `fit(input, base)` independent of paths and any previously saved tables.
+Check the four mode 37 HAP words first.
+Then check the mode 35 words while retaining the original bridge path.
+If the words differ, compare exact Q28 components before altering the public ratios.
+
+### Patch 3 · Encode one packet
+
+Start with calibrated HAP profile 40 on Genesis.
+Then exercise Kennedy to include many nontrivial slot-versus-rank cases.
+The actual full panel is only four files, so do not run a large exploratory grid.
+One field state and one predictor state are sufficient per profile.
+Use a real packet file and an independent decoder process.
+
+```text
+encode_given_word(profile, word, input)
+    reset prefix predictor, field, clock and entropy stream
+    for each x in input order
+        P0 = prepare(already consumed prefix)
+        pick = walk_event_tree(stream, P0, profile, word, Some(x))
+        require pick == x
+        recovered = controlled_landing_and_inverse(pick, word, state)
+        require recovered == x
+        observe(P0, recovered)
+        append recovered to internal prefix
+    finish and pad the entropy stream exactly once
+    assemble the versioned packet and compute its tag
+    return forced size and eligible packet if any
+
+decode_given_word(header, body)
+    initialize the same states from public constants and header
+    repeat for the declared length
+        P0 = prepare(already reconstructed prefix)
+        pick = walk_event_tree(stream, P0, profile, word, None)
+        recovered = controlled_landing_and_inverse(pick, word, state)
+        require recovered == pick
+        observe(P0, recovered)
+        append recovered to output prefix
+    verify the entire envelope before publishing output
+```
+
+### Patch 4 · Add controls, then D
+
+Use a numerical twin that inverts coordinates directly.
+Use the physical sampler on the main path.
+Require identical body and source with the same word.
+Compare the original K8RB profile with a neutral HAP tree to measure order and rounding effects.
+Then enable the fitted gains.
+Finally add D and the flat comparator, sharing the same seed search and fallback restrictions.
+The initial HAP result can stand on its own if the wave variant fails.
+
+### Patch 5 · Decide
+
+Record per-file results once.
+Freeze the code digest and the confirmation manifest before inspecting any held-out outcome.
+Use the gates in sections 14–15.
+If there is no practical benefit, preserve the negative result and retire that hypothesis.
+If the joint map helps and the wave does not, retain the map as a statistical result.
+Do not enlarge the field family simply because a physical effect was hoped for.
+
+## 13. Proof obligations and focused verification
+
+### Lossless reconstruction by induction
+
+At the beginning of a file both parties know the profile, n, P, gain indices and all public constants.
+The predictor states, corrections, clocks, empty histories and initial mixture weights are identical.
+Assume that before byte i the prefixes and all committed states are equal.
+The same history keys and exact match checks lead to identical candidate origin and byte order.
+Both construct the same rank distributions and sorted likelihood slots.
+Scattering through two permutations yields the same positive m array.
+The seed identifies identical rational multipliers.
+The two sides can therefore compute every current subset without the unknown source byte.
+The arithmetic event selects the same branch at each partition.
+The final subset has exactly one byte.
+The target equations map that byte to the unique ordered endpoint pair.
+The physical inverse maps the pair to the same byte.
+Both observe its original rank and slot.
+The state updates are deterministic and use only that reconstructed value and the prior state.
+The induction hypothesis now holds for i+1.
+After n iterations the reconstructed output equals the source.
+A valid tag and canonical re-encoding are additional consistency checks.
+The proof depends on correct implementation of the frozen binary arithmetic primitive.
+The next session should test it through actual packet I/O.
+
+The probability calculation may look at every possible candidate z before choosing a branch.
+It may not inspect the actual x to choose a partition in the decoder.
+The encoder's observations of x during the fit are accounted for by the word.
+The encoder's observations of x during coding determine only which legal branch to write.
+The D transport uses only an already decoded past landing.
+If a future design evaluates many trajectories, the decoder must additionally recover any state choice not fixed by the current coded outcome.
+
+### Minimal verification plan
+
+Use four focused groups. Reuse one fixture for multiple checks.
+Avoid whole-workspace regressions, debug traces of the whole stream and per-seed subprocesses during this research phase.
+
+| Group | Minimal exercise | A failure means |
+|---|---|---|
+| Frozen bridge | One short original packet and Kennedy's stored 37 body with the refactored observer | State evolution or mass order drifted |
+| Geometry and inverse | One loop over 256 controls at a nonzero pole, folded boundary and one deliberate miss | The assumed alphabet or timing is wrong |
+| Fitting and coding | Reproduce four 37 words, one neutral tree and one nonzero D vector against numeric twin | A split, seed bit, exclusion or rounding rule disagrees |
+| Files and rejection | Four real source roundtrips, one incompressible raw case and targeted malformed cases | The envelope is not ready for comparison |
+
+For the geometry loop, compare every target with the actual RGB sampler.
+Use one nonzero word whose high and low nibbles are both nonzero to exercise both offsets.
+Compare at least one boundary on the interior surface as well as the two endpoints.
+Use the source's legal tick and one tick early at the same state.
+A failed early call must leave the field unchanged.
+Instrument an independent prefix of one cycle against `VisionMachine` where the reference crate is available.
+Compare stages and phases. The steered field has different RGB values from the default recipe.
+Do not replay 256 ticks per byte across the benchmark merely to prove the same fixed-motion certificate.
+
+A fresh process is the decisive reconstruction demonstration.
+Separate the comparison process from the decoder process.
+Stage the copied executable and one renamed packet in a fresh directory.
+Start the decoder with a clean home and no input paths.
+Write the output under a neutral name.
+Outside that process compare bytes and hashes against the original.
+A clean working directory alone is not filesystem isolation. Inspect the decoder for absolute reads and hidden lookup paths.
+Use an existing filesystem isolation mechanism if available.
+The reference decoder should open only its explicit packet and output, apart from runtime libraries.
+A temporary diagnostic table must be deletable before any actual seeded decode.
+
+### Targeted malformed and boundary cases
+
+| Case | Required outcome |
+|---|---|
+| Empty input | Explicit unsupported size under this prototype |
+| One byte | Raw envelope chosen without losing data |
+| 65,536 bytes | General-data path allowed |
+| 65,537 bytes with K8RC profile | Reject before allocating the byte model |
+| Unrecognized ID | Reject deterministically |
+| HAP with nonzero D index | Reject |
+| Truncated or extended body | Reject length, tag or canonicality |
+| Flipped seed bit | Reject unmodified tag |
+| Equal seeded and old total | Old packet survives according to tie policy |
+| Hit on the reference byte | H terminates, no second charge for P |
+| P equals b after a miss | P outside survivor set, no pole symbol |
+| First eight emissions | D unavailable |
+| All or none qualify for D | No invalid zero-count subdivision |
+
+Most rows can be checked within one small table-driven test.
+Run a single second encoding of a nontrivial file to verify exact packet determinism.
+The four-file measurement itself supplies the remaining roundtrip coverage.
+For a mismatch log the first index, model, seed, group, numerator, denominator, rank and slot.
+Print at most one failing interval and one field state.
+Fix the first divergence before interpreting any compression figures.
+
+## 14. Controls that answer different questions
+
+### Primary comparisons
+
+| Question | Paired controls | Keep constant |
+|---|---|---|
+| What did the refactor change? | Frozen 35/37 versus refactored 35/37 | Old grammar, bit order, estimates |
+| Is a hue shift alone useful? | Neutral probabilities with two pole translations and a fixed tree | Coding partitions and branch probabilities |
+| What does reordering cost? | Original likelihood code versus neutral tree with equal-metadata accounting | Final original m(z) |
+| Does fitting the source pay? | Fixed word versus fitted HAP, plus old baseline | Tree, predictor, cap, finish |
+| Is it just rank-zero calibration? | H only versus H+A versus H+A+P | Same four transmitted bytes in the matched arm |
+| Does the proposed representation matter? | High-nibble groups versus low-nibble groups | Same model and number of fitted coefficients |
+| Does physical rendering agree? | Physical and exact numeric twin | Same word, groups, tie rule and arithmetic body |
+| Does wave transport help? | D versus flat, no D and simple persistence | Same lag, seed budget and likelihood prior |
+| Is this file-specific? | Paid fit versus prefix-only adaptation | Same forecast family and source order |
+| Does anything transfer? | Frozen selector versus old selector on new files | Same input bytes and accounting |
+
+For a pure hue-shift control, rotate all candidate coordinates and all reference coordinates together.
+Keep the identity of the special byte and every subset unchanged.
+Only rotation is allowed in that ablation.
+Changing P in the actual model can change which byte is singled out.
+That is not a pure rotation test.
+
+For the main equal-budget numerical rival, exchange high and low nibble roles in the map.
+Fit the same eight indices and same 256 reference choices.
+A row now means equal low nibble.
+Use the same order, clock and body terminator.
+The representation is equally expressive but imposes a different sharing rule.
+A stronger optional rival uses the upper nibble of likelihood slot as the grouping coordinate.
+Its cells can be mapped back to bytes through the original permutation.
+Fit its own word. Reusing a word optimized for the physical arm would bias the comparison.
+Stop after one independent rival and the flat test unless one would change the decision.
+
+### Crossed design
+
+For a diagnostic matrix choose row definitions R0=low nibble and R1=high nibble.
+Choose weighting F0=identity and F1=fitted HAP.
+Evaluate all four combinations with a common seeded envelope.
+Use neutral P=0 and identity gains in the fixed arm.
+Let Cij be the total bytes for representation i and weighting j.
+The interaction in savings units is `C10+C01−C00−C11`.
+A positive value means fitting helped the proposed representation more than the rival under this comparison.
+With neutral odds the ideal cost is invariant, so a small nonzero fixed-arm difference reflects ordering and rounding.
+Also publish a deployment comparison where a fixed model need not transmit a zero seed.
+That second comparison tests economic value under real framing.
+Keep the diagnostic and deployment totals explicitly labeled.
+
+### Attribution rules
+
+A lower error rate for predicting the first symbol does not establish lower coding cost.
+A better ideal score does not establish fewer physical bytes.
+A smaller packet with a new tree does not prove that the moving color wave is essential.
+If the physical and numeric twins differ, treat it as a correctness failure.
+If HAP wins while D ties or loses, the supported innovation is conditional source-cell calibration.
+The same formula can be written entirely in numerical form.
+If D beats flat and HAP on fresh inputs, the additional evidence supports the specific folded transport prior.
+It still does not imply a physical execution advantage over the identical arithmetic.
+If the low-nibble or alternative representation equals the main one, re-evaluate the chosen geometric interpretation.
+If a no-seed causal model wins, preserve the search result as evidence that a learnable residual exists.
+
+## 15. Measurement and decision rules
+
+### Freeze before coding the panel
+
+For the first implementation choose the old minimum over 35 and 37 as the operational baseline B.
+Choose a primary candidate selector over those same choices, raw, 39 and 40.
+Publish individual forced profiles 39 and 40 even if the selector falls back.
+Apply this proposed decision rule only to AFF-02.
+Use `100·sum(C) ≤ 98·sum(B)` with widened integers.
+Require at least three strict per-file wins on the four development files.
+A raw fallback cannot count as a field win.
+The selected architecture must also show at least one actual nonraw seeded roundtrip.
+
+| Comparator | Bytes | Maximum for a 2% gain | Minimum saving |
+|---|---:|---:|---:|
+| Earlier 34 or 35 | 33,538 | 32,867 | 671 |
+| Earlier 37 | 33,440 | 32,771 | 669 |
+| Stronger per-file reference | 33,434 | **32,765** | **669** |
+| Existing full raster mode 5 | 44,339 | 43,452 | 887 |
+
+The 669-byte primary target is 5,352 packet bits.
+The mode 37 HAP lower score has numerical room above that scale.
+Its denominator differs by six bytes from the stronger reference.
+No packet pass follows until the actual selector and arithmetic termination are measured.
+If only a single profile is ready, report its packet result against both its own baseline and the stronger minimum.
+Do not promote an unrun combination.
+
+### Compact ledger
+
+```text
+file  n  b35  b37  f39  f40  picked  bytes  saved  seed  exact
+```
+
+Use `f39` and `f40` for forced complete cost and `picked` for the actual stored profile.
+A second row set for transport needs only file, HAP, flat, wave, selected D index and equality check.
+One summary can include input bytes, selected bytes, strict wins, raw count, time and peak memory.
+Keep an evidence file with source SHA-256, input SHA-256, packet SHA-256, version and compiler version.
+Store the release command and whether timing includes canonical re-encoding.
+A small TSV is preferable to a screen full of traces.
+Do not save the 256 probabilities for every source position.
+Use the sidecar evidence only after decoding for verification.
+
+### Stop and advance
+
+- Any decode, causality, timing, bound or twin failure invalidates that candidate's size claims.
+- A selector that never writes a seed fails the usefulness test even if it ties the baseline.
+- Positive net savings below the gate are exploratory evidence. Record them without changing the gate.
+- Require the 2% and three-win rule for a development pass.
+- Show the aggregate excluding Kennedy and the proportion contributed by the largest file.
+- Report the worst forced regression even if selection prevents deployment loss.
+- If D provides no repeatable net benefit versus HAP and flat, omit it from the deployed family.
+- If D helps only Kennedy, limit any claim to that source class until new evidence supports it.
+- Record a single optimized timing and memory comparison before expanding the candidate set.
+- A provisional cost warning is more than three times the fitted profile's standalone encode time for the full selection pipeline, or more than twice baseline peak memory.
+- A resource warning triggers investigation and transparent reporting. It does not change the mathematical result.
+- Avoid a speed claim from a single noisy observation.
+
+### Fresh confirmation
+
+The original four files and the words/services/ls/Menlo panel have all been observed.
+A later segment of the same book or spreadsheet is a within-source test.
+It cannot stand in for genuinely independent source families.
+Freeze the HAP-only selector before obtaining any confirmation results.
+Save the source digest, profile set, allowed size range, tie policy, inclusion rule and manifest digest.
+One economical confirmation set is eight previously unseen inputs from distinct origins.
+Choose two prose, two code or markup, two structured numeric or tabular, and two mixed binary inputs.
+Predeclare the original file identities and take the first min(length,65,536) bytes from each.
+Freeze a minimum size, for example 4,096 bytes, before viewing the results.
+Do not cherry-pick favorable offsets or use a previously compressed file as the only binary representative.
+Predeclare one separately reported compressed input and one deterministic high-entropy control.
+Use the same sample identities for every competitor.
+On the eight ordinary files require exact recovery, at least 2% aggregate improvement and at least six strict wins against the same old selector.
+Require zero selected regressions versus that selector and packet length no greater than n+25.
+Use separate checks for the two high-entropy controls and report raw fallback explicitly.
+The controls need not compress.
+This is a proposed confirmation design. No new files were scored here.
+If the model is changed after inspection, label that panel observed and obtain fresh confirmation for the revised method.
+
+### Separate test for the wave claim
+
+Hold the underlying profile fixed at calibrated mode 37 for the first comparison.
+Use exactly the same profile budget and reference search in HAP, wave and flat.
+Report forced wave cost against both forced alternatives, including all four seed bytes.
+A profile with a zero D index contributes zero evidence for a motion effect.
+As a provisional threshold for continuing this specific wave, require at least 0.25% smaller aggregate packets than each rival and a strict win over both on a majority of the independent files.
+I propose this threshold for the wave comparison alone.
+Do not spend an independent panel on a variant that fails to improve even on development.
+When the threshold fails, leave the mathematical transport derivation in the record.
+A well-tested negative result answers an important part of the original question.
+
+## 16. Compare the alternative architectures
+
+All families below inherit the exact clock, fixed geometry and source accounting unless a different assumption is stated.
+A family is distinct when its probability law, accessible control paths or serialized description differs.
+A new name for the same distribution and inverse adds no new candidate.
+The ordering reflects research priorities. Expected percentage gains remain uncertain.
+
+| Research priority | Family | Distinct function | Main risk |
+|---:|---|---|---|
+| 1 | D + H | Jointly fit cell grouping and regional odds, using the existing entropy coder | Gain could be ordinary source calibration |
+| 2 | C | Derive the same regional learning from past bytes with no seed | Slow start or tracking noise |
+| 3 | H with history | Use a folded differential prediction from previous emissions | Small or meaningless residual |
+| 4 | F | Hierarchical continuation and structured exception tokens | Duplicate savings already captured by carry |
+| 5 | B | Select an entire map from a small public codebook | Granularity or development overfit |
+| 6 | E | Constrained multi-cycle paths with distinguishable states | Growing trellis and path overhead |
+| 7 | G | Native finite-state or interval realization | Coding equivalence without a better model |
+| Control | A | Fixed physical reference plus current rank probabilities | No path to new ideal savings |
+
+### Decision matrix
+
+| Family | Physical fit | Reversibility | Benefit evidence | Generalization | Encoder | Decoder | Extra memory | Falsification | Equivalence risk |
+|---|---|---|---|---|---|---|---|---|---|
+| A | High for fixed observation | Exact for paid control | Known baseline | Observed only | Low extra | Low extra | Constant | Direct | Certain under relabeling |
+| B | High if a complete law is defined | Exact with a paid index | No new packet | Depends on library cover | K evaluations | One model | O(K) scores | Direct | High |
+| C | High for smooth feedback | Induction over prefix | Prior adaptation was useful | Plausible with drift | One pass | Updates per event | Fixed tables | Direct | High |
+| D + H | Controlled field assumption | Explicit inverse and conditional tree | New ideal score on four files | Unknown | Two passes | One law plus canonical check | Sub-MiB fit tables | Direct | High for HAP |
+| H wave | Transport tied to the actual field | Exact phase twin | Small score increment | Unknown | Same order | Eight-pair ring | Constant at decoder | Direct | Test against flat |
+| F | Requires token semantics | Needs length proof | Existing carry helped | Source dependent | Moderate | Moderate | Prefix and candidate table | Direct | High |
+| E | High for validated controls | Needs state observability | No ordinary-file evidence | Uncertain | Potentially high | State dependent | Trellis | Harder | Medium |
+| G | Requires an explicit bit interface | Needs invariant and flush proof | Mathematical possibility | Depends on source law | Moderate to high | Moderate | Finite coder tables | Exact small-state checks | Very high |
+
+The ranking gives priority to evidence, cost to disprove and a clear inverse.
+A high physical fit alone cannot outrank a candidate with a plausible reduction in code length.
+The measured gain from real raster contexts is more informative than the apparent complexity of their rendered field.
+The following alternatives specify what would actually have to be built.
+
+### A · Autonomous field with an ordinary predictor
+
+Use the reference hue law or Triangle2 with public seed and known n.
+The emitted pair at a given n is determined.
+A separate rank symbol drives the arithmetic code.
+The decoder reads the rank and may sample the field as an independent witness.
+Time and extra space per symbol are O(1) beyond the old model.
+The known physical stream has conditional entropy zero given its state.
+It cannot distinguish two different source bytes at that same state.
+A target-dependent index, skip or timing gap is another encoded symbol.
+Reject any purported gain that disappears when those choices are included.
+
+### B · Selectable map codebook
+
+Publish K complete field recipes with immutable integer parameters.
+For a source choose j that minimizes `cost(j)+cost(body|j)`.
+Encode j in a specified fixed or prefix code and condition all subsequent states on it.
+The decoder loads exactly one recipe, verifies its ID and executes its deterministic inverse.
+A fixed codebook of 16 recipes costs four bits if packed, one byte in a byte-only header.
+If candidates are related only by hue translation and transport probabilities exactly, they are equivalent.
+Collapse aliases analytically before trying more recipes.
+A precomputed table learned from these four sources is target-specific until it is frozen and evaluated elsewhere.
+An out-of-class example can be uniformly bad for the entire library.
+Keep a codebook only if a smaller index and lower runtime outperform the paid continuous-family approximation.
+The proposed 32-bit design is a factored codebook with shared sufficient statistics.
+
+### C · Prefix-derived calibration
+
+Use the identical source grid and branch tests with a fixed initial pole or an explicitly defined prefix-derived pole.
+For every head branch and odds candidate maintain a positive integer expert weight.
+Predict the yes probability by the normalized weighted sum of the eight adjusted yes probabilities.
+Observe the branch, update expert weights by their probabilities of the actual outcome, and renormalize by a specified cumulative rule.
+A bounded fixed-share floor permits regime changes.
+One simple alternative selects the best conservative score from completed prefix blocks.
+Use fixed blocks of 1,024 decoded bytes for a first comparison and identity gains in the first block.
+Set the next gains using only completed blocks.
+Update a changing physical pole with a deterministic next-cycle interpolation and decode using that cycle's coordinate origin.
+Do not change the initial surface retrospectively.
+The decoder pays for the same learning tables as the encoder.
+Memory is constant in file length beyond the predictor, with a larger constant for full pole search.
+The exact probabilistic mixture has a simple prior regret expression. Rounding, forgetting and model switching alter it.
+Compare bootstrap loss, decoder cost and complete bytes against HAP.
+An alternating source with blocks out of phase can make delayed estimates harmful.
+Keep a prefix design only if it wins after the initial region and its decoder cost is acceptable.
+
+### D + H · Why the proposed design comes first
+
+The original rank model supplies probabilities in an order adapted to source context.
+The field representation groups candidates by a separately testable physical coordinate.
+The fit measures how costly each group is under that prior.
+The group influences the next interval before the symbol is known.
+The selected pair supplies the observation that determines the next byte and future state.
+The retained ordering within each group prevents broad sharing from discarding rank information.
+The representation and the assignment affect one cost objective.
+The exact numeric HAP counterpart is ordinary conditional categorical calibration.
+It is a legitimate compression mechanism even if its physical realization adds no incremental gain.
+The D branch is a distinct hypothesis because changing the transport changes the actual partitions.
+
+### E · Multi-cycle trajectory coding
+
+Let a finite state s include the phase class, allowed correction state and any remaining run length.
+Use an edge for each distinguishable legal control, and attach an ordered emission or a specified no-emission observation.
+Let `N_s(0)=1` and `N_s(k)=sum_e N_dest(e)(k−1)` when outgoing edges yield distinguishable next observations.
+Enumerate valid sequences by assigning each edge an interval of suffix counts.
+The decoder un-ranks the path by subtracting cumulative edge counts and updating state.
+Use arbitrary-width checked counts or a bounded length with an overflow proof.
+If two different edges emit the same label the recursion counts paths, possibly more than observable strings.
+Determinize the labeled automaton or charge the missing branch before evaluating capacity.
+With a finite distinguishable adjacency matrix M the growth rate of sufficiently long paths is governed by its reachable maximal spectral radius.
+Per-event capacity is at most the log of that rate under the corresponding state assumptions.
+Uncontrolled fixed timing has only one outgoing choice, giving zero input capacity.
+The controlled 256-outcome grid can already support eight bits at a fixed event.
+A path restriction can help only when it models a useful source law or reduces control overhead.
+A K-step optimization over |E| edges needs O(K·|E|) evaluations for a fixed Markov objective.
+Keeping all backpointers costs O(K·|S|) memory.
+If source model state differs by representation, that state also belongs in the search.
+Two equally cheap paths that lead to different unseen states are a direct counterexample to naive greedy inversion.
+Park until a short explicit graph beats simple run or residual coding after framing.
+
+### F · Sequence tokens and hierarchical fields
+
+Keep the verified six-byte pointer and successful carry.
+Introduce a prefix-decodable decision among literal and continuation.
+For continuation choose a bounded length and an identified earlier source interval.
+The pointer can be free only if a deterministic prefix rule selects it.
+Encode any alternative index, termination and length with their actual probabilities.
+The decoder reconstructs each covered byte and updates the original model in source order.
+It must enforce `j<i` and copy overlapping sequences one byte at a time.
+A token that covers L bytes needs a public clock interpretation.
+Either replay L legal cycles with deterministic controls or declare a different token-per-cycle experiment.
+One emission carrying an entire repeat still needs the repeat's address and length to be identifiable.
+Score the entire repeat against the sum of literal costs, including the lost opportunity to start a better repeat inside it.
+For fixed future predictor state, a shortest path over positions can compare optional tokens.
+A greedy longest match can lose when an inexpensive local repeat blocks a much larger one.
+Bound candidate count or maximum length to keep the first prototype linear in n for a fixed limit.
+Use a plain numeric continuation coder with identical candidate discovery as the control.
+Reject when the current carry already discounts the same events more cheaply.
+
+### G · Native Cadence coding
+
+An exact native coder needs an invertible state update and a defined byte output interface.
+For example let f(z)>0 be discrete cell widths summing to M and F(z) their cumulative start.
+In an unbounded state construction use `C(z,x)=M·floor(x/f(z))+F(z)+(x mod f(z))`.
+For a coded state y find z from `y mod M` in its unique cell.
+Then `x=f(z)·floor(y/M)+(y mod M)−F(z)`.
+This proves the symbolic inverse for a table with disjoint contiguous widths.
+It is an asymmetric numeral system expressed in field coordinates.
+A practical finite-state version must define renormalization thresholds, byte order, initial state, terminal state and short-input handling.
+The decoder needs distributions in forward prefix order.
+An encoder that pushes symbols in reverse may need to save or recompute the forward probability states.
+Storing 256 masses per symbol would overwhelm the current memory objective.
+A streaming alternative maps branch intervals directly to field sectors and keeps the current renormalization.
+With the same cuts this is an arithmetic code with a physical parameterization.
+Neither construction earns a new compression claim without a better model or a measured finite-format improvement.
+Keep a native coder only if it preserves exact reconstruction and improves either whole bytes or a separately stated physical implementation objective.
+
+### Assignment, harmonics and feedback
+
+For fixed costs c(u), minimizing `sum_z p(z)c(M(z))` over bijections pairs larger probabilities with smaller costs.
+If p1≥p2 and c1≤c2, swapping an inverted pairing saves `(p1−p2)(c2−c1)`.
+This exchange proves the sorted rule under this restrictive cost model.
+It explains why likelihood order is reasonable when a fixed control cost increases with distance.
+AFF-01 instead transports masses along with symbols.
+Then those costs are not fixed by distance, and the exchange argument cannot produce new entropy savings.
+If a control changes a future state, include the expected next-state cost in the objective.
+Use a small dynamic program only when the next state is observable and a real joint benefit has been located.
+A costly assignment solver at each byte is unjustified for a separable grouping test.
+
+A finite harmonic analysis can identify repeating predictive errors.
+Compute integer residuals `yM−p_fixed` by phase bucket and compare their signs on later inputs.
+Prioritize a period implied by the mechanism or file structure.
+An observed periodicity after many frequency trials is an exploratory lead.
+Selecting its period or origin using the current file costs bits.
+Even and odd components need not be independent.
+Test independence by comparing a joint conditional code with the sum of its component codes.
+The excess ideal cost of independent marginals under the true law is their conditional mutual information.
+Coupled oscillators add predictive power only if coupling changes the forecast for the next unknown event.
+Unobservable interior oscillation with an invariant terminal projection is an alias.
+An unstable recurrence that uses platform rounding or requires untransmitted phase resets is unsuitable.
+The present design has one bounded sign-sensitive transport and a controlled, exactly invertible observation.
+That gives it a clear stopping condition.
+
+## 17. What the monochrome pages teach us
+
+### Independently counted structure
+
+I matched the three packed payload hashes to the earlier page manifest.
+I also checked the three archived mode 5 packet hashes.
+Each page consists of 1,728 by 2,376 bits, exactly 513,216 bytes without a PBM header.
+I counted positions using the same 12-pixel causal stencil as the reference with out-of-image positions taken as zero.
+Two preceding rows contribute five neighbors each, offsets −2 through +2.
+The current row supplies only x−2 and x−1.
+A blank image row has every bit zero.
+A repeated row equals its immediately preceding row, including blank repeats.
+The first row is excluded from the repeat count.
+
+| Page | Total bits | One bits | Empty stencil | Ones after empty stencil | Blank rows | Repeated rows |
+|---|---:|---:|---:|---:|---:|---:|
+| PTT5 | 4,105,728 | 317,707 | 3,568,642 | 2,756 | 407 | 435 |
+| CCITT1 | 4,105,728 | 155,591 | 3,828,118 | 1,698 | 1,411 | 1,389 |
+| CCITT2 | 4,105,728 | 184,240 | 3,848,946 | 726 | 428 | 491 |
+| Total | 12,317,184 | 657,538 | 11,245,706 | 5,180 | 2,246 | 2,315 |
+
+About 91.30% of all pixel decisions have an empty stencil.
+The empirical one rate on those decisions is about 0.0461%.
+The empty-context sample contains enough rare transitions that forgetting too quickly can be expensive.
+This is a concrete property of the input, independent of the particular compressor.
+A general byte stream does not acquire this distribution merely by reshaping it.
+
+### What actually improved
+
+| Full-page packets | PTT5 | CCITT1 | CCITT2 | Total | Saved from previous row |
+|---|---:|---:|---:|---:|---:|
+| KB12 | 28,267 | 18,068 | 11,617 | 57,952 | — |
+| K8R2 mode 2 | 25,979 | 15,136 | 8,325 | 49,440 | 8,512 |
+| Mode 3 | 25,593 | 14,812 | 8,210 | 48,615 | 825 |
+| Mode 4 | 24,562 | 14,284 | 7,856 | 46,702 | 1,913 |
+| Mode 5 | 23,171 | 13,640 | 7,528 | 44,339 | 2,363 |
+
+The total 1,539,648→44,339 is a 97.1202% reduction of the packed payload.
+The long-memory first step supplied 8,512 of 13,613 saved bytes against KB12, about 62.53%.
+The archived comparison totals are gzip −9 at 106,971, zstd −19 at 86,590, zstd −22 at 86,425, LZMA2 at 79,964, JBIG1 at 49,269 and JBIG2 at 48,778.
+Those figures belong to their stored configurations.
+They are not general claims about all parameter settings or containers.
+A 98% size reduction on these exact inputs requires at most 30,792 total bytes.
+The gap is 13,547 bytes, roughly 30.55% of the current packets.
+Nothing in the ordinary-file seed analysis closes that gap.
+
+### How mode 5 works
+
+The zero stencil routes to 12 blank contexts.
+Run length is split below 8, below 32 and otherwise.
+One indicator tests preceding-row columns +3 through +16.
+A second looks upward in the same column three through eight rows away.
+The routine resets the row-start run to 32.
+These are past pixels even when a horizontal offset is positive on an earlier row.
+The blank counter cap is 16,384, allowing rare exceptions to stay visible longer.
+Nonzero contexts begin with 12 bits and add four neighbors.
+A 16-bit child estimate is refined from its parent.
+Eight further nearby pixels yield a 24-bit neighborhood ID.
+A multiplicative hash selects one of 65,536 entries.
+An ID mismatch resets the local slot instead of mixing unrelated neighborhoods.
+Child and extended counts have shorter memory, with the inherited eight-observation prior.
+The resulting bit event is directly arithmetic coded.
+No frustum emission stream appears in this specialized model.
+
+The old row-copy flag added 30 aggregate bytes in the long-memory combination.
+Repeated blank rows had already become inexpensive.
+The complementary pixel contexts showed different direction-dependent behavior.
+The two observations caution against adding redundant mechanisms or enforcing statistical symmetry just because the physical geometry is symmetric.
+
+### Later spatial field experiment
+
+Keep mode 5 as the intact predictor.
+Define events before each pixel as blank interior, blank near a prior edge, nonblank with matching left and above, or disagreement.
+Use only decoded neighbors and existing run state.
+Define the high-probability outcome by the existing bit mass, with a public tie rule.
+Fit a small binary odds adjustment in each regime using the same bound as section 10.
+One possible four-group model consumes 12 bits, rounded to two bytes per page under fixed byte framing.
+Compare it against the same four groups learned online without a seed.
+This would be a statistical calibration experiment.
+For a genuine wave test, transport the observed edge indicator from the preceding row along an orientation determined by already decoded pixels.
+Define the sign of motion from the causal left versus right support in previous rows.
+Compare it against the same model without transport and a mirrored sign control.
+A deterministic border policy must remove any read from the current row's future.
+A one-pixel-per-emission experiment requires a public binary control law and a separately timed physical path.
+A byte-per-emission version must combine all eight conditional pixel decisions in order.
+It cannot predict all eight at once using unknown future within-byte pixels.
+Reject the exercise if the spatial baseline wins or the extra physical law adds no independent value.
+Keep the existing packed raster profile unchanged during ordinary-file AFF-02.
+
+### Outstanding independent raster confirmation
+
+The historical frozen comparison is K8R2 mode 5 versus KB12, both complete.
+It calls for CCITT3 and CCITT4 in numeric order from the same specified collection.
+Use P4, width 1,728, height 2,376 and the exact 513,216-byte MSB-first payloads.
+Preserve the separate header if a future task requires whole-PBM file identity.
+The original goal requires both individual wins and at least 2% aggregate gain over KB12.
+No alternate images, favorable crop or replacement panel can satisfy that frozen objective.
+The previous acquisition failed during name resolution.
+No new acquisition or confirmation was attempted in this analysis.
+That pending comparison does not block the ordinary-byte study.
+A different future adaptive page model needs its own fresh evaluation against mode 5.
+
+## 18. Design review and failure recovery
+
+### Separate evidence levels
+
+| Claim class | Result | What would change it |
+|---|---|---|
+| Mathematical fact | A known one-to-one relabeling preserves conditional entropy | A many-to-one map would need a residual or a restricted domain |
+| Mathematical fact | A finite paid selector can correct a systematic modeling error repeatedly | No universal compression ratio follows |
+| Source fact | The saved physical AFF-01 call occurs after arithmetic slot selection | A future path with field-dependent probabilities would be different |
+| Verified saved evidence | 16 packet hashes, eight matched bodies and eight exact stored outputs | A manifest or input revision requires a new check |
+| Derived evidence | High-nibble conditional discrepancy on all four inputs | A new predictor or input changes the discrepancy |
+| Derived mathematical result | Conservative net log-loss bounds for the specified words | A different probability path invalidates the factorization |
+| Engineering choice | 16 cells per axis, eight odds indices and 16 fit bins | A new frozen trial may replace them |
+| Engineering choice | Four bytes per file and proposed K8RC IDs | A different format needs explicit accounting |
+| Research hypothesis | These mapped probabilities shrink actual complete packets | The first joint packet experiment |
+| Research hypothesis | Eight-cycle transport adds predictive value | Fresh matched wave, flat and no-D comparisons |
+| Speculation | A native physical coder could provide another useful implementation | Explicit state, finite renormalization and packet evidence |
+
+### First divergence guide
+
+| Symptom | Most informative check |
+|---|---|
+| All seeds differ | Verify the frozen source and input hashes, then mass totals |
+| Only carried contexts differ | Check carry before it is cleared and require exact prefix identity |
+| Only Kennedy differs | Verify likelihood slot versus original rank, gate origin and inner update |
+| Pole changes but first six gains match | Exclude b and condition on the observed A group before computing P |
+| Only D differs near turns | Use one-based n, folded f and Euclidean floor on signed values |
+| Physical endpoint is one cell off | Check half-up anchor rounding and the order of modulo reduction |
+| Body differs though ideal score agrees | Check likelihood survivor order, yes-bit convention, forced splits and midpoint |
+| Exact bytes but different body on re-encode | Check tie order and canonical re-encoding under the supplied word |
+| Compression improves even on random files by a large amount | Check source leakage, tag exclusion, packet length, output length and fallback |
+| Results look identical after every seed change | Check whether adjusted counts actually feed `Stream::symbol` |
+| Short file expands | Verify four-byte charge before raw choice, then startup and padding |
+| Long file has a seam in the field | Check whether lifts were wrapped independently or time reset |
+| Fast mode appears slower on every input | Separate fitting, candidate writing, decoding and canonical re-encoding times |
+
+If the analytic score is positive but the actual result is unexpectedly negative, compute just four counters.
+Record total neutral ideal loss, model gain, actual arithmetic bytes and total framing.
+If branch-level sums differ from the analytical estimate beyond rounding, compare the per-branch realized probability ratios.
+A shortfall of the true ideal gain below a rigorously computed lower bound indicates a bug or a changed model.
+A shortfall in emitted bytes versus ideal log loss is a finite-coder question.
+Inspect the last partial byte and interval cuts before changing the model.
+
+### Source-dependent map selection pitfalls
+
+A hash of a file makes a reproducible seed for the encoder. The decoder still needs that hash or a paid equivalent.
+A hash is unlikely to preserve the relevant prediction-error geometry.
+Nearest-color error is a visual objective. Its minimizer can be an expensive code.
+An identity code with a shorter trajectory can be just as expensive as a distant trajectory.
+A fixed random permutation can turn a structured rank distribution into difficult contexts.
+Searching a billion random rotations cannot repair a probability graph that ignores the field.
+Training only on the four files and embedding their map choices in the executable launders side information into the decoder.
+A full-content fit is legitimate here precisely because the chosen word is transmitted every time.
+A decoder can evaluate an alternate prefix under that word without access to the original fitting process.
+This is the distinction that protects the standalone reconstruction requirement.
+
+### Parameter identifiability
+
+Observe only phase-equivalence classes after projection onto the legal endpoints and quantizer.
+Count two recipes as equivalent for coding only if their conditional distributions and future observable transitions agree on all reachable histories.
+Identical colors for a short prefix are insufficient.
+A parameter with no visited conditional observations selects its lowest index by the tie rule.
+A pole absent from all relevant survivor sets cannot earn a P gain.
+It may still affect the initial visible field and, if removed later, the D eligibility.
+Changing both spatial origins equally can cancel in the difference predicate.
+The fitted gain parameters are more observable through probability changes than through rendered RGB.
+The nominal 32-bit field does not imply 2³² distinguishable probability laws on a short file.
+If later evidence demonstrates widespread unused parameters, compare an honest shorter recipe, including its length marker.
+
+## 19. Recommended sequence beyond the next session
+
+| Stage | Work | Exit condition |
+|---|---|---|
+| AFF-01 | Preserve reversible bridge and numeric controls | Already demonstrated on development files |
+| AFF-02a | Reproduce raw forecasts and conservative word fit | Exact frozen word and component agreement |
+| AFF-02b | Build complete HAP packets and independent decoder | Exact I/O, full ledger, no hidden state |
+| AFF-02c | Crossed controls and fitted selector | Classify actual HAP advantage against stronger baseline |
+| AFF-03 | One folded eight-cycle term and flat control | Measurable incremental value or explicit retirement |
+| AFF-04 | Compare a causal no-word learner | Evidence that the paid fit remains useful or can be replaced |
+| AFF-05 | Repeat-token or bounded trajectory study | Limited graph or prefix code with complete path cost |
+| AFF-06 | Spatial experiment after frozen raster confirmation work | Additional value against actual mode 5 |
+| AFF-07 | Native coding only with a concrete inverse | Finite-state proof, complete packet and fair comparison |
+| AFF-08 | Independent replication of the strongest frozen design | Predeclared panel, full ledger and recorded exceptions |
+
+The sequence is conditional.
+Do not start every stage in the same session.
+Independent validation is also required before promoting any earlier claim beyond development.
+A useful first stopping point is a single complete mode 40 packet recovered in a separate process, followed immediately by the four-file selector when correct.
+If time permits only one experiment, implement HAP before changing the wave.
+A heat map or animation can follow a verified physical trajectory.
+Nothing about visual appearance is an acceptance gate for compressed size.
+
+## 20. Final recommendation for the project
+
+Keep the ordinary prefix model as the source of local information.
+Expose that information as a changing distribution over candidate ordered pairs.
+Use the seed to correct repeated, measurable biases in those probabilities.
+Keep all unknown outcomes in the arithmetic body.
+Let the field evolve through a bounded interpolation between reachable color targets.
+Preserve the geometry and legal times independently of the statistical choices.
+
+There are two distinct scientific questions.
+Can a source-selected map and a short description help the existing predictor compress?
+The frozen probability traces give a positive mathematical reason to try.
+Can the original motion law supply a predictive advantage beyond equally funded numerical alternatives?
+The current evidence remains weak.
+The fitted wave increment is small and the relevant comparisons have yet to be serialized.
+The project can answer both questions without another broad parameter sweep.
+
+The immediate deliverable for the next session is an inspectable pair of files, a complete seeded packet and its exact independent reconstruction.
+The next decision rests on complete bytes, per-file outcomes, a numerical twin and a matched alternative.
+Preserve the formulas and the negative controls even if the first packet misses the goal.
+
+---
+
+## Appendix A · Reproduce the mathematical review
+
+The companion kit includes two Rust diagnostic tails and their Bash assembly scripts.
+The unmodified historical codec, manifests, protocol, results and Cargo files are in `reference/`.
+The kit does not include the user's source inputs, packet corpus, compiler cache or executable binaries.
+The saved local AFF evidence path in section 3 supplies packet and input bytes for an optional full replay.
+The recorded tables and scripts permit review without that directory.
+The new Rust code is an analysis harness. Keep the original CLI for production checks.
+Use it only with the trusted, integrity-checked evidence.
+It omits the full parser, canonical re-encoding and ordinary production error handling.
+
+### Running the two diagnostics
+
+From the extracted `AFF02` directory use Bash on the original machine.
+The scripts create distinct temporary Cargo directories and print one digest each.
+The folder's name is shown in that digest line.
+The offline builds require the cached crates corresponding to the preserved lockfile.
+If reusing the same machine, the two expected outputs have already been generated.
+The second script alone is sufficient to verify the fitted words.
+
+```bash
+set -euo pipefail
+shasum -a 256 -c SHA256SUMS >/dev/null
+e="$HOME/K8DNZ-evidence/k8aff01.z5Pv2F7O"
+(cd "$e" && shasum -a 256 -c source.sha256 && shasum -a 256 -c input.sha256)
+bash run-audit.sh
+bash run-fit.sh
+```
+
+The audit script makes a scratch copy of the relevant stored reader functions and adds observations immediately after slot decoding.
+The fit script observes the same data at the same boundary.
+The exact source hash guard is important because the small assembly steps use line addresses.
+These scripts have been run against the evidence version named above.
+They never modify that version.
+The comparison with the source file in each diagnostic occurs after the complete output is reconstructed and checked against the stored tag.
+The future production decoder must have no source comparison path.
+Keep comparisons external to the production program.
+
+### Audit table contract
+
+The raw `moments.tsv` file has no header and contains 640 rows.
+The table retains the integer sums to avoid rounding disagreements.
+The columns are packet filename, scope, event, eligible count, observed yes count, summed upper forecasts in Q24 and a variance diagnostic in Q24.
+For a conditional probability p the stored u is `ceil(p·2^24)`.
+The last column sums `floor(u(2^24−u)/2^24)`.
+It measures forecast dispersion on a conventional Bernoulli scale and does not correct for correlated observations.
+Dividing the upper sum by 2²⁴ is within N/2²⁴ of the actual total.
+The sections above round these expectations to one decimal.
+Scope 0 covers all eligible positions.
+Scopes 1, 2 and 3 mean absent, fresh and carried respectively.
+They correspond to gain indices k=0, 1 and 2.
+Scope zero should equal the sum of the other scopes for every count and fixed-point sum.
+
+| Event label | Population | Positive condition |
+|---|---|---|
+| hit | All | Actual byte equals promoted b |
+| sameA | Miss | Upper nibble equals b's |
+| sameC | Miss | Lower nibble equals b's |
+| slot0 | All | The original likelihood slot is zero |
+| space | All | Literal 32 |
+| zero | All | Literal zero |
+| prev | History present | Previous byte repeated |
+| spaceAfterA | Miss, observed A group contains 32 | Literal 32 |
+| zeroAfterA | Miss, observed A group contains zero | Literal zero |
+| lag8D | Eligible miss after A, at least eight prior | Same difference as the old byte |
+| wave8D | Same stage with a nontrivial folded test | Transported difference agrees |
+| lag8A | Eligible miss after A and lag available | Previous eighth high nibble |
+| wave8A | Same stage | Transported high nibble |
+| lag8C | Eligible miss after A and lag available | Previous eighth low nibble |
+| wave8C | Same stage | Transported low nibble |
+| common | Eligible miss after A | Both offsets from b agree |
+| opposite | Eligible miss after A | Both offsets from b sum to zero modulo 16 |
+| prevA | Miss and history present | Same upper nibble as preceding byte |
+| prevC | Miss and history present | Same lower nibble as preceding byte |
+| topA | All | Same upper nibble as b, including exact hits |
+
+Forced and impossible events are omitted from these diagnostic populations.
+The audit's lag and wave moments are measured before a fitted P exclusion.
+They are screening diagnostics. The fitter recomputes D **after** removing each candidate P.
+Do not sum overlapping diagnostic rows or use the standalone wave moment as a claim of incremental gain.
+
+### Fitted score table contract
+
+The raw `bounds.tsv` file is headerless with 24 rows.
+Its columns are packet name, family, hexadecimal seed, head score, pole score, D score, sum and floor of net bits.
+The four score columns are signed Q28 values.
+For each row the head, pole and D columns must sum exactly to the total.
+Subtract 32 bits once per file, including a seeded profile with inactive D.
+Aggregate Q28 scores first if reporting fractional totals.
+Summing the four individual floors may differ by up to three bits from flooring their sum.
+No integrity, length or header difference beyond the new four bytes is assumed in that calculation.
+The actual K8RC measurement remains mandatory.
+The two diagnostics are independent of any proposed K8RC packet code.
+
+### Working kit contents
+
+| Path inside AFF02 | Purpose |
+|---|---|
+| `K8DNZ_AFF02_Seed_Handoff.md` | Complete instructions and derivations |
+| `START.md` | Short handoff for the next implementation session |
+| `reference/codec_rb.rs` | Frozen K8RB program, unchanged |
+| `reference/Cargo.toml` and `reference/Cargo.lock` | Original offline dependency contract |
+| `reference/source.sha256` and `reference/input.sha256` | Evidence identity |
+| `reference/packets.tsv` and `reference/results.tsv` | Old proof and sizes |
+| `reference/protocol.txt` | Original gate and control definitions |
+| `audit.rs` and `run-audit.sh` | Recreate the descriptive probability table |
+| `fit.rs` and `run-fit.sh` | Recreate the conservative scores |
+| `moments.tsv` and `bounds.tsv` | Exact observed outputs |
+| `SHA256SUMS` | Integrity record for the extracted files |
+
+Appendix B includes the full diagnostic source as an alternative to unpacking those particular files.
+The assembly scripts read the frozen program directly.
+Appendix C gives a compact numerical cross-check.
+
+## Appendix B · Complete analysis sources
+
+### B1 · Integer fit and exact parameter search for the lower score
+
+Save as `fit.rs` in the same directory as the other analysis files.
+
+```rust
+const BINS:usize=16;
+const U:u64=1<<24;
+const S:i64=1<<28;
+const RAT:[(u64,u64);8]=[(1,1),(9,8),(5,4),(3,2),(2,1),(3,1),(4,5),(1,2)];
+fn lower(n:u64,d:u64)->i64 {
+    assert!(n>0 && d>0);
+    let mut a=u128::from(n);
+    let mut b=u128::from(d);
+    let mut e=0i64;
+    while a<b {a*=2;e-=1}
+    while a>=2*b {b*=2;e+=1}
+    let mut z=(a<<60)/b;
+    let mut v=e*S;
+    for k in (0..28).rev(){
+        z=z*z>>60;
+        if z>=2u128<<60 {
+            z>>=1;
+            v+=1i64<<k;
+        }
+    }
+    v
+}
+
+#[derive(Default,Clone,Copy)]
+struct Bin {
+    n:u64,
+    y:u64,
+    upper:u64,
+}
+#[derive(Default,Clone,Copy)]
+struct Score([Bin;BINS]);
+impl Score {
+    fn add(&mut self,numer:u64,total:u64,yes:bool) {
+        if numer==0 || numer==total {assert_eq!(yes,numer==total);return}
+        assert!(numer<total && total<=U);
+        let j=(numer*BINS as u64/total) as usize;
+        let b=&mut self.0[j];
+        b.n+=1;
+        b.y+=u64::from(yes);
+        b.upper+=(numer*U+total-1)/total;
+    }
+    fn best(&self)->(u32,i64) {
+        let mut best=(0,0);
+        for j in 1..8 {
+            let (a,b)=RAT[j];
+            let mut g=0i64;
+            for &Bin{n,y,upper} in &self.0 {
+                if n==0 {continue}
+                let v=if a>b {upper} else {upper.saturating_sub(n)};
+                let denom=b*n*U;
+                let numer=a*v+b*(n*U-v);
+                g+=y as i64*lower(a,b)-n as i64*(lower(numer,denom)+2);
+            }
+            if g>best.1 {best=(j as u32,g)}
+        }
+        best
+    }
+}
+
+struct Fit {
+    head:[Score;6],
+    pole:Vec<Score>,
+    wave:Vec<Score>,
+    flat:Vec<Score>,
+}
+impl Fit {
+    fn new()->Self {
+        Self {
+            head:[Score::default();6],
+            pole:vec![Score::default();256],
+            wave:vec![Score::default();256],
+            flat:vec![Score::default();256],
+        }
+    }
+    fn read(&mut self,history:&[u8],order:&[u8;256],slot:u8,
+            ranked:&[u8;256],mass:&[u32;256],found:bool,carried:bool) {
+        let i=history.len();
+        let b=order[0] as usize;
+        let x=order[ranked[slot as usize] as usize] as usize;
+        let mut m=[0u64;256];
+        for j in 0..256 {
+            m[order[ranked[j] as usize] as usize]=u64::from(mass[j]);
+        }
+        let t=m.iter().sum::<u64>();
+        let k=if carried {2} else if found {1} else {0};
+        self.head[k].add(m[b],t,x==b);
+        if x==b {return}
+        let a=x/16==b/16;
+        let same=m[b/16*16..b/16*16+16].iter().sum::<u64>()-m[b];
+        self.head[3+k].add(same,t-m[b],a);
+        let in_group=|p:usize|p!=b && (p/16==b/16)==a;
+        let group=if a {same} else {t-m[b]-same};
+        let diff=|p:usize|(16+p/16-p%16)%16;
+        let tri=|n:usize|(n%256).min(256-n%256) as i32;
+        let mut targets=[0usize;2];
+        let mut mass_d=[0u64;2];
+        if i>=8 {
+            let delta=tri(i+1)-tri(i-7);
+            let shift=(4+delta).div_euclid(8)-(4-delta).div_euclid(8);
+            let old=diff(history[i-8] as usize);
+            targets=[(old as i32+shift).rem_euclid(16) as usize,old];
+            for p in 0..256 {
+                if in_group(p) {
+                    for j in 0..2 {
+                        if diff(p)==targets[j] {mass_d[j]+=m[p]}
+                    }
+                }
+            }
+        }
+        for p in 0..256 {
+            let v=if in_group(p) {m[p]} else {0};
+            if v!=0 {self.pole[p].add(v,group,p==x)}
+            if i<8 || p==x {continue}
+            for j in 0..2 {
+                let d=mass_d[j]-if diff(p)==targets[j] {v} else {0};
+                let row=if j==0 {&mut self.wave[p]} else {&mut self.flat[p]};
+                row.add(d,group-v,diff(x)==targets[j]);
+            }
+        }
+    }
+    fn report(&self,tag:&str) {
+        let mut head=0;
+        let mut g=0;
+        for (k,h) in self.head.iter().enumerate() {
+            let (j,v)=h.best();
+            head|=j<<(21-3*k);
+            g+=v;
+        }
+        for (label,aux) in [("HAP",None),("wave",Some(&self.wave)),("flat",Some(&self.flat))] {
+            let mut best=(0u32,-1i64,0i64,0i64);
+            for p in 0..256 {
+                let (j,v)=self.pole[p].best();
+                let (l,w)=aux.map_or((0,0),|q|q[p].best());
+                let seed=((p as u32)<<24)|head|(j<<3)|l;
+                if g+v+w>best.1 {best=(seed,g+v+w,v,w)}
+            }
+            let (seed,bound,pole,extra)=best;
+            println!("{tag}\t{label}\t{seed:08X}\t{g}\t{pole}\t{extra}\t{bound}\t{}",
+                     bound/S-32);
+        }
+    }
+}
+fn main(){
+    let mut args=std::env::args().skip(1);
+    while let Some(path)=args.next(){
+        let packet=std::fs::read(&path).unwrap();
+        let mode=packet[4];
+        assert!(matches!(mode,35|37));
+        assert_eq!(&packet[..4],MAGIC);
+        let n=u32::from_be_bytes(packet[5..9].try_into().unwrap()) as usize;
+        assert!((1..=SMALL).contains(&n));
+        let end=packet.len()-TAG;
+        let body=&packet[HEADER..end];
+        let mut s=Stream::new(Some(body)).unwrap();
+        let mut x=vec![0;n];
+        let mut rows=Fit::new();
+        mix_bytes_mode(&mut s,&mut x,mode,&mut rows).unwrap();
+        assert_eq!(digest(&packet[..end],&x),&packet[end..]);
+        assert_eq!(std::fs::read(args.next().unwrap()).unwrap(),x);
+        let label=path.split('/').last().unwrap();
+        rows.report(label);
+    }
+}
+```
+
+### B2 · Assemble the fitting reader against frozen K8RB
+
+Save as `run-fit.sh` in the same directory as the other analysis files.
+
+```bash
+set -euo pipefail
+e="$HOME/K8DNZ-evidence/k8aff01.z5Pv2F7O"
+src="$(cd "$e" && pwd)/codec_rb.rs"
+test "$(shasum -a 256 "$src" | cut -d' ' -f1)" = 72ae2d9f47d8bcceb9c15e93b03cb02885442fe28c909a8e09fefba333966f21
+d="$(mktemp -d "${TMPDIR:-/tmp}/aff-read.XXXXXX")"
+cp "$e/Cargo.toml" "$e/Cargo.lock" "$d/"
+sed -e '247,272d;282,348d;783,786d;847,875d;1048,$d' -e '787s/mode: u8/mode: u8, stats: \&mut Fit/' -e '814i\
+        let carried = candidate.is_some() \&\& candidate == carry;
+' -e '825s/target, i/target, i, \&x[..i], \&order, candidate.is_some(), carried, stats/' -e '1022s/i: usize/i: usize, prefix:\&[u8], order:\&[u8;256], cand:bool,carried:bool,stats:\&mut Fit/' -e '1035i\
+            stats.read(prefix,order,slot,\&ranked,\&mass,cand,carried);
+' -e '1039c\
+            let slot=aff_code_mass(s, \&p, want)?; stats.read(prefix,order,slot,\&ranked,\&p,cand,carried);slot
+' "$src" > "$d/codec_rb.rs"
+cat fit.rs >> "$d/codec_rb.rs"
+args=()
+for file in Genesis1.txt alice29.txt fields.c kennedy.xls; do
+    for mode in 35 37; do
+        args+=("$e/packets/$file.$mode" "$e/input/$file")
+    done
+done
+(cd "$d" && RUSTFLAGS="-A dead_code -A unused_imports -A unused_variables" cargo build --quiet --locked --offline --release)
+"$d/target/release/codec_rb" "${args[@]}" > "$d/bounds.tsv"
+shasum -a 256 "$d/bounds.tsv"
+```
+
+### B3 · Conditional event measurements
+
+Save as `audit.rs` in the same directory as the other analysis files.
+
+```rust
+#[derive(Clone,Copy,Default)]
+struct Moment {
+    n:u64,
+    yes:u64,
+    upper:u64,
+    variance:u64,
+}
+
+const UNIT:u64 = 1 << 24;
+
+impl Moment {
+    fn see(&mut self, y:bool, v:u64, t:u64) {
+        assert!(v<=t && t>0);
+        let p=(UNIT*v+t-1)/t;
+        self.n+=1;
+        self.yes+=u64::from(y);
+        self.upper+=p;
+        self.variance+=p*(UNIT-p)/UNIT;
+    }
+}
+
+const EVENTS:[&str;20]=[
+    "hit","sameA","sameC","slot0","space","zero","prev",
+    "spaceAfterA","zeroAfterA","lag8D","wave8D",
+    "lag8A","wave8A","lag8C","wave8C","common","opposite",
+    "prevA","prevC","topA",
+];
+
+fn tri(i:usize)->i32 {
+    let r=(i%256) as i32;
+    r.min(256-r)
+}
+
+fn audit(
+    i:usize, history:&[u8], order:&[u8;256], slot:u8,
+    ranked:&[u8;256], mass:&[u32;256], found:bool, carried:bool,
+    stats:&mut [[Moment;20];4],
+) {
+    let b=order[0];
+    let y=order[ranked[slot as usize] as usize];
+    let prev=history.last().copied().unwrap_or(0);
+    let lag=if i>=8 {history[i-8]} else {0};
+    let turn=if i>=8 {tri(i+1)-tri(i-7)} else {0};
+    let shift_a=(turn+4).div_euclid(8);
+    let shift_c=(4-turn).div_euclid(8);
+    let diff=|x:u8| (i32::from(x/16)-i32::from(x%16)).rem_euclid(16);
+    let tests=|x:u8| {
+        let a=(i32::from(x/16)-i32::from(lag/16)).rem_euclid(16);
+        let c=(i32::from(x%16)-i32::from(lag%16)).rem_euclid(16);
+        let da=(16+x/16-b/16)%16;
+        let dc=(16+x%16-b%16)%16;
+        [
+            x==b, da==0, dc==0, x==order[ranked[0] as usize],
+            x==32, x==0, x==prev, x==32, x==0,
+            diff(x)==diff(lag),
+            diff(x)==(diff(lag)+shift_a-shift_c).rem_euclid(16),
+            a==0, a==shift_a.rem_euclid(16),
+            c==0, c==shift_c.rem_euclid(16),
+            da==dc, da+dc==16,
+            x/16==prev/16, x%16==prev%16, da==0,
+        ]
+    };
+    let seen=tests(y);
+    let mut v=[0u64;20];
+    let mut t=[0u64;20];
+    for (j,&r) in ranked.iter().enumerate() {
+        let x=order[r as usize];
+        let take=tests(x);
+        let m=u64::from(mass[j]);
+        for k in 0..20 {
+            let eligible=match k {
+                1|2|17|18=>x!=b,
+                7..=16=>x!=b && take[1]==seen[1],
+                _=>true,
+            };
+            if eligible {
+                t[k]+=m;
+                if take[k] {v[k]+=m;}
+            }
+        }
+    }
+    for k in 0..20 {
+        if y==b && matches!(k,1|2|7..=18) {continue}
+        if i==0 && matches!(k,6|17|18) {continue}
+        if i<8 && matches!(k,9..=14) {continue}
+        if v[k]==0 || v[k]==t[k] {continue}
+        for scope in [0,if carried {3} else if found {2} else {1}] {
+            stats[scope][k].see(seen[k],v[k],t[k]);
+        }
+    }
+}
+
+fn main(){
+    let mut args=std::env::args().skip(1);
+    while let Some(path)=args.next(){
+        let packet=std::fs::read(&path).unwrap();
+        let mode=packet[4];
+        assert!(matches!(mode,35|37));
+        assert_eq!(&packet[..4],MAGIC);
+        let n=u32::from_be_bytes(packet[5..9].try_into().unwrap()) as usize;
+        assert!((1..=SMALL).contains(&n));
+        let end=packet.len()-TAG;
+        let body=&packet[HEADER..end];
+        let mut s=Stream::new(Some(body)).unwrap();
+        let mut x=vec![0;n];
+        let mut rows=[[Moment::default();20];4];
+        mix_bytes_mode(&mut s,&mut x,mode,&mut rows).unwrap();
+        assert_eq!(digest(&packet[..end],&x),&packet[end..]);
+        assert_eq!(std::fs::read(args.next().unwrap()).unwrap(),x);
+        let label=path.split('/').last().unwrap();
+        for (k,row) in rows.iter().enumerate(){
+            for (j,d) in row.iter().enumerate(){
+                println!("{}\t{}\t{}\t{}\t{}\t{}\t{}",
+                    label,k,EVENTS[j],d.n,d.yes,d.upper,d.variance);
+            }
+        }
+    }
+}
+```
+
+### B4 · Assemble the descriptive reader
+
+Save as `run-audit.sh` in the same directory as the other analysis files.
+
+```bash
+set -euo pipefail
+e="$HOME/K8DNZ-evidence/k8aff01.z5Pv2F7O"
+src="$(cd "$e" && pwd)/codec_rb.rs"
+test "$(shasum -a 256 "$src" | cut -d' ' -f1)" = 72ae2d9f47d8bcceb9c15e93b03cb02885442fe28c909a8e09fefba333966f21
+d="$(mktemp -d "${TMPDIR:-/tmp}/aff-read.XXXXXX")"
+cp "$e/Cargo.toml" "$e/Cargo.lock" "$d/"
+sed -e '247,272d;282,348d;783,786d;847,875d;1048,$d' -e '787s/mode: u8/mode: u8, stats: \&mut [[Moment;20];4]/' -e '814i\
+        let carried = candidate.is_some() \&\& candidate == carry;
+' -e '825s/target, i/target, i, \&x[..i], \&order, candidate.is_some(), carried, stats/' -e '1022s/i: usize/i: usize, prefix:\&[u8], order:\&[u8;256], cand:bool,carried:bool,stats:\&mut [[Moment;20];4]/' -e '1035i\
+            audit(i,prefix,order,slot,\&ranked,\&mass,cand,carried,stats);
+' -e '1039c\
+            let slot=aff_code_mass(s, \&p, want)?; audit(i,prefix,order,slot,\&ranked,\&p,cand,carried,stats);slot
+' "$src" > "$d/codec_rb.rs"
+cat audit.rs >> "$d/codec_rb.rs"
+args=()
+for file in Genesis1.txt alice29.txt fields.c kennedy.xls; do
+    for mode in 35 37; do
+        args+=("$e/packets/$file.$mode" "$e/input/$file")
+    done
+done
+(cd "$d" && RUSTFLAGS="-A dead_code -A unused_imports" cargo build --quiet --locked --offline --release)
+"$d/target/release/codec_rb" "${args[@]}" > "$d/moments.tsv"
+shasum -a 256 "$d/moments.tsv"
+```
+
+## Appendix C · Numerical cross-checks
+
+### C1 · Exact Q28 score ledger
+
+These are integer score units. Divide by 268,435,456 for bits. Net floor subtracts 32 bits per file.
+
+| Packet | Profile | Seed | H and A | Pole | D | Gross | Net floor in bits |
+|---|---|---|---:|---:|---:|---:|---:|
+| Genesis1.txt.35 | HAP | `2005B8E8` | 21038642519 | 18961408996 | 0 | 40000051515 | 117 |
+| Genesis1.txt.35 | wave | `2005B8EE` | 21038642519 | 18961408996 | 306653367 | 40306704882 | 118 |
+| Genesis1.txt.35 | flat | `2005B8E8` | 21038642519 | 18961408996 | 0 | 40000051515 | 117 |
+| Genesis1.txt.37 | HAP | `2005B8E8` | 21832054903 | 19061382886 | 0 | 40893437789 | 120 |
+| Genesis1.txt.37 | wave | `2005B8EE` | 21832054903 | 19061382886 | 323834105 | 41217271894 | 121 |
+| Genesis1.txt.37 | flat | `2005B8E8` | 21832054903 | 19061382886 | 0 | 40893437789 | 120 |
+| alice29.txt.35 | HAP | `200936E0` | 202596992928 | 213910085518 | 0 | 416507078446 | 1519 |
+| alice29.txt.35 | wave | `200936E0` | 202596992928 | 213910085518 | 0 | 416507078446 | 1519 |
+| alice29.txt.35 | flat | `200936E0` | 202596992928 | 213910085518 | 0 | 416507078446 | 1519 |
+| alice29.txt.37 | HAP | `200936E0` | 215439296550 | 216144621663 | 0 | 431583918213 | 1575 |
+| alice29.txt.37 | wave | `200936E0` | 215439296550 | 216144621663 | 0 | 431583918213 | 1575 |
+| alice29.txt.37 | flat | `200936E1` | 215439296550 | 216144621663 | 47705802 | 431631624015 | 1575 |
+| fields.c.35 | HAP | `2029B728` | 54115089327 | 44983973606 | 0 | 99099062933 | 337 |
+| fields.c.35 | wave | `2029B728` | 54115089327 | 44983973606 | 0 | 99099062933 | 337 |
+| fields.c.35 | flat | `2029B728` | 54115089327 | 44983973606 | 0 | 99099062933 | 337 |
+| fields.c.37 | HAP | `2029B728` | 55069823013 | 46106406501 | 0 | 101176229514 | 344 |
+| fields.c.37 | wave | `2029B728` | 55069823013 | 46106406501 | 0 | 101176229514 | 344 |
+| fields.c.37 | flat | `2029B728` | 55069823013 | 46106406501 | 0 | 101176229514 | 344 |
+| kennedy.xls.35 | HAP | `01ACCB78` | 1274453562737 | 76219673147 | 0 | 1350673235884 | 4999 |
+| kennedy.xls.35 | wave | `01ACCB7B` | 1274453562737 | 76219673147 | 7272556018 | 1357945791902 | 5026 |
+| kennedy.xls.35 | flat | `01ACCB78` | 1274453562737 | 76219673147 | 0 | 1350673235884 | 4999 |
+| kennedy.xls.37 | HAP | `01A54B78` | 1058950280263 | 68653439095 | 0 | 1127603719358 | 4168 |
+| kennedy.xls.37 | wave | `01A54B7B` | 1058950280263 | 68653439095 | 7523674057 | 1135127393415 | 4196 |
+| kennedy.xls.37 | flat | `01A54B78` | 1058950280263 | 68653439095 | 0 | 1127603719358 | 4168 |
+
+### C2 · Which evidence changes between the two priors?
+
+The two priors reconstruct the same source and history, so each observed count below is shared.
+Forecast totals are sums of conditional probabilities, rounded only here to two decimals.
+The final column is the signed observed count minus the calibrated forecast total.
+Scopes distinguish a fresh verified match from an accepted continuation.
+All rows below use source-coordinate events, which makes them comparable even when slot ordering changes.
+Interpret any conditional pole events at this stage as hypothetical singleton decisions.
+The pole candidates in the diagnostic table do not limit the 256 choices in the fit.
+
+#### Genesis1.txt
+
+| Scope | Event | Eligible | Observed | Expected 35 | Expected 37 | Observed − 37 |
+|---|---|---:|---:|---:|---:|---:|
+| All | hit | 4201 | 2866 | 2715.52 | 2717.69 | 148.31 |
+| All | sameA | 1335 | 560 | 454.40 | 452.67 | 107.33 |
+| All | sameC | 1335 | 42 | 50.59 | 50.60 | -8.60 |
+| All | space | 4201 | 797 | 613.14 | 612.89 | 184.11 |
+| All | zero | 4201 | 0 | 0.75 | 0.79 | -0.79 |
+| All | prev | 4200 | 80 | 109.09 | 108.63 | -28.63 |
+| All | spaceAfterA | 683 | 140 | 66.94 | 66.73 | 73.27 |
+| All | zeroAfterA | 766 | 0 | 0.54 | 0.57 | -0.57 |
+| All | lag8D | 1282 | 127 | 115.02 | 114.66 | 12.34 |
+| All | wave8D | 1298 | 75 | 86.35 | 86.56 | -11.56 |
+| All | lag8A | 530 | 250 | 218.95 | 218.18 | 31.82 |
+| All | wave8A | 646 | 96 | 111.94 | 111.61 | -15.61 |
+| All | lag8C | 1282 | 100 | 90.88 | 90.93 | 9.07 |
+| All | wave8C | 1296 | 79 | 89.12 | 89.04 | -10.04 |
+| All | common | 775 | 60 | 57.43 | 57.49 | 2.51 |
+| All | opposite | 775 | 48 | 56.56 | 56.41 | -8.41 |
+| All | prevA | 1334 | 364 | 347.46 | 346.70 | 17.30 |
+| All | prevC | 1334 | 34 | 71.76 | 71.75 | -37.75 |
+| All | topA | 4201 | 3426 | 3201.37 | 3200.68 | 225.32 |
+| Absent | hit | 1894 | 976 | 961.74 | 968.22 | 7.78 |
+| Absent | sameA | 918 | 370 | 303.74 | 302.57 | 67.43 |
+| Absent | sameC | 918 | 30 | 34.79 | 34.81 | -4.81 |
+| Absent | spaceAfterA | 455 | 109 | 42.76 | 42.57 | 66.43 |
+| Absent | zeroAfterA | 541 | 0 | 0.45 | 0.46 | -0.46 |
+| Fresh | hit | 418 | 293 | 286.97 | 286.20 | 6.80 |
+| Fresh | sameA | 125 | 62 | 45.27 | 45.14 | 16.86 |
+| Fresh | sameC | 125 | 2 | 3.52 | 3.56 | -1.56 |
+| Fresh | spaceAfterA | 58 | 5 | 4.67 | 4.72 | 0.28 |
+| Fresh | zeroAfterA | 61 | 0 | 0.03 | 0.03 | -0.03 |
+| Carried | hit | 1889 | 1597 | 1466.81 | 1463.27 | 133.73 |
+| Carried | sameA | 292 | 128 | 105.39 | 104.96 | 23.04 |
+| Carried | sameC | 292 | 10 | 12.27 | 12.23 | -2.23 |
+| Carried | spaceAfterA | 170 | 26 | 19.51 | 19.44 | 6.56 |
+| Carried | zeroAfterA | 164 | 0 | 0.07 | 0.08 | -0.08 |
+
+#### alice29.txt
+
+| Scope | Event | Eligible | Observed | Expected 35 | Expected 37 | Observed − 37 |
+|---|---|---:|---:|---:|---:|---:|
+| All | hit | 65536 | 34192 | 32809.75 | 32883.96 | 1308.04 |
+| All | sameA | 31344 | 13709 | 11605.38 | 11589.90 | 2119.10 |
+| All | sameC | 31344 | 999 | 1133.54 | 1135.03 | -136.03 |
+| All | space | 65536 | 13064 | 8852.85 | 8850.62 | 4213.38 |
+| All | zero | 65536 | 0 | 1.30 | 1.45 | -1.45 |
+| All | prev | 65535 | 3627 | 3236.82 | 3229.14 | 397.86 |
+| All | spaceAfterA | 15658 | 3310 | 2034.62 | 2026.01 | 1283.99 |
+| All | zeroAfterA | 16569 | 0 | 0.88 | 0.98 | -0.98 |
+| All | lag8D | 30127 | 3115 | 2763.85 | 2760.48 | 354.52 |
+| All | wave8D | 30469 | 2193 | 2183.82 | 2183.33 | 9.67 |
+| All | lag8A | 12559 | 5284 | 5090.04 | 5085.89 | 198.11 |
+| All | wave8A | 15312 | 2417 | 2349.11 | 2348.24 | 68.76 |
+| All | lag8C | 30297 | 2590 | 2406.44 | 2403.32 | 186.68 |
+| All | wave8C | 30466 | 2118 | 2084.23 | 2083.95 | 34.05 |
+| All | common | 17635 | 991 | 1130.43 | 1130.33 | -139.33 |
+| All | opposite | 17635 | 1064 | 1069.98 | 1070.54 | -6.54 |
+| All | prevA | 31343 | 8831 | 8519.78 | 8514.98 | 316.02 |
+| All | prevC | 31343 | 1211 | 1513.61 | 1515.22 | -304.22 |
+| All | topA | 65536 | 47901 | 44765.60 | 44800.40 | 3100.60 |
+| Absent | hit | 33848 | 14497 | 14593.70 | 14794.87 | -297.87 |
+| Absent | sameA | 19351 | 8363 | 7108.11 | 7104.29 | 1258.71 |
+| Absent | sameC | 19351 | 656 | 707.57 | 707.95 | -51.95 |
+| Absent | spaceAfterA | 9419 | 1906 | 1207.36 | 1208.26 | 697.74 |
+| Absent | zeroAfterA | 10400 | 0 | 0.77 | 0.87 | -0.87 |
+| Fresh | hit | 11994 | 6684 | 6061.81 | 6002.54 | 681.46 |
+| Fresh | sameA | 5310 | 2503 | 2177.11 | 2170.03 | 332.97 |
+| Fresh | sameC | 5310 | 140 | 178.77 | 179.52 | -39.52 |
+| Fresh | spaceAfterA | 2619 | 514 | 308.84 | 305.20 | 208.80 |
+| Fresh | zeroAfterA | 2646 | 0 | 0.03 | 0.04 | -0.04 |
+| Carried | hit | 19694 | 13011 | 12154.25 | 12086.56 | 924.44 |
+| Carried | sameA | 6683 | 2843 | 2320.17 | 2315.58 | 527.42 |
+| Carried | sameC | 6683 | 203 | 247.20 | 247.56 | -44.56 |
+| Carried | spaceAfterA | 3620 | 890 | 518.42 | 512.54 | 377.46 |
+| Carried | zeroAfterA | 3523 | 0 | 0.08 | 0.08 | -0.08 |
+
+#### fields.c
+
+| Scope | Event | Eligible | Observed | Expected 35 | Expected 37 | Observed − 37 |
+|---|---|---:|---:|---:|---:|---:|
+| All | hit | 11150 | 7850 | 7449.48 | 7459.10 | 390.90 |
+| All | sameA | 3300 | 1094 | 799.98 | 796.50 | 297.50 |
+| All | sameC | 3300 | 94 | 124.44 | 125.10 | -31.10 |
+| All | space | 11150 | 2213 | 1740.57 | 1740.08 | 472.92 |
+| All | zero | 11150 | 0 | 1.84 | 2.12 | -2.12 |
+| All | prev | 11149 | 1231 | 1015.81 | 1015.45 | 215.55 |
+| All | spaceAfterA | 1776 | 478 | 262.12 | 259.67 | 218.33 |
+| All | zeroAfterA | 2052 | 0 | 1.36 | 1.58 | -1.58 |
+| All | lag8D | 3198 | 307 | 291.61 | 291.02 | 15.98 |
+| All | wave8D | 3227 | 202 | 209.25 | 209.56 | -7.56 |
+| All | lag8A | 1686 | 510 | 483.17 | 481.30 | 28.70 |
+| All | wave8A | 1963 | 231 | 242.44 | 242.65 | -11.65 |
+| All | lag8C | 3203 | 282 | 268.29 | 268.14 | 13.86 |
+| All | wave8C | 3215 | 198 | 195.58 | 195.78 | 2.22 |
+| All | common | 2206 | 111 | 126.17 | 126.44 | -15.44 |
+| All | opposite | 2206 | 165 | 159.01 | 159.06 | 5.94 |
+| All | prevA | 3299 | 1118 | 910.60 | 904.70 | 213.30 |
+| All | prevC | 3299 | 324 | 344.11 | 342.03 | -18.03 |
+| All | topA | 11150 | 8944 | 8412.24 | 8414.29 | 529.71 |
+| Absent | hit | 4550 | 2380 | 2272.96 | 2293.10 | 86.90 |
+| Absent | sameA | 2170 | 699 | 529.24 | 526.87 | 172.13 |
+| Absent | sameC | 2170 | 63 | 86.64 | 86.87 | -23.87 |
+| Absent | spaceAfterA | 1161 | 340 | 140.27 | 139.48 | 200.52 |
+| Absent | zeroAfterA | 1369 | 0 | 1.18 | 1.33 | -1.33 |
+| Fresh | hit | 1131 | 828 | 778.92 | 776.42 | 51.58 |
+| Fresh | sameA | 303 | 90 | 72.64 | 72.13 | 17.87 |
+| Fresh | sameC | 303 | 5 | 9.64 | 9.77 | -4.77 |
+| Fresh | spaceAfterA | 163 | 42 | 27.09 | 26.56 | 15.44 |
+| Fresh | zeroAfterA | 203 | 0 | 0.06 | 0.08 | -0.08 |
+| Carried | hit | 5469 | 4642 | 4397.59 | 4389.58 | 252.42 |
+| Carried | sameA | 827 | 305 | 198.10 | 197.50 | 107.50 |
+| Carried | sameC | 827 | 26 | 28.16 | 28.45 | -2.45 |
+| Carried | spaceAfterA | 452 | 96 | 94.76 | 93.63 | 2.37 |
+| Carried | zeroAfterA | 480 | 0 | 0.13 | 0.18 | -0.18 |
+
+#### kennedy.xls
+
+| Scope | Event | Eligible | Observed | Expected 35 | Expected 37 | Observed − 37 |
+|---|---|---:|---:|---:|---:|---:|
+| All | hit | 65536 | 52187 | 48508.39 | 48956.36 | 3230.64 |
+| All | sameA | 13349 | 10161 | 8075.64 | 8246.03 | 1914.97 |
+| All | sameC | 13349 | 171 | 345.50 | 335.43 | -164.43 |
+| All | space | 65536 | 28 | 42.53 | 41.55 | -13.55 |
+| All | zero | 65536 | 29817 | 28005.63 | 28283.18 | 1533.82 |
+| All | prev | 65535 | 10767 | 9625.35 | 10007.58 | 759.42 |
+| All | spaceAfterA | 3303 | 27 | 40.63 | 41.12 | -14.12 |
+| All | zeroAfterA | 7173 | 1502 | 1302.30 | 1287.26 | 214.74 |
+| All | lag8D | 11958 | 1609 | 1617.68 | 1614.29 | -5.29 |
+| All | wave8D | 12554 | 994 | 1007.75 | 990.69 | 3.31 |
+| All | lag8A | 2543 | 1334 | 1176.78 | 1176.59 | 157.41 |
+| All | wave8A | 2983 | 306 | 280.22 | 281.44 | 24.56 |
+| All | lag8C | 11792 | 1649 | 1799.10 | 1809.48 | -160.48 |
+| All | wave8C | 12661 | 1166 | 1116.08 | 1109.33 | 56.67 |
+| All | common | 3188 | 557 | 484.73 | 491.76 | 65.24 |
+| All | opposite | 3188 | 173 | 186.70 | 186.00 | -13.00 |
+| All | prevA | 13348 | 6265 | 5387.35 | 5481.72 | 783.28 |
+| All | prevC | 13348 | 1462 | 1317.09 | 1311.75 | 150.25 |
+| All | topA | 65536 | 62348 | 58408.93 | 58938.57 | 3409.43 |
+| Absent | hit | 24530 | 21660 | 18552.28 | 19092.77 | 2567.23 |
+| Absent | sameA | 2870 | 1147 | 893.80 | 891.46 | 255.54 |
+| Absent | sameC | 2870 | 110 | 142.40 | 143.18 | -33.18 |
+| Absent | spaceAfterA | 1612 | 0 | 1.51 | 1.49 | -1.49 |
+| Absent | zeroAfterA | 2183 | 1206 | 822.14 | 819.85 | 386.15 |
+| Fresh | hit | 10479 | 8787 | 8392.94 | 8612.40 | 174.60 |
+| Fresh | sameA | 1692 | 1422 | 861.85 | 874.72 | 547.28 |
+| Fresh | sameC | 1692 | 37 | 58.82 | 60.47 | -23.47 |
+| Fresh | spaceAfterA | 280 | 6 | 2.88 | 2.72 | 3.28 |
+| Fresh | zeroAfterA | 1010 | 283 | 364.15 | 361.79 | -78.79 |
+| Carried | hit | 30527 | 21740 | 21563.18 | 21251.20 | 488.80 |
+| Carried | sameA | 8787 | 7592 | 6319.99 | 6479.85 | 1112.15 |
+| Carried | sameC | 8787 | 24 | 144.28 | 131.78 | -107.78 |
+| Carried | spaceAfterA | 1411 | 21 | 36.24 | 36.90 | -15.90 |
+| Carried | zeroAfterA | 3980 | 13 | 116.01 | 105.62 | -92.62 |
+
+### C3 · Reading the next result
+
+If the packet is smaller, first locate the gain in the H, A, P and D comparisons.
+If the map wins without D, keep the useful calibration and report the wave result separately.
+If the code misses the gate, preserve the exact byte totals and the first failed hypothesis.
+The decisive evidence is a self-contained packet decoded without its original source.
+
+
+---
+
+**End of carryover.** Resume with mathematical seed research, not a repeat of the already completed HAP search.
+
+
+### END NOTES - DECEMBER 14 2026 - 21:35 CST
+
+
+### BEGIN NOTES - DECEMBER 14 2026 - 22:25 CST
+
+# K8DNZ | A recursive seed and a moving snapshot grid
+
+**Mathematical research report and implementation guide · December 14, 2026 · Stevan White**  
+**Status** &nbsp; Isolated Rust experiments with verified lossless packets. No repository integration.  
+**Companion** &nbsp; `K8DNZ_MSD04_Research_Kit.zip` contains source, measurements, the four winning packets and three synthetic examples.
+
+## The decision
+
+**Keep the existing four-byte field seed. Give it two jobs.** It initializes a causal model of likely color pairs. On data with repeated spatial structure, a second, changing seed inferred from two previous snapshots predicts how the next grid will move. The decoder can rebuild both evolving states. It receives a mode, the initial word, any first-stage transform and enough coded information to resolve every uncertain choice.
+
+The most productive change in these tests was remembering **what followed similar ordered pairs**, then learning when to trust that memory. On four known files this saved **2,926 bytes**. Predicting snapshot movement saved a further **157 bytes** on the spreadsheet. The primary four-file comparison used **28,889 bytes for 146,423 input bytes**, with all four originals recovered exactly. The improvement over the previous 31,972-byte record is **3,083 bytes, or 9.6428% of the compressed size**. Source reduction moved from 78.1646% to 80.2702%, a 2.1055 percentage-point change.
+
+The evidence supports pursuing the snapshot fork as a specialized predictor. A single evolving seed also reproduced a carefully constructed 4,096-byte moving grid from 44 bytes, including the first frame and integrity tag. The same direct generator expanded each ordinary input tested. The distinction matters for deciding what to build next.
+
+| Development input | Source | Prior MSD-03A | Recursive model | Moving snapshot forced | Copy control forced | Selected packet | Saved vs prior |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Genesis1.txt | 4,201 | 1,132 | 1,059 | 1,060 | 1,059 | **1,059** | 73 |
+| alice29.txt | 65,536 | 22,369 | 20,326 | 20,332 | 20,332 | **20,326** | 2,043 |
+| fields.c | 11,150 | 2,843 | 2,667 | 2,668 | 2,668 | **2,667** | 176 |
+| kennedy.xls | 65,536 | 5,628 | 4,994 | 4,837 | 4,997 | **4,837** | 791 |
+| **Total** | **146,423** | **31,972** | **29,046** | **28,897** | **29,056** | **28,889** | **3,083** |
+
+The selector retains the earlier packet on ties. The 28,889 total is a measured, file-by-file selection on **known representations and initial seeds**. It includes the bytes that tell the decoder what was selected. It does not establish that an automatic first-stage search will find these same representations on unseen files. Alice supplies 66.3% of the improvement. The entire incremental snapshot win comes from Kennedy. A separate same-slot test on Kennedy saved one more byte (section 10). Neither result establishes a general compression rate or a world record.
+
+**Correction to preliminary figures.** An early research build multiplied three 24-bit quantities in a 64-bit intermediate. The encoder and decoder agreed on the overflowed result. That made byte equality an insufficient numerical test. I discarded those measurements, widened the posterior computation to `u128`, enabled release overflow checks and reran the affected comparisons. The earlier 30,099 and 30,005 totals are superseded. The corrected model favors all four branch groups on all twelve ordinary samples. Any apparent benefit of disabling individual branches in the earlier build disappeared.
+
+### Read this in order of interest
+
+| Question | Section |
+|---|---|
+| Can a seed evolve to reproduce successive frustum snapshots? | 1–3 |
+| Where does the compression actually come from? | 4–5 |
+| Can we calculate the best seed without brute force? | 6–7 |
+| How do we choose the first mapping and factor recursive transforms? | 8–9 |
+| What should we build next, and how do we know it worked? | 10–12 |
+| How do I replay the evidence and run a new file? | 13–14 |
+
+## 1. Define a snapshot that the decoder can reconstruct
+
+### Keep the vision intact
+
+The fixed frustum, equal A/B/C rings, simultaneous contact, opposite tandem climb, changing field and ordered local colors are the design constraints. Tangency coordinates, speed integers, reset convention, tick scale and the exact field law are modeling choices. The experiment leaves the original geometry and its timing untouched.
+
+Use $Q=2^{32}$, $H=Q/2$ and $U=Q/256$. On the reference recipe, free phases are $H+5Ut$ and $-7Ut$ modulo $Q$. Contact requires $5t\equiv128$ and $7t\equiv128\pmod{256}$. Both odd multipliers are invertible, so the first common positive solution is 128. The equal phases at ticks 32 and 96 fail the contact tests. At handoff the local origins change. The contact points in space remain continuous. The shared climb phase $H+3Uj$ reaches zero at $j=128$, and its partner remains exactly $H$ away. One authorized landing occurs at global tick $256n$, starting at $n=1$.
+
+The build plan's original seed-zero field repeats after 16 landings. Its first pair is `00 A0 FF | FF 5F 00`. The separate Triangle2 work has a different palette and timing period. The current research codec uses a controlled 16-by-16 pair grid. These experiments are distinct. The research bridge checks legal endpoints and local RGB inversion. It does not run the entire tick-by-tick simulator for each byte. In `Surface::emit` the selected symbol determines the target correction. That correction realizes the chosen color. It cannot serve as prior evidence for choosing the same symbol.
+
+### What constitutes the map
+
+Start from a reversible first stage $Y=T_w(X)$. Work **before** arithmetic coding. Once the stream has already been coded efficiently, there may be very little useful structure left. The first-stage image is an ordered sequence of legal pair coordinates. There is no need to store a screenshot, texture or outside image file.
+
+For the next byte $y=16h+l$ and pole $p=16p_h+p_l$, the research bridge uses
+
+$$
+A_n=(4+5n+h-p_h)\bmod16,\qquad
+C_n=(12+5n+l-p_l)\bmod16.
+$$
+
+Remove the known carrier on each axis to put observations in a common coordinate system.
+
+$$
+Z_n=(A_n-4-5n,\ C_n-12-5n)\bmod16
+    =(h-p_h,\ l-p_l)\bmod16.
+$$
+
+Use the group $G=\mathbb Z_{16}\times\mathbb Z_{16}$. Componentwise addition never carries between axes. A first snapshot is the **ordered list** $F_j[u]=Z_{16j+u+1}$ for $u=0,\ldots,15$. A point is one ordered pair. The 16 slots are time positions, selected because one carrier cycle fits exactly. The 256 grid locations are possible values of a point. A histogram or occupancy bitmap would lose order and multiplicity. A literal animation snapshot of a field fixed independently of the source contains no source information by itself.
+
+For the translation laws below, the constant pole cancels in differences. The implementation can work directly on the packed nibbles of $Y$ and map the forecast to physical coordinates at the target tick. Frames never authorize extra emissions. A final partial frame uses the original length and only the slots that really exist.
+
+## 2. Solve the moving seed from two frames
+
+### The first law to implement
+
+Let $s$ be a cyclic shift of the 16 time slots, and $d=(d_A,d_C)$ a pair of four-bit offsets. A transformation seed has 12 active bits. It predicts
+
+$$
+\widehat F_{j+1}[u]=F_j[(u+s_j)\bmod16]+d_j\pmod{16}.
+$$
+
+For a known frame pair $A,B$, compute all 16 candidate shifts. For each shift, collect the histogram of $B[u]-A[u+s]$ in the 256-cell group. The most common displacement is the best translation for that shift. Select the largest count, then the smallest shift, then the smallest packed displacement. This replaces a search over 4,096 candidate maps applied at 16 positions with **256 slot differences and a maximum-count reduction**. The reference code scans small fixed histograms. A touched-bin list can remove those scans if profiling warrants it.
+
+The exact test is particularly simple. All 16 differences at some shift must be the same. Necessity follows by subtracting the proposed equation. Sufficiency follows by adding that constant back. An equivalent fast rejection is to compare cyclic first differences of the two frames up to rotation. These differences remove the unknown translation. Repeated patterns can have several equally good seeds. Use one canonical choice or explicitly encode the choice.
+
+**A crucial separation** is whether $B$ has already been decoded. The best fit to $A,B$ is an encoder diagnostic if $B$ is still unknown. A causal decoder fits $F_{j-2},F_{j-1}$ and applies that seed to predict $F_j$. A direct generator sends an initial rule that generates later frames. An encoder that chooses an arbitrary best seed using the current unknown frame must pay for it.
+
+### A seed that transforms itself
+
+Let $S_j=(s_j,d_{A,j},d_{C,j})\in\mathbb Z_{16}^3$ map frame $j$ to frame $j+1$. Give the rule a second three-component seed $D$. Set
+
+$$
+S_{j+1}=S_j+D\pmod{16}.
+$$
+
+After $j$ transitions, the accumulated movement is
+
+$$
+B_j=jS_0+\binom{j}{2}D\pmod{16},\qquad
+F_j[u]=F_0[(u+B_{j,s})\bmod16]+(B_{j,A},B_{j,C}).
+$$
+
+This is a closed form for the nested seed. It follows by summing the arithmetic progression of shifts and displacements. Compute $j(j-1)/2$ over the integers before reducing, or update by addition each frame. Division by two inside $\mathbb Z_{16}$ is invalid. The generator can jump directly to frame $j$ without replaying the previous frames. For this family $B_{j+32}=B_j$ modulo 16. Some patterns repeat sooner. Longer runs of genuinely changing structure require a new regime, a higher-order rule or coded innovations.
+
+Example from the supplied packet `accelerating.sf`. The first shift is 3 and the first offset is `0x21`, meaning $(2,1)$. Every transition increments the shift by 1 and adds `0x13` to the offset. The first two shifts are 3 and 4, and the first two offsets are $(2,1)$ and $(3,4)$. Frame 2 therefore reads from slot $u+7$ of frame 0 and adds $(5,5)$. This can be checked without the compressor.
+
+### How the direct packet works
+
+The isolated `K8SF` format transmits a 4-byte magic, 1-byte mode, 4-byte big-endian original length, the first 16-byte frame, a 2-byte constant law or 3-byte changing law, zero or more correction records and a 16-byte BLAKE3 integrity tag. Totals with no corrections are **43 or 44 bytes**. Both laws derive their initial movement from the first two frames. The changing law estimates drift by subtracting the first fitted motion from the second. The prototype tries both and compares real sizes. This is exact for a uniquely identifiable clean member of the family. Early corruption or symmetry can mislead this estimator.
+
+Generate the ideal template independently of all later fixes. At each mismatch store the unsigned base-128 gap since the previous correction, measured from the next unresolved position, and one nonzero nibble-pair difference. The first gap starts at byte 16. The decoder applies corrections to the generated output. It never feeds an accidental error back into the clean trajectory. Bounds, tag, canonical re-encoding and the recovered surface mapping are checked. Every correction is charged.
+
+| Tested input | Recursive model with specified guide | Last-motion prediction | Copy control | Direct generator | Stored corrections |
+|---|---:|---:|---:|---:|---:|
+| 4,096 bytes, constant motion | 287 | 64 | 288 | **43** | 0 |
+| Same motion, one altered nibble every seventh frame | 342 | 134 | 342 | **115** | 36 |
+| 4,096 bytes, accelerating motion | 563 | 563 | 563 | **44** | 0 |
+
+All three direct packets decoded exactly. They are constructed positive controls. The input generator is used for comparison **after** decoding. The decoder reads the initial frame and law from the packet. In particular the 44-byte result includes a 16-byte initial frame, three bytes of motion and 25 bytes of framing and integrity. It is not a three-byte file. The third row is a useful falsification. Persisting the last motion misses every eligible cell of the accelerating example, while factoring its changing seed works exactly.
+
+On the four ordinary **untransformed** inputs, forced direct sizes were 7,719, 116,487, 21,929 and 102,726 bytes in table order. All four failed the raw size limit. These are candidate lengths measured before the rejection gate. No expanded packets were promoted. This screen did not try a global generator on every possible first-stage image.
+
+## 3. What actually worked on ordinary data
+
+The better practical use of a snapshot was to assign probability to a predicted cell. When wrong, the existing coding tree still resolves the actual cell. It does not need a separate error bitmap.
+
+For each byte let $P$ be the recursive model and $\hat y$ the forecast. In ideal arithmetic use
+
+$$
+Q(y)=(1-w)P(y)+w\,\mathbf 1[y=\hat y].
+$$
+
+Inside the binary tree, if the branch probability is $q$ and the forecast takes branch $b\in\{0,1\}$, use $(1-w)q+wb$. Following an observed decision, update the forecast weight with Bayes' rule. At the first incompatible branch, the forecast weight becomes zero for the rest of that byte. At byte end apply a $1/1024$ uniform restart across the two experts. The four confidence groups use the previous fitted frame's match count of 0–3, 4–7, 8–15 or 16. Each starts at half weight. The first 32 bytes use only the recursive model. Rounding and clipping are part of the integer implementation.
+
+The copy control uses the same confidence groups, with a zero displacement and a zero shift. This holds the reliability mechanism fixed. Counts below omit partial frames. All packet lengths include the tails.
+
+| Input | Exact fits with next frame visible | Exact predictions from past frames | Correct cells, motion | Correct cells, copy |
+|---|---:|---:|---:|---:|
+| Genesis | 0 / 261 | 0 / 260 | 272 | 372 |
+| Alice | 10 / 4,095 | 7 / 4,094 | 4,108 | 5,120 |
+| Fields | 0 / 695 | 0 / 694 | 618 | 728 |
+| Kennedy after the 13-column permutation | 2,478 / 4,095 | 2,360 / 4,094 | 49,071 | 49,276 |
+
+**The most informative result is on Kennedy.** Copy got 205 more cells right. The moving rule nevertheless coded the file in 4,837 bytes versus 4,997 for copy. A correct guess on a cell the base model already predicts with near certainty buys almost nothing. A correct guess on an unlikely cell can save several bits. Confidence and the location of the errors matter. Separate fitted coverage from causal coverage and from coded bytes.
+
+The next improvement I would try is a causal second-order forecast $2S_{j-1}-S_{j-2}$ alongside persistence, with a prior favoring the simpler rule. Use the same two alternatives on a synthetic acceleration control, a copy control and the same natural-data comparison. Fit the choice by sequential log likelihood. Do not assume the perfect synthetic result will transfer.
+
+## 4. The recursive algorithm that delivered most of the gain
+
+The older HAP word describes how strongly to favor seven event types. It does not directly learn a separate distribution over all 256 possible cells following each short history. The new model adds that information and lets its influence vary by decision. I call the research implementation **MSD-04** here. Modes 51 and 52 are the main experiment. The snapshot modes are a separate extension in the same isolated kit.
+
+### A. Build a prediction from the decoded prefix
+
+Represent each carrier-removed ordered pair by one packed byte. For the preceding suffix $c$ of length $d=0,\ldots,6$, keep sparse counts $N_c(z)$, their sum $N_c$, and the number $K_c$ of different successors. Begin with $P_{-1}(z)=1/256$. At an unseen context, retain the shorter prediction. Otherwise use
+
+$$
+P_d(z)=\frac{\max(2N_c(z)-1,0)+K_c P_{d-1}(z)}{2N_c}.
+$$
+
+The first term rounds down the count of each seen successor by one half in count units. That removes $K_c/2$ counts in total, exactly the amount distributed through the shorter context. Summing over all $z$ gives one in ideal arithmetic. The uniform root and backoff give positive support even for unseen bytes. The implementation rounds Q30 mass at each level and uses the actual sums in each branch.
+
+Update **after** recovering the symbol. Start at the longest available suffix, increment its successor and stop if that successor already existed there. Otherwise back off one level and repeat. Consequently the lower orders count introductions from longer contexts, including start-of-file boundaries. These are different from the ordinary count of every occurrence at every order. This choice is related to interpolated absolute discounting and continuation models. It is a working hypothesis, with discount $1/2$ and depth 6 deliberately fixed.
+
+Example. Suppose a context has seen a candidate three times and another candidate once. It gives those two candidates direct mass $5/8$ and $1/8$ and sends $2/8$ to the shorter model. A longer seed would have to specify such preferences for many contexts. Prefix learning reconstructs them from the shared history.
+
+### B. Combine it with the existing event tree
+
+The engine computes its byte order, rank masses, optional calibration and six-byte continuation from the prefix. Let $E$ denote the surviving candidates and $B$ the branch's yes set. For every nonforced decision use
+
+$$
+b=\frac{\sum_{z\in E\cap B}P_6(z)}{\sum_{z\in E}P_6(z)},\qquad
+q=w a + (1-w)b.
+$$
+
+Here $a$ is the current SHARE forecast on an H, A or P decision, or the normalized existing mass on a leaf split. Use $b$ conditional on every preceding outcome in the current byte. Reusing an unconditional probability after a rejection would count the same evidence twice.
+
+| Group | Actual decision | State |
+|---|---|---|
+| H | Is the byte `order[0]` after any continuation promotion? | Separate absent, fresh and carried banks |
+| A | After an H miss, is the high nibble equal to that of `order[0]`? | Same three regimes |
+| P | If still possible, is it the pole byte? | One bank |
+| L | Which half of the surviving likelihood-ordered candidates contains the symbol? | Three regimes, updated on every applicable leaf decision |
+
+The ten outer weights start at $1/2$. Given outcome $y$, define $\ell(p)=p$ when $y=1$ and $1-p$ otherwise. Update the active bank only.
+
+$$
+w^+=\frac{w\ell(a)}{w\ell(a)+(1-w)\ell(b)},\qquad
+w_{\rm next}=\frac{1023}{1024}w^++\frac{1}{2048}.
+$$
+
+The inner SHARE model keeps its 12 rational experts, initial bias toward the chosen HAP coefficient and seven independent Q30 weight banks. Forced events do no coding or learning in either mixture. Once the final byte is known, check the ordered RGB landing, invert the mapping, and update history with the recovered value. The decoder reconstructs the same key, probabilities, masks and updates by induction on the prefix.
+
+The seed has an important role as a **prior**. The adaptive state has much higher capacity than those initial four bytes because it also uses already decoded symbols. The arithmetic body supplies the information needed to advance that state. No state tape or external dictionary is sent.
+
+### C. Where the bits came from
+
+| Development diagnostic | Total bytes or equivalent | What it measures |
+|---|---:|---|
+| Previous selected packets | 31,972 | Real predecessor, including Genesis static HAP |
+| SHARE forced on every matched image | 31,973 | Shadow stream matched the stored SHARE packets by digest |
+| Recursive prediction only | 30,256 | Shadow arithmetic lengths with the same nominal overhead |
+| Blend only at leaf decisions | 31,795 | Shadow arithmetic lengths with the same nominal overhead |
+| Blend on all groups | **29,046** | Actual packets decoded exactly |
+| Best with snapshot alternatives | **28,889** | Actual selected packets decoded exactly |
+
+The shadow alternatives are diagnostic body encodings with equivalent overhead. They were evaluated only as diagnostics. The full recursive mixture beat the suffix-only diagnostic by 1,210 bytes. Against matched SHARE, accumulated fixed-point likelihood gains were approximately 13,983.7 bits on H, 1,576.4 on A, 1,344.9 on P and 6,520.5 on L. H was the largest contribution. A model that only repairs final residuals would miss most of the opportunity.
+
+**Attribution limit.** Subtracting the known carrier turns the cell history into a fixed bijection of the byte history. Suffix equality survives any fixed bijection. The numeric twin matched the physical recursive bodies on the four guides. The measured gain belongs to improved conditional modeling in the legal pair representation. The current experiment has yet to show an extra saving caused uniquely by a physical wave.
+
+## 5. Transfer checks and the split-seed result
+
+I reused the earlier AFF-02 confirmation panel as already observed data. I kept its original selected HAP profile and seed for each ordinary sample, with no transform search. The two controls used a neutral guide and raw fallback. This is a check against HAP and same-guide SHARE. The older panel has no equally comprehensive joint predecessor for this comparison.
+
+| Previously observed sample | Earlier HAP | Matched SHARE | Recursive | Saved vs HAP |
+|---|---:|---:|---:|---:|
+| prose1 | 22,362 | 22,340 | 20,475 | 1,887 |
+| prose2 | 24,578 | 24,580 | 22,517 | 2,061 |
+| code1 | 14,761 | 14,743 | 13,763 | 998 |
+| code2 | 15,988 | 15,982 | 14,623 | 1,365 |
+| numeric1 | 11,959 | 11,886 | 9,917 | 2,042 |
+| numeric2 | 8,283 | 8,247 | 7,838 | 445 |
+| binary1 | 24,566 | 24,543 | 23,597 | 969 |
+| binary2 | 27,535 | 27,490 | 26,900 | 635 |
+| **Ordinary total** | **150,032** | **149,811** | **139,630** | **10,402** |
+
+That is 6.9332% below HAP and 6.7959% below matched SHARE. All eight ordinary packets passed exact replay. The forced recursive candidates on already-compressed and high-entropy controls were 66,011 and 66,029 bytes. Both were ineligible. The selected raw packets were 65,561 bytes each for 65,536 bytes of input. A raw packet still has 25 bytes of overhead.
+
+### Split seeds
+
+For fixed order, profile, pole and representation, the observed branch sequence does not depend on whether the selected coding probability was the blended or old one. Maintain the two streams of predictions in parallel and measure for each group $g$
+
+$$
+G_g=\sum_{i\in g}\log_2\frac{\ell_i(q_i)}{\ell_i(a_i)}.
+$$
+
+If enabling the group has cost $c_g$ bits and the choices are separable, enable it when $G_g>c_g$. The prototype has four flags in H,A,P,L order. It stores three in the low bits of the word and uses a new profile distinction for the fourth. All-on and all-off reuse existing modes. No legacy D meaning is changed. Each decision uses the sign of accumulated Q28 scores, and final selection compares whole bytes.
+
+The corrected rule chose `1111` for all twelve ordinary samples and `0000` for both controls. The switches added **zero** bytes of improvement on these ordinary files. Keep them as a diagnostic, and leave them out of a minimal integration unless a future panel shows stable gains. The split hypothesis arose during exploratory work and is not an independent confirmation.
+
+### Small automatic pilot
+
+To challenge reliance on the saved seeds I used an automatic, identity-only selector on the first 16,384 bytes of each of two public Rust dependencies available offline and one compressed archive. The selector fit modes 39 and 40 from each sample and tested the recursive alternatives. No guide, expected size or file identifier entered the encoder. The archive was related to the second source sample. These inputs were used during the numerical correction, so call this a pilot.
+
+| Sample | Old identity selector | New family forced | Selected | Selected mode |
+|---|---:|---:|---:|---:|
+| blake3 1.8.7, `src/lib.rs` | 5,075 | 4,835 | 4,835 | 52 |
+| cc 1.4.7, `src/lib.rs` | 5,726 | 5,462 | 5,462 | 52 |
+| cc 1.4.7, `.crate` prefix | 16,409 | 16,541 | 16,409 | 0 |
+
+Both source samples together saved 504 bytes from 10,801. All selected outputs decoded exactly. This does not validate the snapshot predictor or a first-stage search. A fresh, mixed-family holdout is still needed.
+
+## 6. Calculate a seed from evidence
+
+### Static inverse, including the continuous solution
+
+A nonforced binary event has yes mass $f_i$, total $t_i$, baseline $p_i=f_i/t_i$ and observed outcome $y_i$. A positive odds multiplier $m$ gives
+
+$$
+q_i(m)=\frac{mp_i}{1+(m-1)p_i},\qquad
+G(m)=Y\log_2m-\sum_i\log_2(1+(m-1)p_i),
+$$
+
+where $Y=\sum_i y_i$. With $\theta=\ln m$, the first and second derivatives are
+
+$$
+G'(\theta)=\frac{Y-\sum_iq_i}{\ln 2},\qquad
+G''(\theta)=-\frac{\sum_i q_i(1-q_i)}{\ln 2}.
+$$
+
+Thus a nonempty bank with interior hit count has a unique continuous optimum. Solve $\sum_i q_i=Y$ by monotone bisection. For zero or all hits take the permitted boundary. With no eligible events choose the canonical default. After sorting the allowed multipliers numerically, compare the neighbors bracketing the root. Numeric code order is misleading. The old codebook in ID order is $1,9/8,5/4,3/2,2,3,4/5,1/2$.
+
+For $m_2>m_1$, the stronger option wins exactly in ideal bits if
+
+$$
+Y\log_2(m_2/m_1)>
+\sum_i\log_2\frac{1+(m_2-1)p_i}{1+(m_1-1)p_i}
++L(m_2)-L(m_1).
+$$
+
+$L$ is the incremental description length. This formula explains why equal event counts can still give different seeds. It also prevents a fine parameter from getting credit when it costs more than it saves.
+
+The previous MSD-01A audit already decomposed $2^{29}$ legal static words into $6\cdot8+256\cdot8=2,096$ local evaluations on a fixed trace. Its four audited profile winners remained unchanged. The sum of its printed upper gaps was about 0.094 bit. That is a statement about that discrete family and the audited profiles. The present direct Q28 scores on the four original guides reproduce the prior gains to within 0.002 bit per file.
+
+### How much could finer coefficients buy?
+
+I solved the seven fixed-pole banks on each winning first-stage image for a bounded multiplier in $[1/8,8]$ using a Q24 grid, Q44 accumulation of the conditional probabilities and integer log scoring. These are potential **static ideal bits** relative to the old HAP word on that same image, before charging a new codebook. They cannot be added to the adaptive savings.
+
+| Image | Extra ideal bits from finer or wider coefficients |
+|---|---:|
+| Genesis | 3.84 |
+| Alice | 61.72 |
+| Fields, mapped | 4.33 |
+| Kennedy, mapped | 73.43 |
+| **Total** | **143.32 bits, just under 18 bytes** |
+
+Kennedy without the transform had about 622.52 potential bits on its different original guide. An expensive coefficient can appear attractive on a representation you should discard. The 143.32-bit estimate also includes range extension. It is not a certified bound on all possible new seeds.
+
+### Invert the adaptive seed without enumerating every word
+
+The adaptive optimum is different. The first coefficient now sets an initial distribution over experts and changes the future. The static root equation no longer solves this objective. For a fixed pole and image, store the ordered event masses, suffix probability, observed outcome and branch bank once. Replay each of the eight initializations for each bank. H, A and P histories and the outer weights are local to the bank. L has no stored coefficient. Every byte's reconstructed rank and context stay fixed.
+
+$$
+c_g^*=\arg\max_{c\in\{0,\dots,7\}}
+  \sum_{i\in g}\log_2\ell_i(q_i(c)).
+$$
+
+Eight chronological passes suffice because all seven banks can try code $c$ concurrently in each pass. Compose the 56 local scores into the best of $8^7=2,097,152$ initializations at that fixed pole under the summed score. Replay the assembled word once to verify additivity. The code checks that the original replay produces the identical arithmetic body. Integer log approximation and the finite coder make final byte comparison necessary. If you change which pole survives the A branch, the trace for P and the leaves changes. Rebuild those decisions before comparing poles.
+
+| Image | Old word | New best scored prior at the same pole | Estimated gain, bits | Original → recoded byte cost |
+|---|---|---|---:|---:|
+| Genesis | `2005B8E8` | `20A238F0` | 1.22 | 1,059 → 1,059 |
+| Alice | `200936E0` | `201D46E8` | 2.06 | 20,326 → 20,326 |
+| Fields | `0029B728` | `0029C728` | 4.70 | 2,667 → 2,666 |
+| Kennedy | `00185B68` | `001EAF68` | 6.03 | 4,994 → 4,993 |
+
+The total predicted gain is 14.01 bits. The reconstructed arithmetic streams with unchanged overhead differ by **two bytes**. These are trace costs. They were not promoted as new verified packets or combined with the snapshot results. A uniform 12-expert start scored 29,047 bytes at the same nominal overhead versus 29,046 for fitted priors. This motivates testing a shorter prior description. It cannot establish that removing the pole, dropping the field word or changing the packet format is free.
+
+For a new design, a local precision budget follows from curvature. In natural log odds, rounding error $e$ near the optimum costs about $I e^2/(2\ln 2)$ bits with $I=\sum q_i(1-q_i)$. Halving the spacing reduces that component by roughly three quarters. Allocate another bit only when this reduction exceeds the bit and any signaling cost. Near boundaries use the direct likelihood difference instead.
+
+## 7. A startup law that explains the elementary experiments
+
+For profile 39, let a periodic word consist of $r\ge2$ distinct, nonzero byte values, with at least $r+1$ observations. Each byte has one unique successor in the cycle. With empty history, the first prediction is zero. At each subsequent new symbol and at the first wrap, the previous symbol has no learned successor, so its own most recent appearance heads the fallback list. No six-byte context has yet repeated at a positive displacement smaller than the period. Beginning with the next position, the suffix of length one points to the unique correct successor, and any longer exact match also points there.
+
+For these conditions the startup contributes exactly $r+1$ A0 decisions, and
+
+$$
+Y_{A0}=\mathbf 1[h(x_0)=0]+
+\sum_{j=0}^{r-1}\mathbf 1[h(x_j)=h(x_{(j+1)\bmod r})].
+$$
+
+There are no later A misses. This predicts counts directly without fitting thousands of repeated symbols. The odds code still depends on the $r+1$ baseline masses. Constant symbols, zero as first byte, repeated symbols with several successors and nonstandard order initialization require separate treatment.
+
+| Repeated word, 256 bytes | Predicted A0 events / hits | Measured | Static A0 code | Multiplier |
+|---|---:|---:|---:|---:|
+| ABQR | 5 / 2 | 5 / 2 | 5 | 3 |
+| AQBR | 5 / 0 | 5 / 0 | 7 | 1/2 |
+| BCSTU | 6 / 3 | 6 / 3 | 5 | 3 |
+| BSCTU | 6 / 1 | 6 / 1 | 6 | 4/5 |
+| BSCT | 5 / 0 | 5 / 0 | 7 | 1/2 |
+
+The last three predictions were specified before evaluating those samples. The first two have identical byte counts, identical starting byte and identical static nibble statistics. The cyclic order changes the answer. In ABQR the five A0 outcomes are 0,1,0,1,0. In AQBR they are all zero. The first yes mass is 983,040 out of 16,711,680 in both cases. The five exact fractions are in `elementary.tsv`. The bounded continuous estimate for ABQR is about 2.928. For zero hits the best static grid value is simply the smallest allowed multiplier.
+
+**A failed prediction worth keeping.** I changed exactly 32 B bytes to R in 1,024 repetitions of ABQR. In the sparse case the altered cycles satisfy $j\bmod32=16$. In the burst case they are cycles 496 through 527. I expected more carried misses in the sparse case. Both produced exactly four H2 misses. The first had 4,075 H2 decisions and chose code 5. The second had 4,073 and chose code 4. A0 also changed from 7 events and 2 hits to 6 and 2. The sparse schedule itself has a longer exact period. In the next disturbance check, use the same count with a deterministic nonperiodic placement and record the event probabilities as well as misses.
+
+## 8. Find the first-stage image jointly with the seed
+
+The first stage is part of the optimization. A visually uniform map can remove distinctions that a predictor needed. A busy image can contain predictable repeated motion. The quantity to minimize is
+
+$$
+J(X;w,s,m)=L_{\rm header}(w,s,m)+
+\sum_i-\log_2 P_{s,m}((T_wX)_i\mid(T_wX)_{<i})+L_{\rm finish}.
+$$
+
+Use this expression to screen hypotheses. The final decision is the byte length of an independently replayable packet. For a fixed bijection entropy is unchanged. An improvement comes from matching the finite predictor better or reducing description cost. A data-chosen transform needs a decoder-visible identity or rule.
+
+### The recovered descriptors
+
+I read the original packet headers and the AFF-03B depth records. The repository bundle alone does not contain the current research prototype.
+
+| File | Original selected mode | First-stage word | Field word | New winning mode |
+|---|---:|---|---|---:|
+| Genesis | 39 | Identity | `2005B8E8` | 51 |
+| Alice | 50 | Identity | `200936E0` | 52 |
+| Fields | 49 | `1000020F` | `0029B728` | 51 |
+| Kennedy | 49 | `90C00000` | `00185B68` | 57 |
+
+For Fields the high nibble is centered by 2, and the low nibble subtracts 15 times that centered high nibble modulo 16. Adding the centered high nibble is equivalent. Its complete recursive packet ties the identity guide at 2,667 bytes. An automatic selector can retain identity on that tie. The table preserves the old guide for controlled comparisons.
+
+**Kennedy is the strongest example of your first-stage idea.** Mode 9 reads the original file down columns of width 13, visiting indices $c,c+13,c+26,\ldots$ for $c=0,\ldots,12$. The inverse scatters in the same order and requires no padding. Before this layout there were **zero** exact fits between adjacent 16-slot frames. After it, 2,478 of 4,095 transitions fit exactly. Of these, 2,269 were identical frames. Only 209 were different frames and only three needed a nonzero cyclic slot shift in the canonical best fit. There were 2,280 exact transitions with multiple valid motion seeds. Among the 2,360 perfectly predicted future frames, **189 differed from their predecessor**. This is why both a copy control and a translation-only control matter.
+
+Even on the mapped data, the direct global generator would take 21,929 bytes for Fields and 113,919 for Kennedy, before any outer transform envelope. It fails even the raw gate. A great many local exact relations do not imply that the entire image follows one global law.
+
+### A practical search for a new file
+
+1. Retain identity, raw and the previously implemented modes as controls. Measure the old and new predictors on the same first-stage mappings.
+2. Accumulate lag-equality counts over a capped prefix. Include the old standard widths and at most two data-derived local maxima. Do not hardcode 13 for spreadsheets. If zeros dominate, repeat the ranking excluding unchanged zero pairs to expose structure hidden under the background.
+3. For each shortlisted interleave, measure cheap cyclic-difference matches, noncopy exact fits, causal coverage, and a small fixed-order prediction cost. Preserve a copy-only comparison. A same-frame fit computed with the current target visible is an upper diagnostic on matching, not a coding probability.
+4. Keep identity and at most two alternatives with different structural reasons to win. Rebuild the actual ordered predictor trace for each changed image. Preserve the current profile and test its calibrated partner only if the first screen justifies it.
+5. In one traversal of a fixed image and profile, maintain the base, recursive, movement and copy streams. Compare complete serialized packets after inverse mapping, including first-stage descriptors. Fit the pole once for each new image. Never transfer a previously fitted pole across a changed representation without a comparison.
+6. Independently decode the selected bytes. A ranking metric is useful only if it repeatedly retains the best actual packet. Record missed winners on a small diagnostic set before tightening the shortlist.
+
+A more faithful score for the motion hypothesis is the cumulative gain of its mixture on actual prefix probabilities. In ideal arithmetic, for a predicted cell with prior weight $w_i$ the extra gain over the base model on a hit is $\log_2(1-w_i+w_i/P_i(y_i))$. On a miss it is $\log_2(1-w_i)$. Charge the mapping and model cost once. This exposes why a raw hit count can select the wrong first stage.
+
+### A warning about the old proxy
+
+The original shortlist used marginal axis entropy for static shears and $H_0+3H_1$ elsewhere. A fixed bijection of byte labels leaves empirical whole-byte entropy and transition entropy unchanged. A shear that preserves row equality also preserves the A partition up to relabeling. Real packet changes can still come from the ascending order assigned to unseen symbols, differing hash collisions, tie behavior, calibration and the pole. The old Fields control `10000200` already obtained 2,842 bytes, three fewer than the official first-stage winner in AFF-03B. It was excluded from that selector. Retain this evidence without retroactively rewriting the historical baseline.
+
+## 9. Factoring, modulus and recursion beyond the prototype
+
+### Collapse transforms before paying for depth
+
+Under the exact mode-1 convention let
+
+$$
+T_{a,b,k}(h,l)=(h-a,\ l-b-k(h-a))\pmod{16}.
+$$
+
+Substitution gives
+
+$$
+T_{c,d,j}\circ T_{a,b,k}=T_{a+c,\ b+d+kc,\ k+j}\pmod{16}.
+$$
+
+The cross term $kc$ matters. The inverse first restores $h$ by adding $a$, then restores $l$ by adding $b+k h'$ using the centered $h'$. I checked all 256 symbols per observed composition, preserved the existing inner bytes, recomputed the packet tag and decoded the shortened packets with the **unmodified frozen decoder**.
+
+| AFF-03B depth-two candidate | First word | Second word | Equivalent word | Full bytes before → after |
+|---|---|---|---|---:|
+| Genesis | `1000020E` | `1000000C` | `1000020A` | 1,138 → 1,134 |
+| Alice | `1000020B` | `10000009` | `10000204` | 22,371 → 22,367 |
+| Fields | `1000020F` | `1000000C` | `1000020B` | 2,847 → 2,843 |
+
+This saves four bytes per redundant chain. The shortened Alice candidate beats its prior 22,369 bytes by two. These are reassembled old candidates, outside the new winner totals. Kennedy's depth-two candidate starts with the column permutation. A pointwise transform commutes with a position permutation, but that does not turn the two into one old shear word. A new combined format would have to earn its own cost.
+
+### Factor a richer grid map only when necessary
+
+A possible next map is $v'=Mv+b$ over $G$, with $M$ a 2-by-2 matrix modulo 16. For a **reversible coordinate transform**, require an odd determinant. Then the determinant is a unit and $M^{-1}=(\det M)^{-1}\operatorname{adj}(M)\bmod16$. Even determinants alias inputs. The tempting pair $(h+l,h-l)$ has determinant $-2$ and collapses $(h,l)$ with $(h+8,l+8)$. Use $(h,l-h)$ instead, or pay for the missing branch. A probabilistic prediction may be many-to-one because the arithmetic body still resolves the true symbol.
+
+For one candidate slot alignment choose a matched point $u_0\mapsto v_0$ and two more points. Form $U=[u_1-u_0,\ u_2-u_0]$ and $V=[v_1-v_0,\ v_2-v_0]$. If $\det U$ is odd, solve $M=VU^{-1}$, then $b=v_0-Mu_0$. Check every slot, not just the three anchors. If no invertible anchor exists, there may be many solutions or none. With only 16 slots, enumerate the 256 coefficient pairs per output row, derive each intercept from the anchor and retain rows satisfying all constraints. Combine rows with the required determinant parity. This recovers **exact** fits. On noisy frames maximize simultaneous pair matches or actual coding gain, not the two row scores independently.
+
+For a scalar constraint $ax\equiv b\pmod{16}$, let $g=\gcd(a,16)$. A solution exists exactly when $g$ divides $b$. Reduce to an odd coefficient modulo $16/g$, invert it and consider the $g$ lifts. For example, $6x\equiv10$ reduces to $3x\equiv5\pmod8$, giving $x=7$ or $15$ modulo 16. A solver that silently chooses one lift can steer later frames incorrectly. Resolve surviving candidates by canonical agreement or by paying for the index.
+
+### Factoring a sequence of seeds
+
+For varying motion, first inspect the finite differences of the fitted seeds themselves. If the first difference vanishes, store one motion. If the second difference vanishes, store initial motion and drift. For a third-order test use
+
+$$
+S_j=S_0+j\Delta S_0+\binom{j}{2}\Delta^2S_0 \pmod{16}.
+$$
+
+In general, degree at most $d$ in the binomial basis is equivalent on a finite consecutive sequence to vanishing $(d+1)$st forward differences. This uses integer addition and subtraction, so it also works in the composite ring. Verify every generated transition. A degree that grows with the number of frames is a way of storing the original sequence. Charge every coefficient, reset and exception.
+
+When exact alignments are ambiguous, do not fit the smallest seed independently at every frame and immediately conclude that drift is noisy. Let $C_j$ be the set of all legal motions for transition $j$. For fixed drift $D$ an exact trajectory exists precisely when
+
+$$
+\bigcap_j (C_j-jD)\ne\varnothing.
+$$
+
+Each set fits in 4,096 bits, or 512 bytes. For a unique early pair of motions, derive $D$ once and verify subsequent membership. Otherwise form candidates from the two smallest nearby sets and solve $(j-i)D=S_j-S_i$ componentwise with the gcd rule. Prune by intersection before testing the full run. On constant frames prefer the repeat explanation. This set-based solver is a promising next fork because the spreadsheet had thousands of ambiguous fits. It has not yet been implemented.
+
+**Why factoring cannot remove arbitrary information.** For $N$ bytes there are $2^{8N}$ possibilities. A fixed $b$-bit seed, fixed length and fixed decoder identify at most $2^b$ streams. The 16-byte template plus a 24-bit evolving rule gives at most $2^{152}$ candidate templates at a given length. Factoring an integer still requires specifying its factors and multiplicities. Combining coprime residues via the Chinese remainder theorem specifies a number modulo the product, with roughly the sum of the component bit budgets. Powers of two are nested, so residues modulo 2, 4, 8 and 16 cannot function as four independent channels. The benefit comes from repeated behavior, sparse exceptions, cheap choice or a shared learned probability model.
+
+## 10. Recommended experimental fork
+
+### The translation-only follow-up
+
+The grid audit suggested that Kennedy rarely needed slot rotation. I held the first-stage permutation, field word, confidence grouping, mixture and packet envelope fixed and forced the forecasting shift to zero. The offset was the most common simultaneous nibble difference at matching positions. The confidence group still used the full alignment score for a controlled comparison.
+
+| Kennedy test | Exact fitted transitions | Perfect next frames | Correct predicted cells | Complete bytes |
+|---|---:|---:|---:|---:|
+| Copy | 2,269 | — | 49,276 | 4,997 |
+| Translation and cyclic shift | 2,478 | 2,360 | 49,071 | 4,837 |
+| Translation at the same slot | 2,475 | 2,365 | 49,392 | **4,836** |
+
+The base and copy streams matched the first experiment byte for byte. The new translation packet decoded exactly. Substituting it gives an exploratory **28,888** total on the known files. Only Kennedy received this follow-up. The primary comparison and replay script retain 28,889. A one-byte lead does not establish superiority. What matters is that a rule using only two modular color offsets for its forecast retained the entire effect. A future cheaper implementation must also remove the full alignment calculation used to set confidence, then remeasure.
+
+### Run these in sequence
+
+**First priority — freeze and transfer the existing recursive model.** Keep 51/52 as the reference. Freeze the code, input policy and comparison before seeing a genuinely new mixed panel. Assess the snapshot increment separately against the recursive model. Skip another large HAP search. Preserve the 29,046 and 28,889 results as their own baselines.
+
+**Second priority — choose a layout that exposes repeatable motion.** Compare identity, the best existing interleave and at most one new candidate. Score the first 4,096 bytes of each transformed sequence after a fixed warmup. A prefix of an interleaved image can sample only one column, so include a small fixed set of windows spanning columns for ranking. Use full sequential context on finalists. Record copy coverage, noncopy perfect transitions, prior-to-current movement agreement and coded gain. Require an inverse for every mapping, including a short last column. If nothing beats identity after overhead, retain identity.
+
+**Third priority — make the forecast track a changing seed.** Compare four predeclared experts on the same grid.
+
+| Expert | Information available before the next frame | Prediction |
+|---|---|---|
+| Base | Decoded prefix | Recursive cell distribution |
+| Copy | Last frame | Same slot |
+| Translation | Last two frames | Modal same-slot displacement |
+| Acceleration | Last three frames | Extrapolate two successive fitted motions |
+
+Begin with one shared distribution over these experts, updated with the likelihood of the full observed byte. Do not compare a larger movement model only against a weaker base. Give translation and acceleration the same number of reliability bins. A fixed-share update with $K$ experts has the ideal form $w'_k=(1-\lambda)w_k\ell_k/\sum_jw_j\ell_j+\lambda/K$. Fix $\lambda$ before looking at new data. Use an even simpler persistence control. Bound all products and compare the exact integer stream against its reference trace. Only promote a more complex forecast if it beats both persistence and copy on additional inputs.
+
+**Fourth priority — factor exceptional runs.** Use a direct generator only on runs the cheap screen identifies as promising. Begin with fixed-size chunks to avoid a boundary search. Let $L_0$ be the actual recursive cost of a chunk. A compact run wins only if
+
+$$
+L_{\rm start}+L_{\rm rule}+L_{\rm length}+L_{\rm errors}+L_{\rm reset}<L_0.
+$$
+
+A standalone 43-byte packet cannot improve a reference chunk already smaller than 43 bytes. In a combined format, avoid duplicating whole-file tags per run. The run grammar, switch flag, restart convention and seed still cost bits. For $k$ correction sites among $m$ cells, compare the existing gap code with a subset index of cost $\lceil\log_2\binom{m}{k}\rceil$ plus the cost of $k$, framing, and the residual values. Uniform nonzero two-axis differences have 255 choices. A concentrated error law may be cheaper. The 36 changed nibbles in the synthetic example are an appropriate positive control.
+
+If chunk decisions affect future predictor state, dynamic programming over the byte index alone is invalid. Either feed the same recovered symbols through a shared state in every mode, use explicit resets and charge the lost context, or include the relevant state in the search. A first implementation should use one external mode per file, as the supplied experiment does.
+
+**Fifth priority — prove or retire the physical-field hypothesis.** The original physical carrier repeats every 16 landings. Test an additional folded-wave feature only after accounting for ordinary slot position, prefix confidence and predicted displacement. On the same trace compare physical computation, its exact modular twin and a different equal-budget control such as ordinary lag features. The first two must agree if algebraically identical. The third tests whether the chosen wave has predictive value. A common phase shift cancels in $A-C$. A new seed that only rotates labels cannot improve the likelihood of an equivariant predictor.
+
+### When longer seeds are worth trying
+
+| Additional description | Minimum question it must answer |
+|---|---|
+| No extra bytes | Can a deterministic state update learn it from prior decoded pairs? |
+| 12-bit movement | Does one charged movement explain a run better than copy or predictor fallback? |
+| 24-bit seed plus drift | Do the compatible-motion sets admit a trajectory over many frames? |
+| 32 more bits, total 64 | Is there more than 32 bits of reproducible gain after extra framing on that file? |
+| 128 or 256 total bits | Can the extra 96 or 224 bits over the present word describe a reusable basis, long rule or meaningful partition? |
+
+A hash-based expansion, nested modulus or repeated generator pass can change trajectories, but cannot create extra independent information about the target. If a proposed state can already be inferred from the decoded prefix, do not pay for it again. If the encoder alone knows it, transmit enough information to recover it. For newly proposed feature sets, compute the residual score $g=\sum_i f_i(y_i-q_i)$ and curvature $I=\sum_i f_i^2q_i(1-q_i)$. A small tilt has approximate gain $g^2/(2I\ln 2)$ bits when $I>0$. Residualize against existing features first. For multiple features use the weighted cross-product matrix, eliminate duplicate columns and evaluate the real sequential loss. The local approximation is a candidate filter, never the final byte claim.
+
+## 11. Efficient implementation plan
+
+The kit is a research copy. It leaves the existing checkout and its local notes untouched. Keep any later integration on `vision/fixed-frustum-v1` after explicit review. The checkout observed during this work was on `main` with an existing notes modification. I did not switch it, create a Git branch, rewrite tracked files or integrate the prototype.
+
+| Path inside the kit | Responsibility |
+|---|---|
+| `probe/codec_rb.rs` | Existing history, rank predictor, arithmetic stream, calibration and reference field |
+| `probe/aff02.rs` | Session dispatch, byte masses, legal color bridge and packet interfaces |
+| `probe/adaptive.rs` | Original 12-expert arithmetic with a callback to combine predictions before observation |
+| `probe/recur.rs` | Carrier removal, suffix counts, branch mixtures, safe posterior and diagnostic streams |
+| `probe/inverse.rs` | Fixed-pole prior replay, continuous estimates, group masks and identity selector |
+| `probe/joint.rs` and `probe/probe.rs` | Transform validation, joint envelopes, controlled comparisons, collapse and replay |
+| `probe/snapshot.rs` | Rotation, modular difference, predictive frame state and fixed synthetic inputs |
+| `probe/factor.rs` | Template generation, drifting seed, corrections, tag and canonical decoder |
+| `grid_audit.rs` | Standalone exact, identical, ambiguous and noncopy counts for the three inspected maps |
+
+For future integration retain these boundaries. The core dynamics and geometry own contact, climb and legal arrival. The field owns RGB sampling. The predictor may use only legal times, candidate positions, declared parameters and prefix-derived quantities. Emission validates and commits the ordered pair. A recipe owns all profile constants. Keep the arithmetic and packet layer outside the simulator. Leave ARK, ApexTrace and timemap code alone.
+
+### Short trace contract
+
+One traversal of a **fixed image and base profile** can evaluate many probability rules. In the supplied prior audit, a row contains bank, base yes mass $v$, surviving total $t$, suffix Q24 probability $b$, blend Q24 probability $q$, old Q24 probability $a$ and observed decision. The code keeps this trace in memory for diagnostics and emits small summaries. A decoder never opens it. A change of representation, partition order or relevant pole can change the trace. Never reuse the old leaf statistics blindly.
+
+For a new snapshot experiment additionally track byte boundaries, legal index, candidate alignment, previous fit bin and the decision the predicted cell would take. Check the side stream against the actual bytes before trusting a gain estimate. Avoid dumping 256 masses per byte or logging every frame. The observed recursive node counts ranged from 5,917 on Genesis to 74,986 on Alice and about 304,000 on the high-entropy controls. This research implementation favors clarity. It creates temporary vectors, scans candidate lists and canonically re-encodes on decode. It has no validated throughput claim or low-memory guarantee.
+
+### Numerical invariants
+
+- Store turns as fixed integers. Use signed Euclidean reduction or carefully masked wrapping on the two nibbles. Use checked global ticks. No floating-point path or value of π enters coding.
+- For Q24 probability $P=2^{24}$, calculate $A=w\,\ell(a)$ and $B=(P-w)\ell(b)$ in at least 64 bits. Compute $\operatorname{round}(AP/(A+B))$ using a **128-bit numerator**. Validate equal-likelihood invariance and a highly confident posterior. Use the actual sum of inner weights.
+- In each nonforced binary decision reserve positive mass for either outcome. Do not update an expert after a forced branch. Keep deterministic tie-breaking and include finite arithmetic termination, padding and tags in size comparisons.
+- The reference K8RC overhead is 29 bytes. A seeded K8RJ packet at depth $d$ costs $30+4d$ before its body. The raw K8RB packet is $N+25$. Preserve old mode meanings and reject malformed profiles, impossible descriptors, bad tags, truncation and noncanonical encodings.
+- Under exact real arithmetic, an unswitched mixture pays at most $-\log_2 w_{0,k}$ bits over a fixed expert. Fixed share charges a transition prior for a path. The rounded dual-level implementation does not automatically inherit an exact bound in packet bytes.
+
+## 12. Verification gates for the next session
+
+These are recommended decisions, open to revision **before** a new holdout is inspected. They are separate from the historical AFF gates.
+
+1. **Correctness.** Decode every proposed winner with only its packet and the built decoder in a clean working directory. Compare length, SHA-256 and bytes externally. Re-encoding should reproduce the canonical packet. Keep one damaged-packet rejection and one numerical boundary check. No broad simulator regression run is needed for a probability-only change.
+2. **Predictive evidence.** Freeze code, thresholds, source policy, candidate budget and tie order first. Take two independent new sources in each of prose, code, tabular and binary families. Use at most 65,536 bytes per file, exclude already seen or near-duplicate sources and add one compressed and one high-entropy control. Keep source hashes outside the decoder. The original eight, the pilot and the development files are now all observed.
+3. **Fair comparison.** Give both old and new models the same layout shortlist, clock, caps, integrity conventions and raw fallback. Record forced cost, selected cost, input size and decision. Compare the snapshot model against the recursive model separately. Report the sum of byte differences, family results and the result with the largest win removed. Report CPU time and peak memory for the finalists only.
+4. **Proposed adoption rule.** Promote the recursive model if it saves at least 1% in total, wins on at least six of eight ordinary files, still saves bytes without the top winner, and both controls safely fall back. Promote snapshot routing separately if at least two independent structured inputs beat both recursive and copy controls with positive net savings including routing overhead. Otherwise retain it as optional research.
+5. **Stop rule.** Freeze work on increasing coefficient precision if projected gain is smaller than metadata. Stop raising polynomial degree if held-out run length or net savings collapse. Reject a proposed realized-grid predictor that reads a target-derived correction before coding that target. Preserve strong compression even when a proposed physical explanation fails its matched control.
+
+The most important unanswered question is whether a first-stage selector can find layouts like Kennedy's without knowing file names or previous winners. After that, test whether exact noncopy runs are long enough to justify a direct trajectory description. General engines should be judged on the cost of the exceptions as carefully as the elegance of the rule.
+
+## 13. Run the supplied evidence
+
+The archive includes the full research sources, `Cargo.lock`, the selected packets, an independent snapshot audit, small TSV summaries and Bash scripts. All commands are for the **isolated extracted kit**. They do not check out, reset or edit a branch. The Rust build uses locked offline dependencies, which were available in the tested environment. A different computer must have those dependencies cached.
+
+### Quick proof
+
+With the ZIP in Downloads, run this block once. It creates a new working directory and prints its location.
+
+```bash
+set -euo pipefail
+work="$(mktemp -d "${TMPDIR:-/tmp}/k8dnz-research.XXXXXX")"
+unzip -q "$HOME/Downloads/K8DNZ_MSD04_Research_Kit.zip" -d "$work"
+cd "$work/K8DNZ_MSD04"
+export CARGO_TARGET_DIR="$work/target"
+printf '%s\n' "$PWD"
+bash verify.sh
+```
+
+Expected result is **28,889 packet bytes**, four matching input SHA-256 values and three exact synthetic controls. The comparison runs outside each decoder process. The clean working directory is a practical isolation check. It is not a formal operating-system sandbox.
+
+### Recreate the measurements or try a new file
+
+From that same directory, these are separate optional commands.
+
+```bash
+bash reproduce.sh
+```
+
+This recovers the four original inputs from the included packets, checks their hashes, applies the recorded encoder guides, encodes all three alternatives and requires the resulting four winners to match the supplied packets byte for byte. The guide list never enters the decoder.
+
+```bash
+bash sample.sh "$HOME/Desktop/K8DNZ/text/Genesis1.txt"
+```
+
+The sample command fits from the file, tries identity-based old modes, the recursive model, the group diagnostic, direct generation and the two snapshot alternatives. It writes the winning packet and recovered output into a new temporary directory, compares them externally and prints the path. It does not search the historical transform menu. The identity-only command need not match a hand-selected transformed winner.
+
+To see the changing seed work without using project data, run the following after the quick proof.
+
+```bash
+demo="$(mktemp -d "${TMPDIR:-/tmp}/k8dnz-motion.XXXXXX")"
+bin="$CARGO_TARGET_DIR/release/codec_rb"
+"$bin" motion accelerating "$demo/input"
+"$bin" factor "$demo/input" "$demo/packet"
+mkdir "$demo/clean"
+cp "$bin" "$demo/clean/decoder"
+cp "$demo/packet" "$demo/clean/packet"
+(cd "$demo/clean" && ./decoder decode packet replay)
+cmp "$demo/input" "$demo/clean/replay"
+wc -c "$demo/input" "$demo/packet"
+```
+
+Expected sizes are 4,096 and 44. The test generator supplies the input for the encoder and the external comparison. There is no call to the generator in the decoder.
+
+### Implementation identifiers
+
+| Profile or format | Meaning |
+|---|---|
+| 39 / 40 | Historical HAP on internal predictor 36 / 38 |
+| 47 / 48 and 49 / 50 | Historical MIX and SHARE |
+| 51 / 52 | Recursive model on all branches |
+| 53–56 | Partial H,A,P,L group routing, for research only |
+| 57 / 58 | Recursive model with cyclic shift and two-axis translation |
+| 59 / 60 | Matched same-slot copy control |
+| 61 / 62 | Later same-slot translation control, with full alignment for grouping |
+| K8SF 1 / 2 | First frame plus fixed or changing motion and explicit corrections |
+
+The new mode IDs are private to this kit. Only its decoder understands the new packets. The earlier decoder was used to validate the collapsed **old** transform packets. The full application has not been updated.
+
+## 14. Sources and reproducibility
+
+### Project sources
+
+| Evidence | What was checked |
+|---|---|
+| `UPDATED_BUILDPLAN(20261215-034905).MD`, sections 1 and 4–8, 12, 15 | User-described constraints, provisional geometry, fixed-v1 timing, emission vectors and period |
+| `codebundle(20261215-034913).md`, 320-file snapshot | `crates/k8dnz-core/src/vision/{recipe,dynamics,field,emission,wave_b_field}.rs`, wave inverses, M8 rank and selector paths. The experimental MSD files live separately. |
+| `NOTES3(20261215-034911).MD` | Historical fixed cycle, Triangle2 addressability, M8 representation experiments, the AFF sequence and the latest MSD handoff |
+| `Pasted text(20261215-035037).txt`, sections 0–16 and 25–34, appendices | Current authority for goals, historical gates, event semantics, seed audit, prototype hashes and experiment limits. Its carryover overlaps the end of NOTES3. It is not an independent replication. |
+| `$HOME/K8DNZ-evidence/k8-aff03b-joint.uGwYSX` | Four exact inputs, descriptor words, depth records, old compact controls and packet manifests |
+| `$HOME/K8DNZ-evidence/k8-msd03a.YiTRsh` | Archived Rust sources, checked source hashes, packet digests, selected modes and original 31,972-byte ledger |
+| `k8-msd01a.kuC5RE`, `k8-msd02d.sDQ4pl` and `k8-aff02-confirm.ONBwul` under the same evidence root | Original-word ideal audits, elementary cases and previously observed secondary panel. The MSD-01A input hashes were checked against the AFF-03B input directory. |
+| Kit `evidence/` | New corrected results, pre-experiment notes, SHA-256 manifests and actual self-contained examples. `START.md` describes the columns. |
+
+The source checkout matched the first three supplied documents in size and identifying content. The listed evidence directories supplied the actual Rust sources and packet bytes missing from the repository bundle. I checked the prior manifests and replayed the selected packets. I did not regenerate the large historical sweeps. This work uses separate research paths and preserves the prior records.
+
+### Published background
+
+These works inform the probability design. The specific K8DNZ equations, trial settings, synthetic controls and packet measurements above are project work.
+
+- [Willems, Shtarkov and Tjalkens, *The Context-Tree Weighting Method — Basic Properties* (1995)](https://doi.org/10.1109/18.382012) gives a basis for recursively combining context models. The implemented suffix model uses discounted continuation counts, without claiming the original CTW redundancy guarantee.
+- [Chen and Goodman, *An Empirical Study of Smoothing Techniques for Language Modeling* (1996)](https://aclanthology.org/P96-1041/) and [Teh, *A Hierarchical Bayesian Language Model Based on Pitman-Yor Processes* (2006)](https://aclanthology.org/P06-1124/) motivate the distinction between raw counts, discounted counts and lower-order continuation evidence.
+- [Koolen and de Rooij, *Combining Expert Advice Efficiently* (2008)](https://arxiv.org/abs/0802.2015) develops the connection between sequential expert weighting, switching and description length. The rounded implementation here is measured separately.
+
+---
+
+**Bottom line.** The strongest current general result is the recursive predictor. The most interesting observation for the original vision is that a reversible first mapping turned a file with zero exact adjacent snapshot fits into one with 2,478. The practical next experiment is to predict which mappings expose that structure on unseen data and determine when the displacement sequence itself admits a short exact law. Retain the arithmetic path wherever the law fails.
+
+
+
+### END NOTES - DECEMBER 14 2026 - 22:25 CST
+
+### BEGIN NOTES - DECEMBER 14 2026 - 22:35 CST
+
+# **K8DNZ — Evolving Seed & Frustum Snapshot Research**
+
+Yes. Your idea makes mathematical sense, and I think it deserves its own isolated experimental fork.
+
+There is an important distinction between searching for a seed that produces a favorable initial color field and discovering a **mathematical law that causes the seed itself to evolve into the correct successive color fields**.
+
+The latter is substantially more interesting. Rather than treating the seed as a static configuration, we would treat it as the initial condition of a deterministic dynamical system whose evolution describes the encoded object.
+
+Ideally, the decoder would receive:
+
+- An initial field seed.
+- An initial transformation seed.
+- A compact mathematical law governing their evolution.
+- The original object dimensions and any necessary representation parameters.
+- Minimal correction information, if necessary.
+
+The two seeds could interact, recursively transform one another, and evolve as the global clock advances without receiving additional instructions from the encoder.
+
+I also agree with returning to extremely small samples. We need to understand the mathematics behind successful seed evolution before attempting to optimize entire documents again.
+
+## **1. Where we currently stand**
+
+The latest Astra session established some important results in the MSD-04 research experiments.
+
+Previous compressed total
+
+# **31,972 B**
+
+MSD-03A
+
+New compressed total
+
+# **28,889 B**
+
+MSD-04 selected packets
+
+Total source reduction
+
+# **80.27%**
+
+146,423 original bytes
+
+Improvement over MSD-03A
+
+# **9.64%**
+
+Reduction in compressed size
+
+### **Compression results by experimental generation**
+
+Original input
+
+146,423 bytes
+
+MSD-03A
+
+31,972 bytes
+
+MSD-04 recursive
+
+29,046 bytes
+
+MSD-04 + snapshots
+
+28,889 bytes
+
+| Sample      | Original      | MSD-03A      | MSD-04 best  |
+| ----------- | ------------- | ------------ | ------------ |
+| Genesis1    | 4,201 B       | 1,132 B      | 1,059 B      |
+| Alice29     | 65,536 B      | 22,369 B     | 20,326 B     |
+| Fields.c    | 11,150 B      | 2,843 B      | 2,667 B      |
+| Kennedy.xls | 65,536 B      | 5,628 B      | 4,837 B      |
+| **Total**   | **146,423 B** | **31,972 B** | **28,889 B** |
+
+These are the corrected results, following the discovery and repair of an integer overflow in the previous research implementation. They are reported as exact lossless reconstructions on the known development samples, not yet an independently validated general compression rate.&#x20;
+
+Pasted text(20261215-042609).txt
+
+
+
+### **The result I find particularly interesting**
+
+The previous session constructed a 4,096-byte accelerating grid that could be reconstructed from a complete **44-byte artifact**, using an initial frame and a changing mathematical seed law.
+
+Synthetic accelerating-grid experiment
+
+# **4,096 B**
+
+Original object
+
+# **44 B**
+
+Complete artifact
+
+# **98.93% reduction**
+
+93.09:1 compression ratio · Exact reconstruction reported
+
+That result establishes that the elementary evolving-seed mechanism works for a particular structured family. However, the same direct generator expanded all four ordinary untransformed samples. The practical snapshot predictor delivered an incremental 157-byte improvement on Kennedy.xls.&#x20;
+
+Pasted text(20261215-042609).txt
+
+
+
+Our next objective should be to understand which properties of a real encoded image allow it to behave like the synthetic example, and whether we can systematically expose those properties through reversible transformations.
+
+## **2. Your proposal goes further than MSD-04**
+
+There are actually three different experiments we should distinguish.
+
+| Experiment                   | What evolves                       | Information supplied during reconstruction    |
+| ---------------------------- | ---------------------------------- | --------------------------------------------- |
+| Static seed                  | Initial field parameters           | Coded symbol decisions                        |
+| Adaptive seed                | Predictor and transformation state | Previously decoded symbols                    |
+| **Autonomous evolving seed** | The field itself                   | Ideally nothing beyond the initial conditions |
+
+The third experiment is what I understand you to be proposing.
+
+MSD-04 investigated movement between batches of 16 emitted color pairs. That is valuable, but it is not quite the same as reconstructing an entire evolving physical frustum field at successive ticks.
+
+I would explore both approaches independently.
+
+### **Proposed experimental architecture**
+
+Conceptual encoder-side research process. The snapshots are analyzed, not necessarily stored in the final artifact.
+
+The objective is essentially **inverse dynamical-system identification**: given the behavior we want the system to produce, discover the smallest set of initial conditions and mathematical rules capable of producing it.
+
+That is a much better-defined research problem than simply searching billions of arbitrary seeds.
+
+## **3. First map the encoded image perfectly onto the frustum**
+
+The first thing I would do is construct an encoder-side reference field that is guaranteed to generate the correct sequence of ordered color pairs.
+
+Let the original object be \\(X\\), and the reversible first-stage transformation be \\(T\\):
+
+\\[ Y=T(X) \\]
+
+Each byte of \\(Y\\) is represented by two coordinates:
+
+\\[ y_n=16a_n+c_n \\]
+
+where both coordinates belong to the integer ring modulo 16.
+
+The target field must satisfy:
+
+\\[ F^\*(0,1,t_n)=a_n \\]
+
+\\[ F^\*(1/2,1,t_n)=c_n \\]
+
+Here:
+
+- The first coordinate is the angular position.
+- The second coordinate is normalized frustum height.
+- \\(t_n\\) is the authorized emission tick.
+- \\(F^\*\\) represents the quantized color field required to produce the correct pair.
+
+Under the fixed-v1 reference schedule:
+
+\\[ t_n=256n,\quad n\geq1 \\]
+
+We can therefore derive the required colors at every valid landing without altering any of the orbital mechanics.
+
+### **But there is a mathematical opportunity here**
+
+We only constrain **two locations on the field at each authorized emission time**.
+
+The other locations on the frustum are not directly constrained by the encoded data. Unless we introduce path-dependent color accumulation, they can be assigned by a deterministic mathematical rule.
+
+This means there are potentially many different complete frustum fields that produce exactly the same data.
+
+We should not try to reproduce an arbitrarily complicated target surface merely because that was the first surface we generated. Instead, we should search for the **simplest possible field satisfying all required emission constraints**.
+
+Formally:
+
+\\[ \min\_{F\in\mathcal F} L(F) \\]
+
+subject to:
+
+\\[ \operatorname{Emit}(F,t_n)=y_n \\]
+
+where \\(L(F)\\) is the description length of the field generator.
+
+That turns the unconstrained portions of the frustum into mathematical freedom that we can exploit when designing the seed algorithm.
+
+## **4. Experiment FSE-01 — Two independently evolving seeds**
+
+I propose naming this research direction **Frustum Seed Evolution (FSE)**.
+
+The simplest experiment should use two independent state variables:
+
+\\[ S_n=(s\_{A,n},s\_{C,n}) \\]
+
+And a second seed controlling their movement:
+
+\\[ D_n=(d\_{A,n},d\_{C,n}) \\]
+
+Begin with the following recurrence:
+
+\\[ S\_{n+1}=(S_n+D_n)\bmod16 \\]
+
+\\[ D\_{n+1}=(D_n+K)\bmod16 \\]
+
+where \\(K\\) is a constant pair of acceleration parameters.
+
+The initial seed defines the field position. The second seed defines how that field changes. The acceleration law defines how the movement itself changes.
+
+The closed-form solution is:
+
+\\[ S_n= S_0+nD_0+\binom n2K \pmod{16} \\]
+
+This is useful because we do not have to brute-force the entire state space.
+
+If the data belongs to this mathematical family, the initial conditions can be recovered using finite differences:
+
+\\[ S_0=Z_0 \\]
+
+\\[ D_0=Z_1-Z_0 \\]
+
+\\[ K=Z_2-2Z_1+Z_0 \\]
+
+Here \\(Z_n\\) denotes the target pair after removing the known temporal carrier.
+
+We then independently verify the inferred law against every subsequent pair.
+
+### **An interactive example of the proposed recurrence**
+
+### **Autonomous seed evolution laboratory**
+
+All arithmetic is integer modulo 16. Change the initial conditions to observe how the generated ordered color pairs evolve.
+
+Initial seed A
+
+1
+
+Initial seed C
+
+4
+
+Movement A
+
+2
+
+Movement C
+
+3
+
+Acceleration A
+
+1
+
+Acceleration C
+
+2
+
+Evolution index
+
+n = 5
+
+0
+
+16
+
+32
+
+Current pair
+
+# **(5, 7)**
+
+Emitted byte
+
+# **0x57**
+
+Relative ticks
+
+# **1280**
+
+Generated byte sequence
+
+14 37 6C A3 FC 57
+
+Reset example
+
+This is a simplified mathematical model of the carrier-removed pair coordinates, not yet the full physical frustum implementation.
+
+I independently checked the default recurrence with integer arithmetic during this session. It produces:
+
+| Relative emission index | Seed A | Seed C | Emitted byte |
+| ----------------------- | ------ | ------ | ------------ |
+| 0                       | 1      | 4      | `14`         |
+| 1                       | 3      | 7      | `37`         |
+| 2                       | 6      | 12     | `6C`         |
+| 3                       | 10     | 3      | `A3`         |
+| 4                       | 15     | 12     | `FC`         |
+| 5                       | 5      | 7      | `57`         |
+| 6                       | 12     | 4      | `C4`         |
+| 7                       | 4      | 3      | `43`         |
+
+These six four-bit parameters require only 24 bits to describe this particular recurrence, excluding the output length, mode and packet framing.
+
+The limitation is that this simple family repeats within 32 emission steps. It is a useful calibration experiment, not a sufficient general-purpose generator.
+
+## **5. Make the seeds evolve at actual ticks**
+
+There is an important mathematical trap we need to avoid when implementing your idea.
+
+Suppose we increment a four-bit seed every physical tick:
+
+\\[ s(t+1)=s(t)+d\pmod{16} \\]
+
+The reference engine emits every 256 ticks. Consequently:
+
+\\[ s(t+256)=s(t)+256d\pmod{16}=s(t) \\]
+
+The seed could be changing constantly throughout the entire climb, yet the dots would repeatedly encounter the same seed state when they reach the upper rim.
+
+This is a sampling-alias problem.
+
+**We must design the seed evolution around the relationship between physical ticks and emission ticks.**
+
+My preferred initial solution is to use higher-resolution fixed-point states and calculate the field continuously in discrete time between authorized landings.
+
+For example, let \\(Q=2^{32}\\). A single four-bit color-coordinate step corresponds to \\(Q/16=2^{28}\\) raw phase units.
+
+Across 256 ticks, a movement of one color coordinate can therefore be divided exactly into increments of:
+
+\\[ \frac{2^{28}}{256}=2^{20} \\]
+
+This allows the seed to advance every tick while preserving the intended state at the next emission.
+
+We can generate snapshots at intermediate ticks to verify that the field follows the intended trajectory. Those snapshots do not need to be stored in the compressed artifact.
+
+The geometry remains unchanged throughout.
+
+## **6. Discover the relationship between the two seeds**
+
+Rather than always evolving the seeds independently, I would also investigate coupled seed systems.
+
+Consider:
+
+\\[ A\_{n+1}=(aA_n+bC_n+e)\bmod M \\]
+
+\\[ C\_{n+1}=(cA_n+dC_n+f)\bmod M \\]
+
+In matrix form:
+
+\\[ \mathbf S\_{n+1}=B\mathbf S_n+\mathbf k\pmod M \\]
+
+where:
+
+\\[ B= \begin{pmatrix} a&b\\\ c&d \end{pmatrix} \\]
+
+This creates a system where each seed influences the subsequent state of the other.
+
+I particularly like this direction because it is mathematically complementary to the two-dot mechanism.
+
+### **A simple coupled law**
+
+For example:
+
+\\[ A\_{n+1}=A_n+C_n\pmod{16} \\]
+
+\\[ C\_{n+1}=C_n+A\_{n+1}\pmod{16} \\]
+
+This is equivalent to:
+
+\\[ B= \begin{pmatrix} 1&1\\\ 1&2 \end{pmatrix} \\]
+
+Its determinant is exactly one, making the transformation invertible modulo 16.
+
+Instead of searching randomly for the coefficients, we can construct equations from successive observations and solve for the coefficients using modular linear algebra.
+
+For a reversible matrix transformation modulo 16, the determinant must be odd.
+
+This gives us a mathematically controlled family of interacting seeds rather than an arbitrary pseudorandom generator.
+
+I would test this family using 4-, 8-, 16- and eventually 32-bit state components. Larger states should only be retained if they provide measurable benefits.
+
+## **7. Experiment FSE-02 — Factoring entire snapshot sequences**
+
+The second experiment should extend the snapshot mechanism that Astra already implemented.
+
+Suppose each snapshot contains 16 ordered pairs after removing the known field carrier.
+
+Define:
+
+\\[ F_j[u]\in\mathbb Z\_{16}^2 \\]
+
+We can transform one snapshot into the next using:
+
+\\[ F\_{j+1}[u]= F_j[(u+r_j)\bmod16]+D_j \\]
+
+Here \\(r_j\\) rotates the positions, while \\(D_j\\) changes the two color coordinates.
+
+But rather than storing the rotation and displacement for each snapshot, we generate them recursively:
+
+\\[ r\_{j+1}=(r_j+k_r)\bmod16 \\]
+
+\\[ D\_{j+1}=(D_j+K_D)\bmod16 \\]
+
+This is the evolving snapshot seed.
+
+### **The next level: factor the transformation itself**
+
+### **Recursive snapshot transformation**
+
+Snapshot 0
+
+Shift: 0 · Offset: (0,0)
+
+Initial movement seed
+
+Snapshot 1
+
+Shift: 3 · Offset: (2,1)
+
+Movement seed evolves
+
+Snapshot 2
+
+Shift: 7 · Offset: (5,5)
+
+A compact law generates the transformation between frames. The transformation parameters do not need to be transmitted again when the law predicts them exactly.
+
+The previous report identified a particularly promising mathematical problem here: multiple seeds may produce exactly the same snapshot.
+
+I independently checked a small example using a 16-position grid containing a repeating four-position motif.
+
+| Transition | Actual shift | All valid shifts |
+| ---------- | ------------ | ---------------- |
+| 0          | 3            | 3, 7, 11, 15     |
+| 1          | 4            | 0, 4, 8, 12      |
+| 2          | 5            | 1, 5, 9, 13      |
+| 3          | 6            | 2, 6, 10, 14     |
+| 4          | 7            | 3, 7, 11, 15     |
+| 5          | 8            | 0, 4, 8, 12      |
+
+If we always select the smallest locally valid seed, we obtain:
+
+\\[ 3,0,1,2,3,0,\ldots \\]
+
+But there is another equally valid explanation:
+
+\\[ 3,4,5,6,7,8,\ldots \\]
+
+The latter follows an extremely simple evolving law modulo 16.
+
+**We could completely overlook a valid mathematical seed relationship by selecting the wrong equivalent seed at each snapshot.**
+
+Therefore, instead of immediately selecting one seed, we should preserve the set of all possible seeds for each snapshot and find the simplest trajectory through those sets.
+
+If \\(C_j\\) represents the valid seeds for snapshot transition \\(j\\), then for a constant drift \\(D\\):
+
+\\[ S_j=S_0+jD \\]
+
+An exact solution exists when:
+
+\\[ \bigcap_j(C_j-jD)\ne\varnothing \\]
+
+This is one of the strongest mathematical research directions in the Astra report that has not yet been implemented. I would prioritize it over another large brute-force seed search.
+
+## **8. Additional seed algorithms worth investigating**
+
+I would establish the following experimental families, each progressively more expressive.
+
+| ID     | Seed family                           | Research priority |
+| ------ | ------------------------------------- | ----------------- |
+| FSE-01 | Modular finite differences            | Very high         |
+| FSE-02 | Recursive snapshot transformations    | Very high         |
+| FSE-03 | Ambiguous-seed intersection solver    | Very high         |
+| FSE-04 | Coupled matrix seed evolution         | High              |
+| FSE-05 | Interleaved modular recurrences       | High              |
+| FSE-06 | Common/differential field seeds       | High              |
+| FSE-07 | Multiresolution seed decomposition    | High              |
+| FSE-08 | Modular polynomial recurrence         | Medium            |
+| FSE-09 | Finite-field linear recurrence        | Medium            |
+| FSE-10 | Chinese remainder decomposition       | Exploratory       |
+| FSE-11 | Reversible cellular evolution         | Exploratory       |
+| FSE-12 | Recursive law plus sparse innovations | Very high         |
+
+### **FSE-05 — Interleaved seed evolution**
+
+This may prove more useful on real data than one enormous recurrence.
+
+Instead of forcing a single seed to describe all emitted pairs, divide the representation into interleaved sequences:
+
+\\[ Z\_{r,j}=Z\_{r+jL} \\]
+
+where \\(L\\) is a small number of lanes.
+
+Each lane can have its own initial condition while sharing the same mathematical evolution law.
+
+For example:
+
+\\[ Z\_{r,j}=S_r+jD \pmod{16} \\]
+
+The initial conditions vary by lane, but the transformation is shared.
+
+This could be particularly effective for repeating records, structured binary formats, images and tabular data.
+
+It also connects directly to the promising spreadsheet permutation result from the previous session.
+
+### **FSE-06 — Common and differential seeds**
+
+The existing WaveB implementation already contains common and differential phase components. At opposite endpoints, its triangle term has opposite signs.
+
+We could use:
+
+\\[ P_A=U+V \\]
+
+\\[ P_C=U-V \\]
+
+where \\(U\\) represents the shared field motion and \\(V\\) represents the differential motion.
+
+Then:
+
+\\[ U=\frac{P_A+P_C}{2} \\]
+
+\\[ V=\frac{P_A-P_C}{2} \\]
+
+These components might have considerably simpler evolutionary behavior than the original two coordinates.
+
+Division by two is not universally invertible modulo 16, so we should perform this decomposition using widened fixed-point phase units or explicitly preserve the missing branch information.
+
+This is an opportunity to reuse the actual physical field mathematics rather than inventing a completely disconnected prediction mechanism.
+
+### **FSE-07 — Multiresolution seed decomposition**
+
+Another idea is to divide the field into several levels of precision:
+
+### **Hierarchical color-field seeds**
+
+**2 × 2 field**
+
+Coarse field structure
+
+Base seed
+
+**4 × 4 field**
+
+Secondary regional structure
+
+Refinement seed
+
+**8 × 8 field**
+
+Finer local variation
+
+Additional refinement
+
+**16 × 16 field**
+
+Full pair-coordinate resolution
+
+Final corrections if needed
+
+Rather than solving the full-resolution field simultaneously, we first solve a coarse modular field and then solve the remaining refinements.
+
+The bit-plane decomposition can be expressed as:
+
+\\[ x=b_0+2b_1+4b_2+8b_3 \\]
+
+Each layer may have different temporal structure.
+
+Some high-order planes might be highly predictable, while other planes require additional coding. However, we must account for dependencies between the planes and avoid assuming that residues modulo 2, 4, 8 and 16 contain independent information.
+
+### **FSE-09 — Linear recurrence over a finite field**
+
+We should also investigate whether some encoded streams can be expressed as:
+
+\\[ x_n=c_1x\_{n-1}+\cdots+c_kx\_{n-k} \\]
+
+over a suitable finite field.
+
+The Berlekamp–Massey algorithm is particularly relevant because it can discover the shortest linear recurrence producing a given finite sequence over a field.
+
+We could experiment over binary bit planes or \\(GF(2^8)\\).
+
+It is important not to apply the standard finite-field algorithm directly to arithmetic modulo 16, which is a ring rather than a field.
+
+The critical measurement is the recurrence order. If the required number of coefficients grows nearly as quickly as the source, the experiment has not discovered a useful compression law.
+
+### **FSE-12 — Recursion plus sparse innovations**
+
+This is probably the most practical long-term architecture.
+
+Define:
+
+\\[ S\_{n+1}=f(S_n,D_n)+E_n \\]
+
+\\[ D\_{n+1}=g(S_n,D_n) \\]
+
+where \\(E_n\\) represents an innovation that is zero whenever the mathematical generator predicts correctly.
+
+The ideal case is:
+
+\\[ E_n=0\quad\forall n \\]
+
+But even if that is impossible for a particular real object, an accurately evolving seed system could make the innovations sparse or highly predictable.
+
+We can then use the existing recursive probability coder for the remaining uncertainty.
+
+That would allow us to retain the genuinely successful parts of MSD-04 while pursuing the more ambitious autonomous seed mechanism.
+
+## **9. Returning to small samples — preliminary experiment**
+
+I agree completely with your proposed research methodology. The small elementary patterns were particularly informative in the earlier sessions.
+
+I performed a small additional integer-arithmetic check on eight 64-byte repeated patterns during this session.
+
+I tested whether their two nibble coordinates could be reconstructed exactly using constant, linear or quadratic modular evolution without any correction information.
+
+| Repeating pattern | Shortest motif | Exact polynomial law found |
+| ----------------- | -------------- | -------------------------- |
+| `A`               | 1 byte         | Constant                   |
+| `AB`              | 2 bytes        | None through degree 2      |
+| `AR`              | 2 bytes        | None through degree 2      |
+| `ABQ`             | 3 bytes        | None through degree 2      |
+| `ABQR`            | 4 bytes        | None through degree 2      |
+| `AQBR`            | 4 bytes        | None through degree 2      |
+| `ABCD`            | 4 bytes        | None through degree 2      |
+| `AEIM`            | 4 bytes        | Linear                     |
+
+The `AEIM` result is particularly instructive.
+
+| Character | Hex  | A coordinate | C coordinate |
+| --------- | ---- | ------------ | ------------ |
+| A         | `41` | 4            | 1            |
+| E         | `45` | 4            | 5            |
+| I         | `49` | 4            | 9            |
+| M         | `4D` | 4            | 13           |
+
+The entire repeating sequence can be generated using:
+
+\\[ A_n=4 \\]
+
+\\[ C_n=(1+4n)\bmod16 \\]
+
+The initial coordinates require eight bits. The displacement requires another eight bits if represented directly.
+
+By contrast, something as elementary as repeating `AB` does not satisfy the same low-degree modular recurrence.
+
+**This demonstrates why the relationship between the first-stage representation and the seed law matters so much.**
+
+A simple source pattern may look mathematically complicated in one coordinate system and extremely simple in another.
+
+The research question is whether we can systematically discover that favorable coordinate system.
+
+## **10. First-stage transformation search**
+
+I do not think we should independently optimize the image transformation and then independently optimize the seed.
+
+We should optimize them jointly.
+
+Let:
+
+\\[ Z=T_w(X) \\]
+
+where \\(w\\) describes the first-stage transformation.
+
+Let:
+
+\\[ \widehat Z=G_s(N) \\]
+
+where \\(s\\) describes the evolving seed system.
+
+Our objective is:
+
+\\[ \boxed{ J(w,s)= L(w)+L(s)+L(E)+L\_{\rm framing} } \\]
+
+where \\(E\\) represents whatever information is still required to reconstruct \\(Z\\) exactly.
+
+This is our mathematical definition of the best seed and representation combination.
+
+### **Experimental seed budget calculator**
+
+Source bytes
+
+Correction bytes
+
+Framing and integrity bytes
+
+Seed budget
+
+**32 bits**
+
+8
+
+64
+
+128
+
+256
+
+Transformation budget
+
+**16 bits**
+
+Complete hypothetical artifact
+
+# **39 B**
+
+Source reduction
+
+# **84.77%**
+
+This is a theoretical byte budget, not a measured compression benchmark.
+
+A longer seed is completely acceptable if it eliminates more information than it costs to store.
+
+The latest research estimated that finer or wider coefficients in the existing static field-seed family would potentially save only about 18 bytes across the four development inputs before additional signaling costs. That suggests we should invest our research primarily in **new seed structures**, not simply greater coefficient precision.&#x20;
+
+Pasted text(20261215-042609).txt
+
+
+
+## **11. The next experimental panel**
+
+I would keep the first round deliberately small.
+
+| Sample | Size  | Expected mathematical property             |
+| ------ | ----- | ------------------------------------------ |
+| S01    | 64 B  | Constant pair                              |
+| S02    | 64 B  | Alternating pair                           |
+| S03    | 64 B  | Modular linear ramp                        |
+| S04    | 64 B  | Modular acceleration                       |
+| S05    | 64 B  | Coupled seed evolution                     |
+| S06    | 128 B | Repeating snapshot                         |
+| S07    | 128 B | Changing snapshot displacement             |
+| S08    | 256 B | Same data distribution, different ordering |
+| S09    | 256 B | Predictable sequence with one disturbance  |
+| S10    | 256 B | Unpredictable control                      |
+| S11    | 100 B | Genesis1 prefix                            |
+
+We should start with samples where we can predict the mathematical results before running the solver.
+
+The progression I recommend is:
+
+We do not need hundreds of tests, massive logs or extensive sweeps at this stage. We need a few mathematically discriminating experiments that tell us why a seed law succeeds or fails.
+
+## **12. Implementation structure**
+
+I propose a new experimental branch:
+
+`experiment/frustum-seed-evolution`
+
+It should originate from the existing `vision/fixed-frustum-v1` branch, preserving the existing implementation and historical evidence.
+
+The eventual module structure should be small:
+
+```
+crates/k8dnz-core/src/vision/
+    seed_evolution/
+        mod.rs
+        state.rs
+        recurrence.rs
+        snapshot.rs
+        inverse.rs
+        transform.rs
+        metrics.rs
+
+crates/k8dnz-core/examples/
+    vision_seed_evolution.rs
+
+crates/k8dnz-cli/src/bin/
+    vision_seed.rs
+
+docs/
+    vision-seed-evolution/
+        RESEARCH.md
+        RESULTS.md
+```
+
+Initially, however, I would only implement `recurrence.rs`, `inverse.rs` and the example executable.
+
+The remaining modules should be added as the experiments justify them.
+
+### **First implementation sequence**
+
+| Stage | Task                                   | Acceptance requirement               |
+| ----- | -------------------------------------- | ------------------------------------ |
+| 1     | Construct perfect target pair sequence | Every source byte recovered          |
+| 2     | Remove known temporal carrier          | Exact inverse                        |
+| 3     | Fit constant and linear evolution      | Closed-form solution                 |
+| 4     | Fit quadratic evolution                | Exact finite-difference verification |
+| 5     | Fit coupled recurrence                 | Recover valid coefficients           |
+| 6     | Fit snapshot displacement              | Preserve all valid seeds             |
+| 7     | Solve global seed trajectory           | No stored per-frame seed tape        |
+| 8     | Generate tick-level field              | Correct legal rim emissions          |
+| 9     | Encode unresolved innovations          | Complete byte accounting             |
+| 10    | Compare against MSD-04                 | Exact replay and smaller packets     |
+
+Keep ARK, ApexTrace, Merkle and unrelated timemap experiments parked.
+
+## **13. Research principles we must retain**
+
+There are several things I would be extremely careful about as we proceed.
+
+A deterministic evolving seed can generate an extraordinarily long stream, but a fixed 32-bit seed and fixed decoder can describe at most \\(2^{32}\\) different streams of a specified length. Recursion does not remove that limitation by itself.
+
+The opportunity is to discover families of useful data that admit unusually short mathematical descriptions, and to build general reversible transformations that expose those descriptions.
+
+We must also distinguish:
+
+- A target field fitted using the original data.
+- A field generated using only initial seeds and a law.
+- A causal field predictor that learns from previously recovered data.
+- A field that receives coded corrections.
+
+All four are legitimate research tools, but their compression claims are different.
+
+In particular, the MSD-04 research bridge realizes a selected symbol through a target-dependent color correction. That verifies the color mapping, but it does not independently predict the symbol. Our autonomous branch should explicitly test the stronger condition.
+
+## **14. Priorities for the next session**
+
+### **FSE research checklist**
+
+Suggested execution order
+
+0 of 12 completed
+
+0%
+
+Preserve MSD-04 and its verified packets
+
+Create isolated FSE research workspace
+
+Implement modular finite-difference solver
+
+Test 64-byte elementary patterns
+
+Implement coupled two-seed recurrence
+
+Implement ambiguous snapshot seed solver
+
+Compare identity and reversible first-stage mappings
+
+Generate tick-level physical field snapshots
+
+Verify autonomous ordered color-pair replay
+
+Measure complete artifact size
+
+Test first 100 bytes of Genesis1
+
+Integrate only successful laws into MSD-04
+
+### **Current session limitations**
+
+I reviewed the latest research report, relevant sections of the extensive carryover notes, the updated build plan and the current codebundle. I also independently checked the modular recurrence, ambiguous snapshot shift example and elementary pattern results using Bash integer arithmetic.
+
+The actual MSD-04 research ZIP and original benchmark files were not among the supplied attachments, and a Rust compiler was unavailable in this execution environment. Consequently, I have not independently reproduced the previous packet benchmarks, compiled a new Rust implementation or modified your repository. FSE is a proposed experimental designation, not an existing branch.
+
+No existing source or evidence was changed.
+
+## **15. My overall assessment**
+
+I believe the three most promising avenues at this point are:
+
+| Priority | Research direction                    | Potential contribution                                     |
+| -------- | ------------------------------------- | ---------------------------------------------------------- |
+| 1        | Joint image and seed-law optimization | Expose mathematical regularity                             |
+| 2        | Autonomous recursive seed evolution   | Eliminate stored transformation information where possible |
+| 3        | Global snapshot seed factoring        | Find compact laws hidden by locally ambiguous seeds        |
+
+I would continue improving MSD-04, but I would not allow its success as a probability coder to distract us from the more fundamental mathematical research you want to undertake.
+
+Your proposal gives us an opportunity to explore K8DNZ as an **inverse dynamical-system codec**: a system that attempts to discover the initial conditions and evolutionary laws necessary for a fixed geometric mechanism to reproduce a structured data object.
+
+Whether that delivers significant additional compression on ordinary data remains an open question.
+
+But we now have a precise way to investigate it, and the previous 44-byte accelerating-grid experiment gives us a verified positive control to build upon.
+
+**Start with two seeds, a few modular equations, and 64 bytes. Discover the law before scaling the algorithm.**
+
+### END NOTES - DECEMBER 14 2026 - 22:35 CST
+
+### BEGIN NOTES - DECEMBER 14 2026 - 23:35 CST
+
+>COMMENTS REGARDING NEW EXPERIMENTAL APPROACH: 
+
+# **K8DNZ — The reversible frustum hypothesis**
+
+I understand what you're proposing, and it represents a fundamentally different approach from our recent seed research.
+
+Previously, we were trying to discover a mathematical law that could **generate the required sequence of color pairs**.
+
+What you are now proposing is that the frustum itself becomes a **reversible mathematical object whose final configuration contains the history of its transformations.**
+
+We would begin at a known solved state, encode data through successive transformations of the color field, and then reconstruct the data by mathematically returning the field to its original state.
+
+The final configuration would effectively become the seed.
+
+There is established mathematics closely related to this idea, including group theory, reversible computation, permutation ranking and asymmetric numeral systems. But there is one particularly important mathematical distinction we must understand before designing our version.
+
+**Solving a scrambled object is not necessarily the same as recovering the exact history of how it became scrambled.**
+
+If we can design our frustum to guarantee the latter, your proposed mechanism is mathematically viable as a lossless encoding architecture.
+
+## **1. Returning to your original vision**
+
+We would retain the original physical mechanism:
+
+- Circles A, B and C and the stationary frustum.
+- The two dots orbiting in opposite directions before simultaneous alignment.
+- Their perfectly synchronized ascent on opposite sides of the frustum.
+- The continually evolving color field.
+- The paired color emission upon reaching the upper centerline.
+
+The new component would be the mathematical behavior of the color field itself.
+
+Conceptual representation of your proposal. The field evolves from a known epoch configuration into a final state, which is then mathematically unwound during decoding.
+
+Instead of treating the changing frustum colors solely as a prediction mechanism, we would investigate treating the entire color map as a structured, reversible information state.
+
+That would make the frustum an active part of the encoding mathematics.
+
+## **2. What a Rubik's Cube teaches us mathematically**
+
+A computer can indeed examine the complete configuration of a scrambled Rubik's Cube and calculate a sequence of movements that returns it to its solved state.
+
+A standard Rubik's Cube has exactly:
+
+\\[ 43,252,003,274,489,856,000 \\]
+
+reachable configurations. Researchers have also established that every configuration can be solved in 20 face turns or fewer, counting half-turns as single moves.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://oeis.org\&sz=32)
+
+OEIS+1
+
+
+
+However, an ordinary cube cannot necessarily tell us the exact sequence used to scramble it. Looking at only one face would provide even less information.
+
+For example, rotating the upper face and then the lower face produces the same configuration as rotating the lower face and then the upper face.
+
+This is a mathematical collision. A conventional cube solver cannot determine which of these two histories actually occurred.
+
+Mathematically, these operations commute:
+
+\\[ UD=DU \\]
+
+There are also transformations that cancel one another:
+
+\\[ RR^{-1}=I \\]
+
+And transformations that eventually return to the starting configuration:
+
+\\[ R^4=I \\]
+
+These properties make the Rubik's Cube solvable, but they prevent it from uniquely retaining arbitrary transformation histories.
+
+**We do not necessarily want to reproduce an ordinary Rubik's Cube. We want to design a mathematical equivalent that preserves the order of its transformations.**
+
+We have the freedom to invent the rules of our particular puzzle.
+
+## **3. The K8DNZ reversible field**
+
+Let us define:
+
+\\[ S_0=\text{solved epoch state} \\]
+
+Let each source symbol \\(d_t\\) select a mathematical transformation \\(T\_{d_t}\\).
+
+The field evolves according to:
+
+\\[ \boxed{S\_{t+1}=T\_{d_t}(S_t)} \\]
+
+After \\(N\\) transformations:
+
+\\[ S_N= T\_{d\_{N-1}}\circ\cdots\circ T\_{d_1}\circ T\_{d_0}(S_0) \\]
+
+We retain only \\(S_N\\), represented by the final field seed, together with any required length and law parameters.
+
+During reconstruction, we need a mathematical inverse that simultaneously identifies the previous state and the transformation that occurred:
+
+\\[ \boxed{ D(S\_{t+1},t)=(S_t,d_t) } \\]
+
+That second equation is the key to your entire hypothesis.
+
+It is not enough for each transformation to be individually reversible when we already know which transformation occurred. The final state must reveal **which transformation occurred in the first place**.
+
+If that condition holds at every step, the entire history can be recovered by induction.
+
+### **Desired reversible state topology**
+
+Every final state corresponds to exactly one path back to the epoch. This is the property we want our mathematical frustum to exhibit.
+
+Unlike an ordinary cube graph, our reachable configurations must form a structure with uniquely identifiable histories over the intended encoding interval.
+
+## **4. Your intuition about the maximum number of ticks is correct**
+
+This is where the mathematics becomes particularly interesting.
+
+Suppose our frustum has \\(M\\) distinguishable configurations and each independent transformation represents one of \\(B\\) possible data symbols.
+
+After \\(N\\) transformations, there are:
+
+\\[ B^N \\]
+
+possible histories.
+
+For every history to have a unique final configuration, we necessarily require:
+
+\\[ B^N\leq M \\]
+
+Therefore:
+
+\\[ \boxed{ N\_{\max}\leq \left\lfloor\frac{\log_2 M}{\log_2 B}\right\rfloor } \\]
+
+This gives us a mathematical upper bound on your proposed **lossless epoch length**.
+
+If the frustum has enough distinguishable configurations, it can retain longer histories. If we exceed its capacity, different histories must eventually collide.
+
+However, poorly designed transformations can produce collisions much earlier than this theoretical limit.
+
+### **Reversible frustum capacity laboratory**
+
+Information capacity of the final state
+
+32 bits
+
+64 bits
+
+128 bits
+
+256 bits
+
+Possible symbols per transformation
+
+2
+
+16
+
+256
+
+Maximum unrestricted transformations
+
+# **8**
+
+Possible final configurations
+
+# \\(2^{64}\\)
+
+State storage
+
+# **8 bytes**
+
+Ticks at one transformation per emission
+
+# **2,048**
+
+Theoretical upper bounds for arbitrary input histories of known length, assuming collision-free transformations. Uses our fixed-v1 reference cycle of 256 ticks per emission.
+
+The distinction between ticks and independent information-bearing transformations matters. If 256 deterministic ticks occur between emissions, those ticks do not independently consume information capacity.
+
+### **A real Rubik's Cube as an example**
+
+Despite having over 43 quintillion configurations, a conventional Rubik's Cube represents only approximately:
+
+\\[ \log_2 M=65.23\text{ bits} \\]
+
+That is enough capacity for eight arbitrary bytes in principle, provided we construct a collision-free mapping between those bytes and cube configurations.
+
+The enormous number of possible configurations is useful, but we must measure its logarithm to determine how much information it can actually contain.
+
+## **5. How much capacity could our frustum possess?**
+
+Unlike a physical Rubik's Cube, we are not restricted to a particular number of rows, columns, colors or transformations.
+
+Suppose we represent the frustum as a mathematical grid containing \\(m\\) cells and each cell has \\(q\\) possible color values.
+
+If all configurations are available:
+
+\\[ M=q^m \\]
+
+But if we only rearrange existing colors without changing their quantities, the number of configurations is instead:
+
+\\[ \boxed{ M=\frac{m!}{n_1!n_2!\cdots n_q!} } \\]
+
+Where \\(n_i\\) is the number of cells of each color.
+
+| Frustum configuration                          | Maximum information capacity |
+| ---------------------------------------------- | ---------------------------- |
+| 16 cells, all blue                             | 0 bits                       |
+| 16 cells, four equally represented colors      | 25.91 bits                   |
+| 16 individually distinguishable cells          | 44.25 bits                   |
+| 64 cells, four equally represented colors      | 118.99 bits                  |
+| 64 independent cells, 16 possible colors each  | 256 bits                     |
+| 256 independent cells, 16 possible colors each | 1,024 bits                   |
+
+These are configuration-space capacities, not measured compression rates. Particular movement rules may reach fewer configurations.
+
+### **An important modification to your blue epoch idea**
+
+If every cell starts blue and we only rotate rows, every cell will remain blue forever.
+
+But we can solve this in either of two ways.
+
+**Structured solved epoch**
+
+Begin with a known multicolor arrangement and reversibly permute its rows, rings and cells.
+
+**Uniform blue epoch**
+
+Begin with all cells at numerical zero and permit reversible mathematical changes to their colors.
+
+I prefer the second approach for the initial experiment because it is closer to what you described and gives us greater mathematical expressiveness.
+
+For example, we could combine rotations with modular color transformations:
+
+\\[ c'=(c+k)\bmod16 \\]
+
+With the corresponding inverse:
+
+\\[ c=(c'-k)\bmod16 \\]
+
+Blue would represent the zero state. The remaining 15 colors would represent other modular values.
+
+This permits a solid blue frustum to evolve into a complicated arrangement without requiring additional physical objects or changes to the frustum geometry.
+
+The remaining challenge is deriving \\(k\\) from the final state during reversal, rather than storing every \\(k\\) separately.
+
+# **6. A mathematical construction that guarantees your idea works**
+
+Before attempting an elaborate multidimensional system, consider an extremely simple mathematical field.
+
+Start with:
+
+\\[ S_0=0 \\]
+
+For each incoming symbol \\(d_t\\), define:
+
+\\[ \boxed{S\_{t+1}=B S_t+d_t} \\]
+
+Where \\(0\leq d_t\<B\\).
+
+The inverse is:
+
+\\[ \boxed{ d_t=S\_{t+1}\bmod B } \\]
+
+\\[ \boxed{ S_t=\left\lfloor\frac{S\_{t+1}}{B}\right\rfloor } \\]
+
+Notice what has happened.
+
+The final state alone can identify the last transformation, reverse it and recover the preceding state. Given the original symbol count, we can repeat this until the entire history has been recovered.
+
+Consider four hexadecimal symbols: `A`, `3`, `7`, `C`.
+
+### **Interactive reverse-epoch demonstration**
+
+Four data symbols encoded into one mathematical state using base 16.
+
+# **A**
+
+# **3**
+
+# **7**
+
+# **C**
+
+Current mathematical state
+
+# **41,852**
+
+4 transformations remain
+
+&#x20;Reverse one tickForward&#x20;
+
+Recovered symbols, newest first
+
+### **·**
+
+### **·**
+
+### **·**
+
+### **·**
+
+Restore final scrambled stateThis proves reversible history recovery. It does not yet provide compression because all symbols receive equal mathematical capacity.
+
+This is essentially the mathematical foundation of your idea in its simplest form.
+
+We can even make the forward transformations modular:
+
+\\[ S\_{t+1}=(B S_t+d_t)\bmod M \\]
+
+If \\(B\\) and \\(M\\) are coprime, each symbol-specific transformation is a permutation of the \\(M\\) possible states.
+
+By restricting reachable states to an appropriate collision-free range, we can recover the symbol and preceding state exactly. Once we exceed that range, modular wraparound may introduce ambiguity.
+
+This gives us a direct mathematical mechanism for implementing the finite lossless epoch you envisioned.
+
+**The outstanding question is how to make these transformations compress information rather than merely rearrange it.**
+
+# **7. The most remarkable mathematical connection: Asymmetric Numeral Systems**
+
+While researching your idea, I identified an established mathematical construction that is remarkably close to what you are describing.
+
+It is called **Asymmetric Numeral Systems (ANS)**, introduced by mathematician Jarek Duda.
+
+ANS represents an evolving sequence using a single integer state. The state changes mathematically as symbols are encoded, and the process is reversed during decoding to recover the symbols in reverse order. Unlike ordinary positional number systems, different symbols can consume different amounts of information capacity.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://arxiv.org\&sz=32)
+
+arxiv.org+1
+
+
+
+This is particularly relevant to K8DNZ because the operations involve precisely the kinds of mathematics you have been suggesting: multiplication, division, factoring information into regions and modular arithmetic.
+
+## **The mathematical formula**
+
+Let:
+
+- \\(x\\) be the current mathematical state.
+- \\(f_s\\) be the frequency weight assigned to symbol \\(s\\).
+- \\(M\\) be the sum of all frequency weights.
+- \\(c_s\\) be the cumulative frequency offset for symbol \\(s\\).
+
+The encoding operation is:
+
+\\[ \boxed{ x'= M\left\lfloor\frac{x}{f_s}\right\rfloor +c_s+(x\bmod f_s) } \\]
+
+To reverse it, calculate:
+
+\\[ r=x'\bmod M \\]
+
+Identify the unique symbol satisfying:
+
+\\[ c_s\leq r\<c_s+f_s \\]
+
+Then reconstruct the previous state:
+
+\\[ \boxed{ x= f_s\left\lfloor\frac{x'}{M}\right\rfloor +r-c_s } \\]
+
+These are the range ANS equations.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://arxiv.org\&sz=32)
+
+arxiv.org+1
+
+
+
+What interests me here is not simply adopting an existing entropy coder. It is understanding how this mathematical principle could be embodied within our reversible frustum.
+
+The final color configuration could represent the final mathematical state. Reversing the field would recover the last emitted pair and restore the previous mathematical configuration.
+
+## **A small example**
+
+Suppose our alphabet contains two symbols, A and B.
+
+A occurs frequently, while B occurs infrequently. We assign:
+
+\\[ f_A=3,\qquad f_B=1,\qquad M=4 \\]
+
+Starting with \\(x_0=1\\), we can encode the sequence `AAAABAAA` as follows:
+
+| Transformation | Symbol | Mathematical state |
+| -------------- | ------ | ------------------ |
+| Epoch          | —      | 1                  |
+| 1              | A      | 1                  |
+| 2              | A      | 1                  |
+| 3              | A      | 1                  |
+| 4              | A      | 1                  |
+| 5              | B      | 7                  |
+| 6              | A      | 9                  |
+| 7              | A      | 12                 |
+| 8              | A      | **16**             |
+
+The final state is simply the integer 16.
+
+Given the shared mathematical law and the known sequence length, we can reverse it and reconstruct all eight symbols.
+
+The final integer requires five binary bits, whereas eight unrestricted binary symbols require eight bits. This example excludes model and length storage costs.
+
+**This establishes that the general mathematical concept behind your idea can provide compression, not merely reversible scrambling.**
+
+The construction itself is established mathematics. The research question for us would be whether the K8DNZ field representation and its geometry can expose additional structure that enables more efficient state evolution.
+
+# **8. An even more interesting direction: counting possible histories**
+
+There is another mathematical approach that might be particularly complementary to your idea.
+
+Suppose we know an epoch contains 64 transformations, but not every transformation occurs equally frequently.
+
+For example:
+
+- 56 transformations of type A.
+- 8 transformations of type B.
+
+The number of distinct arrangements is:
+
+\\[ M=\binom{64}{8} \\]
+
+Rather than requiring 64 bits to describe every transformation individually, we need only enough information to identify the particular arrangement among those possibilities.
+
+\\[ \left\lceil\log_2\binom{64}{8}\right\rceil =33\text{ bits} \\]
+
+This excludes the cost of communicating the transformation counts.
+
+We can generalize this to multiple transformation types:
+
+\\[ M(\mathbf c)=\frac{N!}{\prod_s c_s!} \\]
+
+Now comes the interesting part.
+
+The number of histories whose final transformation was \\(s\\) is:
+
+\\[ \boxed{ M(\mathbf c-\mathbf e_s) = \frac{c_s}{N}M(\mathbf c) } \\]
+
+We can mathematically divide the possible final states into regions according to their final transformation.
+
+During reversal, we identify which region contains our state, recover the transformation, subtract its contribution and reduce the remaining transformation count.
+
+This can be repeated until the epoch is solved.
+
+It is an exact combinatorial method for unwinding a transformation history.
+
+### **Combinatorial epoch laboratory**
+
+64 transformations consisting of two possible types.
+
+Number of type-B transformations
+
+**8**
+
+Type A: 56
+
+Type B: 8
+
+Unrestricted history
+
+# **64 bits**
+
+Rank of constrained history
+
+# **33 bits**
+
+Potential payload reduction
+
+# **48.44%**
+
+Information removed
+
+# **31 bits**
+
+All permitted histories can be recovered exactly. Counts, framing and other required parameters must also be included in the real packet size.
+
+Imagine extending this beyond two transformations to the two-dimensional modular color space of our frustum.
+
+The greater the mathematical constraints we can discover on the transformations, the smaller the space of possible histories becomes.
+
+That is where actual compression becomes possible.
+
+# **9. How I would design our mathematical Rubik's frustum**
+
+I would investigate representing the surface as a cylindrical grid of modular colors. The circumference wraps around, while the vertical coordinate corresponds to the height of the frustum.
+
+### **Proposed reversible frustum operations**
+
+**Horizontal ring rotation**
+
+Shift a ring around the circumference modulo its width.
+
+**Vertical coupled transformation**
+
+Mathematically couple neighboring rings without losing their previous values.
+
+**Modular color transformation**
+
+Change numerical color values through reversible arithmetic.
+
+Let the state of each ring be a vector of color values:
+
+\\[ R_j=(c\_{j,0},c\_{j,1},\ldots,c\_{j,w-1}) \\]
+
+All arithmetic can occur in a modular integer ring such as \\(\mathbb Z\_{16}\\).
+
+We could construct coupled transformations such as:
+
+\\[ \begin{aligned} A'&=A+kC\pmod{16}\\\ C'&=C+lA'\pmod{16} \end{aligned} \\]
+
+These equations have an exact inverse:
+
+\\[ \begin{aligned} C&=C'-lA'\pmod{16}\\\ A&=A'-kC\pmod{16} \end{aligned} \\]
+
+The order matters. We reverse the second operation before reversing the first.
+
+We could compose these operations with cyclic rotations, modular permutations and other integer transformations to create complicated field configurations from simple rules.
+
+However, these operations alone do not guarantee that the coefficients \\(k,l\\) can be recovered from the final configuration. We would need a state-space design that makes their selection uniquely identifiable.
+
+That is the mathematical property I would make central to the new architecture.
+
+# **10. A mathematical collision horizon**
+
+I believe we should formally introduce a research measurement called the **collision horizon**.
+
+Let \\(\mathcal R_t\\) represent every configuration reachable from the solved epoch after exactly \\(t\\) information-bearing transformations.
+
+For an alphabet of size \\(B\\), we require:
+
+\\[ |\mathcal R_t|=B^t \\]
+
+We can define the maximum guaranteed collision-free interval as:
+
+\\[ \boxed{ H=\max\\{n:\ |\mathcal R_t|=B^t \text{ for every }0\leq t\leq n\\} } \\]
+
+For example:
+
+### **Illustrative collision horizon**
+
+Four possible transformations at each step, with a hypothetical field limited to 100 distinguishable states.
+
+Transformation 0
+
+1 histories
+
+Transformation 1
+
+4 histories
+
+Transformation 2
+
+16 histories
+
+Transformation 3
+
+64 histories
+
+Transformation 4
+
+256 histories
+
+Transformation 5
+
+1,024 histories
+
+Maximum possible collision-free horizon
+
+**3 transformations**
+
+The fourth transformation must introduce collisions for unrestricted histories. A poorly designed transformation family could collide sooner.
+
+This is directly related to what you said about only being able to operate for a certain number of ticks before the process becomes lossy.
+
+We could design an epoch system that never exceeds its proven capacity.
+
+Once an epoch approaches its limit, we retain its final state and begin another solved epoch. The decoder independently reverses each one.
+
+Any epoch lengths, boundaries and seed parameters necessary for reconstruction must be included in the compressed representation.
+
+We could also investigate variable-length epochs. An object with highly predictable transformations could occupy a relatively small mathematical state over many ticks, whereas an unpredictable object would consume the available state capacity more rapidly.
+
+## **11. Could we achieve significant compression this way?**
+
+I believe there is a viable research opportunity, but we must distinguish three possibilities.
+
+| Architecture                                            | Lossless?                       | Compression potential         |
+| ------------------------------------------------------- | ------------------------------- | ----------------------------- |
+| Ordinary Rubik's Cube scrambling                        | Not for arbitrary histories     | Ambiguous reversal            |
+| Collision-free reversible field                         | Yes, within its proven capacity | Not automatically             |
+| Reversible field exploiting mathematical constraints    | Yes, if correctly constructed   | Genuine compression potential |
+| Fixed-size state encoding unlimited arbitrary histories | No                              | Mathematically impossible     |
+
+The fundamental rule is that an arbitrary 32-bit final seed can distinguish no more than \\(2^{32}\\) histories.
+
+However, if the source possesses structure, the number of plausible histories may be considerably smaller than the number of unrestricted histories.
+
+For a mathematical model assigning probabilities to the transformations, the relevant information quantity becomes approximately:
+
+\\[ L\approx-\sum\_{t=1}^{N} \log_2 P(d_t\mid S\_{t-1}) \\]
+
+Rather than simply:
+
+\\[ L=N\log_2 B \\]
+
+This is why the choice of mathematical transformations is so important.
+
+We want predictable transformations to consume very little additional state capacity, while unpredictable transformations consume more.
+
+A further design requirement is that the probability model must be available during backward decoding. We cannot condition a reverse transformation on an earlier symbol that has not yet been reconstructed. We would need reverse-causal mathematics, a fixed shared model, or compact model parameters.
+
+The challenge is designing a field where these relationships arise naturally from the mathematical representation of the data.
+
+# **12. Connecting the final state to the original color emissions**
+
+There is one more essential component if we want to remain faithful to your original vision.
+
+The two emitted colors should not simply be decorative representations of a separate compression algorithm.
+
+They should be derived from the reversible mathematical field itself.
+
+We can represent each byte as two modular coordinates:
+
+\\[ d=16a+c \\]
+
+Where:
+
+\\[ a,c\in\\{0,\ldots,15\\} \\]
+
+For each emission, we want the mathematical field to satisfy:
+
+\\[ F(0,1,t_n)=P(a_n) \\]
+
+\\[ F(1/2,1,t_n)=P(c_n) \\]
+
+Here \\(P\\) maps our modular values to the selected color palette, and height 1 represents the upper rim.
+
+In our fixed-v1 reference timing:
+
+\\[ t_n=256n \\]
+
+Now the reversal operation must satisfy both:
+
+\\[ D(S_n,n)=(S\_{n-1},d_n) \\]
+
+and:
+
+\\[ E(S_n,t_n)=d_n \\]
+
+Where \\(E\\) represents the actual color emission mechanism.
+
+This would establish a direct mathematical relationship between:
+
+- The evolving field configuration.
+- The transformations that occurred.
+- The original data.
+- The legal physical color emissions.
+
+The field could evolve continuously between legal emissions using deterministic fixed-point interpolation, while its logical state changes according to reversible rules.
+
+The geometry remains stationary. The mathematical color configuration is what evolves.
+
+We would still need to prove that the final field representation retains every variable necessary for reversal. Hidden state cannot be discarded or treated as free information.
+
+# **13. How I would pursue this new direction**
+
+I would temporarily set aside our previous compression optimization experiments and investigate this as a separate mathematical research fork.
+
+I would call it:
+
+**K8DNZ Reversible Frustum State (RFS)**
+
+| Experiment | Purpose                                                                                  |
+| ---------- | ---------------------------------------------------------------------------------------- |
+| RFS-01     | Construct a miniature mathematical Rubik's field and measure its first history collision |
+| RFS-02     | Design transformations that guarantee unique backward reconstruction                     |
+| RFS-03     | Introduce modular color changes from a completely blue solved epoch                      |
+| RFS-04     | Derive variable-capacity transformations that exploit predictable source data            |
+| RFS-05     | Investigate recursive, combinatorial and ANS-like state mathematics                      |
+| RFS-06     | Reconstruct actual source sequences from final field seeds                               |
+| RFS-07     | Integrate the original physical cadence and verify legal color emissions                 |
+
+For the first experiment, I would start extremely small: perhaps a 4×4 mathematical field, four possible colors and four possible transformations.
+
+We would enumerate a bounded number of possible histories and determine exactly when different histories begin producing identical final configurations.
+
+Then we would change the transformation algebra until we can establish a provably collision-free interval.
+
+Only after that would we investigate how to make the state evolve asymmetrically, so that mathematically predictable sequences require fewer bits.
+
+The first tests should use our familiar elementary sequences:
+
+`A`, `AB`, `ABQR`, `AEIM`, grouped sequences, random controls and eventually Genesis1.
+
+No excessive testing. No massive seed searches. No existing code modifications until the mathematical mechanism is established.
+
+## **14. My overall opinion**
+
+What I find particularly interesting is that your idea reverses the direction of our entire seed architecture.
+
+Previously:
+
+\\[ \text{Initial seed} \longrightarrow \text{Mathematical evolution} \longrightarrow \text{Data} \\]
+
+Your new proposal:
+
+\\[ \text{Data} \longrightarrow \text{Reversible field evolution} \longrightarrow \text{Final seed} \\]
+
+And during decoding:
+
+\\[ \text{Final seed} \longrightarrow \text{Inverse field evolution} \longrightarrow \text{Original data and solved epoch} \\]
+
+This is a substantial conceptual difference.
+
+Instead of searching for an initial seed that happens to reproduce the object, we mathematically construct the final seed through the encoding process itself.
+
+That potentially eliminates much of the seed-search problem we have been wrestling with.
+
+It does not eliminate the information-theoretic limits of lossless compression, and the mathematical constructions discussed here are not themselves unprecedented. But their relationship to your proposed frustum mechanism makes them well worth investigating.
+
+I have not yet implemented or experimentally verified this new architecture. The field topology, transformation rules and collision horizon remain research proposals.
+
+**The question I believe we should now investigate is not how to solve an ordinary Rubik's Cube, but how to invent a mathematical Rubik's Cube whose solution necessarily reveals its original scrambling history, and whose transformations consume information capacity according to the mathematical structure of that history.**
+
+That is a problem we can formulate precisely, investigate mathematically and test in Rust while preserving the original K8DNZ vision.
+
+
+### END NOTES - DECEMBER 14 2026 - 23:35 CST
+
+### BEGIN NOTES - DECEMBER 15 2026 - 23:45 CST
+
+
+
+
+
+### END NOTES - DECEMBER 15 2026 - 23:45 CST
